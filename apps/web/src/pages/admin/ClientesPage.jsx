@@ -36,6 +36,7 @@ export default function ClientesPage() {
   const [isEnviandoTeste, setIsEnviandoTeste] = useState(false);
   const [isDisparandoMassa, setIsDisparandoMassa] = useState(false);
   const [resultadoMassa, setResultadoMassa] = useState(null);
+  const [campanhaJob, setCampanhaJob] = useState(null);
   const [apenasRevendedoras, setApenasRevendedoras] = useState(false);
   const [enviarEmail, setEnviarEmail] = useState(true);
   const [enviarWhatsApp, setEnviarWhatsApp] = useState(true);
@@ -110,8 +111,50 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
     }
   };
 
+  // Polling em tempo real do status do disparo da campanha quando o modal está aberto
+  useEffect(() => {
+    let interval = null;
+    const checkStatus = async () => {
+      try {
+        const res = await apiServerClient.fetch('/notificacoes/campanha-avante-drop/status');
+        const data = await res.json();
+        if (data?.sucesso && data?.job) {
+          setCampanhaJob(data.job);
+          if (data.job.emAndamento) {
+            setIsDisparandoMassa(true);
+          } else {
+            setIsDisparandoMassa(false);
+          }
+        }
+      } catch (e) {
+        // Ignora erros temporários de polling
+      }
+    };
+
+    if (isCampanhaModalOpen) {
+      checkStatus();
+      interval = setInterval(checkStatus, 2500);
+    }
+
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isCampanhaModalOpen]);
+
+  const handleCancelarDisparo = async () => {
+    if (!window.confirm('Deseja interromper o envio da campanha para os contatos restantes?')) return;
+    try {
+      const res = await apiServerClient.fetch('/notificacoes/campanha-avante-drop/cancelar', { method: 'POST' });
+      const data = await res.json();
+      toast.info(data?.mensagem || 'Disparo cancelado.');
+      setIsDisparandoMassa(false);
+    } catch (err) {
+      toast.error('Erro ao cancelar disparo.');
+    }
+  };
+
   const handleDispararMassa = async () => {
-    if (!window.confirm('Confirma o disparo da Campanha AVANTE DROP™ para a base de contatos cadastrada no sistema?')) {
+    if (!window.confirm('Confirma o início do disparo da Campanha AVANTE DROP™ para a base de contatos em segundo plano?')) {
       return;
     }
     setIsDisparandoMassa(true);
@@ -130,12 +173,10 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
       if (!response.ok || !data.sucesso) {
         throw new Error(data.detalhe || data.erro || 'Falha no disparo em massa');
       }
-      setResultadoMassa(data);
-      toast.success(`🎉 Campanha concluída! ${data.emailsEnviados} e-mails e ${data.whatsAppEnviados} WhatsApps disparados.`);
+      toast.success(`🚀 ${data.mensagem}`);
     } catch (err) {
       console.error('Erro no disparo em massa:', err);
       toast.error(`Erro ao disparar campanha: ${err.message}`);
-    } finally {
       setIsDisparandoMassa(false);
     }
   };
@@ -674,32 +715,80 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
                   </label>
                 </div>
 
-                {resultadoMassa && (
-                  <div className="p-3.5 bg-emerald-950/40 border border-emerald-500/40 rounded-xl text-xs text-emerald-200 space-y-1">
-                    <p className="font-bold flex items-center gap-1.5 text-emerald-300">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" /> {resultadoMassa.mensagem}
-                    </p>
-                    <p>Total de contatos processados: <strong>{resultadoMassa.totalContatos}</strong></p>
-                    <p>E-mails entregues: <strong>{resultadoMassa.emailsEnviados}</strong> | WhatsApps enviados: <strong>{resultadoMassa.whatsAppEnviados}</strong></p>
-                    {resultadoMassa.falhas > 0 && <p className="text-amber-400">Falhas/sem contato válido: {resultadoMassa.falhas}</p>}
+                {/* PAINEL EM TEMPO REAL: DISPARO EM ANDAMENTO */}
+                {campanhaJob?.emAndamento && (
+                  <div className="bg-black/50 border border-[#c59b5f]/50 rounded-xl p-4 space-y-3 shadow-inner">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-[#e5c595] flex items-center gap-1.5">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#c59b5f]" />
+                        Disparando Campanha em Segundo Plano...
+                      </span>
+                      <span className="font-extrabold text-white">
+                        {campanhaJob.totalContatos > 0 ? Math.round((campanhaJob.processados / campanhaJob.totalContatos) * 100) : 0}% 
+                        ({campanhaJob.processados}/{campanhaJob.totalContatos})
+                      </span>
+                    </div>
+
+                    <div className="w-full bg-zinc-800 rounded-full h-3 overflow-hidden p-0.5 border border-zinc-700">
+                      <div
+                        className="bg-gradient-to-r from-amber-500 via-amber-400 to-[#c59b5f] h-2 rounded-full transition-all duration-500 ease-out"
+                        style={{ width: `${campanhaJob.totalContatos > 0 ? Math.round((campanhaJob.processados / campanhaJob.totalContatos) * 100) : 0}%` }}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-zinc-300 pt-1">
+                      <div className="bg-zinc-900/90 border border-zinc-800 p-2 rounded-lg text-center">
+                        <span className="text-zinc-400 block text-[10px]">E-mails</span>
+                        <strong className="text-white text-xs">✉️ {campanhaJob.emailsEnviados}</strong>
+                      </div>
+                      <div className="bg-zinc-900/90 border border-zinc-800 p-2 rounded-lg text-center">
+                        <span className="text-zinc-400 block text-[10px]">WhatsApps</span>
+                        <strong className="text-white text-xs">💬 {campanhaJob.whatsAppEnviados}</strong>
+                      </div>
+                      <div className="bg-zinc-900/90 border border-zinc-800 p-2 rounded-lg text-center col-span-2 sm:col-span-1">
+                        <span className="text-zinc-400 block text-[10px]">Cadência Segura</span>
+                        <strong className="text-amber-400 text-xs">⏱️ 3s anti-ban</strong>
+                      </div>
+                    </div>
+
+                    {campanhaJob.ultimoContato && (
+                      <p className="text-[10px] text-zinc-400 truncate pt-0.5">
+                        Processando agora: <span className="text-zinc-200 font-semibold">{campanhaJob.ultimoContato}</span>
+                      </p>
+                    )}
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleCancelarDisparo}
+                      className="w-full border-red-500/50 hover:bg-red-950/40 text-red-400 font-bold text-xs h-9 rounded-xl mt-1 cursor-pointer"
+                    >
+                      Pausar / Interromper Disparo Restante
+                    </Button>
                   </div>
                 )}
 
-                <Button
-                  onClick={handleDispararMassa}
-                  disabled={isDisparandoMassa}
-                  className="w-full bg-gradient-to-r from-red-600 via-amber-600 to-[#c59b5f] hover:brightness-110 text-white font-black uppercase tracking-wider text-xs h-12 rounded-xl gap-2 cursor-pointer shadow-lg"
-                >
-                  {isDisparandoMassa ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" /> Disparando em Lote com Cadência Segura...
-                    </>
-                  ) : (
-                    <>
-                      <Rocket className="w-4 h-4" /> Disparar Campanha para Todos os Contatos
-                    </>
-                  )}
-                </Button>
+                {/* PAINEL DE CONCLUSÃO */}
+                {!campanhaJob?.emAndamento && campanhaJob?.concluidoEm && (
+                  <div className="p-3.5 bg-emerald-950/40 border border-emerald-500/40 rounded-xl text-xs text-emerald-200 space-y-1">
+                    <p className="font-bold flex items-center gap-1.5 text-emerald-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Disparo finalizado com sucesso!
+                    </p>
+                    <p>Total de contatos processados: <strong>{campanhaJob.processados}</strong> de <strong>{campanhaJob.totalContatos}</strong></p>
+                    <p>E-mails entregues: <strong>{campanhaJob.emailsEnviados}</strong> | WhatsApps enviados: <strong>{campanhaJob.whatsAppEnviados}</strong></p>
+                    {campanhaJob.falhas > 0 && <p className="text-amber-400">Falhas/sem contato válido: {campanhaJob.falhas}</p>}
+                  </div>
+                )}
+
+                {!campanhaJob?.emAndamento && (
+                  <Button
+                    onClick={handleDispararMassa}
+                    disabled={isDisparandoMassa}
+                    className="w-full bg-gradient-to-r from-red-600 via-amber-600 to-[#c59b5f] hover:brightness-110 text-white font-black uppercase tracking-wider text-xs h-12 rounded-xl gap-2 cursor-pointer shadow-lg"
+                  >
+                    <Rocket className="w-4 h-4" /> Disparar Campanha para Todos os Contatos
+                  </Button>
+                )}
               </div>
             </TabsContent>
           </Tabs>

@@ -242,9 +242,51 @@ router.post('/campanha-avante-drop/teste', async (req, res) => {
   }
 });
 
-// POST /notificacoes/campanha-avante-drop/disparar-base - Disparo em lote para a base de contatos
+// Estado em memória para controle e monitoramento em tempo real do Disparo em Massa
+let activeCampaignJob = {
+  emAndamento: false,
+  iniciadoEm: null,
+  totalContatos: 0,
+  processados: 0,
+  emailsEnviados: 0,
+  whatsAppEnviados: 0,
+  falhas: 0,
+  ultimoContato: '',
+  concluidoEm: null,
+  cancelado: false
+};
+
+// GET /notificacoes/campanha-avante-drop/status - Retorna o status do job em tempo real
+router.get('/campanha-avante-drop/status', (req, res) => {
+  res.json({
+    sucesso: true,
+    job: activeCampaignJob
+  });
+});
+
+// POST /notificacoes/campanha-avante-drop/cancelar - Interrompe o disparo em andamento
+router.post('/campanha-avante-drop/cancelar', (req, res) => {
+  if (activeCampaignJob.emAndamento) {
+    activeCampaignJob.cancelado = true;
+    activeCampaignJob.emAndamento = false;
+    logger.info('[notificacoes] Disparo da campanha Avante Drop cancelado pelo administrador.');
+    return res.json({ sucesso: true, mensagem: 'Disparo cancelado com sucesso.' });
+  }
+  res.json({ sucesso: true, mensagem: 'Nenhum disparo ativo para cancelar.' });
+});
+
+// POST /notificacoes/campanha-avante-drop/disparar-base - Disparo em lote assíncrono em segundo plano
 router.post('/campanha-avante-drop/disparar-base', async (req, res) => {
   try {
+    if (activeCampaignJob.emAndamento) {
+      return res.json({
+        sucesso: true,
+        emAndamento: true,
+        mensagem: 'Já existe um disparo em andamento!',
+        job: activeCampaignJob
+      });
+    }
+
     const { apenasRevendedoras = false, enviarEmail = true, enviarWhatsApp = true } = req.body;
 
     // 1. Coleta contatos de usuários
@@ -294,47 +336,79 @@ router.post('/campanha-avante-drop/disparar-base', async (req, res) => {
     }
 
     const listaContatos = Array.from(contatosMap.values());
-    logger.info(`[notificacoes] Iniciando disparo da campanha Avante Drop para ${listaContatos.length} contatos únicos...`);
+    logger.info(`[notificacoes] Iniciando disparo em background da campanha Avante Drop para ${listaContatos.length} contatos únicos...`);
 
-    let emailsSucesso = 0;
-    let whatsAppSucesso = 0;
-    let falhas = 0;
+    // Inicializa o job
+    activeCampaignJob = {
+      emAndamento: true,
+      iniciadoEm: new Date().toISOString(),
+      totalContatos: listaContatos.length,
+      processados: 0,
+      emailsEnviados: 0,
+      whatsAppEnviados: 0,
+      falhas: 0,
+      ultimoContato: '',
+      concluidoEm: null,
+      cancelado: false
+    };
 
-    // Processamento assíncrono controlado com cadência anti-ban para WhatsApp (3s de intervalo)
-    for (const contato of listaContatos) {
-      try {
-        const targetEmail = enviarEmail ? contato.email : null;
-        const targetPhone = enviarWhatsApp ? contato.whatsapp : null;
-
-        const resultado = await notificationService.sendAvanteDropCampaign({
-          email: targetEmail,
-          phone: targetPhone,
-          name: contato.nome
-        });
-
-        if (resultado.emailSent) emailsSucesso++;
-        if (resultado.waSent) {
-          whatsAppSucesso++;
-          // Delay cadenciado de segurança para proteger o chip de WhatsApp
-          await new Promise(resolve => setTimeout(resolve, 3000));
-        }
-      } catch (errContato) {
-        falhas++;
-        logger.error(`[notificacoes] Falha no disparo para ${contato.nome} (${contato.email || contato.whatsapp}): ${errContato.message}`);
-      }
-    }
-
+    // Responde IMEDIATAMENTE ao frontend para não travar a conexão HTTP nem estourar timeout do NGINX
     res.json({
       sucesso: true,
-      mensagem: `Campanha AVANTE DROP™ finalizada!`,
+      emAndamento: true,
       totalContatos: listaContatos.length,
-      emailsEnviados: emailsSucesso,
-      whatsAppEnviados: whatsAppSucesso,
-      falhas
+      mensagem: `Disparo da campanha iniciado em segundo plano para ${listaContatos.length} contatos.`
+    });
+
+    // Execução assíncrona em background
+    (async () => {
+      for (let i = 0; i < listaContatos.length; i++) {
+        if (activeCampaignJob.cancelado) {
+          logger.info('[notificacoes] Interrupção do disparo confirmada.');
+          break;
+        }
+
+        const contato = listaContatos[i];
+        activeCampaignJob.ultimoContato = `${contato.nome} (${contato.email || contato.whatsapp || ''})`;
+
+        try {
+          const targetEmail = enviarEmail ? contato.email : null;
+          const targetPhone = enviarWhatsApp ? contato.whatsapp : null;
+
+          const resultado = await notificationService.sendAvanteDropCampaign({
+            email: targetEmail,
+            phone: targetPhone,
+            name: contato.nome
+          });
+
+          if (resultado.emailSent) activeCampaignJob.emailsEnviados++;
+          if (resultado.waSent) {
+            activeCampaignJob.whatsAppEnviados++;
+            // Delay cadenciado de segurança para proteger o chip de WhatsApp
+            await new Promise(resolve => setTimeout(resolve, 3000));
+          } else {
+            // Pequeno espaçamento de 400ms para envio de e-mails
+            await new Promise(resolve => setTimeout(resolve, 400));
+          }
+        } catch (errContato) {
+          activeCampaignJob.falhas++;
+          logger.error(`[notificacoes] Falha no disparo para ${contato.nome}: ${errContato.message}`);
+        } finally {
+          activeCampaignJob.processados = i + 1;
+        }
+      }
+
+      activeCampaignJob.emAndamento = false;
+      activeCampaignJob.concluidoEm = new Date().toISOString();
+      logger.info(`[notificacoes] Disparo da campanha Avante Drop finalizado: ${activeCampaignJob.emailsEnviados} e-mails, ${activeCampaignJob.whatsAppEnviados} WhatsApps, ${activeCampaignJob.falhas} falhas.`);
+    })().catch(errBg => {
+      activeCampaignJob.emAndamento = false;
+      logger.error(`[notificacoes] Erro fatal no worker de background: ${errBg.message}`);
     });
 
   } catch (err) {
-    logger.error(`[notificacoes] Erro fatal no disparo em massa: ${err.message}`);
+    logger.error(`[notificacoes] Erro ao iniciar disparo em massa: ${err.message}`);
+    activeCampaignJob.emAndamento = false;
     res.status(500).json({ erro: 'Falha ao processar disparo em massa', detalhe: err.message });
   }
 });

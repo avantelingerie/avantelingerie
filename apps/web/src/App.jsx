@@ -260,6 +260,8 @@ const AppInterceptor = () => {
               <Route path="/produto/:id" element={<ErrorBoundary><ProductPage /></ErrorBoundary>} />
               <Route path="/produto" element={<ErrorBoundary><ProductPage /></ErrorBoundary>} />
               <Route path="/categoria/:categoryName" element={<ErrorBoundary><CategoryPage /></ErrorBoundary>} />
+              <Route path="/categorias/:categoryName" element={<ErrorBoundary><CategoryPage /></ErrorBoundary>} />
+              <Route path="/categorias" element={<Navigate to="/categoria/todas" replace />} />
               <Route path="/login" element={<ErrorBoundary><LoginPage /></ErrorBoundary>} />
               <Route path="/redefinir-senha" element={<ErrorBoundary><ResetPasswordPage /></ErrorBoundary>} />
               <Route path="/redefinir-senha/:token" element={<ErrorBoundary><ResetPasswordPage /></ErrorBoundary>} />
