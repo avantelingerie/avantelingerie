@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from '@/components/ui/pagination.jsx';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.jsx";
 import { toast } from 'sonner';
+import apiServerClient from '@/lib/apiServerClient.js';
 import { clientesService } from '@/services/clientesService.js';
 import ClientesTable from '@/components/admin/ClientesTable.jsx';
 import SolicitacoesRevendedorTable from '@/components/admin/SolicitacoesRevendedorTable.jsx';
@@ -78,7 +79,7 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
     }
     setIsEnviandoTeste(true);
     try {
-      const response = await fetch('/api/notificacoes/campanha-avante-drop/teste', {
+      const response = await apiServerClient.fetch('/notificacoes/campanha-avante-drop/teste', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -91,7 +92,16 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
       if (!response.ok || !data.sucesso) {
         throw new Error(data.detalhe || data.erro || 'Falha no envio de teste');
       }
-      toast.success('🚀 Teste da campanha AVANTE DROP™ enviado com sucesso!');
+      
+      if (data.emailSent && data.waSent) {
+        toast.success('🚀 Teste enviado com sucesso por E-mail e WhatsApp!');
+      } else if (data.emailSent) {
+        toast.success('✉️ E-mail de teste enviado com sucesso! (WhatsApp: verifique se o bot da Lia está conectado no painel Lia)');
+      } else if (data.waSent) {
+        toast.success('💬 WhatsApp de teste enviado com sucesso!');
+      } else {
+        toast.warning('O servidor processou o teste, mas nem o e-mail nem o WhatsApp puderam ser confirmados.');
+      }
     } catch (err) {
       console.error('Erro ao enviar teste da campanha:', err);
       toast.error(`Erro ao disparar teste: ${err.message}`);
@@ -107,7 +117,7 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
     setIsDisparandoMassa(true);
     setResultadoMassa(null);
     try {
-      const response = await fetch('/api/notificacoes/campanha-avante-drop/disparar-base', {
+      const response = await apiServerClient.fetch('/notificacoes/campanha-avante-drop/disparar-base', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -596,21 +606,35 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
                   </div>
                 </div>
 
-                <Button
-                  onClick={handleEnviarTeste}
-                  disabled={isEnviandoTeste}
-                  className="w-full bg-[#c59b5f] hover:bg-[#b58c52] text-black font-extrabold text-xs h-11 rounded-xl gap-2 cursor-pointer shadow-md"
-                >
-                  {isEnviandoTeste ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" /> Disparando Teste...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" /> Disparar Teste Imediato (E-mail & WhatsApp)
-                    </>
-                  )}
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Button
+                    onClick={handleEnviarTeste}
+                    disabled={isEnviandoTeste}
+                    className="flex-1 bg-[#c59b5f] hover:bg-[#b58c52] text-black font-extrabold text-xs h-11 rounded-xl gap-2 cursor-pointer shadow-md"
+                  >
+                    {isEnviandoTeste ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" /> Disparando Teste Automático...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" /> Disparar Teste Automático (E-mail & Bot Zap)
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      const clean = (testeWhatsapp || '').replace(/\D/g, '');
+                      const full = clean.length > 0 ? (clean.startsWith('55') ? clean : `55${clean}`) : '5522981124281';
+                      window.open(`https://api.whatsapp.com/send?phone=${full}&text=${encodeURIComponent(mensagemWhatsAppOficial)}`, '_blank');
+                    }}
+                    className="border-emerald-600/50 hover:bg-emerald-950/40 text-emerald-400 font-bold text-xs h-11 rounded-xl gap-1.5 cursor-pointer"
+                  >
+                    <ExternalLink className="w-4 h-4" /> Abrir no Zap Web
+                  </Button>
+                </div>
               </div>
 
               {/* BLOCO 2: DISPARO EM LOTE */}
