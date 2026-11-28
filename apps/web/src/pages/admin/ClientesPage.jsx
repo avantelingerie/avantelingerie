@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Users, Download, Search, ArrowUpDown, AlertCircle, Briefcase, Crown, Mail, MessageCircle, ExternalLink, Copy } from 'lucide-react';
+import { Users, Download, Search, ArrowUpDown, AlertCircle, Briefcase, Crown, Mail, MessageCircle, ExternalLink, Copy, Rocket, Send, Sparkles, Loader2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.jsx';
@@ -26,6 +26,109 @@ export default function ClientesPage() {
   const [isLoadingSolicitacoes, setIsLoadingSolicitacoes] = useState(true);
   const [approvingId, setApprovingId] = useState(null);
   const [approvedModalData, setApprovedModalData] = useState(null);
+
+  // Estados da Campanha AVANTE DROP™
+  const [isCampanhaModalOpen, setIsCampanhaModalOpen] = useState(false);
+  const [campanhaTab, setCampanhaTab] = useState('whatsapp');
+  const [testeEmail, setTesteEmail] = useState('contato@avantelingerie.com.br');
+  const [testeWhatsapp, setTesteWhatsapp] = useState('22981225010');
+  const [isEnviandoTeste, setIsEnviandoTeste] = useState(false);
+  const [isDisparandoMassa, setIsDisparandoMassa] = useState(false);
+  const [resultadoMassa, setResultadoMassa] = useState(null);
+  const [apenasRevendedoras, setApenasRevendedoras] = useState(false);
+  const [enviarEmail, setEnviarEmail] = useState(true);
+  const [enviarWhatsApp, setEnviarWhatsApp] = useState(true);
+
+  const mensagemWhatsAppOficial = `🚀💎 *AVANTE DROP™* 💎🚀
+*O DROPSHIPPING OFICIAL DA FÁBRICA*
+*Sua Loja de Lingerie Pronta • Zero Estoque*
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚨👑 *CONVITE OFICIAL: PARCEIRA FUNDADORA 2027!*
+
+Olá, futura Parceira! Tudo bem? 💖✨
+
+Imagine ter a sua *própria loja online de lingerie* com a sua marca, vendendo para clientes do Brasil inteiro, mas com uma grande diferença:
+
+👉 *ZERO estoque físico* (não precisa comprar peças adiantado)
+👉 *ZERO trabalho de Correios e embalagem*
+👉 *Você só vende e lucra, a Avante faz todo o resto!*
+
+Esse é o 🚀 *AVANTE DROP™* — o nosso projeto oficial de revenda automatizada para 2027!
+
+⭐ *COMO GARANTIR SUA VAGA DE FUNDADORA HOJE:*
+Para quem acredita e apoia a fábrica desde já, criamos o grupo pioneiro de *Parceiras Fundadoras do Avante Drop*. 
+
+As revendedoras que fizerem seu *primeiro pedido de atacado até 31/12/2026* terão prioridade máxima na liberação da sua loja virtual própria no ano novo!
+
+⚠️ *PEDIDO MÍNIMO DE ENTRADA: APENAS R$ 69,90!*
+Com menos de setenta reais você destrava o atacado de fábrica, recebe suas primeiras peças físicas e garante sua vaga na Fase 1 do *Avante Drop*.
+
+👉 *Toque no link abaixo para escolher suas peças no atacado e ativar seu título de Fundadora:*
+🔗 https://avantelingerie.com.br/categorias/todas?modo=atacado
+
+⏰ *Atenção:* Essa condição especial de entrada encerra impreterivelmente em 31/12/2026.
+
+Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
+
+  const handleEnviarTeste = async () => {
+    if (!testeEmail && !testeWhatsapp) {
+      toast.error('Informe ao menos um e-mail ou WhatsApp para o envio de teste.');
+      return;
+    }
+    setIsEnviandoTeste(true);
+    try {
+      const response = await fetch('/api/notificacoes/campanha-avante-drop/teste', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: testeEmail,
+          whatsapp: testeWhatsapp,
+          nome: 'Administrador Avante'
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.sucesso) {
+        throw new Error(data.detalhe || data.erro || 'Falha no envio de teste');
+      }
+      toast.success('🚀 Teste da campanha AVANTE DROP™ enviado com sucesso!');
+    } catch (err) {
+      console.error('Erro ao enviar teste da campanha:', err);
+      toast.error(`Erro ao disparar teste: ${err.message}`);
+    } finally {
+      setIsEnviandoTeste(false);
+    }
+  };
+
+  const handleDispararMassa = async () => {
+    if (!window.confirm('Confirma o disparo da Campanha AVANTE DROP™ para a base de contatos cadastrada no sistema?')) {
+      return;
+    }
+    setIsDisparandoMassa(true);
+    setResultadoMassa(null);
+    try {
+      const response = await fetch('/api/notificacoes/campanha-avante-drop/disparar-base', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apenasRevendedoras,
+          enviarEmail,
+          enviarWhatsApp
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.sucesso) {
+        throw new Error(data.detalhe || data.erro || 'Falha no disparo em massa');
+      }
+      setResultadoMassa(data);
+      toast.success(`🎉 Campanha concluída! ${data.emailsEnviados} e-mails e ${data.whatsAppEnviados} WhatsApps disparados.`);
+    } catch (err) {
+      console.error('Erro no disparo em massa:', err);
+      toast.error(`Erro ao disparar campanha: ${err.message}`);
+    } finally {
+      setIsDisparandoMassa(false);
+    }
+  };
 
 
   const fetchClientesList = async (currentPage = 1) => {
@@ -177,7 +280,13 @@ export default function ClientesPage() {
           </h1>
           <p className="text-muted-foreground mt-1">Gerencie os clientes cadastrados e aprove solicitações de revenda.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button 
+            onClick={() => setIsCampanhaModalOpen(true)}
+            className="bg-gradient-to-r from-[#c59b5f] to-[#e5c595] text-black font-extrabold hover:brightness-110 shadow-md gap-2 cursor-pointer border border-[#c59b5f]/40"
+          >
+            <Rocket className="w-4 h-4 text-black" /> Campanha AVANTE DROP™
+          </Button>
           <Button variant="outline" onClick={handleExport} disabled={isLoadingClientes || clientes.length === 0}>
             <Download className="w-4 h-4 mr-2" /> Exportar CSV
           </Button>
@@ -365,6 +474,220 @@ export default function ClientesPage() {
               onClick={() => setApprovedModalData(null)}
             >
               Concluir
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* MODAL CAMPANHA AVANTE DROP 2027 */}
+      <Dialog open={isCampanhaModalOpen} onOpenChange={setIsCampanhaModalOpen}>
+        <DialogContent className="max-w-3xl bg-zinc-950 border border-[#c59b5f]/40 text-white rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="text-left border-b border-zinc-800 pb-4">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#c59b5f] to-[#e5c595] text-black flex items-center justify-center font-bold shadow-lg">
+                <Rocket className="w-5 h-5 text-black" />
+              </div>
+              <div>
+                <DialogTitle className="text-xl font-bold font-serif text-white flex items-center gap-2">
+                  Campanha Oficial: <span className="text-[#c59b5f]">AVANTE DROP™</span>
+                </DialogTitle>
+                <DialogDescription className="text-xs text-zinc-400">
+                  Divulgue o projeto de dropshipping sem estoque e ative novas Parceiras Fundadoras no Atacado (R$ 69,90).
+                </DialogDescription>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <Tabs value={campanhaTab} onValueChange={setCampanhaTab} className="w-full mt-2">
+            <TabsList className="bg-zinc-900 border border-zinc-800 p-1 rounded-xl w-full grid grid-cols-3 mb-4">
+              <TabsTrigger value="whatsapp" className="text-xs font-bold data-[state=active]:bg-[#c59b5f] data-[state=active]:text-black">
+                <MessageCircle className="w-3.5 h-3.5 mr-1.5" /> WhatsApp
+              </TabsTrigger>
+              <TabsTrigger value="email" className="text-xs font-bold data-[state=active]:bg-[#c59b5f] data-[state=active]:text-black">
+                <Mail className="w-3.5 h-3.5 mr-1.5" /> E-mail (Resend)
+              </TabsTrigger>
+              <TabsTrigger value="disparo" className="text-xs font-bold data-[state=active]:bg-[#c59b5f] data-[state=active]:text-black">
+                <Send className="w-3.5 h-3.5 mr-1.5" /> Disparar & Testar
+              </TabsTrigger>
+            </TabsList>
+
+            {/* ABA WHATSAPP */}
+            <TabsContent value="whatsapp" className="space-y-4">
+              <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-xs font-mono text-zinc-300 leading-relaxed whitespace-pre-wrap max-h-[350px] overflow-y-auto selection:bg-[#c59b5f] selection:text-black">
+                {mensagemWhatsAppOficial}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span className="text-xs text-zinc-400">
+                  ✨ Formatação 100% reta, testada contra quebra de fonte no celular.
+                </span>
+                <Button
+                  onClick={() => {
+                    navigator.clipboard.writeText(mensagemWhatsAppOficial);
+                    toast.success('Mensagem do WhatsApp copiada para a área de transferência!');
+                  }}
+                  className="bg-[#c59b5f] hover:bg-[#b58c52] text-black font-extrabold text-xs gap-1.5 rounded-xl cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5" /> Copiar Mensagem WhatsApp
+                </Button>
+              </div>
+            </TabsContent>
+
+            {/* ABA E-MAIL */}
+            <TabsContent value="email" className="space-y-4">
+              <div className="bg-zinc-900/90 border border-[#c59b5f]/30 rounded-2xl p-5 text-sm space-y-4 max-h-[350px] overflow-y-auto text-zinc-200">
+                <div className="bg-black/60 border border-[#c59b5f]/50 rounded-xl p-4 text-center">
+                  <span className="text-[10px] text-[#e5c595] font-extrabold tracking-widest uppercase block mb-1">
+                    🚀 O DROPSHIPPING OFICIAL DA FÁBRICA • 2027 🚀
+                  </span>
+                  <h2 className="text-2xl font-serif font-black text-white uppercase tracking-wider">
+                    AVANTE <span className="text-[#c59b5f]">DROP™</span>
+                  </h2>
+                  <p className="text-xs text-[#e5c595] font-semibold mt-1">
+                    Sua Loja de Lingerie Pronta • Zero Estoque • Direto da Fonte
+                  </p>
+                </div>
+
+                <div className="space-y-2 text-xs text-zinc-300 leading-relaxed">
+                  <p><strong>Assunto:</strong> 🚀 AVANTE DROP™: Sua Loja de Lingerie Pronta Sem Estoque (Convite VIP)</p>
+                  <p><strong>Remetente:</strong> Avante Lingerie &lt;novidades@avantelingerie.com.br&gt;</p>
+                  <p><strong>Destino do Botão Principal:</strong> <code>https://avantelingerie.com.br/categorias/todas?modo=atacado</code></p>
+                </div>
+
+                <div className="p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  E-mail formatado em HTML responsivo com botão dourado chamativo de compra mínima de R$ 69,90.
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* ABA DISPARO & TESTE */}
+            <TabsContent value="disparo" className="space-y-6 pt-1">
+              {/* BLOCO 1: TESTE PESSOAL */}
+              <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#c59b5f]" />
+                  <h4 className="text-sm font-bold text-white uppercase tracking-wider">1. Enviar Teste de Segurança para Mim</h4>
+                </div>
+                <p className="text-xs text-zinc-400">
+                  Receba na sua própria caixa de entrada e WhatsApp para conferir antes de mandar para os clientes:
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[11px] text-zinc-400 font-semibold block mb-1">Seu E-mail de Teste</label>
+                    <Input
+                      type="email"
+                      value={testeEmail}
+                      onChange={(e) => setTesteEmail(e.target.value)}
+                      placeholder="seuemail@exemplo.com"
+                      className="bg-black/50 border-zinc-700 text-white text-xs h-10 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] text-zinc-400 font-semibold block mb-1">Seu WhatsApp de Teste</label>
+                    <Input
+                      type="text"
+                      value={testeWhatsapp}
+                      onChange={(e) => setTesteWhatsapp(e.target.value)}
+                      placeholder="22981225010"
+                      className="bg-black/50 border-zinc-700 text-white text-xs h-10 rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  onClick={handleEnviarTeste}
+                  disabled={isEnviandoTeste}
+                  className="w-full bg-[#c59b5f] hover:bg-[#b58c52] text-black font-extrabold text-xs h-11 rounded-xl gap-2 cursor-pointer shadow-md"
+                >
+                  {isEnviandoTeste ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> Disparando Teste...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" /> Disparar Teste Imediato (E-mail & WhatsApp)
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              {/* BLOCO 2: DISPARO EM LOTE */}
+              <div className="bg-zinc-900/80 border border-[#c59b5f]/30 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Rocket className="w-4 h-4 text-[#c59b5f]" />
+                  <h4 className="text-sm font-bold text-white uppercase tracking-wider">2. Disparo para a Base de Contatos</h4>
+                </div>
+
+                <div className="space-y-2 text-xs text-zinc-300">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={enviarEmail}
+                      onChange={(e) => setEnviarEmail(e.target.checked)}
+                      className="rounded border-zinc-700 text-[#c59b5f] focus:ring-[#c59b5f]"
+                    />
+                    <span>Enviar via <strong>E-mail</strong> (Resend API)</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={enviarWhatsApp}
+                      onChange={(e) => setEnviarWhatsApp(e.target.checked)}
+                      className="rounded border-zinc-700 text-[#c59b5f] focus:ring-[#c59b5f]"
+                    />
+                    <span>Enviar via <strong>WhatsApp</strong> (Com cadência segura de 3s para proteção do chip)</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer pt-1">
+                    <input
+                      type="checkbox"
+                      checked={apenasRevendedoras}
+                      onChange={(e) => setApenasRevendedoras(e.target.checked)}
+                      className="rounded border-zinc-700 text-[#c59b5f] focus:ring-[#c59b5f]"
+                    />
+                    <span>Filtrar apenas usuárias cadastradas como revendedoras (desmarcado: envia para toda a base)</span>
+                  </label>
+                </div>
+
+                {resultadoMassa && (
+                  <div className="p-3.5 bg-emerald-950/40 border border-emerald-500/40 rounded-xl text-xs text-emerald-200 space-y-1">
+                    <p className="font-bold flex items-center gap-1.5 text-emerald-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" /> {resultadoMassa.mensagem}
+                    </p>
+                    <p>Total de contatos processados: <strong>{resultadoMassa.totalContatos}</strong></p>
+                    <p>E-mails entregues: <strong>{resultadoMassa.emailsEnviados}</strong> | WhatsApps enviados: <strong>{resultadoMassa.whatsAppEnviados}</strong></p>
+                    {resultadoMassa.falhas > 0 && <p className="text-amber-400">Falhas/sem contato válido: {resultadoMassa.falhas}</p>}
+                  </div>
+                )}
+
+                <Button
+                  onClick={handleDispararMassa}
+                  disabled={isDisparandoMassa}
+                  className="w-full bg-gradient-to-r from-red-600 via-amber-600 to-[#c59b5f] hover:brightness-110 text-white font-black uppercase tracking-wider text-xs h-12 rounded-xl gap-2 cursor-pointer shadow-lg"
+                >
+                  {isDisparandoMassa ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> Disparando em Lote com Cadência Segura...
+                    </>
+                  ) : (
+                    <>
+                      <Rocket className="w-4 h-4" /> Disparar Campanha para Todos os Contatos
+                    </>
+                  )}
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <DialogFooter className="border-t border-zinc-800 pt-4 mt-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="border-zinc-700 text-zinc-300 hover:bg-zinc-900"
+              onClick={() => setIsCampanhaModalOpen(false)}
+            >
+              Fechar
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -624,6 +624,182 @@ class NotificationService {
         const sent = await sendWhatsAppDirect(targetPhone, messageWa);
         return sent;
     }
+
+    /**
+     * Retorna o HTML boutique do e-mail da Campanha AVANTE DROP 2027
+     */
+    getAvanteDropCampaignHtml(name = 'Futura Parceira') {
+        const firstName = (name || 'Futura Parceira').trim().split(' ')[0];
+        return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVANTE DROP™: Sua Loja de Lingerie Pronta Sem Estoque</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f6f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8f6f0; padding: 30px 15px;">
+    <tr>
+      <td align="center">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 620px; background-color: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #e7e5e4;">
+          
+          <!-- Banner Topo Luxo: AVANTE DROP GIGANTE -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #0d0d0d 0%, #1c1813 50%, #0d0d0d 100%); padding: 45px 25px; text-align: center; border-bottom: 3px solid #c59b5f;">
+              <div style="display: inline-block; background: rgba(197, 155, 95, 0.2); border: 1px solid #c59b5f; border-radius: 50px; padding: 6px 20px; color: #f3dcb6; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px;">
+                🚀 O DROPSHIPPING OFICIAL DA FÁBRICA • 2027 🚀
+              </div>
+              <h1 style="color: #ffffff; font-family: 'Playfair Display', Georgia, serif; font-size: 46px; line-height: 1.1; margin: 0 0 12px 0; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;">
+                AVANTE <span style="color: #c59b5f;">DROP™</span>
+              </h1>
+              <p style="color: #e5c595; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 18px 0;">
+                Sua Loja de Lingerie Pronta • Zero Estoque • Direto da Fonte
+              </p>
+              <div style="width: 80px; height: 3px; background: #c59b5f; margin: 0 auto 18px auto;"></div>
+              <span style="color: #ffffff; font-size: 13px; font-weight: 600; background: rgba(255,255,255,0.08); padding: 7px 18px; border-radius: 20px; border: 1px solid rgba(197,155,95,0.3);">
+                👑 PROGRAMA OFICIAL: <strong style="color: #c59b5f;">PARCEIRA FUNDADORA</strong>
+              </span>
+            </td>
+          </tr>
+
+          <!-- Conteúdo Persuasivo -->
+          <tr>
+            <td style="padding: 40px 35px;">
+              <h2 style="margin: 0 0 16px; color: #121212; font-size: 22px; font-weight: 800; font-family: 'Playfair Display', Georgia, serif;">
+                Olá, ${firstName}! Uma oportunidade histórica para o seu 2027. ✨
+              </h2>
+              <p style="margin: 0 0 20px; color: #444444; font-size: 15px; line-height: 1.7;">
+                Hoje queremos compartilhar uma decisão estratégica da nossa confecção que pode transformar o seu negócio: estamos desenvolvendo o <strong>AVANTE DROP™</strong>, a plataforma onde você terá <strong>sua própria loja virtual de lingerie sem precisar investir um único centavo em estoque</strong>!
+              </p>
+
+              <!-- Benefícios em Cards -->
+              <div style="background-color: #faf9f6; border: 1px solid #e7e5e4; border-radius: 14px; padding: 22px; margin: 25px 0;">
+                <h3 style="margin: 0 0 14px; color: #c59b5f; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+                  ✨ COMO FUNCIONARÁ A SUA LOJA:
+                </h3>
+                <ul style="margin: 0; padding-left: 20px; color: #333333; font-size: 14px; line-height: 1.8;">
+                  <li><strong>Seu Espaço Exclusivo:</strong> Loja virtual com o seu nome e sua marca.</li>
+                  <li><strong>Margem de Lucro Livre:</strong> Você define quanto quer lucrar por peça ou categoria.</li>
+                  <li><strong>Zero Preocupação com Estoque:</strong> Nós cuidamos do estoque, das fotos de estúdio e do catálogo.</li>
+                  <li><strong>Logística 100% por Conta da Avante:</strong> Nós separamos, embalamos e despachamos com seus dados de remetente!</li>
+                  <li><strong>Painel Financeiro & Saque PIX:</strong> Acompanhe suas vendas e retire seus lucros diretamente na sua conta.</li>
+                </ul>
+              </div>
+
+              <!-- Box Selo Parceira Fundadora -->
+              <div style="background: linear-gradient(135deg, #18181b 0%, #27272a 100%); border: 2px solid #c59b5f; border-radius: 14px; padding: 25px; margin: 30px 0; color: #ffffff; text-align: center;">
+                <span style="background-color: #c59b5f; color: #121212; font-size: 11px; font-weight: 900; padding: 5px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1.5px; display: inline-block; margin-bottom: 12px;">
+                  ⭐ VAGAS LIMITADAS
+                </span>
+                <h3 style="margin: 0 0 10px; color: #ffffff; font-size: 20px; font-weight: 800;">
+                  SEJA UMA PARCEIRA FUNDADORA DROP
+                </h3>
+                <p style="margin: 0 0 16px; color: #e5e5e5; font-size: 14px; line-height: 1.6;">
+                  As revendedoras que realizarem sua <strong>primeira compra de atacado até 31/12/2026</strong> terão sua vaga garantida na <strong>Fase 1 de implantação com prioridade máxima de ativação</strong>!
+                </p>
+                <div style="background: rgba(197, 155, 95, 0.15); border: 1px dashed #c59b5f; border-radius: 10px; padding: 12px; margin-bottom: 20px;">
+                  <span style="color: #e5c595; font-weight: 700; font-size: 14px;">
+                    Pedido Mínimo de Entrada: Apenas R$ 69,90 no Atacado!
+                  </span>
+                </div>
+
+                <!-- CTA Principal -->
+                <a href="https://avantelingerie.com.br/categorias/todas?modo=atacado" style="background: linear-gradient(135deg, #c59b5f 0%, #e5c595 100%); color: #121212; padding: 18px 36px; border-radius: 30px; font-weight: 900; font-size: 14px; text-decoration: none; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(197,155,95,0.4);">
+                  👑 QUERO SER PARCEIRA FUNDADORA (R$ 69,90) ➜
+                </a>
+              </div>
+
+              <p style="margin: 25px 0 0; color: #71717a; font-size: 13px; text-align: center; border-top: 1px solid #e7e5e4; padding-top: 20px;">
+                Dúvidas? Fale direto com nossa consultora no WhatsApp:<br>
+                <a href="https://wa.me/5522981225010" style="color: #c59b5f; font-weight: 700; text-decoration: none;">(22) 98122-5010 • Lia da Avante</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer Oficial -->
+          <tr>
+            <td style="background-color: #faf9f6; padding: 25px 30px; text-align: center; border-top: 1px solid #e7e5e4;">
+              <p style="margin: 0 0 6px; color: #121212; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+                AVANTE LINGERIE LTDA
+              </p>
+              <p style="margin: 0 0 4px; color: #78716c; font-size: 11px;">
+                Rua Odenir Pinheiro, 20 - 3º Andar • Nova Friburgo / RJ • CEP 28623-620
+              </p>
+              <p style="margin: 4px 0 0; color: #c59b5f; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
+                Direto da Capital da Moda Íntima • 2026/2027
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+    }
+
+    /**
+     * Retorna a mensagem de WhatsApp da Campanha AVANTE DROP 2027
+     */
+    getAvanteDropCampaignWhatsAppMessage(name = 'Futura Parceira') {
+        const firstName = (name || 'Futura Parceira').trim().split(' ')[0];
+        return `🚀💎 *AVANTE DROP™* 💎🚀\n*O DROPSHIPPING OFICIAL DA FÁBRICA*\n*Sua Loja de Lingerie Pronta • Zero Estoque*\n━━━━━━━━━━━━━━━━━━━━━━━━\n\n🚨👑 *CONVITE OFICIAL: PARCEIRA FUNDADORA 2027!*\n\nOlá, ${firstName}! Tudo bem? 💖✨\n\nImagine ter a sua *própria loja online de lingerie* com a sua marca, vendendo para clientes do Brasil inteiro, mas com uma grande diferença:\n\n👉 *ZERO estoque físico* (não precisa comprar peças adiantado)\n👉 *ZERO trabalho de Correios e embalagem*\n👉 *Você só vende e lucra, a Avante faz todo o resto!*\n\nEsse é o 🚀 *AVANTE DROP™* — o nosso projeto oficial de revenda automatizada para 2027!\n\n⭐ *COMO GARANTIR SUA VAGA DE FUNDADORA HOJE:*\nPara quem acredita e apoia a fábrica desde já, criamos o grupo pioneiro de *Parceiras Fundadoras do Avante Drop*.\n\nAs revendedoras que fizerem seu *primeiro pedido de atacado até 31/12/2026* terão prioridade máxima na liberação da sua loja virtual própria no ano novo!\n\n⚠️ *PEDIDO MÍNIMO DE ENTRADA: APENAS R$ 69,90!*\nCom menos de setenta reais você destrava o atacado de fábrica, recebe suas primeiras peças físicas e garante sua vaga na Fase 1 do *Avante Drop*.\n\n👉 *Toque no link abaixo para escolher suas peças no atacado e ativar seu título de Fundadora:*\n🔗 https://avantelingerie.com.br/categorias/todas?modo=atacado\n\n⏰ *Atenção:* Essa condição especial de entrada encerra impreterivelmente em 31/12/2026.\n\nQualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
+    }
+
+    /**
+     * Dispara envio individual (ou teste) da campanha Avante Drop
+     */
+    async sendAvanteDropCampaign({ email, phone, name }) {
+        let emailSent = false;
+        let waSent = false;
+
+        const resendClient = getResendClient();
+        if (resendClient && email && email.includes('@')) {
+            try {
+                await resendClient.emails.send({
+                    from: 'Avante Lingerie <novidades@avantelingerie.com.br>',
+                    to: email.trim().toLowerCase(),
+                    subject: '🚀 AVANTE DROP™: Sua Loja de Lingerie Pronta Sem Estoque (Convite VIP)',
+                    html: this.getAvanteDropCampaignHtml(name)
+                });
+                emailSent = true;
+                logger.info(`[NotificationService] Campanha Avante Drop enviada por e-mail para ${email}`);
+            } catch (errEmail) {
+                // Se falhar com novidades@, tenta com pedidos@
+                try {
+                    await resendClient.emails.send({
+                        from: 'Avante Lingerie <pedidos@avantelingerie.com.br>',
+                        to: email.trim().toLowerCase(),
+                        subject: '🚀 AVANTE DROP™: Sua Loja de Lingerie Pronta Sem Estoque (Convite VIP)',
+                        html: this.getAvanteDropCampaignHtml(name)
+                    });
+                    emailSent = true;
+                    logger.info(`[NotificationService] Campanha Avante Drop enviada por e-mail (fallback) para ${email}`);
+                } catch (errFallback) {
+                    logger.error(`[NotificationService] Falha ao enviar e-mail Avante Drop para ${email}: ${errFallback.message}`);
+                }
+            }
+        }
+
+        if (phone) {
+            const cleanPhone = phone.replace(/\D/g, '');
+            const targetPhone = cleanPhone.startsWith('55') ? cleanPhone : `55${cleanPhone}`;
+            if (targetPhone.length >= 12) {
+                try {
+                    const message = this.getAvanteDropCampaignWhatsAppMessage(name);
+                    waSent = await sendWhatsAppDirect(targetPhone, message);
+                    if (waSent) {
+                        logger.info(`[NotificationService] Campanha Avante Drop enviada por WhatsApp para ${targetPhone}`);
+                    }
+                } catch (errWa) {
+                    logger.error(`[NotificationService] Falha ao enviar WhatsApp Avante Drop para ${phone}: ${errWa.message}`);
+                }
+            }
+        }
+
+        return { emailSent, waSent };
+    }
 }
 
 // Map de idempotência em memória para prevenir múltiplos cliques acidentais

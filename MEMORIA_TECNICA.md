@@ -3085,3 +3085,30 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
   - `npm run test:shield`: 17/17 verificações aprovadas.
   - `npm run lint --prefix apps/web`: 0 erros.
   - `npm run build --prefix apps/web`: 3.127 módulos transformados com sucesso em 28.14s gerando `dist/apps/web`.
+
+
+---
+
+## 28/11/2026 — Estruturação & Engenharia de Disparo da Campanha AVANTE DROP™ 2027
+
+- **Contexto & Objetivo Comercial**:
+  - Implementação de canal de atração de Parceiras Fundadoras para o projeto de dropshipping de fábrica sem estoque (*AVANTE DROP™ 2027*).
+  - Alavanca de conversão: Pedido mínimo de entrada de apenas R$ 69,90 no atacado até 31/12/2026 para garantir vaga na Fase 1 do lançamento.
+  - Links apontados exclusivamente para `https://avantelingerie.com.br/categorias/todas?modo=atacado` para ativar compras imediatas.
+- **Implementação Técnica**:
+  1. `apps/api/src/services/notificationService.js`:
+     - Criados os métodos `getAvanteDropCampaignHtml()`, `getAvanteDropCampaignWhatsAppMessage()` e `sendAvanteDropCampaign()`.
+     - Integração com Resend para envio do e-mail com layout de alto padrão (banner escuro, tipografia ouro e botão de atacado).
+     - Integração com o bot de WhatsApp com mensagem limpa, sem caracteres ASCII que entortam em celulares, e cadência segura de 3s contra bloqueios.
+  2. `apps/api/src/routes/notificacoes.js`:
+     - Rota `POST /campanha-avante-drop/teste`: Envia e-mail e WhatsApp de teste para o administrador avaliar antes do disparo geral.
+     - Rota `POST /campanha-avante-drop/disparar-base`: Varre `users` e `solicitacoes_revendedor`, deduplica por e-mail/celular e dispara em lote.
+     - Rota `GET /campanha-avante-drop/preview`: Retorna os templates de pré-visualização.
+  3. `apps/web/src/pages/admin/ClientesPage.jsx`:
+     - Adicionado botão de destaque "🚀 Campanha AVANTE DROP™" no cabeçalho da Central de Clientes.
+     - Modal interativo com visualização da mensagem de WhatsApp (com botão de copiar), preview do e-mail, envio de teste individual e disparo em lote para a base.
+- **Validações de Não-Regressão**:
+  - `npm run test:shield`: 17/17 verificações aprovadas.
+  - `npm run lint --prefix apps/web`: 0 erros.
+  - `npm run build --prefix apps/web`: 3.127 módulos transformados com sucesso em 50.01s gerando `dist/apps/web`.
+  - Sintaxe Node.js backend: 100% íntegra.

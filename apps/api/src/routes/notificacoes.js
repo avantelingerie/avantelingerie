@@ -206,4 +206,137 @@ router.post('/ativar-cupom-vip', async (req, res) => {
   }
 });
 
+// GET /notificacoes/campanha-avante-drop/preview - Retorna preview dos textos para e-mail e WhatsApp
+router.get('/campanha-avante-drop/preview', (req, res) => {
+  const nome = req.query.nome || 'Revendedora';
+  res.json({
+    sucesso: true,
+    assuntoEmail: '🚀 AVANTE DROP™: Sua Loja de Lingerie Pronta Sem Estoque (Convite VIP)',
+    htmlEmail: notificationService.getAvanteDropCampaignHtml(nome),
+    mensagemWhatsApp: notificationService.getAvanteDropCampaignWhatsAppMessage(nome)
+  });
+});
+
+// POST /notificacoes/campanha-avante-drop/teste - Envia disparo de teste para o administrador
+router.post('/campanha-avante-drop/teste', async (req, res) => {
+  try {
+    const { email, whatsapp, nome } = req.body;
+    if (!email && !whatsapp) {
+      return res.status(400).json({ erro: 'Informe ao menos um e-mail ou WhatsApp para o teste.' });
+    }
+
+    const resultado = await notificationService.sendAvanteDropCampaign({
+      email,
+      phone: whatsapp,
+      name: nome || 'Administrador Avante'
+    });
+
+    res.json({
+      sucesso: true,
+      mensagem: 'Teste da campanha Avante Drop disparado com sucesso!',
+      ...resultado
+    });
+  } catch (err) {
+    logger.error(`[notificacoes] Erro ao enviar teste da campanha Avante Drop: ${err.message}`);
+    res.status(500).json({ erro: 'Falha no teste da campanha', detalhe: err.message });
+  }
+});
+
+// POST /notificacoes/campanha-avante-drop/disparar-base - Disparo em lote para a base de contatos
+router.post('/campanha-avante-drop/disparar-base', async (req, res) => {
+  try {
+    const { apenasRevendedoras = false, enviarEmail = true, enviarWhatsApp = true } = req.body;
+
+    // 1. Coleta contatos de usuários
+    const users = await pb.collection('users').getFullList({ $autoCancel: false });
+    
+    // 2. Coleta contatos de solicitações de revenda
+    let solicitacoes = [];
+    try {
+      solicitacoes = await pb.collection('solicitacoes_revendedor').getFullList({ $autoCancel: false });
+    } catch (eSol) {
+      logger.warn(`[notificacoes] Não foi possível carregar solicitacoes_revendedor: ${eSol.message}`);
+    }
+
+    // 3. Normalização e Deduplicação Inteligente
+    const contatosMap = new Map();
+
+    const addContato = (nome, email, whatsapp, tipo) => {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const rawPhone = (whatsapp || '').replace(/\D/g, '');
+      const cleanPhone = rawPhone.length >= 10 ? (rawPhone.startsWith('55') ? rawPhone : `55${rawPhone}`) : '';
+
+      const chave = cleanEmail || cleanPhone;
+      if (!chave) return;
+
+      if (!contatosMap.has(chave)) {
+        contatosMap.set(chave, {
+          nome: (nome || 'Parceira').trim(),
+          email: cleanEmail,
+          whatsapp: cleanPhone,
+          tipo: tipo || 'cliente'
+        });
+      } else {
+        const existente = contatosMap.get(chave);
+        if (!existente.whatsapp && cleanPhone) existente.whatsapp = cleanPhone;
+        if (!existente.email && cleanEmail) existente.email = cleanEmail;
+      }
+    };
+
+    for (const u of users) {
+      const isRev = u.commercial_profile === 'reseller' || u.tipo_cliente === 'revendedor';
+      if (apenasRevendedoras && !isRev) continue;
+      addContato(u.name || u.nome_completo || u.nome, u.email, u.whatsapp || u.telefone, isRev ? 'revendedora' : 'cliente');
+    }
+
+    for (const s of solicitacoes) {
+      addContato(s.nome, s.email, s.whatsapp, 'solicitacao_revenda');
+    }
+
+    const listaContatos = Array.from(contatosMap.values());
+    logger.info(`[notificacoes] Iniciando disparo da campanha Avante Drop para ${listaContatos.length} contatos únicos...`);
+
+    let emailsSucesso = 0;
+    let whatsAppSucesso = 0;
+    let falhas = 0;
+
+    // Processamento assíncrono controlado com cadência anti-ban para WhatsApp (3s de intervalo)
+    for (const contato of listaContatos) {
+      try {
+        const targetEmail = enviarEmail ? contato.email : null;
+        const targetPhone = enviarWhatsApp ? contato.whatsapp : null;
+
+        const resultado = await notificationService.sendAvanteDropCampaign({
+          email: targetEmail,
+          phone: targetPhone,
+          name: contato.nome
+        });
+
+        if (resultado.emailSent) emailsSucesso++;
+        if (resultado.waSent) {
+          whatsAppSucesso++;
+          // Delay cadenciado de segurança para proteger o chip de WhatsApp
+          await new Promise(resolve => setTimeout(resolve, 3000));
+        }
+      } catch (errContato) {
+        falhas++;
+        logger.error(`[notificacoes] Falha no disparo para ${contato.nome} (${contato.email || contato.whatsapp}): ${errContato.message}`);
+      }
+    }
+
+    res.json({
+      sucesso: true,
+      mensagem: `Campanha AVANTE DROP™ finalizada!`,
+      totalContatos: listaContatos.length,
+      emailsEnviados: emailsSucesso,
+      whatsAppEnviados: whatsAppSucesso,
+      falhas
+    });
+
+  } catch (err) {
+    logger.error(`[notificacoes] Erro fatal no disparo em massa: ${err.message}`);
+    res.status(500).json({ erro: 'Falha ao processar disparo em massa', detalhe: err.message });
+  }
+});
+
 export default router;
