@@ -3112,3 +3112,23 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
   - `npm run lint --prefix apps/web`: 0 erros.
   - `npm run build --prefix apps/web`: 3.127 módulos transformados com sucesso em 50.01s gerando `dist/apps/web`.
   - Sintaxe Node.js backend: 100% íntegra.
+
+
+### 28/11/2026 - Blindagem do Envio de Vendas ao Bling ERP & Resolução de Itens Múltiplos (PED-009)
+- **Problema Diagnosticado**: O pedido `PED-009` (venda de múltiplos conjuntos com o mesmo nome base "Conjunto Lingerie Rendado Cropped Sem Bojo" e um app VIP digital) gerou erro de validação 400 no Bling: `"Código dos itens a serem cadastrados já existem: Conjunto Lingerie Rendado Cropped Sem Bojo"`.
+- **Causa Raiz**:
+  1. No `formatPedidoForBling`, `variacao_id`, `cor` e `tamanho` não eram preservados no objeto montado, impedindo a busca de SKU em variações cadastradas.
+  2. A API V3 do Bling impõe rate limit de 3 req/s. Ao pesquisar os SKUs dos itens sem delay ou retry para status 429 (`TOO_MANY_REQUESTS`), as chamadas intermediárias falhavam silenciosamente, deixando os itens sem `produto.id`.
+  3. Quando um item é enviado ao Bling sem `produto.id`, o Bling tenta cadastrá-lo usando a descrição como código. Como o produto pai já existia no Bling (e havia 3 itens com a mesma descrição na mesma venda), o Bling rejeitava com colisão de cadastro.
+  4. Itens digitais/mimos gratuitos (`is_mimo: true` / `is_digital: true`) eram enviados como itens comerciais de venda sem SKU.
+- **Solução Implementada**:
+  1. Criação do wrapper resiliente `executeBlingRequestWithRetry` com espaçamento mínimo de 350ms e retry com backoff automático em caso de HTTP 429 (`TOO_MANY_REQUESTS`).
+  2. Resolução hierárquica por `produto: { id }`: busca primeiro por SKU da variação, depois por pesquisa de nome no catálogo do Bling.
+  3. Fallback blindado: itens não encontrados no Bling recebem código único indexado (`${item.codigo}-${i + 1}`) e descrição detalhada com cor e tamanho, impossibilitando colisão com o catálogo existente.
+  4. Isenção de brindes digitais gratuitos: itens digitais com valor simbólico <= R$ 0,01 são movidos para o campo `observacoes` da venda (`[🎁 ITENS DIGITAIS/BRINDES VIP: ...]`) sem poluir a NF-e nem disparar tentativas de cadastro de produto no Bling.
+  5. Criação do **Pilar 6** no verificador automatizado de blindagem (`tools/verify_system_integrity.js`), elevando o teste para 22/22 verificações aprovadas.
+- **Validação Empírica**:
+  - Pedido `PED-009` enviado diretamente para o Bling V3 com sucesso absoluto (ID da venda no Bling: `27544244103`).
+  - PocketBase atualizado com `bling_pedido_id: 27544244103`.
+  - Reenvio testado com proteção de idempotência (retornando status sincronizado sem duplicar no Bling).
+  - `npm run test:shield`: 22/22 verificações aprovadas.
