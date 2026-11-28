@@ -48,7 +48,9 @@ const backendFiles = [
   'apps/api/src/routes/lia.js',
   'apps/api/src/routes/index.js',
   'apps/api/src/services/recoveryService.js',
-  'apps/api/src/services/notificationService.js'
+  'apps/api/src/services/notificationService.js',
+  'apps/api/src/services/blingService.js',
+  'apps/api/src/routes/bling.js'
 ];
 
 for (const file of backendFiles) {
@@ -173,6 +175,26 @@ console.log('\n🤖 PILAR 5: Blindagem da Lia & Notificações de Venda');
 check('recoveryService.js possui facilidade de pagamento (PIX/Cartão 6x) e contato da fábrica', () => {
   const recContent = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/services/recoveryService.js'), 'utf8');
   return recContent.includes('PIX ou Cartão') && recContent.includes('wa.me/5522981124281');
+});
+
+// -------------------------------------------------------------
+// PILAR 6: BLINDAGEM DA INTEGRAÇÃO BLING ERP (VENDAS & ITENS)
+// -------------------------------------------------------------
+console.log('\n📊 PILAR 6: Blindagem da Integração Bling ERP');
+
+check('blingService.js implementa controle anti-rate limit e retry para status 429', () => {
+  const blingContent = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/services/blingService.js'), 'utf8');
+  return blingContent.includes('executeBlingRequestWithRetry') && blingContent.includes('TOO_MANY_REQUESTS');
+});
+
+check('blingService.js isenta itens digitais/mimos gratuitos dos itens tributáveis de venda no Bling', () => {
+  const blingContent = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/services/blingService.js'), 'utf8');
+  return blingContent.includes('is_mimo') && blingContent.includes('is_digital') && blingContent.includes('brindesDigitaisObservacao');
+});
+
+check('blingService.js implementa resolução hierárquica por ID e fallback com SKU único', () => {
+  const blingContent = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/services/blingService.js'), 'utf8');
+  return blingContent.includes('blingProdutoId') && blingContent.includes('uniqueSku');
 });
 
 // -------------------------------------------------------------

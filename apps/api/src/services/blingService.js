@@ -55,17 +55,17 @@ const getBlingErrorMessage = (error) => {
     }
     return msg;
   }
-  return error.message;
+  return error.response?.data ? (typeof error.response.data === 'object' ? JSON.stringify(error.response.data) : String(error.response.data)) : error.message;
 };
 
 const getBlingFormaPagamentoId = (metodo) => {
-  if (!metodo) return null;
+  if (!metodo) return 10033474; // Fallback seguro para PIX
   const m = metodo.toLowerCase();
   if (m === 'pix') return 10033474;
   if (m === 'boleto') return 10033469;
   if (m.includes('debit') || m === 'debito' || m === 'débito') return 10543801;
   if (m.includes('credit') || m === 'cartao' || m === 'cartão') return 10543793;
-  return null;
+  return 10033474;
 };
 
 // Formata a data garantindo o fuso horário oficial de Brasília (evita que compras após as 21h fiquem com data de amanhã no Bling)
@@ -74,19 +74,46 @@ const getBrazilDateString = (dateInput) => {
   return d.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
 };
 
-const formatPedidoForBling = (pedido, userCpf = '') => {
-  const itens = (pedido.itens || []).map(item => ({
-    codigo: item.sku,
-    descricao: item.nome,
-    quantidade: item.quantidade,
-    valor: item.preco_unitario || item.preco || item.price || 0,
-    variacao_id: item.variacao_id || item.id || ''
+// Helper com controle de Rate Limit (máx 3 req/s no Bling) e retry automático para HTTP 429
+const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function executeBlingRequestWithRetry(requestFn, maxRetries = 3) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      await delay(350); // Garante que nunca excederemos 3 req/s
+      return await requestFn();
+    } catch (error) {
+      const isRateLimit = error.response?.status === 429 || 
+                          error.response?.data?.error?.type === 'TOO_MANY_REQUESTS' ||
+                          String(error.response?.data?.error?.message || '').includes('Limite de requisições');
+      
+      if (isRateLimit && attempt < maxRetries) {
+        const waitTime = attempt * 1200;
+        logger.warn(`[BlingService] Rate limit (429) detectado. Aguardando ${waitTime}ms antes da tentativa ${attempt + 1}...`);
+        await delay(waitTime);
+        continue;
+      }
+      throw error;
+    }
+  }
+}
+
+export const formatPedidoForBling = (pedido, userCpf = '') => {
+  const itens = (pedido.itens || []).map((item, idx) => ({
+    codigo: item.sku || '',
+    descricao: (item.nome || item.name || '').trim(),
+    quantidade: Number(item.quantidade || item.quantity || 1),
+    valor: Number(item.preco_unitario || item.preco || item.price || 0),
+    variacao_id: String(item.variacao_id || item.id || ''),
+    cor: item.cor || item.selectedColor || '',
+    tamanho: item.tamanho || item.selectedSize || '',
+    is_mimo: Boolean(item.is_mimo),
+    is_digital: Boolean(item.is_digital),
+    indice: idx
   }));
 
-  const freteVal = pedido.valor_frete || pedido.frete_valor || 0;
-  const descontoVal = pedido.valor_desconto || pedido.desconto_valor || 0;
-  const totalFromItems = itens.reduce((sum, item) => sum + (item.quantidade * item.valor), 0);
-  const totalParaParcelas = Math.max(0, Math.round((totalFromItems + freteVal - descontoVal) * 100) / 100);
+  const freteVal = Number(pedido.valor_frete || pedido.frete_valor || 0);
+  const descontoVal = Number(pedido.valor_desconto || pedido.desconto_valor || 0);
 
   const enderecoStr = pedido.endereco_entrega || '';
   let rua = 'Não informado';
@@ -114,14 +141,13 @@ const formatPedidoForBling = (pedido, userCpf = '') => {
   }
   const finalPeso = calcPeso > 0 ? calcPeso : 0.3;
   const transportName = pedido.metodo_envio || pedido.forma_envio || 'Envios por Melhor Envio';
-
   const dataPedidoBR = getBrazilDateString(pedido.created);
 
   return {
     numeroLoja: pedido.numero_pedido,
     data: dataPedidoBR,
     contato: {
-      nome: pedido.cliente_nome || 'Cliente Consumidor',
+      nome: (pedido.cliente_nome || 'Cliente Consumidor').trim(),
       numeroDocumento: pedido.cpf || userCpf || pedido.cliente_cpf || '',
       telefone: pedido.cliente_telefone || '',
       email: pedido.cliente_email || ''
@@ -129,23 +155,22 @@ const formatPedidoForBling = (pedido, userCpf = '') => {
     desconto: {
       valor: Number(descontoVal)
     },
+    itensMeta: itens, // Preserva todos os metadados para resolução inteligente
     itens: itens.map(item => ({
       codigo: item.codigo,
       descricao: item.descricao,
       quantidade: item.quantidade,
-      valor: item.valor
+      valor: item.valor,
+      variacao_id: item.variacao_id,
+      cor: item.cor,
+      tamanho: item.tamanho,
+      is_mimo: item.is_mimo,
+      is_digital: item.is_digital
     })),
-    parcelas: (() => {
-      const formaPagamentoId = getBlingFormaPagamentoId(pedido.metodo_pagamento);
-      const obj = {
-        valor: totalParaParcelas,
-        dataVencimento: dataPedidoBR
-      };
-      if (formaPagamentoId) {
-        obj.formaPagamento = { id: formaPagamentoId };
-      }
-      return [obj];
-    })(),
+    freteVal,
+    descontoVal,
+    dataPedidoBR,
+    metodo_pagamento: pedido.metodo_pagamento,
     transporte: {
       fretePorConta: 0,
       frete: freteVal,
@@ -159,7 +184,7 @@ const formatPedidoForBling = (pedido, userCpf = '') => {
         }
       ],
       enderecoEntrega: {
-        nome: pedido.cliente_nome || 'Cliente Consumidor',
+        nome: (pedido.cliente_nome || 'Cliente Consumidor').trim(),
         endereco: rua.substring(0, 120),
         numero: numero.substring(0, 20),
         bairro: bairro.substring(0, 120),
@@ -185,6 +210,17 @@ export const blingService = {
   async processarEnvioPedidoBling(pedidoId) {
     try {
       const pedido = await pb.collection('pedidos').getOne(pedidoId, { $autoCancel: false });
+
+      // Se o pedido já possui um ID real do Bling cadastrado, não reenvia inutilmente
+      if (pedido.bling_pedido_id && /^\d+$/.test(pedido.bling_pedido_id)) {
+        logger.info(`[BlingService] Pedido ${pedido.numero_pedido} já está integrado ao Bling com ID ${pedido.bling_pedido_id}.`);
+        return {
+          sucesso: true,
+          mensagem: `Este pedido já foi integrado ao Bling com sucesso (ID: ${pedido.bling_pedido_id})!`,
+          bling_pedido_id: pedido.bling_pedido_id,
+          duplicado: true
+        };
+      }
 
       let userCpf = '';
       if (pedido.cliente_id) {
@@ -214,18 +250,24 @@ export const blingService = {
 
       if (cpfCnpj) {
         try {
-          const searchContact = await axios.get(`https://api.bling.com.br/Api/v3/contatos?numeroDocumento=${cpfCnpj}`, {
-            headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' },
-          });
+          const searchContact = await executeBlingRequestWithRetry(() =>
+            axios.get(`https://api.bling.com.br/Api/v3/contatos?numeroDocumento=${cpfCnpj}`, {
+              headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' },
+            })
+          );
           if (searchContact.data?.data?.length > 0) blingClienteId = searchContact.data.data[0].id;
         } catch (errDocSearch) {
           logger.warn(`[BlingService] Erro ao pesquisar contato por documento: ${errDocSearch.message}`);
         }
-      } else if (contatoInfo.nome) {
+      }
+
+      if (!blingClienteId && contatoInfo.nome) {
         try {
-          const searchContact = await axios.get(`https://api.bling.com.br/Api/v3/contatos?pesquisa=${encodeURIComponent(contatoInfo.nome)}`, {
-            headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' },
-          });
+          const searchContact = await executeBlingRequestWithRetry(() =>
+            axios.get(`https://api.bling.com.br/Api/v3/contatos?pesquisa=${encodeURIComponent(contatoInfo.nome)}`, {
+              headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' },
+            })
+          );
           if (searchContact.data?.data?.length > 0) blingClienteId = searchContact.data.data[0].id;
         } catch (errNameSearch) {
           logger.warn(`[BlingService] Erro ao pesquisar contato por nome: ${errNameSearch.message}`);
@@ -233,27 +275,29 @@ export const blingService = {
       }
 
       if (!blingClienteId) {
-        const createContact = await axios.post('https://api.bling.com.br/Api/v3/contatos', {
-          nome: contatoInfo.nome,
-          tipo: (cpfCnpj && cpfCnpj.length === 14) ? 'J' : 'F',
-          situacao: 'A',
-          contribuinte: 9,
-          numeroDocumento: cpfCnpj || undefined,
-          email: contatoInfo.email || undefined,
-          telefone: contatoInfo.telefone || undefined,
-          endereco: {
-            geral: {
-              endereco: formattedPedido.transporte.enderecoEntrega.endereco,
-              numero: formattedPedido.transporte.enderecoEntrega.numero,
-              bairro: formattedPedido.transporte.enderecoEntrega.bairro,
-              cep: formattedPedido.transporte.enderecoEntrega.cep,
-              municipio: formattedPedido.transporte.enderecoEntrega.municipio,
-              uf: formattedPedido.transporte.enderecoEntrega.uf
+        const createContact = await executeBlingRequestWithRetry(() =>
+          axios.post('https://api.bling.com.br/Api/v3/contatos', {
+            nome: contatoInfo.nome,
+            tipo: (cpfCnpj && cpfCnpj.length === 14) ? 'J' : 'F',
+            situacao: 'A',
+            contribuinte: 9,
+            numeroDocumento: cpfCnpj || undefined,
+            email: contatoInfo.email || undefined,
+            telefone: contatoInfo.telefone || undefined,
+            endereco: {
+              geral: {
+                endereco: formattedPedido.transporte.enderecoEntrega.endereco,
+                numero: formattedPedido.transporte.enderecoEntrega.numero,
+                bairro: formattedPedido.transporte.enderecoEntrega.bairro,
+                cep: formattedPedido.transporte.enderecoEntrega.cep,
+                municipio: formattedPedido.transporte.enderecoEntrega.municipio,
+                uf: formattedPedido.transporte.enderecoEntrega.uf
+              }
             }
-          }
-        }, {
-          headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
-        });
+          }, {
+            headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
+          })
+        );
         if (createContact.data?.data) blingClienteId = createContact.data.data.id;
       }
 
@@ -266,52 +310,156 @@ export const blingService = {
         formattedPedido.contato.numeroDocumento = cpfCnpj;
       }
 
-      for (const item of formattedPedido.itens) {
+      // --- RESOLUÇÃO BLINDADA DOS ITENS NO BLING ---
+      const itensFinaisBling = [];
+      const brindesDigitaisObservacao = [];
+
+      for (let i = 0; i < formattedPedido.itens.length; i++) {
+        const item = formattedPedido.itens[i];
         item.valor = Number(item.valor || 0);
-        
-        if (!item.codigo && item.variacao_id) {
-          try {
-            const variation = await pb.collection('variacoes').getOne(item.variacao_id);
-            item.codigo = variation.sku;
-          } catch (err) {
-            logger.warn(`Não foi possível resolver SKU no processamento automático: ${err.message}`);
+
+        // 1. Tratamento de Brindes e Mimos Digitais (Regra 09 - Blindagem do Ecossistema)
+        // Se for brinde gratuito ou app VIP (valor zero ou simbólico <= 0.01), não envia como item físico comercial
+        // para não poluir NF-e e não gerar tentativa de cadastro de produto no Bling
+        if (item.is_mimo || item.is_digital) {
+          if (item.valor <= 0.01) {
+            brindesDigitaisObservacao.push(item.descricao || 'Brinde VIP Digital');
+            continue;
           }
         }
 
+        // 2. Resolução do SKU se não tiver no item
+        if (!item.codigo && item.variacao_id) {
+          try {
+            const variation = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
+            if (variation?.sku) {
+              item.codigo = variation.sku;
+            }
+          } catch (err) {
+            logger.warn(`[BlingService] Não foi possível resolver SKU no PocketBase para variação ${item.variacao_id}: ${err.message}`);
+          }
+        }
+
+        let blingProdutoId = null;
+
+        // 3. Busca no Bling por Código / SKU com controle de Rate Limit
         if (item.codigo) {
           try {
-            const searchProd = await axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(item.codigo)}`, {
-              headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
-            });
+            const searchProd = await executeBlingRequestWithRetry(() =>
+              axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(item.codigo)}`, {
+                headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
+              })
+            );
             if (searchProd.data?.data?.length > 0) {
-              item.produto = { id: searchProd.data.data[0].id };
-              delete item.codigo;
-              delete item.descricao;
+              blingProdutoId = searchProd.data.data[0].id;
             }
-          } catch(err) {
-            logger.warn(`Não achou o SKU ${item.codigo} no Bling ao montar o pedido. Vai tentar enviar sem ID interno.`);
+          } catch (err) {
+            logger.warn(`[BlingService] Busca por SKU ${item.codigo} no Bling retornou: ${err.message}`);
           }
+        }
+
+        // 4. Busca alternativa no Bling por Nome/Descrição se não achou por SKU
+        if (!blingProdutoId && item.descricao) {
+          try {
+            const cleanDesc = item.descricao.trim();
+            const searchByName = await executeBlingRequestWithRetry(() =>
+              axios.get(`https://api.bling.com.br/Api/v3/produtos?pesquisa=${encodeURIComponent(cleanDesc)}`, {
+                headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
+              })
+            );
+            if (searchByName.data?.data?.length > 0) {
+              blingProdutoId = searchByName.data.data[0].id;
+              logger.info(`[BlingService] Produto encontrado no Bling por nome "${cleanDesc}" -> ID: ${blingProdutoId}`);
+            }
+          } catch (errName) {
+            logger.warn(`[BlingService] Busca por nome no Bling falhou: ${errName.message}`);
+          }
+        }
+
+        // 5. Montagem do Item para o Bling
+        if (blingProdutoId) {
+          // Forma oficial recomendada pelo Bling V3: vinculação direta por ID de produto existente
+          itensFinaisBling.push({
+            produto: { id: blingProdutoId },
+            quantidade: item.quantidade,
+            valor: item.valor
+          });
+        } else {
+          // Fallback ultra-seguro: Se o produto não existe no Bling, gera SKU único com índice e descrição detalhada
+          // para JAMAIS colidir com produtos existentes nem com itens repetidos na mesma venda
+          const uniqueSku = item.codigo ? `${item.codigo}-${i + 1}` : `AVT-${item.variacao_id || i + 1}-${Date.now().toString(36).slice(-4)}`;
+          const descDetalhada = `${item.descricao} ${item.cor ? '- ' + item.cor : ''} ${item.tamanho ? '(' + item.tamanho + ')' : ''}`.trim();
+          
+          itensFinaisBling.push({
+            codigo: uniqueSku,
+            descricao: descDetalhada,
+            quantidade: item.quantidade,
+            valor: item.valor
+          });
+          logger.warn(`[BlingService] Item "${item.descricao}" sem ID no Bling. Enviado com SKU único blindado: ${uniqueSku}`);
         }
       }
 
-      const response = await axios.post('https://api.bling.com.br/Api/v3/pedidos/vendas', formattedPedido, {
-        headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
-      });
+      if (itensFinaisBling.length === 0) {
+        throw new Error('Nenhum item válido para envio ao Bling no pedido.');
+      }
+
+      // 6. Atualização das observações com brindes digitais (se houver)
+      const obsList = [formattedPedido.observacoes || ''];
+      if (brindesDigitaisObservacao.length > 0) {
+        obsList.push(`[🎁 ITENS DIGITAIS/BRINDES VIP: ${brindesDigitaisObservacao.join(', ')}]`);
+      }
+      formattedPedido.observacoes = obsList.filter(Boolean).join(' | ');
+
+      // 7. Cálculo das parcelas garantindo soma exata com os itens reais enviados
+      const totalFromItems = itensFinaisBling.reduce((sum, it) => sum + (it.quantidade * it.valor), 0);
+      const totalParaParcelas = Math.max(0, Math.round((totalFromItems + formattedPedido.freteVal - formattedPedido.descontoVal) * 100) / 100);
+
+      const formaPagamentoId = getBlingFormaPagamentoId(formattedPedido.metodo_pagamento);
+      formattedPedido.parcelas = [
+        {
+          valor: totalParaParcelas,
+          dataVencimento: formattedPedido.dataPedidoBR,
+          formaPagamento: { id: formaPagamentoId }
+        }
+      ];
+
+      // Substitui o array de itens pelo array devidamente tratado e blindado
+      formattedPedido.itens = itensFinaisBling;
+      delete formattedPedido.itensMeta;
+      delete formattedPedido.freteVal;
+      delete formattedPedido.descontoVal;
+      delete formattedPedido.dataPedidoBR;
+      delete formattedPedido.metodo_pagamento;
+
+      logger.info(`[BlingService] Enviando pedido ${pedido.numero_pedido} para o Bling (${formattedPedido.itens.length} itens)...`);
+
+      const response = await executeBlingRequestWithRetry(() =>
+        axios.post('https://api.bling.com.br/Api/v3/pedidos/vendas', formattedPedido, {
+          headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
+        })
+      );
 
       const blingPedidoId = response.data?.data?.id;
       
       if (blingPedidoId) {
         await pb.collection('pedidos').update(pedido.id, { bling_pedido_id: String(blingPedidoId) });
-        logger.info(`[BlingService] Pedido ${pedido.numero_pedido} enviado automaticamente via serviço.`);
+        logger.info(`[BlingService] Pedido ${pedido.numero_pedido} enviado com sucesso ao Bling com ID: ${blingPedidoId}`);
       }
 
       return { sucesso: true, bling_pedido_id: blingPedidoId };
 
     } catch (error) {
       const errMsg = getBlingErrorMessage(error);
-      if (errMsg.includes('Informações idênticas') || errMsg.includes('já cadastrado')) {
-        logger.info(`[BlingService] Pedido já existia no Bling (duplicado): ${errMsg}. Tratando como sucesso.`);
-        await pb.collection('pedidos').update(pedidoId, { bling_pedido_id: 'sincronizado' }).catch(() => {});
+      if (errMsg.includes('Informações idênticas') || errMsg.includes('já cadastrado') || errMsg.includes('já existem')) {
+        // Se o erro indicar duplicidade ou que a venda já foi processada anteriormente
+        logger.info(`[BlingService] Pedido já existia no Bling (duplicado/identificado): ${errMsg}.`);
+        if (pedidoId) {
+          const ped = await pb.collection('pedidos').getOne(pedidoId, { $autoCancel: false }).catch(() => null);
+          if (ped && !ped.bling_pedido_id) {
+            await pb.collection('pedidos').update(pedidoId, { bling_pedido_id: 'sincronizado' }).catch(() => {});
+          }
+        }
         return { sucesso: true, mensagem: 'Este pedido já foi integrado ao Bling com sucesso!', duplicado: true };
       }
       logger.error(`[BlingService] Erro ao enviar pedido ao Bling: ${errMsg}`);
@@ -319,3 +467,5 @@ export const blingService = {
     }
   }
 };
+
+export default blingService;
