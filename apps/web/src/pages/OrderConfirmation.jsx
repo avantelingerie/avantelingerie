@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { toast } from 'sonner';
@@ -55,6 +55,14 @@ export default function OrderConfirmation() {
   const [showGiftLockModal, setShowGiftLockModal] = useState(false);
   const [isRegeneratingPix, setIsRegeneratingPix] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const autoRegenAttemptedRef = useRef(null);
+
+  const isPixExpired = (pixExpiracao) => {
+    if (!pixExpiracao) return true;
+    const expMs = new Date(pixExpiracao).getTime();
+    if (!Number.isFinite(expMs)) return true;
+    return expMs <= Date.now() + 60 * 1000;
+  };
 
   // Resolve VIP retention gift chosen during cart/checkout with complete fallbacks
   const resolvedGift = React.useMemo(() => {
@@ -350,9 +358,15 @@ export default function OrderConfirmation() {
     // Dispara checagem imediata
     checkStatus();
 
-    // Se após 1.5s o QR Code ainda estiver ausente e o método for PIX, solicita diretamente ao backend
+    // Se o QR Code estiver ausente ou expirado para PIX, solicita novo PIX automaticamente ao backend (1 tentativa automática por pedido)
+    const needsNewPix =
+      order.paymentMethod === 'pix' &&
+      (!order.pix_copia_cola || !order.pix_qr_code_base64 || isPixExpired(order.pix_expiracao));
+
     const fallbackTimer = setTimeout(async () => {
-      if (order.paymentMethod === 'pix' && !order.pix_copia_cola && isMounted) {
+      if (needsNewPix && autoRegenAttemptedRef.current !== orderId && isMounted) {
+        autoRegenAttemptedRef.current = orderId;
+        setIsRegeneratingPix(true);
         try {
           const pixRes = await apiServerClient.fetch('/payment/pix-transparent', {
             method: 'POST',
@@ -361,6 +375,16 @@ export default function OrderConfirmation() {
           });
           if (pixRes.ok && isMounted) {
             const pixData = await pixRes.json();
+            if (pixData.alreadyPaid) {
+              setOrder(prev => prev ? {
+                ...prev,
+                status: 'confirmed',
+                isPaid: true,
+                rawStatus: 'confirmado',
+              } : prev);
+              setShowCelebration(true);
+              return;
+            }
             if (pixData.qr_code || pixData.qr_code_base64) {
               setOrder(prev => prev ? {
                 ...prev,
@@ -375,9 +399,11 @@ export default function OrderConfirmation() {
           }
         } catch (e) {
           console.warn('[OrderConfirmation] Fallback de geração PIX:', e);
+        } finally {
+          setIsRegeneratingPix(false);
         }
       }
-    }, 1500);
+    }, 500);
 
     const interval = setInterval(checkStatus, 3500);
 
@@ -386,18 +412,34 @@ export default function OrderConfirmation() {
       clearInterval(interval);
       clearTimeout(fallbackTimer);
     };
-  }, [orderId, order?.isPaid, order?.pix_copia_cola, order?.paymentMethod]);
+  }, [orderId, order?.isPaid, order?.pix_copia_cola, order?.pix_qr_code_base64, order?.pix_expiracao, order?.paymentMethod]);
 
-  // Contagem regressiva do PIX (30 minutos)
+  // Contagem regressiva real baseada em pix_expiracao (ou 30 minutos no modo preview)
   useEffect(() => {
     if (!order || order.isPaid || order.paymentMethod !== 'pix') return;
 
-    const timer = setInterval(() => {
-      setTimeLeft(prev => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
+    const isPreviewMode = !orderId || orderId === 'preview' || orderId === 'demo' || orderId === 'teste';
+    if (isPreviewMode) {
+      const timer = setInterval(() => {
+        setTimeLeft(prev => (prev > 0 ? prev - 1 : 0));
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+
+    const updateRemaining = () => {
+      if (!order.pix_expiracao) {
+        setTimeLeft(0);
+        return;
+      }
+      const diffSec = Math.floor((new Date(order.pix_expiracao).getTime() - Date.now()) / 1000);
+      setTimeLeft(diffSec > 0 ? diffSec : 0);
+    };
+
+    updateRemaining();
+    const timer = setInterval(updateRemaining, 1000);
 
     return () => clearInterval(timer);
-  }, [order?.isPaid, order?.paymentMethod]);
+  }, [orderId, order?.isPaid, order?.paymentMethod, order?.pix_expiracao]);
 
   const handleCopyPix = () => {
     if (!order?.pix_copia_cola) return;
@@ -421,6 +463,17 @@ export default function OrderConfirmation() {
       });
       if (pixRes.ok) {
         const pixData = await pixRes.json();
+        if (pixData.alreadyPaid) {
+          setOrder(prev => prev ? {
+            ...prev,
+            status: 'confirmed',
+            isPaid: true,
+            rawStatus: 'confirmado',
+          } : prev);
+          setShowCelebration(true);
+          toast.success('🎉 Este pedido já foi pago! Seu pedido já está sendo preparado pela fábrica.');
+          return;
+        }
         if (pixData.qr_code || pixData.qr_code_base64) {
           setOrder(prev => prev ? {
             ...prev,
@@ -690,6 +743,16 @@ export default function OrderConfirmation() {
                 <span className="text-[11px] text-gray-600 mt-2.5 font-medium text-center">
                   Aponte a câmera no aplicativo do seu banco
                 </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleRegeneratePix}
+                  disabled={isRegeneratingPix}
+                  className="mt-2.5 text-[11px] font-bold bg-[#FAF4EA] text-amber-900 hover:bg-[#F5ECE0] border border-[#c59b5f]/40 px-3.5 py-1.5 h-auto rounded-lg cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <RefreshCcw className={`w-3.5 h-3.5 ${isRegeneratingPix ? 'animate-spin' : ''}`} />
+                  <span>{isRegeneratingPix ? 'Gerando novo PIX...' : 'Gerar Novo QR Code PIX'}</span>
+                </Button>
               </div>
 
               {/* Chave Copia e Cola & Instruções com Distribuição Perfeita */}
