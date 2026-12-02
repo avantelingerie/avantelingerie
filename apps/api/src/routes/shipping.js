@@ -1041,6 +1041,59 @@ router.get('/consultar-nfe-bling/:pedidoId', async (req, res) => {
   }
 });
 
+// Helper: Resolve Service ID do Melhor Envio a partir do nome da transportadora
+const mapCarrierToServiceId = (carrierName = '') => {
+  const transStr = String(carrierName).toLowerCase();
+  if (transStr.includes('loggi ponto')) return 34;
+  if (transStr.includes('loggi')) return 31;
+  if (transStr.includes('j&t') || transStr.includes('jet')) return 33;
+  if (transStr.includes('azul') && transStr.includes('expresso')) return 15;
+  if (transStr.includes('azul')) return 16;
+  if (transStr.includes('jadlog') && (transStr.includes('.com') || transStr.includes('com'))) return 4;
+  if (transStr.includes('jadlog')) return 3;
+  if (transStr.includes('sedex')) return 2;
+  if (transStr.includes('pac') || transStr.includes('correios')) return 1;
+  if (transStr.includes('total')) return 35;
+  return 31; // Padrão mais econômico
+};
+
+// Helper: Busca agência de postagem ativa no Melhor Envio (exigida por Total Express, Jadlog, Loggi Ponto, etc.)
+const resolveMelhorEnvioAgency = async ({ serviceId, carrierName, meHeaders }) => {
+  const carrierKeyword = String(carrierName || '').toLowerCase().split(' ')[0];
+  const queries = [
+    'https://api.melhorenvio.com/v2/me/shipment/agencies?country=BR&state=RJ&city=Nova%20Friburgo',
+    `https://api.melhorenvio.com/v2/me/shipment/agencies?country=BR&state=RJ&service=${encodeURIComponent(serviceId)}`
+  ];
+
+  for (const url of queries) {
+    try {
+      const agRes = await axios.get(url, { headers: meHeaders, timeout: 10000 });
+      const agencies = Array.isArray(agRes.data) ? agRes.data : (agRes.data?.data || []);
+      const match = agencies.find((ag) => {
+        if (!ag || ag.status === 'unavailable' || ag.active === false) return false;
+        if (Array.isArray(ag.services) && ag.services.some(s => Number(s?.id ?? s) === Number(serviceId))) return true;
+        if (Array.isArray(ag.companies)) {
+          return ag.companies.some(c =>
+            (Array.isArray(c.services) && c.services.some(s => Number(s?.id ?? s) === Number(serviceId))) ||
+            (carrierKeyword && String(c.name || '').toLowerCase().includes(carrierKeyword))
+          );
+        }
+        if (carrierKeyword && String(ag.company?.name || ag.name || '').toLowerCase().includes(carrierKeyword)) {
+          return true;
+        }
+        return false;
+      });
+      if (match?.id) {
+        logger.info(`[ShippingAPI] Agência Melhor Envio localizada: #${match.id} (${match.name || 'Agência'}) para serviço ${serviceId}`);
+        return match.id;
+      }
+    } catch (err) {
+      logger.warn(`[ShippingAPI] Falha ao consultar agências em ${url}:`, err.message);
+    }
+  }
+  return null;
+};
+
 // POST /shipping/gerar-etiqueta-unificada - Compra o frete no Melhor Envio com NF-e e gera a etiqueta unificada
 router.post('/gerar-etiqueta-unificada', async (req, res) => {
   try {
@@ -1103,21 +1156,14 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
     };
 
     // 4. Mapeia Transportadora e ID de Serviço do Melhor Envio
-    // Loggi Express = 31, Loggi Ponto = 34, J&T Standard = 33, Jadlog Package = 3, Jadlog Com = 4, Correios PAC = 1, SEDEX = 2, Azul = 16
-    let chosenServiceId = Number(serviceId) || Number(pedido.servico_frete_id);
+    // Loggi Express = 31, Loggi Ponto = 34, J&T Standard = 33, Jadlog Package = 3, Jadlog Com = 4, Correios PAC = 1, SEDEX = 2, Azul = 16, Total Express = 35
+    const originalCarrier = String(pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || '').toLowerCase();
+    const requestedCarrier = String(transportadora || '').toLowerCase();
+    const adminChangedCarrier = requestedCarrier && (!originalCarrier || (!originalCarrier.includes(requestedCarrier) && !requestedCarrier.includes(originalCarrier)));
+
+    let chosenServiceId = Number(serviceId) || (!adminChangedCarrier ? Number(pedido.servico_frete_id) : 0);
     if (!chosenServiceId) {
-      const transStr = (transportadora || pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || 'Loggi Express').toLowerCase();
-      if (transStr.includes('loggi ponto')) chosenServiceId = 34;
-      else if (transStr.includes('loggi')) chosenServiceId = 31;
-      else if (transStr.includes('j&t') || transStr.includes('jet')) chosenServiceId = 33;
-      else if (transStr.includes('azul') && transStr.includes('expresso')) chosenServiceId = 15;
-      else if (transStr.includes('azul')) chosenServiceId = 16;
-      else if (transStr.includes('jadlog') && (transStr.includes('.com') || transStr.includes('com'))) chosenServiceId = 4;
-      else if (transStr.includes('jadlog')) chosenServiceId = 3;
-      else if (transStr.includes('sedex')) chosenServiceId = 2;
-      else if (transStr.includes('pac') || transStr.includes('correios')) chosenServiceId = 1;
-      else if (transStr.includes('total')) chosenServiceId = 35;
-      else chosenServiceId = 31; // Padrão mais econômico
+      chosenServiceId = mapCarrierToServiceId(transportadora || pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || 'Loggi Express');
     }
 
     // 5. Calcula dimensões e peso respeitando as travas mínimas das transportadoras
@@ -1246,23 +1292,62 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
     let trackingCode = pedido.rastreamento || pedido.codigo_rastreio || null;
 
     try {
-      // 7.1 Cria envio no carrinho
-      const cartRes = await axios.post('https://api.melhorenvio.com/v2/me/cart', cartPayload, {
-        headers: meHeaders,
-        timeout: 15000
-      });
+      // 7.1 Cria envio no carrinho (com resolução automática de agência se o serviço exigir)
+      let cartRes;
+      try {
+        cartRes = await axios.post('https://api.melhorenvio.com/v2/me/cart', cartPayload, {
+          headers: meHeaders,
+          timeout: 15000
+        });
+      } catch (cartErr) {
+        const cartErrMsg = String(
+          cartErr.response?.data?.message ||
+          cartErr.response?.data?.error ||
+          JSON.stringify(cartErr.response?.data?.errors || '') ||
+          cartErr.message
+        ).toLowerCase();
+
+        if (cartErrMsg.includes('agência') || cartErrMsg.includes('agencia') || cartErrMsg.includes('agency')) {
+          logger.info(`[ShippingAPI] Serviço ${chosenServiceId} exige agência. Buscando agência em Nova Friburgo/RJ...`);
+          const resolvedAgencyId = await resolveMelhorEnvioAgency({
+            serviceId: chosenServiceId,
+            carrierName: transportadora || pedido.transportadora || pedido.forma_envio,
+            meHeaders
+          });
+
+          if (!resolvedAgencyId) {
+            return res.status(422).json({
+              sucesso: false,
+              erro: `A transportadora selecionada (${transportadora || pedido.transportadora || 'serviço ' + chosenServiceId}) exige agência de postagem e não há agência disponível em Nova Friburgo/RJ no Melhor Envio. Selecione outra transportadora (ex: Loggi ou Correios) no campo Transportadora e tente novamente.`
+            });
+          }
+
+          cartPayload.agency = resolvedAgencyId;
+          cartRes = await axios.post('https://api.melhorenvio.com/v2/me/cart', cartPayload, {
+            headers: meHeaders,
+            timeout: 15000
+          });
+        } else {
+          throw cartErr;
+        }
+      }
       cartOrderId = cartRes.data?.id;
 
       if (cartOrderId) {
         logger.info(`[ShippingAPI] Envio ${cartOrderId} criado no carrinho. Efetuando checkout com saldo...`);
 
-        // 7.2 Checkout / Compra com saldo da carteira
+        // 7.2 Checkout / Compra com saldo da carteira (falha explícita se não conseguir pagar)
         try {
           await axios.post('https://api.melhorenvio.com/v2/me/shipment/checkout', {
             orders: [cartOrderId]
           }, { headers: meHeaders, timeout: 15000 });
         } catch (chkErr) {
-          logger.warn('[ShippingAPI] Aviso no checkout do frete:', chkErr.response?.data?.message || chkErr.message);
+          const chkDetail = chkErr.response?.data?.message || chkErr.response?.data?.error || chkErr.message;
+          logger.error('[ShippingAPI] Falha no checkout do frete:', chkDetail);
+          return res.status(502).json({
+            sucesso: false,
+            erro: `Melhor Envio (Checkout): ${chkDetail}. Verifique o saldo na carteira.`
+          });
         }
 
         // 7.3 Geração da Etiqueta
@@ -1423,8 +1508,12 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
       }
       serieNfe = String(parseInt(chaveNfe.substring(22, 25), 10) || 1);
     } else {
-      if (!numeroNfe) numeroNfe = '000015';
-      chaveNfe = '33261154615037000153550010000000151801150819';
+      return res.status(400).send(
+        '<div style="font-family:sans-serif;padding:24px;max-width:520px;margin:40px auto;border:1px solid #ef4444;border-radius:8px;background:#fef2f2;color:#991b1b;">' +
+        '<h2>NF-e não vinculada</h2>' +
+        '<p>Este pedido ainda não possui Chave de Acesso da NF-e (44 dígitos). Puxe a NF-e do Bling ou informe a chave antes de imprimir a etiqueta unificada.</p>' +
+        '</div>'
+      );
     }
 
     // Formata chave em blocos de 4 dígitos
@@ -1468,7 +1557,12 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
       cleanTracking = cleanTracking.substring(4);
     }
     if (!cleanTracking) {
-      cleanTracking = 'ME262FS47I1BR';
+      return res.status(400).send(
+        '<div style="font-family:sans-serif;padding:24px;max-width:520px;margin:40px auto;border:1px solid #f59e0b;border-radius:8px;background:#fffbeb;color:#92400e;">' +
+        '<h2>Etiqueta ainda não gerada no Melhor Envio</h2>' +
+        '<p>Este pedido não possui código de rastreamento real. Clique primeiro em <strong>"Gerar no Melhor Envio"</strong> no painel do pedido para contratar o frete e gerar o código oficial.</p>' +
+        '</div>'
+      );
     }
     const sefazBarcodeSvg = generateCode128CSvg(chaveNfe);
     const carrierBarcodeSvg = generateCode128BSvg(cleanTracking);

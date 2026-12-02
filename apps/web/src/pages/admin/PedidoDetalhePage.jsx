@@ -493,8 +493,9 @@ export default function PedidoDetalhePage() {
                         type="button"
                         variant="outline"
                         onClick={handleImprimirEtiquetaGainscha}
-                        className="border-amber-500/50 hover:bg-amber-500/10 text-amber-500 font-semibold text-xs h-9 px-3"
-                        title="Imprimir formato térmico 100x150mm"
+                        disabled={!codigoRastreioInput?.trim() && !pedido.codigo_rastreio && !pedido.rastreamento}
+                        className="border-amber-500/50 hover:bg-amber-500/10 text-amber-500 font-semibold text-xs h-9 px-3 disabled:opacity-40"
+                        title={(!codigoRastreioInput?.trim() && !pedido.codigo_rastreio && !pedido.rastreamento) ? 'Gere a etiqueta no Melhor Envio ou informe um rastreio real primeiro' : 'Imprimir formato térmico 100x150mm'}
                       >
                         <Printer className="w-3.5 h-3.5 mr-1.5" />
                         Imprimir na Gainscha (100x150)
