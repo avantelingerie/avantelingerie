@@ -1094,6 +1094,32 @@ const resolveMelhorEnvioAgency = async ({ serviceId, carrierName, meHeaders }) =
   return null;
 };
 
+// Helper: Consulta o código de rastreio oficial de uma etiqueta no Melhor Envio (com polling para geração assíncrona)
+const fetchMelhorEnvioTracking = async (melhorEnvioId, meHeaders, { maxAttempts = 4, delayMs = 2000 } = {}) => {
+  if (!melhorEnvioId) return null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      if (attempt > 1 || delayMs > 0) {
+        await new Promise(r => setTimeout(r, attempt === 1 ? Math.min(delayMs, 1500) : delayMs));
+      }
+      const ordDetailRes = await axios.get(`https://api.melhorenvio.com/v2/me/orders/${melhorEnvioId}`, {
+        headers: meHeaders,
+        timeout: 10000
+      });
+      const data = ordDetailRes.data || {};
+      const foundTracking = (data.tracking || data.self_tracking || '').trim();
+      if (foundTracking) {
+        logger.info(`[ShippingAPI] Rastreio oficial obtido via Melhor Envio /orders/${melhorEnvioId} (tentativa ${attempt}): ${foundTracking}`);
+        return foundTracking;
+      }
+      logger.info(`[ShippingAPI] Rastreio ainda pendente para ${melhorEnvioId} (status=${data.status || 'n/a'}, tentativa ${attempt}/${maxAttempts})`);
+    } catch (ordErr) {
+      logger.warn(`[ShippingAPI] Aviso ao consultar tracking de ${melhorEnvioId} (tentativa ${attempt}):`, ordErr.message);
+    }
+  }
+  return null;
+};
+
 // POST /shipping/gerar-etiqueta-unificada - Compra o frete no Melhor Envio com NF-e e gera a etiqueta unificada
 router.post('/gerar-etiqueta-unificada', async (req, res) => {
   try {
@@ -1121,12 +1147,39 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
 
     // 1.1 Se o pedido já possui frete contratado e etiqueta gerada, reaproveita sem cobrar novamente
     if (pedido.etiqueta_url && pedido.melhor_envio_id) {
+      let existingTracking = (pedido.rastreamento || pedido.codigo_rastreio || '').trim();
+      if (!existingTracking) {
+        const meTokenSync = await getMelhorEnvioToken();
+        if (meTokenSync) {
+          const syncedTracking = await fetchMelhorEnvioTracking(
+            pedido.melhor_envio_id,
+            {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${meTokenSync}`,
+              'User-Agent': 'AvanteLingerie (contato@avantelingerie.com.br)'
+            },
+            { maxAttempts: 2, delayMs: 1000 }
+          );
+          if (syncedTracking) {
+            existingTracking = syncedTracking;
+            try {
+              pedido = await pb.collection('pedidos').update(pedido.id, {
+                rastreamento: syncedTracking,
+                codigo_rastreio: syncedTracking
+              }, { $autoCancel: false });
+            } catch (syncSaveErr) {
+              logger.warn('[ShippingAPI] Falha ao persistir rastreio sincronizado:', syncSaveErr.message);
+            }
+          }
+        }
+      }
       return res.json({
         sucesso: true,
         mensagem: 'Este pedido já possui frete contratado no Melhor Envio.',
         jaGerada: true,
         pedido,
-        codigoRastreio: pedido.rastreamento || pedido.codigo_rastreio,
+        codigoRastreio: existingTracking || null,
         chaveNfe: pedido.chave_nfe || chaveNfeInput || null,
         printUrl: pedido.etiqueta_url,
         thermalUrl: `/hcgi/api/shipping/etiqueta-unificada/${pedido.id}?autoprint=1`
@@ -1363,21 +1416,9 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
           logger.warn('[ShippingAPI] Aviso na geração da etiqueta:', genErr.response?.data?.message || genErr.message);
         }
 
-        // Se o código de rastreio não veio no retorno imediato do generate, consulta os detalhes do pedido no Melhor Envio
+        // Se o código de rastreio não veio no retorno imediato do generate, faz polling nos detalhes do pedido no Melhor Envio
         if (!trackingCode && cartOrderId) {
-          try {
-            await new Promise(r => setTimeout(r, 800));
-            const ordDetailRes = await axios.get(`https://api.melhorenvio.com/v2/me/orders/${cartOrderId}`, {
-              headers: meHeaders,
-              timeout: 10000
-            });
-            if (ordDetailRes.data?.tracking) {
-              trackingCode = ordDetailRes.data.tracking;
-              logger.info(`[ShippingAPI] Código de rastreio oficial obtido via Melhor Envio /orders: ${trackingCode}`);
-            }
-          } catch (ordErr) {
-            logger.warn('[ShippingAPI] Aviso ao consultar tracking do pedido no Melhor Envio:', ordErr.message);
-          }
+          trackingCode = await fetchMelhorEnvioTracking(cartOrderId, meHeaders, { maxAttempts: 4, delayMs: 2000 });
         }
 
         // 7.4 Solicitação do link público de impressão
@@ -1551,12 +1592,53 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
     }
 
     // 4. Gera Códigos de Barras Vetoriais em SVG (Higienizado para Bipagem Óptica)
-    const rawTracking = (pedido.codigo_rastreio || pedido.rastreamento || '').trim();
+    let rawTracking = (pedido.codigo_rastreio || pedido.rastreamento || '').trim();
+
+    // Se o pedido já foi contratado no Melhor Envio mas o rastreio ainda não foi salvo no PocketBase, sincroniza agora
+    if (!rawTracking && pedido.melhor_envio_id) {
+      const meToken = await getMelhorEnvioToken();
+      if (meToken) {
+        const syncedTracking = await fetchMelhorEnvioTracking(
+          pedido.melhor_envio_id,
+          {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${meToken}`,
+            'User-Agent': 'AvanteLingerie (contato@avantelingerie.com.br)'
+          },
+          { maxAttempts: 3, delayMs: 1200 }
+        );
+        if (syncedTracking) {
+          rawTracking = syncedTracking;
+          try {
+            await pb.collection('pedidos').update(pedido.id, {
+              rastreamento: syncedTracking,
+              codigo_rastreio: syncedTracking
+            }, { $autoCancel: false });
+          } catch (syncErr) {
+            logger.warn('[ShippingAPI] Aviso ao salvar rastreio sincronizado no PocketBase:', syncErr.message);
+          }
+        }
+      }
+    }
+
     let cleanTracking = rawTracking.replace(/\s+/g, '').toUpperCase();
     if (cleanTracking.startsWith('LGI-')) {
       cleanTracking = cleanTracking.substring(4);
     }
     if (!cleanTracking) {
+      if (pedido.melhor_envio_id || pedido.etiqueta_url) {
+        const pdfBtn = pedido.etiqueta_url
+          ? `<a href="${pedido.etiqueta_url}" target="_blank" style="display:inline-block;margin-left:8px;padding:10px 16px;background:#059669;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;">Abrir PDF Oficial Melhor Envio</a>`
+          : '';
+        return res.status(202).send(
+          '<div style="font-family:sans-serif;padding:24px;max-width:540px;margin:40px auto;border:1px solid #f59e0b;border-radius:8px;background:#fffbeb;color:#92400e;">' +
+          '<h2>Etiqueta comprada — aguardando código de rastreio da transportadora</h2>' +
+          '<p>O frete já foi contratado no Melhor Envio, mas a transportadora ainda está liberando o código de rastreio oficial. Aguarde alguns segundos e clique em <strong>Atualizar</strong>, ou imprima direto pelo PDF Oficial do Melhor Envio.</p>' +
+          `<div style="margin-top:16px;"><button onclick="location.reload()" style="padding:10px 16px;background:#d97706;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Atualizar agora</button>${pdfBtn}</div>` +
+          '</div>'
+        );
+      }
       return res.status(400).send(
         '<div style="font-family:sans-serif;padding:24px;max-width:520px;margin:40px auto;border:1px solid #f59e0b;border-radius:8px;background:#fffbeb;color:#92400e;">' +
         '<h2>Etiqueta ainda não gerada no Melhor Envio</h2>' +
