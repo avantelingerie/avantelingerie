@@ -76,4 +76,19 @@ Este documento consolida os identificadores definitivos, credenciais, configura�
   * No WhatsApp, links NUNCA devem usar sintaxe Markdown `[texto](url)`, devendo ser enviados sempre como URLs puras e limpas.
 * **Botão na Vitrine de Atacado (`/categoria/todas?modo=atacado`):** Aponta diretamente para o WhatsApp do Luiz Machado (`https://wa.me/5522981124281`) para fechar vendas de grandes revendedoras e lojistas.
 
+---
+
+## 6. Pendências & Próximos Passos Registrados (02/12/2026)
+
+* **Correções de Expedição / Melhor Envio concluídas hoje (`PED-010` — Suellen Ap Faleiros, rastreio `TXAQ670364439TX`):**
+  * Resolução automática de agência (`resolveMelhorEnvioAgency`) em Nova Friburgo/RJ para serviços que exigem agência (ex: Total Express).
+  * Respeito à troca manual de transportadora no painel admin e falha explícita caso o checkout no Melhor Envio falhe.
+  * Remoção dos fallbacks falsos (`ME262FS47I1BR` e NF-e `000015`) na etiqueta térmica Gainscha + trava no botão do frontend.
+  * Polling e sincronização automática de rastreio assíncrono (`fetchMelhorEnvioTracking`) ao gerar e ao imprimir na Gainscha.
+* **Publicação Drop da Avante (02/12/2026):** Carrossel (Feed) + 3 Stories publicados no Facebook e Instagram (`@avante.lingerie`) via Meta Business Suite.
+* **⚠️ LEMBRETE PARA AMANHÃ (Não esquecer!):**
+  1. **Auditoria completa de blindagem para escala com `claude-arquiteto` (Claude API) + Ada:** revisar expedição/Melhor Envio, checkout/Mercado Pago/estoque (concorrência e webhooks), Bling ERP/NF-e e transformar todos os pontos críticos em novas verificações permanentes no `npm run test:shield` (`tools/verify_system_integrity.js`).
+  2. **Stories do Drop da Avante:** lembrar de adicionar figurinha de link (WhatsApp ou página do Drop) nos próximos Stories.
+
+
 

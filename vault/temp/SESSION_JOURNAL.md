@@ -3770,3 +3770,421 @@ e R$ 21,52 à vista (sem acréscimo)2x de R$ 10,76 (parcelado no cartão)"}
 ## 2026-11-18 20:53:12.881Z click
 - element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Esqueceu a senha?"}
 
+## 2026-12-04 20:18:20.676Z load
+- url: http://localhost:3000/drop-avante
+- title: Avante Lingerie | Oficial
+
+## 2026-12-04 20:18:21.120Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1815904764.1796415501&navt=n&npa=0&gtm=45be6c30h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385422~123322203~123785233~124324574~124324582&tft=1796415500950&tfd=1947&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 170
+
+## 2026-12-04 20:18:21.121Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:21.128Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415500913&cv=11&fst=1796415500913&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c30h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385422~123322203~123785233~124324574~124324582&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 181
+
+## 2026-12-04 20:18:21.128Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:21.130Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6c30h2z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 179
+
+## 2026-12-04 20:18:21.130Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:26.434Z navigate
+- url: http://localhost:3000/drop-avante
+- via: replaceState
+
+## 2026-12-04 20:18:26.811Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415506575&cv=11&fst=1796415506575&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c30h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385422~123322203~123785233~124324574~124324582&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 225
+
+## 2026-12-04 20:18:26.812Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:26.814Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1815904764.1796415501&navt=n&npa=0&gtm=45be6c30h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385422~123322203~123785233~124324574~124324582&tft=1796415506604&tfd=7601&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 209
+
+## 2026-12-04 20:18:26.814Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:27.193Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 597
+
+## 2026-12-04 20:18:27.194Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
+
+## 2026-12-04 20:18:27.194Z console.warn
+- text: Coming Soon API returned non-OK status - defaulting to normal mode
+
+## 2026-12-04 20:18:27.698Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/marketing/social-proof
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 1102
+
+## 2026-12-04 20:18:27.700Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c30h2v9259987036za208xf1&_p=1796415500566&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938466~115938468~119404697~120213116~120385422~121284210~124324574~124324582~124689244&sid=1796415507&sct=2&seg=0&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ss=1&_ee=1&tfd=8112
+- status: 0
+- durationMs: 585
+
+## 2026-12-04 20:18:27.700Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:27.733Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/marketing/social-proof: 
+
+## 2026-12-04 20:18:32.222Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c30h2v9259987036za200xf1&_p=1796415500566&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616986~115938466~115938468~119404697~120213116~120385422~121284210~124324574~124324582~124689244&sid=1796415507&sct=2&seg=0&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=17&tfd=13137
+- status: 0
+- durationMs: 81
+
+## 2026-12-04 20:18:32.222Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:44.466Z load
+- url: http://localhost:3000/drop-avante
+- title: Avante Lingerie | Oficial
+
+## 2026-12-04 20:18:45.960Z navigate
+- url: http://localhost:3000/drop-avante
+- via: replaceState
+
+## 2026-12-04 20:18:46.247Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 169
+
+## 2026-12-04 20:18:46.248Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
+
+## 2026-12-04 20:18:46.249Z console.warn
+- text: Coming Soon API returned non-OK status - defaulting to normal mode
+
+## 2026-12-04 20:18:46.251Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/marketing/social-proof
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 172
+
+## 2026-12-04 20:18:46.711Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/marketing/social-proof: 
+
+## 2026-12-04 20:18:46.957Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=1024249556.1796415525&gtm=45be6c21z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 2294
+
+## 2026-12-04 20:18:46.957Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:47.083Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za208xf1&_p=1796415524109&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACAC&cid=1574527805.1796415527&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.108%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.108&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~120213116~120385423~124324574~124324582&sid=1796415526&sct=1&seg=0&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=3462
+- status: 0
+- durationMs: 179
+
+## 2026-12-04 20:18:47.083Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:47.882Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&auid=1024249556.1796415525&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1267270584.1796415525&navt=n&npa=0&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582&tft=1796415524662&tfd=1221&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 3220
+
+## 2026-12-04 20:18:47.883Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:47.888Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=1024249556.1796415525&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1267270584.1796415525&navt=n&npa=0&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582&tft=1796415526087&tfd=2646&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 1801
+
+## 2026-12-04 20:18:47.888Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:47.890Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415524597&cv=11&fst=1796415524597&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=4&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1024249556.1796415525&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.108%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 3233
+
+## 2026-12-04 20:18:47.890Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:47.895Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415526059&cv=11&fst=1796415526059&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=4&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1024249556.1796415525&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.108%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 1823
+
+## 2026-12-04 20:18:47.895Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:18:51.263Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Aceitar & Continuar"}
+
+## 2026-12-04 20:19:04.868Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:04.895Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:04.898Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:05.359Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:05.984Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:05.985Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"55","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:06.025Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"55","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:06.028Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"55","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:06.557Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"60","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:14.346Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"60","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:14.368Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Preciso ter CNPJ ou posso começar com meu CPF?"}
+
+## 2026-12-04 20:19:24.996Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"15","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:27.078Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"25","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:27.082Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"25","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:30.381Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-04 20:19:31.164Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:31.165Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:35.140Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"10","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:35.140Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"10","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:38.108Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"10","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:38.109Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"45","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:39.863Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Preciso ter CNPJ ou posso começar com meu CPF?"}
+
+## 2026-12-04 20:19:41.732Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Preciso ter CNPJ ou posso começar com meu CPF?"}
+
+## 2026-12-04 20:19:43.904Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:19:43.905Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:00.459Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:00.461Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"10","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:03.143Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"25","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:03.144Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"25","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:42.097Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"25","valueLength":2,"text":""}
+
+## 2026-12-04 20:20:42.314Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-04 20:23:02.702Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Preciso ter CNPJ ou posso começar com meu CPF?"}
+
+## 2026-12-04 20:23:07.886Z network.error
+- method: POST
+- url: https://www.facebook.com/tr/
+- status: 0
+- requestBody: id=981595838258999&ev=SubscribedButtonClick&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rl=&if=false&ts=1796415782759&iw=false&cd[buttonFeatures]=%7B%22classList%22%3A%22w-full%20px-6%20py-5%20text-left%20flex%20items-center%20justify-between%20gap-4%22%2C%22destination%22%3A%22%22%2C%22id%22%3A%22%22%2C%22imageUrl%22%3A%22%22%2C%22innerText%22%3A%22Preciso%20ter%20CNPJ%20ou%20posso%20come%C3%A7ar%20com%20meu%20CPF%3F%22%2C%22numChildButtons%22%3A0%2C%22tag%22%3A%22button%22%2C%22type%22%3A%22button%22%2C%22name%22%3A%22%22%2C%22value%22%3A%22%22%7D&cd[buttonText]=Preciso%20ter%20CNPJ%20ou%20posso%20come%C3%A7ar%20com%20meu%20CPF%3F&cd[formFeatures]=%5B%5D&cd[pageFeatures]=%7B%22title%22%3A%22Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie%22%7D&sw=1366&sh=768&v=2.9.442&r=stable&ec=2&o=4126&aems=0%3B0&fbp=fb.0.1796415531544.754141854605490000&eid=ob3_plugin-set_e1d55ef765a326fc0fa9e0999bf0f965ddd7fe2eb9836116412ae94bb4e5d593&ler=empty&cdl=API_unavailable&pmd[locale]=pt-BR&pmd[description]=Tenha%20sua%20pr%C3%B3pria%20loja%20online%20de%20lingerie%20com%20pre%C3%A7o%20de%20f%C3%A1brica%20direto%20de%20Nova%20Friburgo%2FRJ%2C%20sem%20estoque%2C%20sem%20burocracia%20e%20com%20entrega%20100%25%20operada%20pela%20Avante%20Lingerie.&plt=1254.1000000014901&iss=1&ss=%7B%22page_description%22%3A%5B%7B%22rid%22%3A%221189634586911031%22%2C%22v%22%3A%5B%22Foco%20total%20no%20que%20gera%20dinheiro%3A%20atrair%20clientes%20e%20fechar%20vendas.%22%5D%7D%5D%2C%22page_title%22%3A%5B%7B%22rid%22%3A%222364830644318202%22%2C%22v%22%3A%5B%22sua%20pr%C3%B3pria%20loja%22%5D%7D%2C%7B%22rid%22%3A%222583532749135080%22%2C%22v%22%3A%5B%22Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie%22%5D%7D%5D%7D&imft=1&tz=-180&it=1796415531389&coo=false&es=automatic&ie%5Bl%5D=1&tm=3&expv2[0]=pl0&expv2[1]=el3&expv2[2]=bc1&expv2[3]=ra2&expv2[4]=rp2&expv2[5]=ct2&expv2[6...
+- durationMs: 43
+
+## 2026-12-04 20:23:07.888Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:23:09.401Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Quem faz o envio, emite a Nota Fiscal e cuida de trocas e devoluções?"}
+
+## 2026-12-04 20:23:33.357Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Eu posso escolher quais produtos vender e quanto lucrar em cada peça?"}
+
+## 2026-12-04 20:24:00.546Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Como funciona o recebimento dos meus lucros?"}
+
+## 2026-12-04 20:24:33.833Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Se uma cliente clicar no meu link e comprar dias depois, eu perco a venda?"}
+
+## 2026-12-04 20:24:55.572Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Como faço para entrar no Grupo Piloto do Drop da Avante?"}
+
+## 2026-12-04 20:25:47.962Z load
+- url: http://localhost:3000/drop-avante
+- title: Avante Lingerie | Oficial
+
+## 2026-12-04 20:25:48.898Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1841395000.1796415948&navt=n&npa=0&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582~124689246&tft=1796415948433&tfd=1668&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 464
+
+## 2026-12-04 20:25:48.898Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:48.907Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415948368&cv=11&fst=1796415948368&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582~124689246&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 478
+
+## 2026-12-04 20:25:48.907Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:48.909Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6c21z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 474
+
+## 2026-12-04 20:25:48.909Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:49.860Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796415949667&cv=11&fst=1796415949667&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582~124689246&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 137
+
+## 2026-12-04 20:25:49.860Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:49.874Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1841395000.1796415948&navt=n&npa=0&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~123785232~124324574~124324582~124689246&tft=1796415949752&tfd=2987&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 122
+
+## 2026-12-04 20:25:49.874Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:50.504Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/marketing/social-proof
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 764
+
+## 2026-12-04 20:25:50.505Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 766
+
+## 2026-12-04 20:25:50.506Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/marketing/social-proof: 
+
+## 2026-12-04 20:25:50.506Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
+
+## 2026-12-04 20:25:50.507Z console.warn
+- text: Coming Soon API returned non-OK status - defaulting to normal mode
+
+## 2026-12-04 20:25:50.613Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za208xf1&_p=1796415947926&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938465~115938468~120213116~120385422~124324574~124324582~124325909~124689246&sid=1796415507&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=3731
+- status: 0
+- durationMs: 117
+
+## 2026-12-04 20:25:50.613Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:25:55.587Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za200xf1&_p=1796415947926&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938465~115938468~120213116~120385422~124324574~124324582~124325909~124689246&sid=1796415507&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=13&tfd=8734
+- status: 0
+- durationMs: 86
+
+## 2026-12-04 20:25:55.587Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:26:37.776Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Toggle menu","name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-04 20:26:39.614Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Toggle menu","name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-04 20:27:02.397Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-04 20:27:25.375Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za200xf1&_p=1796415524109&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=1574527805.1796415527&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=400x512&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.108%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.108&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938469~120213116~120385423~124324574~124324582&sid=1796415526&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie&en=scroll&epn.percent_scrolled=90&_et=478177&tfd=521668
+- status: 0
+- durationMs: 266
+
+## 2026-12-04 20:27:25.375Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 20:32:50.617Z click
+- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Entender Como Funciona"}
+
+## 2026-12-04 20:32:50.693Z navigate
+- url: http://localhost:3000/drop-avante#como-funciona
+- via: popstate
+
