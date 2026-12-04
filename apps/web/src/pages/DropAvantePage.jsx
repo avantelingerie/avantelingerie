@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Clock,
   CreditCard,
   Crown,
   Factory,
@@ -111,8 +110,8 @@ const FAQ_ITEMS = [
     a: 'Cada venda aprovada aparece imediatamente na sua Carteira Digital com transparência total: saldo pendente (enquanto o pedido é enviado), liberando (após entrega, durante a janela de garantia/CDC) e disponível para saque via Pix (a partir de R$ 50, em ciclo semanal no piloto).'
   },
   {
-    q: 'Se uma cliente clicar no meu link e comprar dias depois, eu perco a venda?',
-    a: 'Não! Nossa tecnologia conta com atribuição segura de 7 dias. Quando a cliente acessa sua vitrine pelo seu link exclusivo, a origem dela fica vinculada à sua loja para proteger o seu trabalho de divulgação.'
+    q: 'Como funciona o registro das vendas feitas pela minha loja?',
+    a: 'De forma simples, limpa e direta: a cliente acessou o seu link exclusivo e finalizou a compra na sua vitrine, a venda é registrada na hora para você no seu painel e o resultado entra na sua carteira.'
   },
   {
     q: 'Como faço para entrar no Grupo Piloto do Drop da Avante?',
@@ -557,21 +556,8 @@ export default function DropAvantePage() {
               </div>
             </div>
 
-            {/* Card 3 (2 cols): Proteção de 7 dias */}
-            <div className="md:col-span-2 rounded-2xl border border-white/10 bg-[#141110] p-7 space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-[#C59B5F]/12 text-[#D4AF37] flex items-center justify-center">
-                <Clock className="w-5 h-5" />
-              </div>
-              <h3 className="font-serif text-xl font-bold text-white">
-                Atribuição Protegida por 7 Dias
-              </h3>
-              <p className="text-sm text-[#BEB4AA] font-light leading-relaxed">
-                A cliente acessou seu link hoje e só decidiu comprar dias depois? Nosso sistema preserva o vínculo com sua vitrine na janela de 7 dias.
-              </p>
-            </div>
-
-            {/* Card 4 (2 cols): Checkout + Selo Operacional */}
-            <div className="md:col-span-2 rounded-2xl border border-white/10 bg-[#141110] p-7 space-y-4">
+            {/* Card 3 (3 cols): Checkout + Selo Operacional */}
+            <div className="md:col-span-3 rounded-2xl border border-white/10 bg-[#141110] p-7 space-y-4">
               <div className="w-10 h-10 rounded-xl bg-[#C59B5F]/12 text-[#D4AF37] flex items-center justify-center">
                 <CreditCard className="w-5 h-5" />
               </div>
@@ -583,8 +569,8 @@ export default function DropAvantePage() {
               </p>
             </div>
 
-            {/* Card 5 (2 cols): PF e PJ/MEI */}
-            <div className="md:col-span-2 rounded-2xl border border-white/10 bg-[#141110] p-7 space-y-4">
+            {/* Card 4 (3 cols): PF e PJ/MEI */}
+            <div className="md:col-span-3 rounded-2xl border border-white/10 bg-[#141110] p-7 space-y-4">
               <div className="w-10 h-10 rounded-xl bg-[#C59B5F]/12 text-[#D4AF37] flex items-center justify-center">
                 <UserCheck className="w-5 h-5" />
               </div>
