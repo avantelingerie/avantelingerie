@@ -29,6 +29,7 @@ import RastreioPage from '@/pages/RastreioPage.jsx';
 import MedidasPage from '@/pages/MedidasPage.jsx';
 import MinhaContaPage from '@/pages/MinhaContaPage.jsx';
 import QueroRevenderPage from '@/pages/QueroRevenderPage.jsx';
+import DropAvantePage from '@/pages/DropAvantePage.jsx';
 import ResetPasswordPage from '@/pages/ResetPasswordPage.jsx';
 import ProtectedRouteReseller from '@/components/ProtectedRouteReseller.jsx';
 import ResellerPortalPage from '@/pages/ResellerPortalPage.jsx';
@@ -135,6 +136,7 @@ const StoreLayout = ({ children }) => {
                       location.pathname === '/lojas' ||
                       location.pathname === '/faq' ||
                       location.pathname === '/quero-revender' ||
+                      location.pathname === '/drop-avante' ||
                       location.pathname === '/portal-revenda' ||
                       location.pathname.includes('/order-confirmation') ||
                       location.pathname.includes('/categoria');
@@ -281,6 +283,9 @@ const AppInterceptor = () => {
               <Route path="/lojas" element={<ErrorBoundary><LojasPage /></ErrorBoundary>} />
               <Route path="/faq" element={<ErrorBoundary><CentralDaClientePage /></ErrorBoundary>} />
               <Route path="/quero-revender" element={<ErrorBoundary><QueroRevenderPage /></ErrorBoundary>} />
+              <Route path="/drop-avante" element={<ErrorBoundary><DropAvantePage /></ErrorBoundary>} />
+              <Route path="/drop" element={<Navigate to="/drop-avante" replace />} />
+              <Route path="/dropshipping" element={<Navigate to="/drop-avante" replace />} />
               <Route path="/revenda" element={<Navigate to="/quero-revender" replace />} />
               <Route path="/atacado" element={<Navigate to="/quero-revender" replace />} />
               <Route path="/shop" element={<Navigate to="/categoria/todas" replace />} />
