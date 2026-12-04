@@ -4188,3 +4188,118 @@ e R$ 21,52 à vista (sem acréscimo)2x de R$ 10,76 (parcelado no cartão)"}
 - url: http://localhost:3000/drop-avante#como-funciona
 - via: popstate
 
+## 2026-12-04 22:05:09.949Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"45","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:11.461Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"35","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:11.464Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"35","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:34.174Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-lucro-pedido","placeholder":null,"label":"Lucro médio estimado por pedido","value":"35","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:34.175Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"15","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:37.384Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:05:37.386Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:06:46.386Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:06:52.511Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:06:53.895Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:07:22.055Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:07:22.068Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"range","id":"drop-pedidos-semana","placeholder":null,"label":"Vendas por semana na sua vitrine","value":"30","valueLength":2,"text":""}
+
+## 2026-12-04 22:07:22.556Z click
+- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Atribuição Protegida por 7 DiasA cliente acessou seu link hoje e só decidiu comprar dias depois? Nosso sistema preserva o vínculo com sua vitrine na janela de 7 dias."}
+
+## 2026-12-04 22:07:24.567Z click
+- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Atribuição Protegida por 7 DiasA cliente acessou seu link hoje e só decidiu comprar dias depois? Nosso sistema preserva o vínculo com sua vitrine na janela de 7 dias."}
+
+## 2026-12-04 22:09:04.066Z click
+- element: {"tag":"h2","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Dúvidas Frequentes sobre o Drop da Avante"}
+
+## 2026-12-04 22:09:39.358Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Como funciona o recebimento dos meus lucros?"}
+
+## 2026-12-04 22:17:34.971Z load
+- url: http://localhost:3000/drop-avante
+- title: Avante Lingerie | Oficial
+
+## 2026-12-04 22:17:36.859Z navigate
+- url: http://localhost:3000/drop-avante
+- via: replaceState
+
+## 2026-12-04 22:17:37.085Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1796422656938&cv=11&fst=1796422656938&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124324574~124324582&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&rcb=19&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 129
+
+## 2026-12-04 22:17:37.085Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 22:17:37.107Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fdrop-avante&scrsrc=www.googletagmanager.com&rnd=1636490329.1796422655&navt=n&npa=0&gtm=45be6c21z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124324574~124324582&tft=1796422656982&tfd=7706&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 125
+
+## 2026-12-04 22:17:37.107Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 22:17:37.848Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/marketing/social-proof
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 877
+
+## 2026-12-04 22:17:37.849Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/marketing/social-proof: 
+
+## 2026-12-04 22:17:37.863Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
+- status: 500
+- statusText: Internal Server Error
+- durationMs: 893
+
+## 2026-12-04 22:17:37.863Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
+
+## 2026-12-04 22:17:37.864Z console.warn
+- text: Coming Soon API returned non-OK status - defaulting to normal mode
+
+## 2026-12-04 22:17:39.055Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za208xf1&_p=1796422654113&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938469~120213116~120385422~124324574~124324582&sid=1796422658&sct=3&seg=0&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie&en=page_view&_ss=1&_ee=1&tfd=9622
+- status: 0
+- durationMs: 155
+
+## 2026-12-04 22:17:39.055Z console.error
+- text: Fetch error from : 
+
+## 2026-12-04 22:18:15.945Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6c21v9259987036za200xf1&_p=1796422654113&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938469~120213116~120385422~124324574~124324582&sid=1796422658&sct=3&seg=1&dl=http%3A%2F%2Flocalhost%2Fdrop-avante&dt=Drop%20da%20Avante%20%7C%20Sua%20Pr%C3%B3pria%20Loja%20de%20Lingerie%20Sem%20Estoque%20%E2%80%94%20Avante%20Lingerie&en=scroll&epn.percent_scrolled=90&_et=30849&tfd=46550
+- status: 0
+- durationMs: 117
+
+## 2026-12-04 22:18:15.945Z console.error
+- text: Fetch error from : 
+
