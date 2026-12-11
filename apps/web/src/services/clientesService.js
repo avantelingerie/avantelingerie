@@ -111,6 +111,11 @@ export const clientesService = {
       throw new Error('Cliente inválido para promoção.');
     }
 
+    const phoneDigits = String(cliente.whatsapp || cliente.telefone || '').replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      throw new Error('Esta cliente está sem WhatsApp cadastrado. Clique em "Editar" em Dados Cadastrais, preencha o Telefone com DDD e salve antes de promover.');
+    }
+
     try {
       const updatedUser = await pb.collection('users').update(cliente.id, {
         tipo_cliente: 'revendedor',

@@ -115,8 +115,80 @@ export default function QueroRevenderPage() {
     }
   }, [isAuthenticated, currentUser]);
 
+  const [formErrors, setFormErrors] = useState({});
+
+  // Modal: completar WhatsApp de conta existente que não possui o dado
+  const [showWhatsappModal, setShowWhatsappModal] = useState(false);
+  const [missingWhatsapp, setMissingWhatsapp] = useState('');
+  const [missingWhatsappError, setMissingWhatsappError] = useState('');
+  const [isSavingWhatsapp, setIsSavingWhatsapp] = useState(false);
+
+  const handleSaveMissingWhatsapp = async (e) => {
+    e.preventDefault();
+    const digits = missingWhatsapp.replace(/\D/g, '');
+    if (!digits) {
+      setMissingWhatsappError('Informe seu WhatsApp com DDD. Ele é necessário para finalizar seu acesso.');
+      return;
+    }
+    if (digits.length < 10 || digits.length > 13) {
+      setMissingWhatsappError('WhatsApp inválido. Digite o DDD + número, por exemplo (22) 99999-9999.');
+      return;
+    }
+    const uid = pb.authStore.model?.id;
+    if (!uid) {
+      setMissingWhatsappError('Sessão expirada. Faça login novamente.');
+      return;
+    }
+    setIsSavingWhatsapp(true);
+    try {
+      const updated = await pb.collection('users').update(uid, { whatsapp: digits }, { $autoCancel: false });
+      updateUser(updated);
+      toast.success('WhatsApp salvo com sucesso!');
+      setShowWhatsappModal(false);
+      const uReseller = updated.commercial_profile === 'reseller' || updated.tipo_cliente === 'revendedor';
+      if (uReseller && updated.cadastro_completo) {
+        navigate('/portal-revenda');
+      } else if (uReseller) {
+        setShowIncompletoModal(true);
+      }
+    } catch (err) {
+      console.error('[QueroRevenderPage] Erro ao salvar WhatsApp:', err);
+      setMissingWhatsappError('Não foi possível salvar agora. Tente novamente em instantes.');
+    } finally {
+      setIsSavingWhatsapp(false);
+    }
+  };
+
+  const validateResellerForm = (data) => {
+    const errors = {};
+    const nome = (data.nome || '').trim();
+    const digits = (data.whatsapp || '').replace(/\D/g, '');
+    const email = (data.email || '').trim();
+
+    if (!nome) {
+      errors.nome = 'Informe seu nome completo para criarmos seu cadastro.';
+    } else if (nome.split(/\s+/).length < 2 || nome.length < 5) {
+      errors.nome = 'Digite nome e sobrenome (nome completo).';
+    }
+
+    if (!digits) {
+      errors.whatsapp = 'Informe seu WhatsApp com DDD. Ele é usado para sua senha de acesso e para o nosso contato.';
+    } else if (digits.length < 10 || digits.length > 13) {
+      errors.whatsapp = 'WhatsApp inválido. Digite o DDD + número, por exemplo (22) 99999-9999.';
+    }
+
+    if (!email) {
+      errors.email = 'Informe seu e-mail principal. Ele será seu login.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = 'E-mail inválido. Confira se digitou algo como nome@gmail.com.';
+    }
+
+    return errors;
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    setFormErrors(prev => (prev[name] ? { ...prev, [name]: undefined } : prev));
     setFormData(prev => {
       const updated = { ...prev, [name]: value };
       localStorage.setItem('avante_reseller_draft', JSON.stringify(updated));
@@ -212,6 +284,16 @@ export default function QueroRevenderPage() {
           });
           toast.success('Login realizado e perfil de revendedora ativado com sucesso!');
         } else {
+          if (!String(u.whatsapp || '').replace(/\D/g, '') && pendingResellerUpgrade.whatsapp) {
+            try {
+              const patched = await pb.collection('users').update(u.id, {
+                whatsapp: pendingResellerUpgrade.whatsapp
+              }, { $autoCancel: false });
+              updateUser(patched);
+            } catch (patchErr) {
+              console.warn('[QueroRevenderPage] Falha ao completar WhatsApp da conta existente:', patchErr);
+            }
+          }
           toast.success('Login realizado! Sua conta já está ativa como revendedora.');
         }
 
@@ -224,6 +306,15 @@ export default function QueroRevenderPage() {
 
       toast.success('Login realizado com sucesso!');
       setShowVarejoModal(false);
+
+      // Conta sem WhatsApp cadastrado: exige o dado antes de seguir
+      const loggedNow = pb.authStore.model;
+      if (loggedNow?.id && !String(loggedNow.whatsapp || '').replace(/\D/g, '')) {
+        setMissingWhatsapp('');
+        setMissingWhatsappError('');
+        setShowWhatsappModal(true);
+        return;
+      }
 
       // Determine redirection after login
       setTimeout(() => {
@@ -247,19 +338,17 @@ export default function QueroRevenderPage() {
   // Reseller Account Registration
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.nome || !formData.whatsapp || !formData.email) {
-      toast.error('Por favor, preencha todos os campos.');
+
+    const errors = validateResellerForm(formData);
+    setFormErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      toast.error('Preencha todos os campos obrigatórios para continuar.');
       return;
     }
 
     setIsSubmitting(true);
     try {
       const numericWhatsapp = formData.whatsapp.replace(/\D/g, '');
-      if (numericWhatsapp.length < 10) {
-        toast.error('Informe um WhatsApp válido com DDD.');
-        setIsSubmitting(false);
-        return;
-      }
 
       const cleanEmail = formData.email.trim().toLowerCase();
       const cleanName = formData.nome.trim();
@@ -1012,44 +1101,47 @@ export default function QueroRevenderPage() {
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 text-left">
+              <form onSubmit={handleSubmit} noValidate className="space-y-6 text-left">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">Nome Completo</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">Nome Completo *</label>
                   <input
                     type="text"
                     name="nome"
                     value={formData.nome}
                     onChange={handleInputChange}
                     placeholder="Seu nome completo"
-                    className="w-full px-4 py-3.5 border border-white/10 focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white"
-                    required
+                    aria-invalid={!!formErrors.nome}
+                    className={`w-full px-4 py-3.5 border ${formErrors.nome ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
                   />
+                  {formErrors.nome && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.nome}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">WhatsApp / Celular comercial</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">WhatsApp / Celular comercial *</label>
                   <input
                     type="tel"
                     name="whatsapp"
                     value={formData.whatsapp}
                     onChange={handleInputChange}
                     placeholder="(00) 90000-0000"
-                    className="w-full px-4 py-3.5 border border-white/10 focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white"
-                    required
+                    aria-invalid={!!formErrors.whatsapp}
+                    className={`w-full px-4 py-3.5 border ${formErrors.whatsapp ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
                   />
+                  {formErrors.whatsapp && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.whatsapp}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">Seu E-mail principal</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">Seu E-mail principal *</label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="exemplo@gmail.com"
-                    className="w-full px-4 py-3.5 border border-white/10 focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white"
-                    required
+                    aria-invalid={!!formErrors.email}
+                    className={`w-full px-4 py-3.5 border ${formErrors.email ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
                   />
+                  {formErrors.email && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.email}</p>}
                 </div>
 
                 <button
@@ -1332,6 +1424,55 @@ export default function QueroRevenderPage() {
                   Ir para o Portal Sem Mídias
                 </button>
               </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL C: WHATSAPP OBRIGATÓRIO (CONTA EXISTENTE SEM WHATSAPP) */}
+      <AnimatePresence>
+        {showWhatsappModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-[#1a1a1a] border border-[#C59B5F]/30 rounded-3xl p-6 md:p-8 w-full max-w-md shadow-2xl text-left text-white space-y-5"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#C59B5F]/15 rounded-xl flex items-center justify-center text-[#C59B5F]">
+                  <Smartphone className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-xl text-white">Falta seu WhatsApp</h3>
+                  <span className="text-[9px] uppercase tracking-wider text-[#C59B5F] font-bold">Dado obrigatório</span>
+                </div>
+              </div>
+              <p className="text-xs text-white/70 leading-relaxed">
+                Sua conta ainda não tem um WhatsApp cadastrado. Precisamos dele para o atendimento de revendedoras e para o seu acesso ao Portal.
+              </p>
+              <form onSubmit={handleSaveMissingWhatsapp} noValidate className="space-y-3">
+                <input
+                  type="tel"
+                  value={missingWhatsapp}
+                  onChange={(e) => { setMissingWhatsapp(e.target.value); setMissingWhatsappError(''); }}
+                  placeholder="(00) 90000-0000"
+                  aria-invalid={!!missingWhatsappError}
+                  className={`w-full px-4 py-3.5 border ${missingWhatsappError ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
+                />
+                {missingWhatsappError && (
+                  <p className="text-xs text-red-400 flex items-start gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{missingWhatsappError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={isSavingWhatsapp}
+                  className="w-full py-3.5 bg-[#C59B5F] hover:bg-[#b0874e] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all disabled:opacity-50"
+                >
+                  {isSavingWhatsapp ? 'Salvando...' : 'Salvar WhatsApp e continuar'}
+                </button>
+              </form>
             </motion.div>
           </div>
         )}
