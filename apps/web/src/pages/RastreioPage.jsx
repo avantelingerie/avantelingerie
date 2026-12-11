@@ -330,6 +330,11 @@ export default function RastreioPage() {
                   <p className="text-xs md:text-sm text-gray-500 font-medium">
                     Status: <span className="text-black font-bold uppercase">{orderData.status}</span> • Transportadora: <span className="font-semibold">{orderData.carrier || orderData.carrierName || orderData.shipmentMethod || 'Transportadora Parceira'}</span>
                   </p>
+                  {orderData.lastUpdated && (
+                    <p className="text-[11px] text-gray-400 font-medium mt-1">
+                      Última atualização em {orderData.lastUpdated}
+                    </p>
+                  )}
                 </div>
                 <div className="md:text-right shrink-0">
                   <p className="text-[10px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider">Estimativa de Entrega</p>
@@ -344,7 +349,7 @@ export default function RastreioPage() {
                   <div className="absolute top-[27px] left-[5%] w-[90%] h-1 bg-gray-100 rounded"></div>
                   <div 
                     className="absolute top-[27px] left-[5%] h-1 bg-gradient-to-r from-[#c59b5f] to-[#d9a520] rounded transition-all duration-1000"
-                    style={{ width: `${orderData.progressPercent - 10}%` }}
+                    style={{ width: `${Math.max(0, Math.min(90, (orderData.progressPercent || 0) - 10))}%` }}
                   ></div>
                   
                   <div className="flex justify-between relative z-10">
@@ -433,10 +438,23 @@ export default function RastreioPage() {
                         />
                         
                         <p className="text-[10px] sm:text-xs font-semibold text-gray-400 mb-1">{item.time}</p>
-                        <p className={`text-sm leading-relaxed ${item.isLatest ? 'text-gray-900 font-bold' : 'text-gray-600'}`}>{item.desc}</p>
-                        <p className="text-[11px] font-semibold text-gray-400 flex items-center gap-1 mt-1.5">
-                          <MapPin size={10} /> {item.location}
-                        </p>
+                        {item.title ? (
+                          <>
+                            <p className={`text-sm leading-snug ${item.isLatest ? 'text-gray-900 font-bold' : 'text-gray-800 font-semibold'}`}>
+                              {item.title}
+                            </p>
+                            {item.description && (
+                              <p className="text-xs leading-relaxed text-gray-500 mt-0.5">{item.description}</p>
+                            )}
+                          </>
+                        ) : (
+                          <p className={`text-sm leading-relaxed ${item.isLatest ? 'text-gray-900 font-bold' : 'text-gray-600'}`}>{item.desc}</p>
+                        )}
+                        {item.location && (
+                          <p className="text-[11px] font-semibold text-gray-400 flex items-center gap-1 mt-1.5">
+                            <MapPin size={10} /> {item.location}
+                          </p>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -460,7 +478,7 @@ export default function RastreioPage() {
                       </li>
                       <li className="flex flex-col text-sm">
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Código de Rastreamento</span>
-                        <strong className="text-gray-900 font-semibold mt-0.5 tracking-wider">{trackingCode.toUpperCase()}</strong>
+                        <strong className="text-gray-900 font-semibold mt-0.5 tracking-wider">{(orderData.trackingCode || trackingCode).toUpperCase()}</strong>
                       </li>
                     </ul>
 

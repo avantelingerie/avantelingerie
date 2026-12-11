@@ -3132,3 +3132,27 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
   - PocketBase atualizado com `bling_pedido_id: 27544244103`.
   - Reenvio testado com proteção de idempotência (retornando status sincronizado sem duplicar no Bling).
   - `npm run test:shield`: 22/22 verificações aprovadas.
+
+
+---
+
+## 11/12/2026 — Correção Cirúrgica do Rastreamento em Tempo Real (Total Express / Melhor Rastreio)
+
+- **Problema Relatado**: Na página `/rastreio` da loja, o código `TXAQ670364439TX` (Pedido `#PED-010`, Total Express) aparecia congelado em "PRONTO PARA COLETA / Aguardando Coleta" com apenas 3 eventos internos de 02/12/2026, enquanto no Melhor Rastreio oficial constavam 14 eventos atualizados até `11/12/2026 às 08:16` ("Pacote saiu para a entrega", previsão `23/12/2026`).
+- **Causa Raiz Confirmada**:
+  1. Em `apps/api/src/routes/shipping.js`, a query GraphQL `findByTrackingCode` para `https://api.melhorrastreio.com.br/graphql` solicitava `trackers { type }`. O enum `TrackerType` do servidor GraphQL do Melhor Rastreio não contempla `"totalexpress"` e retorna erro `INTERNAL_SERVER_ERROR` com `data: null`, derrubando a consulta para o fallback estático do PocketBase.
+  2. `lastStatus: "ONROUTE"` não estava mapeado (caía em "Em Trânsito" em vez de "Pacote saiu para a entrega" / step 4).
+  3. Os timestamps da API do Melhor Rastreio já vêm em horário BRT com sufixo `Z`; formatar com `timeZone: 'America/Sao_Paulo'` deslocava os horários em -3h.
+  4. O evento `translatedEventId: 999` ("Este evento ainda não está traduzido") precisava exibir o `evt.title` original da transportadora + descrição explicativa, igual ao site oficial.
+  5. Bug irmão em `apps/api/src/routes/lia.js:467`: a tool `get_order_tracking` lia `trackRes.data.tracking` em vez de `trackRes.data.data`.
+- **Solução Implementada**:
+  1. `apps/api/src/routes/shipping.js`: Removido `type` de `trackers`; criado `resolveCarrierName` (PocketBase -> `shippingService` -> padrões de código); criado `MELHOR_RASTREIO_STATUS_MAP` (incluindo `ONROUTE`); formatação de datas em UTC literal (horário exato da transportadora); tratamento de `translatedEventId === 999`; ordenação determinística com desempate pelo índice original; payload enriquecido com `title`, `description`, `lastUpdated` e `trackingCode` mantendo retrocompatibilidade (`desc`).
+  2. `apps/web/src/pages/RastreioPage.jsx`: Exibição de "Última atualização em ...", renderização de `title` + `description` na linha do tempo e exibição do `trackingCode` real na barra lateral.
+  3. `apps/api/src/routes/lia.js`: Leitura segura `trackRes.data.data || trackRes.data.tracking`.
+- **Validações Executadas**:
+  - Auditoria prévia Nemotron (`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`): **APROVADO**.
+  - `node -c apps/api/src/routes/shipping.js` e `apps/api/src/routes/lia.js`: 0 erros.
+  - `npm run test:shield`: **45/45 verificações aprovadas**.
+  - `npm run lint --prefix apps/web`: **0 erros**.
+  - `cd apps/web && npx vite build`: **3.133 módulos transformados em 17.81s**.
+  - Teste E2E real em `POST /shipping/track` com `TXAQ670364439TX`: HTTP 200, `Pedido #PED-010`, `Total Express`, `Pacote saiu para a entrega` (step 4 / 85%), previsão `23/12/2026`, `Última atualização: 11/12/2026 às 08:16` e todos os **14 eventos** idênticos ao Melhor Rastreio (além de HTTP 404 para código inexistente e HTTP 400 para payload vazio).

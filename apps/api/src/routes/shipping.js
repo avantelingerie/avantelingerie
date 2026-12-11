@@ -305,14 +305,79 @@ const getMelhorRastreioTranslations = async () => {
   }
 };
 
+// Helper: Resolve o nome da transportadora sem depender do enum instável trackers.type do Melhor Rastreio
+const resolveCarrierName = ({ trackingCode, trackers, orderRecord } = {}) => {
+  const cleanCode = String(trackingCode || '').trim().toUpperCase();
+
+  // 1. Prioriza o dado oficial salvo no pedido do PocketBase
+  const orderCarrierRaw = String(orderRecord?.transportadora || '').trim();
+  if (orderCarrierRaw && orderCarrierRaw.toLowerCase() !== 'unknown') {
+    return orderCarrierRaw;
+  }
+
+  const orderMethodRaw = String(orderRecord?.forma_envio || '').trim();
+  if (orderMethodRaw && orderMethodRaw.toLowerCase() !== 'unknown') {
+    const lowerMethod = orderMethodRaw.toLowerCase();
+    if (lowerMethod.includes('total express')) return 'Total Express';
+    if (lowerMethod.includes('correios') || lowerMethod.includes('pac') || lowerMethod.includes('sedex')) return 'Correios';
+    if (lowerMethod.includes('jadlog')) return 'Jadlog';
+    if (lowerMethod.includes('j&t') || lowerMethod.includes('jt')) return 'J&T Express';
+    if (lowerMethod.includes('loggi')) return 'Loggi';
+    if (lowerMethod.includes('azul')) return 'Azul Cargo Express';
+    return orderMethodRaw;
+  }
+
+  // 2. Verifica shippingService retornado pelo Melhor Rastreio (ignorando 'unknown')
+  if (Array.isArray(trackers) && trackers.length > 0) {
+    const validTracker = trackers.find(
+      (t) => t?.shippingService && String(t.shippingService).toLowerCase() !== 'unknown'
+    );
+    if (validTracker?.shippingService) {
+      return String(validTracker.shippingService).trim();
+    }
+  }
+
+  // 3. Inferência por padrão oficial do código de rastreamento
+  if (/^TX.*TX$/i.test(cleanCode) || /^TX\d+/i.test(cleanCode)) return 'Total Express';
+  if (/^LGI-/i.test(cleanCode)) return 'Loggi';
+  if (/^[A-Z]{2}\d{9}BR$/i.test(cleanCode)) return 'Correios';
+  if (/^888\d+/.test(cleanCode) || /^JT/i.test(cleanCode)) return 'J&T Express';
+  if (/^JAD/i.test(cleanCode) || /^100\d{11}/.test(cleanCode)) return 'Jadlog';
+
+  return 'Transportadora Parceira';
+};
+
+// Mapeamento extensível de status do Melhor Rastreio
+const MELHOR_RASTREIO_STATUS_MAP = {
+  DELIVERED: { statusText: 'Entregue com Sucesso', activeStep: 5, completedSteps: [1, 2, 3, 4], progressPercent: 100 },
+  ONROUTE: { statusText: 'Pacote saiu para a entrega', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 },
+  OUT_FOR_DELIVERY: { statusText: 'Pacote saiu para a entrega', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 },
+  ROTA_DE_ENTREGA: { statusText: 'Pacote saiu para a entrega', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 },
+  WAITING_FOR_PICKUP: { statusText: 'Disponível para Retirada', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 },
+  POSTED: { statusText: 'Em Trânsito', activeStep: 3, completedSteps: [1, 2], progressPercent: 60 },
+  IN_TRANSIT: { statusText: 'Em Trânsito', activeStep: 3, completedSteps: [1, 2], progressPercent: 60 },
+  MOVING: { statusText: 'Em Trânsito', activeStep: 3, completedSteps: [1, 2], progressPercent: 60 },
+  TRANSIT: { statusText: 'Em Trânsito', activeStep: 3, completedSteps: [1, 2], progressPercent: 60 },
+  CREATED: { statusText: 'Etiqueta Criada / Pronto p/ Envio', activeStep: 2, completedSteps: [1], progressPercent: 35 },
+  PENDING: { statusText: 'Etiqueta Criada / Pronto p/ Envio', activeStep: 2, completedSteps: [1], progressPercent: 35 },
+  GENERATED: { statusText: 'Etiqueta Criada / Pronto p/ Envio', activeStep: 2, completedSteps: [1], progressPercent: 35 },
+  RELEASED: { statusText: 'Etiqueta Criada / Pronto p/ Envio', activeStep: 2, completedSteps: [1], progressPercent: 35 },
+  CANCELED: { statusText: 'Envio Cancelado', activeStep: 1, completedSteps: [], progressPercent: 10 },
+  CANCELLED: { statusText: 'Envio Cancelado', activeStep: 1, completedSteps: [], progressPercent: 10 },
+  RETURNED: { statusText: 'Devolvido ao Remetente', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 },
+  UNDELIVERED: { statusText: 'Atenção na Entrega', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 85 }
+};
+
 // Consulta em tempo real à API oficial do Melhor Rastreio via GraphQL
-const fetchMelhorRastreioLive = async (code) => {
+const fetchMelhorRastreioLive = async (code, orderRecord = null) => {
   const cleanCode = (code || '').trim().toUpperCase();
   if (!cleanCode) return null;
 
   try {
     const transMap = await getMelhorRastreioTranslations();
 
+    // Nota: NÃO solicitar `trackers { type }` pois o enum TrackerType do Melhor Rastreio
+    // falha com INTERNAL_SERVER_ERROR para transportadoras como "totalexpress".
     const query = `
       query getByCode($tracker: TrackerTrackingCode!) {
         findByTrackingCode(tracker: $tracker) {
@@ -322,7 +387,6 @@ const fetchMelhorRastreioLive = async (code) => {
           postedAt
           deliveredAt
           trackers {
-            type
             shippingService
             trackingCode
           }
@@ -359,91 +423,97 @@ const fetchMelhorRastreioLive = async (code) => {
       timeout: 8000
     });
 
+    if (res.data?.errors?.length) {
+      logger.warn('[ShippingAPI] Erros retornados pelo Melhor Rastreio GraphQL:', JSON.stringify(res.data.errors));
+    }
+
     const data = res.data?.data?.findByTrackingCode;
     if (!data || !data.trackingEvents || data.trackingEvents.length === 0) {
       return null;
     }
 
-    // Identifica o nome oficial da transportadora
-    let carrierName = 'Transportadora Parceira';
-    if (data.trackers && data.trackers.length > 0) {
-      const activeTracker = data.trackers.find(t => t.type !== 'melhorenvio') || data.trackers[0];
-      if (activeTracker.type === 'jet') carrierName = 'J&T Express';
-      else if (activeTracker.type === 'correios') carrierName = 'Correios';
-      else if (activeTracker.type === 'jadlog') carrierName = 'Jadlog';
-      else if (activeTracker.type === 'azul') carrierName = 'Azul Cargo Express';
-      else if (activeTracker.type === 'loggi') carrierName = 'Loggi';
-      else if (activeTracker.type) carrierName = activeTracker.type.toUpperCase();
-    }
+    const carrierName = resolveCarrierName({
+      trackingCode: cleanCode,
+      trackers: data.trackers,
+      orderRecord
+    });
+
+    // Ordena os eventos do mais recente ao mais antigo preservando ordem reversa quando timestamps são iguais
+    const sortedEvents = data.trackingEvents
+      .map((evt, originalIndex) => ({ ...evt, _originalIndex: originalIndex }))
+      .sort((a, b) => {
+        const diff = new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        if (!Number.isNaN(diff) && diff !== 0) return diff;
+        return b._originalIndex - a._originalIndex;
+      });
 
     // Mapeamento de status e régua de progresso
-    const lastStatus = (data.lastStatus || '').toUpperCase();
-    let statusText = 'Em Trânsito';
-    let activeStep = 3;
-    let completedSteps = [1, 2];
-    let progressPercent = 60;
-
-    if (lastStatus === 'DELIVERED' || data.deliveredAt) {
-      statusText = 'Entregue com Sucesso';
-      activeStep = 5;
-      completedSteps = [1, 2, 3, 4];
-      progressPercent = 100;
-    } else if (lastStatus === 'OUT_FOR_DELIVERY' || lastStatus === 'ROTA_DE_ENTREGA') {
-      statusText = 'Na Rota de Entrega';
-      activeStep = 4;
-      completedSteps = [1, 2, 3];
-      progressPercent = 85;
-    } else if (lastStatus === 'POSTED') {
-      statusText = 'Pacote Postado (Em Trânsito)';
-      activeStep = 3;
-      completedSteps = [1, 2];
-      progressPercent = 60;
-    } else if (lastStatus === 'CREATED' || lastStatus === 'PENDING') {
-      statusText = 'Etiqueta Criada / Pronto p/ Envio';
-      activeStep = 2;
-      completedSteps = [1];
-      progressPercent = 35;
+    const lastStatus = (data.lastStatus || '').toUpperCase().trim();
+    let statusConfig = null;
+    if (data.deliveredAt) {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP.DELIVERED;
+    } else if (MELHOR_RASTREIO_STATUS_MAP[lastStatus]) {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP[lastStatus];
+    } else if (sortedEvents[0]?.translatedEventId === 15) {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP.ONROUTE;
+    } else {
+      statusConfig = {
+        statusText: 'Em Trânsito',
+        activeStep: 3,
+        completedSteps: [1, 2],
+        progressPercent: 60
+      };
     }
 
-    // Previsão de entrega formatada no fuso do Brasil
+    const { statusText, activeStep, completedSteps, progressPercent } = statusConfig;
+
+    // Previsão de entrega: a API do Melhor Rastreio envia datas locais BRT com sufixo Z (UTC literal)
     let etaFormatted = 'A caminho';
     if (data.estimatedDelivery) {
       const d = new Date(data.estimatedDelivery);
-      if (!isNaN(d.getTime())) {
-        etaFormatted = d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+      if (!Number.isNaN(d.getTime())) {
+        etaFormatted = d.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
       }
     }
 
-    // Ordena os eventos do mais recente ao mais antigo
-    const sortedEvents = [...data.trackingEvents].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
     const history = sortedEvents.map((evt, idx) => {
       const trans = transMap[evt.translatedEventId];
-      const title = trans?.title || evt.title || 'Movimentação do pacote';
-      const desc = trans?.description ? `${trans.description}` : (evt.description || '');
-      const fullText = desc ? `${title} — ${desc}` : title;
+      // translatedEventId === 999 significa "Este evento ainda não está traduzido":
+      // no site oficial do Melhor Rastreio exibe-se o título original da transportadora + descrição explicativa.
+      const isUntranslated = Number(evt.translatedEventId) === 999;
+      const title = isUntranslated
+        ? (evt.title || trans?.title || 'Movimentação do pacote')
+        : (trans?.title || evt.title || 'Movimentação do pacote');
+      const description = trans?.description || evt.description || '';
+      const fullText = description ? `${title} — ${description}` : title;
 
-      let locStr = 'Em Trânsito';
+      let locStr = '';
       if (evt.location?.city && evt.location?.state) {
         locStr = `${evt.location.city}/${evt.location.state}`;
       } else if (evt.from) {
         locStr = evt.from;
+      } else if (carrierName && carrierName !== 'Transportadora Parceira') {
+        locStr = carrierName;
       }
 
       const evtDate = new Date(evt.createdAt);
-      const timeFormatted = isNaN(evtDate.getTime()) 
-        ? evt.createdAt 
-        : evtDate.toLocaleString('pt-BR', {
+      const timeFormatted = Number.isNaN(evtDate.getTime())
+        ? evt.createdAt
+        : `${evtDate.toLocaleDateString('pt-BR', {
             day: '2-digit',
             month: '2-digit',
             year: 'numeric',
+            timeZone: 'UTC'
+          })} às ${evtDate.toLocaleTimeString('pt-BR', {
             hour: '2-digit',
             minute: '2-digit',
-            timeZone: 'America/Sao_Paulo'
-          });
+            timeZone: 'UTC'
+          })}`;
 
       return {
         time: timeFormatted,
+        title,
+        description,
         desc: fullText,
         location: locStr,
         isLatest: idx === 0
@@ -454,6 +524,7 @@ const fetchMelhorRastreioLive = async (code) => {
       carrierName,
       status: statusText,
       etaDate: etaFormatted,
+      lastUpdated: history[0]?.time || null,
       progressPercent,
       stepsConfig: { activeStep, completedSteps },
       history
@@ -563,21 +634,24 @@ router.post('/track', async (req, res, next) => {
 
     // 3. Se temos código de rastreamento físico, consultar em tempo real o Melhor Rastreio oficial
     if (trackingCode) {
-      const liveData = await fetchMelhorRastreioLive(trackingCode);
+      const liveData = await fetchMelhorRastreioLive(trackingCode, orderRecord);
       if (liveData && liveData.history && liveData.history.length > 0) {
         const orderNumber = orderRecord ? `Pedido #${orderRecord.numero_pedido || orderRecord.id.slice(-6)}` : `Código: ${trackingCode}`;
         const destiny = orderRecord ? (orderRecord.cidade && orderRecord.estado ? `${orderRecord.cidade} - ${orderRecord.estado}` : orderRecord.endereco_entrega || '') : 'Destinatária';
+        const shipmentMethod = orderRecord?.forma_envio || `${liveData.carrierName} Standard`;
 
         return res.json({
           sucesso: true,
           data: {
             orderNumber,
+            trackingCode: trackingCode.toUpperCase(),
             status: liveData.status,
             etaDate: liveData.etaDate,
+            lastUpdated: liveData.lastUpdated,
             destiny,
             carrier: liveData.carrierName,
             carrierName: liveData.carrierName,
-            shipmentMethod: `${liveData.carrierName} Standard`,
+            shipmentMethod,
             progressPercent: liveData.progressPercent,
             stepsConfig: liveData.stepsConfig,
             history: liveData.history

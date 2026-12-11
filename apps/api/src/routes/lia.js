@@ -464,7 +464,8 @@ ${knowledgeContext}
         try {
            const trackRes = await axios.post(`http://localhost:${process.env.PORT || 3001}/shipping/track`, { code: toolCall.input.identifier });
            if (trackRes.data && trackRes.data.sucesso) {
-             toolResultText = JSON.stringify(trackRes.data.tracking);
+             const trackingPayload = trackRes.data.data || trackRes.data.tracking;
+             toolResultText = JSON.stringify(trackingPayload || {});
            } else {
              toolResultText = trackRes.data.erro || "Pedido não encontrado ou sem rastreio disponível.";
            }
