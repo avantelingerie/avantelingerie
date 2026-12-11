@@ -33,13 +33,40 @@ export default function PedidoDetalhePage() {
   const [isCopied, setIsCopied] = useState(false);
   const [isMsgCopied, setIsMsgCopied] = useState(false);
 
+  const CARRIER_OPTIONS = [
+    'Loggi',
+    'J&T Express',
+    'Correios PAC',
+    'Correios SEDEX',
+    'Jadlog',
+    'Azul Cargo Express',
+    'Total Express',
+    'Outra'
+  ];
+
+  const normalizeCarrierOption = (rawCarrier) => {
+    const val = String(rawCarrier || '').trim();
+    if (!val) return 'J&T Express';
+    const exact = CARRIER_OPTIONS.find(opt => opt.toLowerCase() === val.toLowerCase());
+    if (exact) return exact;
+    const lower = val.toLowerCase();
+    if (lower.includes('j&t') || lower.includes('jt')) return 'J&T Express';
+    if (lower.includes('loggi')) return 'Loggi';
+    if (lower.includes('sedex')) return 'Correios SEDEX';
+    if (lower.includes('pac')) return 'Correios PAC';
+    if (lower.includes('jadlog')) return 'Jadlog';
+    if (lower.includes('azul')) return 'Azul Cargo Express';
+    if (lower.includes('total')) return 'Total Express';
+    return 'Outra';
+  };
+
   const fetchPedido = async () => {
     try {
       const data = await pedidosService.getPedidoById(id);
       setPedido(data);
       if (data) {
         setCodigoRastreioInput(data.codigo_rastreio || data.rastreamento || '');
-        setTransportadoraInput(data.transportadora || 'J&T Express');
+        setTransportadoraInput(normalizeCarrierOption(data.transportadora));
         if (data.chave_nfe) {
           setChaveNfeInput(data.chave_nfe);
         }

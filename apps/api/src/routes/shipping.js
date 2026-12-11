@@ -646,6 +646,8 @@ router.post('/despachar', async (req, res) => {
     const updatedPedido = await pb.collection('pedidos').update(pedido.id, {
       status: 'enviado',
       rastreamento: cleanCode,
+      codigo_rastreio: cleanCode,
+      transportadora: carrier,
       observacoes: novasObservacoes
     }, { $autoCancel: false });
 
