@@ -198,6 +198,93 @@ check('blingService.js implementa resolução hierárquica por ID e fallback com
 });
 
 // -------------------------------------------------------------
+// PILAR 7: DROP DA AVANTE (FEATURE FLAG & NÃO-REGRESSÃO)
+// -------------------------------------------------------------
+console.log('\n🛍️  PILAR 7: Blindagem do Drop da Avante (Etapa 0)');
+
+const dropBackendFiles = [
+  'apps/api/src/middleware/requireDropEnabled.js',
+  'apps/api/src/middleware/requireDropAuth.js',
+  'apps/api/src/services/drop/themeValidator.js',
+  'apps/api/src/services/drop/auditService.js',
+  'apps/api/src/services/drop/showcaseService.js',
+  'apps/api/src/services/drop/pricingEngine.js',
+  'apps/api/src/services/drop/priceTokenService.js',
+  'apps/api/src/services/drop/catalogService.js',
+  'apps/api/src/services/drop/attributionService.js',
+  'apps/api/src/services/drop/dropCheckoutService.js',
+  'apps/api/src/routes/drop/index.js',
+  'apps/api/src/routes/drop/public.js',
+  'apps/api/src/routes/drop/checkout.js',
+  'apps/api/src/routes/drop/portal.js',
+  'apps/api/src/routes/admin-drop.js'
+];
+
+for (const file of dropBackendFiles) {
+  check(`Sintaxe limpa em ${file}`, () => {
+    execSync(`node --check "${path.resolve(__dirname, '..', file)}"`, { stdio: 'pipe' });
+    return true;
+  });
+}
+
+check('requireDropEnabled lê DROP_ENABLED em tempo de requisição e responde 404 quando desligado', () => {
+  const mw = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/middleware/requireDropEnabled.js'), 'utf8');
+  return mw.includes("process.env.DROP_ENABLED === 'true'")
+    && mw.includes('status(404)')
+    && mw.includes('Route not found')
+    && !/^\s*const\s+\w+\s*=\s*process\.env\.DROP_ENABLED/m.test(mw);
+});
+
+check('Routers Drop aplicam requireDropEnabled em todo o router', () => {
+  const pub = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/drop/index.js'), 'utf8');
+  const adm = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/admin-drop.js'), 'utf8');
+  return pub.includes('router.use(requireDropEnabled)') && adm.includes('router.use(requireDropEnabled)');
+});
+
+check('routes/index.js registra /drop e /admin/drop', () => {
+  const idx = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/index.js'), 'utf8');
+  return idx.includes("import dropRouter from './drop/index.js'")
+    && idx.includes("import adminDropRouter from './admin-drop.js'")
+    && idx.includes("router.use('/drop', dropRouter)")
+    && idx.includes("router.use('/admin/drop', adminDropRouter)");
+});
+
+check('Rotas existentes (/payment, /webhooks, /lia, /ads, /shipping, /bling) permanecem registradas', () => {
+  const idx = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/index.js'), 'utf8');
+  return ['/payment', '/webhooks', '/lia', '/ads', '/shipping', '/bling']
+    .every(r => idx.includes(`router.use('${r}'`));
+});
+
+check('Dockerfile.web fixa VITE_DROP_ENABLED=false por padrão', () => {
+  const df = fs.readFileSync(path.resolve(__dirname, '../Dockerfile.web'), 'utf8');
+  return df.includes('ARG VITE_DROP_ENABLED=false') && df.includes('ENV VITE_DROP_ENABLED=${VITE_DROP_ENABLED}');
+});
+
+check('docker-compose.yml repassa flags com default false (web build-arg e api env)', () => {
+  const dc = fs.readFileSync(path.resolve(__dirname, '../docker-compose.yml'), 'utf8');
+  return dc.includes('VITE_DROP_ENABLED: ${VITE_DROP_ENABLED:-false}')
+    && dc.includes('DROP_ENABLED=${DROP_ENABLED:-false}');
+});
+
+check('.env.example existe com flags Drop desligadas e sem segredo real', () => {
+  const p = path.resolve(__dirname, '../.env.example');
+  if (!fs.existsSync(p)) return false;
+  const env = fs.readFileSync(p, 'utf8');
+  return /^DROP_ENABLED=false$/m.test(env)
+    && /^VITE_DROP_ENABLED=false$/m.test(env)
+    && /^DROP_PRICE_SECRET=change_me_in_local_env_only$/m.test(env);
+});
+
+check('Migrações Drop e hook de imutabilidade existem em apps/pocketbase', () => {
+  const files = [
+    'apps/pocketbase/pb_migrations/1788000000_create_drop_collections.js',
+    'apps/pocketbase/pb_migrations/1788000010_add_drop_fields_to_existing.js',
+    'apps/pocketbase/pb_hooks/drop-immutability.pb.js'
+  ];
+  return files.every(f => fs.existsSync(path.resolve(__dirname, '..', f)));
+});
+
+// -------------------------------------------------------------
 // RELATÓRIO FINAL
 // -------------------------------------------------------------
 console.log('\n=================================================================');

@@ -9,7 +9,7 @@ Este documento estabelece as **invariantes inegociáveis** do ecossistema da Ava
 
 ---
 
-## 1. Os 5 Pilares de Blindagem do Ecossistema
+## 1. Os 7 Pilares de Blindagem do Ecossistema
 
 ### Pilar 1: Mimos & Aplicativos VIP Digitais
 - **Extensão e Transparência Estritas:** Todo e qualquer asset dos aplicativos VIP (`capa-maquina-vendas-3d.png`, `capa-cintura-esculpida-3d.png`, `capa-espelho-secreto-3d.png`, `caixa-presente-transparente.png`, `caixa-presente-ganhouu.png`) DEVE ser PNG com 100% de canal alfa transparente no exterior. É expressamente proibido importar arquivos `.jpg` para esses itens nos componentes de interface.
@@ -33,6 +33,19 @@ Este documento estabelece as **invariantes inegociáveis** do ecossistema da Ava
 - **Resolução de JID com e sem 9º Dígito:** O serviço de envio de WhatsApp deve sempre manter o fallback inteligente entre 8 e 9 dígitos para evitar falhas de entrega.
 - **Sem Payloads Binários Pesados:** O cérebro da Lia (`routes/lia.js`) não deve receber arquivos PDF binários pesados diretamente no prompt para não estourar o contexto ou corromper a comunicação.
 - **Canal Direto da Fábrica:** Mensagens de recuperação e atendimento transacional devem sempre manter os links seguros e o contato oficial de apoio ao cliente.
+
+### Pilar 6: Integração Bling ERP (Vendas & Itens)
+- **Anti-Rate Limit (429):** `blingService.js` deve manter `executeBlingRequestWithRetry` com tratamento para `TOO_MANY_REQUESTS`.
+- **Isenção Fiscal de Brindes Digitais:** Itens `is_mimo` e `is_digital` gratuitos nunca entram como itens tributáveis na venda Bling (vão apenas como observação `brindesDigitaisObservacao`).
+- **Resolução Hierárquica de Produto:** Manter resolução por `blingProdutoId` com fallback seguro via `uniqueSku`.
+
+### Pilar 7: Drop da Avante (Feature Flag & Isolamento)
+- **Desligado por padrão:** `DROP_ENABLED` (backend) e `VITE_DROP_ENABLED` (frontend, build-time) valem `false` em `.env.example`, `Dockerfile.web` e `docker-compose.yml`. O módulo só é ativado por decisão explícita de deploy.
+- **Invisibilidade quando desligado:** `/drop/*` e `/admin/drop/*` respondem `404 { "error": "Route not found" }` (idêntico ao 404 global), sem vazar a existência do módulo. A flag é lida **por requisição** em `requireDropEnabled.js`, nunca cacheada em constante de módulo.
+- **Isolamento:** todo código do Drop vive em `routes/drop/`, `routes/admin-drop.js` e middleware próprio. É proibido alterar o comportamento de `/payment`, `/webhooks`, `/lia`, `/ads`, `/shipping`, `/bling` por causa do Drop.
+- **Bundle limpo:** com `VITE_DROP_ENABLED != 'true'`, o bundle de produção não pode conter referências de rota/layout do Drop (`/admin/drop`, `ShowcaseLayout`).
+- **Contrato de decisões:** as decisões D1–D11 em `docs/DROP_AVANTE_DECISOES.md` são imutáveis; mudança exige novo registro de decisão.
+- **Mimos/Apps VIP e Lia fora do escopo:** o Drop não pode tocar nos Pilares 1, 2 e 5 (Mimos, regras de carrinho/frete, Lia) no MVP.
 
 ---
 

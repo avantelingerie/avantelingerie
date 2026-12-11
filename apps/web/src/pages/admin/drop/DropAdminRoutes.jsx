@@ -1,0 +1,364 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { toast } from 'sonner';
+import { Loader2, Users, Store, Percent, Check, X, Pause, Play } from 'lucide-react';
+import { adminPb } from '@/context/AdminAuthContext.jsx';
+import { admin, fmtBRL, toCents } from '@/lib/dropApi.js';
+
+const card = 'bg-white border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 rounded-xl p-4 text-zinc-900 dark:text-white shadow-sm';
+const input = 'w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white px-3 py-2 text-sm';
+const btn = 'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors disabled:opacity-50';
+const btnGold = `${btn} bg-[#c59b5f] border-[#c59b5f] text-black hover:opacity-90`;
+const btnGhost = `${btn} border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800`;
+const th = 'text-left text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400 px-3 py-2';
+const td = 'px-3 py-2 text-sm border-t border-zinc-100 dark:border-zinc-800';
+
+const adminToken = () => adminPb.authStore.token;
+
+function useList(loader, deps) {
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const reload = useCallback(async () => {
+    setLoading(true);
+    try {
+      const d = await loader(adminToken());
+      setRows(d?.items || d?.resellers || d?.showcases || d?.rules || (Array.isArray(d) ? d : []));
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  useEffect(() => { reload(); }, [reload]);
+  return { rows, loading, reload };
+}
+
+const StatusBadge = ({ value }) => {
+  const tone = {
+    approved: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+    published: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+    active: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+    pending: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+    in_review: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+    rejected: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+    suspended: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+    cancelled: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+  }[value] || 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
+  return <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${tone}`}>{value || '—'}</span>;
+};
+
+const askReason = (label) => {
+  const r = window.prompt(`${label} — informe o motivo:`);
+  return r && r.trim() ? r.trim() : null;
+};
+
+function Resellers() {
+  const [status, setStatus] = useState('');
+  const { rows, loading, reload } = useList((t) => admin.resellers(t, status), [status]);
+
+  const decide = async (r, decision) => {
+    const reason = askReason(decision);
+    if (!reason) return;
+    try {
+      await admin.decide(adminToken(), r.id, { decision, reason, drop_enabled: decision === 'approve' });
+      toast.success('Decisão registrada na auditoria');
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+  };
+
+  return (
+    <div className={card}>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="font-semibold">Revendedoras</h2>
+        <select className={`${input} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">Todas</option>
+          <option value="pending">Pendentes</option>
+          <option value="approved">Aprovadas</option>
+          <option value="rejected">Rejeitadas</option>
+          <option value="suspended">Suspensas</option>
+        </select>
+      </div>
+      {loading ? <Loader2 className="w-5 h-5 animate-spin text-[#c59b5f]" /> : (
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className={th}>Nome</th>
+                <th className={th}>Doc (final)</th>
+                <th className={th}>Tipo</th>
+                <th className={th}>Status</th>
+                <th className={th}>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && <tr><td className={td} colSpan={5}>Nenhuma revendedora.</td></tr>}
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <td className={td}>{r.full_name || r.legal_name}</td>
+                  <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>
+                  <td className={td}>{r.person_type}</td>
+                  <td className={td}><StatusBadge value={r.status} /></td>
+                  <td className={`${td} flex gap-1.5 flex-wrap`}>
+                    <button className={btnGold} onClick={() => decide(r, 'approve')}><Check className="w-3 h-3" />Aprovar</button>
+                    <button className={btnGhost} onClick={() => decide(r, 'reject')}><X className="w-3 h-3" />Rejeitar</button>
+                    <button className={btnGhost} onClick={() => decide(r, 'suspend')}><Pause className="w-3 h-3" />Suspender</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Showcases() {
+  const [status, setStatus] = useState('');
+  const { rows, loading, reload } = useList((t) => admin.showcases(t, status), [status]);
+
+  const moderate = async (s, action) => {
+    const reason = action === 'publish' ? 'Aprovada na moderação' : askReason(action);
+    if (!reason) return;
+    try {
+      await admin.moderate(adminToken(), s.id, { action, reason });
+      toast.success('Vitrine atualizada');
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+  };
+
+  return (
+    <div className={card}>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="font-semibold">Vitrines</h2>
+        <select className={`${input} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">Todas</option>
+          <option value="in_review">Em revisão</option>
+          <option value="published">Publicadas</option>
+          <option value="paused">Pausadas</option>
+          <option value="suspended">Suspensas</option>
+        </select>
+      </div>
+      {loading ? <Loader2 className="w-5 h-5 animate-spin text-[#c59b5f]" /> : (
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className={th}>Revendedora</th>
+                <th className={th}>Slug</th>
+                <th className={th}>Status</th>
+                <th className={th}>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && <tr><td className={td} colSpan={4}>Nenhuma vitrine.</td></tr>}
+              {rows.map((s) => (
+                <tr key={s.id}>
+                  <td className={td}>{s.expand?.reseller?.full_name || s.reseller}</td>
+                  <td className={td}>/v/{s.slug}</td>
+                  <td className={td}><StatusBadge value={s.status} /></td>
+                  <td className={`${td} flex gap-1.5 flex-wrap`}>
+                    <button className={btnGold} onClick={() => moderate(s, 'publish')}><Play className="w-3 h-3" />Publicar</button>
+                    <button className={btnGhost} onClick={() => moderate(s, 'pause')}><Pause className="w-3 h-3" />Pausar</button>
+                    <button className={btnGhost} onClick={() => moderate(s, 'suspend')}><X className="w-3 h-3" />Suspender</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const emptyRule = { calculation_type: 'markup', value: '', min_price: '', max_price: '', valid_from: '', valid_until: '', reason: '' };
+
+function PriceRules() {
+  const { rows, loading, reload } = useList((t) => admin.rules(t), []);
+  const [f, setF] = useState(emptyRule);
+  const [saving, setSaving] = useState(false);
+  const [variantId, setVariantId] = useState('');
+  const [dropPrice, setDropPrice] = useState('');
+
+  const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
+  const isPct = f.calculation_type === 'markup' || f.calculation_type === 'margin';
+
+  const flatVersions = rows.flatMap((r) =>
+    (r.versions || []).map((v) => ({ ...v, scope_type: r.scope_type, scope_ref: r.scope_ref })),
+  );
+
+  const save = async (e) => {
+    e.preventDefault();
+    if (!f.reason.trim()) return toast.error('Informe o motivo');
+    setSaving(true);
+    try {
+      const numericValue = isPct
+        ? Number(String(f.value).replace(',', '.')) / 100
+        : toCents(f.value);
+      await admin.createRule(adminToken(), {
+        scope_type: 'platform',
+        calculation_type: f.calculation_type,
+        value: numericValue,
+        min_price: f.min_price ? toCents(f.min_price) : 0,
+        max_price: f.max_price ? toCents(f.max_price) : 0,
+        valid_from: f.valid_from ? `${f.valid_from} 00:00:00.000Z` : undefined,
+        valid_until: f.valid_until ? `${f.valid_until} 23:59:59.000Z` : undefined,
+        activateNow: true,
+        reason: f.reason.trim(),
+      });
+      toast.success('Regra criada e ativada');
+      setF(emptyRule);
+      reload();
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const changeStatus = async (v, status) => {
+    const reason = askReason(status);
+    if (!reason) return;
+    try {
+      await admin.ruleStatus(adminToken(), v.id, { status, reason });
+      toast.success('Status atualizado');
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+  };
+
+  const saveDropPrice = async (e) => {
+    e.preventDefault();
+    const reais = Number(String(dropPrice).replace(',', '.'));
+    if (!variantId.trim() || !(reais >= 0)) return toast.error('Informe ID da variante e preço válidos');
+    try {
+      await admin.setDropPrice(adminToken(), variantId.trim(), reais);
+      toast.success('Custo-base Drop atualizado');
+      setVariantId('');
+      setDropPrice('');
+    } catch (err) {
+      toast.error(err.message);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <form onSubmit={save} className={`${card} grid gap-3 md:grid-cols-3`}>
+        <h2 className="font-semibold md:col-span-3">Nova regra de plataforma (piso/teto ou campanha)</h2>
+        <label className="text-xs">Tipo
+          <select className={input} value={f.calculation_type} onChange={set('calculation_type')}>
+            <option value="markup">Acréscimo (Markup %)</option>
+            <option value="margin">Margem Bruta (%)</option>
+            <option value="fixed_price">Preço Fixo (R$)</option>
+            <option value="campaign">Campanha Global (R$)</option>
+          </select>
+        </label>
+        <label className="text-xs">{isPct ? 'Valor (%)' : 'Valor (R$)'}
+          <input className={input} value={f.value} onChange={set('value')} inputMode="decimal" required />
+        </label>
+        <label className="text-xs">Motivo<input className={input} value={f.reason} onChange={set('reason')} required /></label>
+        <label className="text-xs">Piso mínimo (R$)<input className={input} value={f.min_price} onChange={set('min_price')} inputMode="decimal" /></label>
+        <label className="text-xs">Teto máximo (R$)<input className={input} value={f.max_price} onChange={set('max_price')} inputMode="decimal" /></label>
+        <span />
+        <label className="text-xs">Válida de<input type="date" className={input} value={f.valid_from} onChange={set('valid_from')} /></label>
+        <label className="text-xs">Válida até<input type="date" className={input} value={f.valid_until} onChange={set('valid_until')} /></label>
+        <div className="flex items-end"><button className={btnGold} disabled={saving}>{saving ? 'Salvando…' : 'Criar e ativar'}</button></div>
+      </form>
+
+      <div className={card}>
+        <h2 className="font-semibold mb-3">Versões de regras da plataforma</h2>
+        {loading ? <Loader2 className="w-5 h-5 animate-spin text-[#c59b5f]" /> : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr>
+                  <th className={th}>Versão</th>
+                  <th className={th}>Tipo</th>
+                  <th className={th}>Valor</th>
+                  <th className={th}>Piso – Teto</th>
+                  <th className={th}>Status</th>
+                  <th className={th}>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                {flatVersions.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma regra cadastrada.</td></tr>}
+                {flatVersions.map((v) => (
+                  <tr key={v.id}>
+                    <td className={td}>v{v.version}</td>
+                    <td className={td}>{v.calculation_type}</td>
+                    <td className={td}>
+                      {['fixed_price', 'campaign'].includes(v.calculation_type)
+                        ? fmtBRL(v.value)
+                        : `${(Number(v.value) * 100).toFixed(1)}%`}
+                    </td>
+                    <td className={td}>{v.min_price ? fmtBRL(v.min_price) : '—'} – {v.max_price ? fmtBRL(v.max_price) : '—'}</td>
+                    <td className={td}><StatusBadge value={v.status} /></td>
+                    <td className={`${td} flex gap-1.5`}>
+                      {v.status === 'draft' && <button className={btnGhost} onClick={() => changeStatus(v, 'active')}>Ativar</button>}
+                      {['draft', 'scheduled', 'active'].includes(v.status) && (
+                        <button className={btnGhost} onClick={() => changeStatus(v, 'cancelled')}>Cancelar</button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <form onSubmit={saveDropPrice} className={`${card} grid gap-3 md:grid-cols-3`}>
+        <h2 className="font-semibold md:col-span-3">Custo-base Drop por variante (preco_drop)</h2>
+        <label className="text-xs">ID da variante<input className={input} value={variantId} onChange={(e) => setVariantId(e.target.value)} required /></label>
+        <label className="text-xs">Preço Drop (R$)<input className={input} value={dropPrice} onChange={(e) => setDropPrice(e.target.value)} inputMode="decimal" required /></label>
+        <div className="flex items-end"><button className={btnGold}>Salvar custo-base</button></div>
+      </form>
+    </div>
+  );
+}
+
+const tabs = [
+  { to: 'revendedoras', label: 'Revendedoras', icon: Users },
+  { to: 'vitrines', label: 'Vitrines', icon: Store },
+  { to: 'precos', label: 'Regras de Preço', icon: Percent },
+];
+
+export default function DropAdminRoutes() {
+  return (
+    <div className="space-y-5">
+      <h1 className="text-xl font-bold text-zinc-900 dark:text-white">Drop da Avante</h1>
+      <nav className="flex gap-2 flex-wrap">
+        {tabs.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={`/admin/drop/${to}`}
+            className={({ isActive }) =>
+              `inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
+                isActive
+                  ? 'bg-[#c59b5f]/15 border-[#c59b5f] text-[#c59b5f]'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+              }`
+            }
+          >
+            <Icon className="w-4 h-4" />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <Routes>
+        <Route index element={<Navigate to="revendedoras" replace />} />
+        <Route path="revendedoras" element={<Resellers />} />
+        <Route path="vitrines" element={<Showcases />} />
+        <Route path="precos" element={<PriceRules />} />
+        <Route path="*" element={<Navigate to="revendedoras" replace />} />
+      </Routes>
+    </div>
+  );
+}

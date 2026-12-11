@@ -71,8 +71,23 @@ export default function QueroRevenderPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [retailPendingApproval, setRetailPendingApproval] = useState(false);
+  const [pendingResellerUpgrade, setPendingResellerUpgrade] = useState(null);
 
-  // Load & Sync Registration Draft
+  const isDuplicateEmailError = (error) => {
+    const emailErr = error?.data?.data?.email || error?.response?.data?.email || error?.data?.email;
+    if (!emailErr) return false;
+    const code = String(emailErr.code || '').toLowerCase();
+    const msg = String(emailErr.message || '').toLowerCase();
+    return (
+      code === 'validation_not_unique' ||
+      msg.includes('already in use') ||
+      msg.includes('unique') ||
+      msg.includes('já está em uso')
+    );
+  };
+
+  // Load & Sync Registration Draft (or prefill from logged-in user)
   useEffect(() => {
     const savedDraft = localStorage.getItem('avante_reseller_draft');
     if (savedDraft) {
@@ -80,15 +95,25 @@ export default function QueroRevenderPage() {
         const parsed = JSON.parse(savedDraft);
         setFormData(prev => ({
           ...prev,
-          nome: parsed.nome || '',
-          whatsapp: parsed.whatsapp || '',
-          email: parsed.email || ''
+          nome: parsed.nome || prev.nome || '',
+          whatsapp: parsed.whatsapp || prev.whatsapp || '',
+          email: parsed.email || prev.email || ''
         }));
       } catch (e) {
         console.error('[QueroRevenderPage] Erro ao carregar rascunho de cadastro:', e);
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated && currentUser) {
+      setFormData(prev => ({
+        nome: prev.nome || currentUser.name || '',
+        whatsapp: prev.whatsapp || currentUser.whatsapp || '',
+        email: prev.email || currentUser.email || ''
+      }));
+    }
+  }, [isAuthenticated, currentUser]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -143,15 +168,68 @@ export default function QueroRevenderPage() {
     }
     setIsLoggingIn(true);
     try {
-      await login(loginEmail, loginPassword);
+      let authData;
+      try {
+        authData = await login(loginEmail, loginPassword);
+      } catch (loginErr) {
+        toast.error('E-mail ou senha inválidos.');
+        return;
+      }
+
+      const u = authData?.record || pb.authStore.model;
+
+      // Fluxo de ativação automática quando a cliente não logada tentou se cadastrar com e-mail já existente
+      if (pendingResellerUpgrade && u?.id) {
+        const alreadyReseller = u.commercial_profile === 'reseller' || u.tipo_cliente === 'revendedor';
+
+        if (!alreadyReseller) {
+          const updated = await pb.collection('users').update(u.id, {
+            name: pendingResellerUpgrade.nome || u.name,
+            whatsapp: pendingResellerUpgrade.whatsapp || u.whatsapp,
+            commercial_profile: 'reseller',
+            account_level: 'basic',
+            tipo_cliente: 'revendedor'
+          }, { $autoCancel: false });
+          updateUser(updated);
+
+          try {
+            await pb.collection('solicitacoes_revendedor').create({
+              user_id: updated.id,
+              nome: pendingResellerUpgrade.nome || updated.name,
+              whatsapp: pendingResellerUpgrade.whatsapp || updated.whatsapp || '',
+              cpf_cnpj: updated.cpf || 'Apenas Cadastro Inicial',
+              cidade_estado: 'Apenas Cadastro Inicial',
+              ja_revende: 'sim',
+              status: 'pendente'
+            }, { $autoCancel: false });
+          } catch (pbError) {
+            console.warn('[QueroRevenderPage] solicitacoes_revendedor fallback (auto-upgrade):', pbError);
+          }
+
+          trackResellerUpgrade({
+            email: updated.email || pendingResellerUpgrade.email,
+            name: pendingResellerUpgrade.nome || updated.name
+          });
+          toast.success('Login realizado e perfil de revendedora ativado com sucesso!');
+        } else {
+          toast.success('Login realizado! Sua conta já está ativa como revendedora.');
+        }
+
+        setPendingResellerUpgrade(null);
+        setShowVarejoModal(false);
+        setSubmitSuccess(true);
+        localStorage.removeItem('avante_reseller_draft');
+        return;
+      }
+
       toast.success('Login realizado com sucesso!');
       setShowVarejoModal(false);
 
       // Determine redirection after login
       setTimeout(() => {
-        const u = pb.authStore.model;
-        const uReseller = u?.commercial_profile === 'reseller' || u?.tipo_cliente === 'revendedor';
-        const uApproved = uReseller && u?.cadastro_completo;
+        const loggedUser = pb.authStore.model;
+        const uReseller = loggedUser?.commercial_profile === 'reseller' || loggedUser?.tipo_cliente === 'revendedor';
+        const uApproved = uReseller && loggedUser?.cadastro_completo;
         if (uApproved) {
           navigate('/portal-revenda');
         } else if (uReseller) {
@@ -159,7 +237,8 @@ export default function QueroRevenderPage() {
         }
       }, 500);
     } catch (err) {
-      toast.error('E-mail ou senha inválidos.');
+      console.error('[QueroRevenderPage] Erro ao ativar perfil de revendedora após login:', err);
+      toast.error('Login realizado, mas houve um erro ao ativar seu perfil. Tente novamente ou fale conosco no WhatsApp.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -182,12 +261,44 @@ export default function QueroRevenderPage() {
         return;
       }
 
-      // 1. Sign up as reseller
-      const authData = await signup(formData.email.trim().toLowerCase(), numericWhatsapp, formData.nome.trim(), 'revendedor');
+      const cleanEmail = formData.email.trim().toLowerCase();
+      const cleanName = formData.nome.trim();
+
+      // Caso 1: Cliente já está logada como revendedora
+      if (isAuthenticated && currentUser && isReseller) {
+        toast.info('Sua conta já possui perfil de revendedora!');
+        if (isApproved) {
+          navigate('/portal-revenda');
+        } else {
+          setShowIncompletoModal(true);
+        }
+        return;
+      }
+
+      // Caso 2: Cliente já está logada como VAREJO -> NÃO promove automaticamente; registra solicitação e orienta falar com Luiz Machado no WhatsApp
+      if (isAuthenticated && currentUser && !isReseller) {
+        await pb.collection('solicitacoes_revendedor').create({
+          user_id: currentUser.id,
+          nome: cleanName,
+          whatsapp: numericWhatsapp,
+          cpf_cnpj: currentUser.cpf || 'Solicitação Varejo para Revenda',
+          cidade_estado: 'Solicitação via /quero-revender',
+          ja_revende: 'sim',
+          status: 'pendente'
+        }, { $autoCancel: false });
+
+        toast.success('Solicitação registrada! Entre em contato com Luiz Machado no WhatsApp (22) 98112-4281 para autorização.');
+        setRetailPendingApproval(true);
+        localStorage.removeItem('avante_reseller_draft');
+        return;
+      }
+
+      // Caso 3: Visitante não logada -> cria conta nova de revendedora
+      const authData = await signup(cleanEmail, numericWhatsapp, cleanName, 'revendedor');
 
       // 2. Complete name and whatsapp details
       const updated = await pb.collection('users').update(authData.record.id, {
-        name: formData.nome.trim(),
+        name: cleanName,
         whatsapp: numericWhatsapp,
         commercial_profile: 'reseller',
         account_level: 'basic',
@@ -200,7 +311,7 @@ export default function QueroRevenderPage() {
       try {
         await pb.collection('solicitacoes_revendedor').create({
           user_id: updated.id,
-          nome: formData.nome.trim(),
+          nome: cleanName,
           whatsapp: numericWhatsapp,
           cpf_cnpj: 'Apenas Cadastro Inicial',
           cidade_estado: 'Apenas Cadastro Inicial',
@@ -214,13 +325,31 @@ export default function QueroRevenderPage() {
       toast.success('Cadastro de revendedora criado com sucesso! Sua senha temporária é seu WhatsApp.');
       
       // FIRE EXCLUSIVE B2B PIXEL EVENT
-      trackResellerUpgrade({ email: formData.email, name: formData.nome });
+      trackResellerUpgrade({ email: cleanEmail, name: cleanName });
       
       setSubmitSuccess(true);
       localStorage.removeItem('avante_reseller_draft');
     } catch (error) {
       console.error('Erro no cadastro:', error);
-      toast.error(error.message || 'Erro ao realizar cadastro. Tente outro e-mail.');
+      const numericWhatsapp = formData.whatsapp.replace(/\D/g, '');
+      const cleanEmail = formData.email.trim().toLowerCase();
+
+      // Caso 4: Visitante não logada, mas o e-mail já existe -> orienta em português e abre modal de login preenchido para promover ao entrar
+      if (isDuplicateEmailError(error)) {
+        toast.info('Você já tem uma conta na Avante com este e-mail! Entre na sua conta para ativar o perfil de revendedora.');
+        setLoginEmail(cleanEmail);
+        setLoginPassword('');
+        setPendingResellerUpgrade({
+          nome: formData.nome.trim(),
+          whatsapp: numericWhatsapp,
+          email: cleanEmail
+        });
+        setIsLoginMode(true);
+        setShowVarejoModal(true);
+        return;
+      }
+
+      toast.error(error?.message || 'Erro ao realizar cadastro. Verifique os dados informados.');
     } finally {
       setIsSubmitting(false);
     }
@@ -815,7 +944,45 @@ export default function QueroRevenderPage() {
           </div>
 
           <div className="max-w-xl mx-auto bg-[#1a1a1a] border border-[#b0874e]/30 p-8 md:p-10 rounded-3xl shadow-2xl relative">
-            {submitSuccess ? (
+            {retailPendingApproval ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-8 space-y-6"
+              >
+                <div className="w-16 h-16 bg-amber-500/15 text-amber-400 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                  <Crown className="w-9 h-9" />
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-white">Solicitação de Revenda Registrada!</h3>
+                <p className="text-white/75 text-sm font-light leading-relaxed max-w-md mx-auto">
+                  Recebemos sua solicitação para migrar sua conta de varejo para <strong className="text-white">Revendedora Avante</strong>.
+                  Para concluir a autorização e liberar seu acesso aos preços de atacado e ao Portal de Revenda, entre em contato pelo WhatsApp com <strong className="text-[#C59B5F]">Luiz Machado</strong>:
+                </p>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-sm text-white/90">
+                  WhatsApp: <strong className="text-emerald-400">(22) 98112-4281</strong> — Luiz Machado
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-2">
+                  <a
+                    href={`https://wa.me/5522981124281?text=${encodeURIComponent(
+                      `Olá Luiz! Já tenho conta de varejo na Avante Lingerie (${formData.email || currentUser?.email || ''}) e acabei de enviar minha solicitação para virar revendedora. Pode autorizar meu acesso de atacado, por favor?`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-8 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
+                  >
+                    <Smartphone className="w-4 h-4" />
+                    Pedir Autorização no WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/')}
+                    className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors border border-white/10 cursor-pointer"
+                  >
+                    Voltar para a Loja
+                  </button>
+                </div>
+              </motion.div>
+            ) : submitSuccess ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -959,7 +1126,10 @@ export default function QueroRevenderPage() {
               className="bg-[#1a1a1a] border border-[#C59B5F]/30 rounded-3xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative text-left text-white"
             >
               <button
-                onClick={() => setShowVarejoModal(false)}
+                onClick={() => {
+                  setShowVarejoModal(false);
+                  setPendingResellerUpgrade(null);
+                }}
                 className="absolute top-4 right-4 p-1 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
                 aria-label="Fechar"
               >
@@ -1023,10 +1193,20 @@ export default function QueroRevenderPage() {
                       <Lock className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-serif font-bold text-xl text-white">Login de Revendedora</h3>
-                      <span className="text-[9px] uppercase tracking-wider text-[#C59B5F] font-bold">Acesso ao Portal Avante</span>
+                      <h3 className="font-serif font-bold text-xl text-white">
+                        {pendingResellerUpgrade ? 'Ativar Conta de Revendedora' : 'Login de Revendedora'}
+                      </h3>
+                      <span className="text-[9px] uppercase tracking-wider text-[#C59B5F] font-bold">
+                        {pendingResellerUpgrade ? 'Entre para migrar sua conta existente' : 'Acesso ao Portal Avante'}
+                      </span>
                     </div>
                   </div>
+
+                  {pendingResellerUpgrade && (
+                    <div className="bg-[#C59B5F]/10 border border-[#C59B5F]/30 rounded-xl p-3 text-xs text-white/85 leading-relaxed">
+                      Você já tem uma conta na Avante com este e-mail! Entre com sua senha abaixo para ativar seu perfil de revendedora automaticamente.
+                    </div>
+                  )}
 
                   <div className="space-y-4">
                     <div className="space-y-1.5 text-left">

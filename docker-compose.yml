@@ -5,6 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.web
+      args:
+        VITE_DROP_ENABLED: ${VITE_DROP_ENABLED:-false}
     expose:
       - "80"
     depends_on:
@@ -25,6 +27,7 @@ services:
     environment:
       - NODE_ENV=production
       - POCKETBASE_URL=http://pocketbase:8090
+      - DROP_ENABLED=${DROP_ENABLED:-false}
       # - ANTHROPIC_API_KEY=sua_chave_aqui (configurado no painel pb)
     depends_on:
       - pocketbase

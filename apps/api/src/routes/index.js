@@ -14,6 +14,8 @@ import liaRouter from './lia.js';
 import whatsappRouter from './whatsapp.js';
 import marketingRouter from './marketing.js';
 import adsRouter from './ads.js';
+import dropRouter from './drop/index.js';
+import adminDropRouter from './admin-drop.js';
 
 const router = Router();
 
@@ -33,6 +35,8 @@ export default () => {
     router.use('/whatsapp', whatsappRouter);
     router.use('/marketing', marketingRouter);
     router.use('/ads', adsRouter);
+    router.use('/drop', dropRouter);
+    router.use('/admin/drop', adminDropRouter);
 
     return router;
 };

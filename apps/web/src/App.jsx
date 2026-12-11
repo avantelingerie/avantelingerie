@@ -1,5 +1,5 @@
 // Caminho do arquivo: App.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner.jsx';
 import ScrollToTop from '@/components/ScrollToTop.jsx';
@@ -58,6 +58,20 @@ import NovoPedidoPage from '@/pages/admin/NovoPedidoPage.jsx';
 import ClientesPage from '@/pages/admin/ClientesPage.jsx';
 import ClienteDetalhePage from '@/pages/admin/ClienteDetalhePage.jsx';
 import IntegracoesList from '@/pages/admin/IntegracoesList.jsx';
+
+// Drop da Avante (lazy + dead-code eliminated quando VITE_DROP_ENABLED != 'true')
+const DropAdminRoutes =
+  import.meta.env.VITE_DROP_ENABLED === 'true'
+    ? React.lazy(() => import('@/pages/admin/drop/DropAdminRoutes.jsx'))
+    : null;
+const DropPortalPage =
+  import.meta.env.VITE_DROP_ENABLED === 'true'
+    ? React.lazy(() => import('@/pages/portal-drop/DropPortalPage.jsx'))
+    : null;
+const DropShowcaseApp =
+  import.meta.env.VITE_DROP_ENABLED === 'true'
+    ? React.lazy(() => import('@/pages/drop/ShowcaseApp.jsx'))
+    : null;
 import ConfiguracoesLoja from '@/pages/admin/ConfiguracoesLoja.jsx';
 import ConfiguracoesFrete from '@/pages/admin/ConfiguracoesFrete.jsx';
 import AnalyticsPage from '@/pages/admin/AnalyticsPage.jsx';
@@ -121,6 +135,11 @@ const StoreLayout = ({ children }) => {
         {children}
       </main>
     );
+  }
+
+  // Vitrine Drop da Avante monta seu próprio layout isolado (sem Header/Footer/Lia da Avante)
+  if (import.meta.env.VITE_DROP_ENABLED === 'true' && location.pathname.startsWith('/v/')) {
+    return <>{children}</>;
   }
   
   const isFullBleed = location.pathname === '/' || 
@@ -251,6 +270,9 @@ const AppInterceptor = () => {
         <Route path="clientes" element={<ErrorBoundary><ClientesPage /></ErrorBoundary>} />
         <Route path="clientes/:id" element={<ErrorBoundary><ClienteDetalhePage /></ErrorBoundary>} />
         <Route path="lia" element={<ErrorBoundary><LiaAdminPage /></ErrorBoundary>} />
+        {import.meta.env.VITE_DROP_ENABLED === 'true' && DropAdminRoutes && (
+          <Route path="drop/*" element={<ErrorBoundary><Suspense fallback={null}><DropAdminRoutes /></Suspense></ErrorBoundary>} />
+        )}
       </Route>
 
       {/* Store Routes - Wrapped with ErrorBoundary */}
@@ -301,6 +323,20 @@ const AppInterceptor = () => {
                   </ErrorBoundary>
                 } 
               />
+              {import.meta.env.VITE_DROP_ENABLED === 'true' && DropPortalPage && (
+                <Route
+                  path="/portal-revenda/drop"
+                  element={
+                    <ErrorBoundary>
+                      <ProtectedRouteReseller>
+                        <Suspense fallback={null}>
+                          <DropPortalPage />
+                        </Suspense>
+                      </ProtectedRouteReseller>
+                    </ErrorBoundary>
+                  }
+                />
+              )}
               <Route 
                 path="/account" 
                 element={
@@ -336,12 +372,38 @@ const AppInterceptor = () => {
               <Route path="/mimos/o-espelho-secreto" element={<Navigate to="/mimos/espelho-secreto" replace />} />
               <Route path="/app/espelho-secreto" element={<Navigate to="/mimos/espelho-secreto" replace />} />
 
+              {import.meta.env.VITE_DROP_ENABLED === 'true' && DropShowcaseApp && (
+                <Route
+                  path="/v/:slug/*"
+                  element={
+                    <ErrorBoundary>
+                      <Suspense fallback={null}>
+                        <DropShowcaseApp />
+                      </Suspense>
+                    </ErrorBoundary>
+                  }
+                />
+              )}
+
               <Route path="*" element={<ErrorBoundary><NotFound /></ErrorBoundary>} />
             </Routes>
           </StoreLayout>
         </ErrorBoundary>
       } />
     </Routes>
+  );
+};
+
+const GlobalStoreOverlays = () => {
+  const location = useLocation();
+  if (import.meta.env.VITE_DROP_ENABLED === 'true' && location.pathname.startsWith('/v/')) {
+    return null;
+  }
+  return (
+    <>
+      <WelcomeModal />
+      <SocialProofToast />
+    </>
   );
 };
 
@@ -355,8 +417,7 @@ export default function App() {
             <ScrollToTop />
             <AppInterceptor />
             <CookieBanner />
-            <WelcomeModal />
-            <SocialProofToast />
+            <GlobalStoreOverlays />
             <Toaster position="bottom-right" richColors />
           </AdminAuthProvider>
         </AuthProvider>

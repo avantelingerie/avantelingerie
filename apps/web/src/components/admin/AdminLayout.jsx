@@ -20,6 +20,7 @@ export default function AdminLayout() {
     }
   });
   const [isConfigOpen, setIsConfigOpen] = useState(false);
+  const [isDropOpen, setIsDropOpen] = useState(false);
   const [inventoryStats, setInventoryStats] = useState({ zerado: 0, baixo: 0 });
   const [theme, setTheme] = useState(() => localStorage.getItem('adminTheme') || 'dark');
 
@@ -63,6 +64,9 @@ export default function AdminLayout() {
     
     if (location.pathname.startsWith('/admin/configuracoes')) {
       setIsConfigOpen(true);
+    }
+    if (import.meta.env.VITE_DROP_ENABLED === 'true' && location.pathname.startsWith('/admin/drop')) {
+      setIsDropOpen(true);
     }
     
     return () => {
@@ -217,6 +221,34 @@ export default function AdminLayout() {
                 </div>
               )}
             </div>
+
+            {import.meta.env.VITE_DROP_ENABLED === 'true' && (
+              <div className={isCollapsed ? 'lg:hidden mt-2' : 'block mt-2'}>
+                <button onClick={() => setIsDropOpen(!isDropOpen)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors text-left group ${location.pathname.startsWith('/admin/drop') ? 'text-zinc-900 dark:text-white font-medium bg-zinc-100 dark:bg-white/5' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-white'}`}>
+                  <Store className="w-5 h-5 text-[#c59b5f]" />
+                  <span>Drop da Avante</span>
+                  <ChevronDown className={`w-4 h-4 ml-auto transition-transform duration-200 ${isDropOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isDropOpen && (
+                  <div className="mt-1 ml-4 pl-4 border-l border-zinc-200 dark:border-zinc-800 space-y-1">
+                    {[
+                      { name: 'Revendedoras', href: '/admin/drop/revendedoras', icon: Users },
+                      { name: 'Vitrines', href: '/admin/drop/vitrines', icon: Store },
+                      { name: 'Regras de Preço', href: '/admin/drop/precos', icon: TicketPercent },
+                    ].map((subItem) => {
+                      const isSubActive = location.pathname === subItem.href;
+                      const SubIcon = subItem.icon;
+                      return (
+                        <Link key={subItem.name} to={subItem.href} onClick={() => setIsSidebarOpen(false)} className={`flex items-center gap-3 px-4 py-2 rounded-lg transition-colors text-sm ${isSubActive ? 'bg-zinc-100 dark:bg-zinc-800/40 text-[#c59b5f] font-semibold border-l-2 border-[#c59b5f] dark:border-[#c59b5f]/50 pl-3' : 'text-zinc-500 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-white/5'}`}>
+                          <SubIcon className={`w-4 h-4 ${isSubActive ? 'text-[#c59b5f]' : 'opacity-70'}`} />
+                          {subItem.name}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </nav>
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShieldAlert, ShieldCheck, Crown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
 import { Skeleton } from '@/components/ui/skeleton.jsx';
 import { toast } from 'sonner';
@@ -22,6 +22,7 @@ export default function ClienteDetalhePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isTogglingBlock, setIsTogglingBlock] = useState(false);
+  const [isPromoting, setIsPromoting] = useState(false);
 
   const fetchAllData = async () => {
     setIsLoading(true);
@@ -67,6 +68,26 @@ export default function ClienteDetalhePage() {
     }
   };
 
+  const isApprovedReseller = Boolean(
+    cliente &&
+    (cliente.tipo_cliente === 'revendedor' || cliente.commercial_profile === 'reseller') &&
+    cliente.cadastro_completo
+  );
+
+  const handlePromoteToReseller = async () => {
+    if (!cliente) return;
+    setIsPromoting(true);
+    try {
+      await clientesService.promoverParaRevendedora(cliente);
+      toast.success(`${cliente.nome || 'Cliente'} foi promovida para Revendedora com acesso total ao atacado e Portal de Revenda!`);
+      await fetchAllData();
+    } catch (err) {
+      toast.error(err?.message || 'Erro ao promover cliente para revendedora.');
+    } finally {
+      setIsPromoting(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="max-w-5xl mx-auto space-y-6">
@@ -106,8 +127,19 @@ export default function ClienteDetalhePage() {
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-3">
+            <h1 className="text-2xl font-bold text-foreground flex flex-wrap items-center gap-3">
               {cliente.nome || 'Cliente sem nome'}
+              {isApprovedReseller ? (
+                <span className="text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-md flex items-center gap-1">
+                  <Crown className="w-3.5 h-3.5" /> Revendedora Aprovada
+                </span>
+              ) : (
+                <span className="text-xs font-medium bg-muted text-muted-foreground border border-border px-2.5 py-1 rounded-md">
+                  {cliente.tipo_cliente === 'revendedor' || cliente.commercial_profile === 'reseller'
+                    ? 'Revendedora (Pendente)'
+                    : 'Varejo'}
+                </span>
+              )}
               {cliente.bloqueado && (
                 <span className="text-xs font-medium bg-destructive/10 text-destructive px-2 py-1 rounded-md flex items-center gap-1">
                   <ShieldAlert className="w-3 h-3" /> Bloqueado
@@ -118,7 +150,20 @@ export default function ClienteDetalhePage() {
           </div>
         </div>
         
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {!isApprovedReseller && (
+            <Button
+              onClick={handlePromoteToReseller}
+              disabled={isPromoting}
+              className="bg-amber-500 hover:bg-amber-600 text-black font-bold shadow-sm"
+            >
+              {isPromoting ? (
+                <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Promovendo...</>
+              ) : (
+                <><Crown className="w-4 h-4 mr-2" /> Promover para Revendedora</>
+              )}
+            </Button>
+          )}
           <Button 
             variant={cliente.bloqueado ? "outline" : "destructive"} 
             onClick={handleToggleBlock}

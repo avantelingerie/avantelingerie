@@ -3,6 +3,10 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+# Drop da Avante: build sempre nasce DESLIGADO, salvo --build-arg explícito.
+ARG VITE_DROP_ENABLED=false
+ENV VITE_DROP_ENABLED=${VITE_DROP_ENABLED}
+
 # Copia tudo (usa .dockerignore)
 COPY . .
 

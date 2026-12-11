@@ -106,6 +106,74 @@ export const clientesService = {
     return this.updateCliente(id, { bloqueado: false });
   },
 
+  async promoverParaRevendedora(cliente) {
+    if (!cliente?.id) {
+      throw new Error('Cliente inválido para promoção.');
+    }
+
+    try {
+      const updatedUser = await pb.collection('users').update(cliente.id, {
+        tipo_cliente: 'revendedor',
+        commercial_profile: 'reseller',
+        cadastro_completo: true,
+        account_level: 'verified'
+      }, { $autoCancel: false });
+
+      // Aprova automaticamente eventuais solicitações pendentes desse cliente
+      try {
+        const pendingRequests = await pb.collection('solicitacoes_revendedor').getFullList({
+          filter: `user_id = "${cliente.id}" && (status = "pendente" || status = "em_analise" || status = "")`,
+          $autoCancel: false
+        });
+        for (const req of pendingRequests) {
+          await pb.collection('solicitacoes_revendedor').update(req.id, {
+            status: 'aprovado'
+          }, { $autoCancel: false }).catch(() => {});
+        }
+      } catch (reqErr) {
+        console.warn('[clientesService] Aviso ao sincronizar solicitações pendentes na promoção direta:', reqErr);
+      }
+
+      // Dispara notificação VIP de boas-vindas (Resend + WhatsApp Lia) em modo best-effort
+      const targetName = updatedUser?.name || cliente?.nome || cliente?.name || 'Revendedora';
+      const targetEmail = updatedUser?.email || cliente?.email || '';
+      const targetPhone = updatedUser?.whatsapp || cliente?.telefone || cliente?.whatsapp || '';
+
+      let notification = null;
+      try {
+        const notifRes = await apiServerClient.fetch('/notificacoes/boas-vindas-revendedor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: targetName,
+            email: targetEmail,
+            whatsapp: targetPhone,
+            userId: cliente.id
+          })
+        });
+        if (notifRes.ok) {
+          notification = await notifRes.json();
+        }
+      } catch (notifErr) {
+        console.warn('[clientesService] Aviso: promoção concluída, mas notificação automática falhou:', notifErr);
+      }
+
+      return {
+        success: true,
+        user: {
+          ...updatedUser,
+          nome: updatedUser.name,
+          telefone: updatedUser.whatsapp,
+          criado_em: updatedUser.created
+        },
+        notification
+      };
+    } catch (error) {
+      console.error('Erro ao promover cliente para revendedora:', error);
+      throw error;
+    }
+  },
+
   async fetchEnderecos(usuarioId) {
     try {
       return await pb.collection('enderecos').getFullList({

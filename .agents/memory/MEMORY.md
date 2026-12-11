@@ -90,5 +90,20 @@ Este documento consolida os identificadores definitivos, credenciais, configura�
   1. **Auditoria completa de blindagem para escala com `claude-arquiteto` (Claude API) + Ada:** revisar expedição/Melhor Envio, checkout/Mercado Pago/estoque (concorrência e webhooks), Bling ERP/NF-e e transformar todos os pontos críticos em novas verificações permanentes no `npm run test:shield` (`tools/verify_system_integrity.js`).
   2. **Stories do Drop da Avante:** lembrar de adicionar figurinha de link (WhatsApp ou página do Drop) nos próximos Stories.
 
+---
+
+## 7. Projeto Drop da Avante — Ponto de Parada (07/12/2026)
+
+* **Fluxo Oficial:** Claude Sonnet 5.5 (`claude-arquiteto` via API) constrói a lógica e o código de cada etapa; Ada audita contra o repositório real, integra localmente atrás das feature flags (`DROP_ENABLED=false` / `VITE_DROP_ENABLED=false`) e valida com `npm run test:shield`, `npm run test:drop`, ESLint e `vite build`. Produção só liga no final (Etapa 5).
+* **Concluído e validado localmente hoje (45/45 `test:shield`, 27/27 `test:drop` contra PocketBase 0.38.0 real, 0 erros ESLint Web/API Drop, build Web limpo):**
+  * **Etapa 0:** Feature flags (`DROP_ENABLED`, `VITE_DROP_ENABLED`, `DROP_PRICE_SECRET`), `requireDropEnabled.js`, `.env.example`, `Dockerfile.web`, `docker-compose.yml`, Pilar 7 da blindagem e contrato de decisões `docs/DROP_AVANTE_DECISOES.md` (D1–D11).
+  * **Etapa 1:** Migrações das 14 coleções `drop_*` + campos opcionais em `variacoes` (`preco_drop`) e `pedidos` (`drop_order`, `drop_showcase`, `drop_reseller`, 4 máquinas de estado), hooks Goja `drop-immutability.pb.js` (append-only + sobreposição de vigência), `requireDropAuth.js`, `themeValidator.js` (slug + contraste WCAG AA + bloqueio SVG), `auditService.js`, `showcaseService.js` (candidatura, aprovação Admin + wallet, vitrine anti-IDOR, upload de logo e banner).
+  * **Etapa 2:** `pricingEngine.js` puro em centavos (hierarquia `campaign > variant > product > category > showcase > platform`), `priceTokenService.js` (HMAC-SHA256 15 min), `catalogService.js` (simulador == catálogo, filtro anti-Mimos/inativos, moderação), `DropAdminRoutes.jsx` (Modo Claro/Escuro), `DropPortalPage.jsx` (Vitrine, Logo, Banner, Cores, Catálogo, Preços + Simulador), submenu colapsável em `AdminLayout.jsx` e rotas lazy em `App.jsx`.
+  * **Etapa 3:** `attributionService.js` (cookie `HttpOnly` `drop_attr` 7 dias), `dropCheckoutService.js` (recálculo server-side, `409` se divergir, lock contra estoque negativo, snapshots imutáveis, zero promoção B2B), `useDropCart.js` (`drop_cart_${showcaseId}` isolado), `ShowcaseApp.jsx` (`/v/:slug/*` com CSS vars, rodapé PF/PJ e selo fixo Avante) e bypass em `StoreLayout`/`GlobalStoreOverlays`.
+* **Ponto de retomada (amanhã):**
+  1. **Etapa 4 — Financeiro:** Hook idempotente em `webhooks.js`, `drop_payment_events`, `ledgerService` append-only, máquina de liberação (15 dias pós-entrega), saldo negativo em estorno pós-saque, aprovação manual de saques Pix e telas Financeiro/Auditoria (Admin + **Carteira/Saques** e **Histórico de Vendas/Pedidos da Revendedora** em `/portal-revenda/drop` com data, número do pedido, itens, valor vendido, ganho líquido dela, status de pagamento/entrega/liberação e dados minimizados LGPD do cliente final: primeiro nome + cidade/UF).
+  2. **Etapa 5 — E2E Completo, Dark Launch na VPS e Piloto Controlado** (incluindo validação contábil/jurídica D6 e eventual decisão sobre domínio neutro ou particular).
+
+
 
 
