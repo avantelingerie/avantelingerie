@@ -77,19 +77,56 @@ const getBrazilDateString = (dateInput) => {
 // Helper com controle de Rate Limit (máx 3 req/s no Bling) e retry automático para HTTP 429
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-async function executeBlingRequestWithRetry(requestFn, maxRetries = 3) {
+export const normalizeBlingText = (str) =>
+  String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+
+export const findExactBlingProductBySku = (candidates, sku) => {
+  const targetSku = String(sku || '').trim().toUpperCase();
+  if (!targetSku || !Array.isArray(candidates)) return null;
+  return candidates.find(
+    (p) => String(p?.codigo || '').trim().toUpperCase() === targetSku && p?.formato !== 'V'
+  ) || null;
+};
+
+export const findExactBlingProductByName = (candidates, expectedName) => {
+  const targetName = normalizeBlingText(expectedName);
+  if (!targetName || !Array.isArray(candidates)) return null;
+  return candidates.find(
+    (p) => normalizeBlingText(p?.nome) === targetName && p?.formato !== 'V'
+  ) || null;
+};
+
+export async function executeBlingRequestWithRetry(requestFn, maxRetries = 4) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       await delay(350); // Garante que nunca excederemos 3 req/s
       return await requestFn();
     } catch (error) {
-      const isRateLimit = error.response?.status === 429 || 
+      const status = error.response?.status;
+      const errCode = error.code;
+      const isRateLimit = status === 429 ||
                           error.response?.data?.error?.type === 'TOO_MANY_REQUESTS' ||
                           String(error.response?.data?.error?.message || '').includes('Limite de requisições');
-      
-      if (isRateLimit && attempt < maxRetries) {
-        const waitTime = attempt * 1200;
-        logger.warn(`[BlingService] Rate limit (429) detectado. Aguardando ${waitTime}ms antes da tentativa ${attempt + 1}...`);
+      const isTransient = isRateLimit ||
+                          (status >= 500 && status < 600) ||
+                          errCode === 'ECONNRESET' ||
+                          errCode === 'ETIMEDOUT';
+
+      if (isTransient && attempt < maxRetries) {
+        let waitTime = Math.min(1000 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 250), 15000);
+        const retryAfterRaw = error.response?.headers?.['retry-after'];
+        if (retryAfterRaw) {
+          const retryAfterSec = Number(retryAfterRaw);
+          if (!Number.isNaN(retryAfterSec) && retryAfterSec > 0) {
+            waitTime = Math.min(retryAfterSec * 1000, 15000);
+          }
+        }
+        logger.warn(`[BlingService] Falha transitória (${status || errCode || '429'}) detectada. Aguardando ${waitTime}ms antes da tentativa ${attempt + 1}/${maxRetries}...`);
         await delay(waitTime);
         continue;
       }
@@ -341,37 +378,60 @@ export const blingService = {
         }
 
         let blingProdutoId = null;
+        let fallbackMotivo = null;
 
-        // 3. Busca no Bling por Código / SKU com controle de Rate Limit
+        // 3. Busca no Bling por Código / SKU com controle de Rate Limit e match exato obrigatório
         if (item.codigo) {
           try {
-            const searchProd = await executeBlingRequestWithRetry(() =>
-              axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(item.codigo)}`, {
-                headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
-              })
-            );
-            if (searchProd.data?.data?.length > 0) {
-              blingProdutoId = searchProd.data.data[0].id;
+            for (let pagina = 1; pagina <= 3 && !blingProdutoId; pagina++) {
+              const searchProd = await executeBlingRequestWithRetry(() =>
+                axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(item.codigo)}&limite=100&pagina=${pagina}`, {
+                  headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
+                })
+              );
+              const list = searchProd.data?.data || [];
+              const exactMatch = findExactBlingProductBySku(list, item.codigo);
+              if (exactMatch?.id) {
+                blingProdutoId = exactMatch.id;
+                break;
+              }
+              if (list.length < 100) break;
+            }
+            if (!blingProdutoId) {
+              fallbackMotivo = 'SKU_NAO_ENCONTRADO';
             }
           } catch (err) {
+            fallbackMotivo = 'ERRO_BUSCA_SKU';
             logger.warn(`[BlingService] Busca por SKU ${item.codigo} no Bling retornou: ${err.message}`);
           }
         }
 
-        // 4. Busca alternativa no Bling por Nome/Descrição se não achou por SKU
-        if (!blingProdutoId && item.descricao) {
+        // 4. Busca alternativa no Bling por Nome APENAS quando o item NÃO possui SKU
+        // (Nunca usar ?pesquisa= em /produtos na API v3: parâmetro inexistente é ignorado e retorna o catálogo inteiro!)
+        // Se item.codigo existe e não foi encontrado no Bling, NÃO vincula por nome para jamais trocar produto/cor/tamanho.
+        if (!blingProdutoId && !item.codigo && item.descricao) {
           try {
             const cleanDesc = item.descricao.trim();
-            const searchByName = await executeBlingRequestWithRetry(() =>
-              axios.get(`https://api.bling.com.br/Api/v3/produtos?pesquisa=${encodeURIComponent(cleanDesc)}`, {
-                headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
-              })
-            );
-            if (searchByName.data?.data?.length > 0) {
-              blingProdutoId = searchByName.data.data[0].id;
-              logger.info(`[BlingService] Produto encontrado no Bling por nome "${cleanDesc}" -> ID: ${blingProdutoId}`);
+            for (let pagina = 1; pagina <= 3 && !blingProdutoId; pagina++) {
+              const searchByName = await executeBlingRequestWithRetry(() =>
+                axios.get(`https://api.bling.com.br/Api/v3/produtos?nome=${encodeURIComponent(cleanDesc)}&limite=100&pagina=${pagina}`, {
+                  headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
+                })
+              );
+              const list = searchByName.data?.data || [];
+              const exactMatch = findExactBlingProductByName(list, cleanDesc);
+              if (exactMatch?.id) {
+                blingProdutoId = exactMatch.id;
+                logger.info(`[BlingService] Produto sem SKU encontrado no Bling por nome exato "${cleanDesc}" -> ID: ${blingProdutoId}`);
+                break;
+              }
+              if (list.length < 100) break;
+            }
+            if (!blingProdutoId) {
+              fallbackMotivo = 'SEM_SKU_SEM_MATCH_EXATO';
             }
           } catch (errName) {
+            fallbackMotivo = 'ERRO_BUSCA_NOME';
             logger.warn(`[BlingService] Busca por nome no Bling falhou: ${errName.message}`);
           }
         }
@@ -386,17 +446,18 @@ export const blingService = {
           });
         } else {
           // Fallback ultra-seguro: Se o produto não existe no Bling, gera SKU único com índice e descrição detalhada
-          // para JAMAIS colidir com produtos existentes nem com itens repetidos na mesma venda
+          // para JAMAIS colidir com produtos existentes nem trocar por outro produto do catálogo
           const uniqueSku = item.codigo ? `${item.codigo}-${i + 1}` : `AVT-${item.variacao_id || i + 1}-${Date.now().toString(36).slice(-4)}`;
           const descDetalhada = `${item.descricao} ${item.cor ? '- ' + item.cor : ''} ${item.tamanho ? '(' + item.tamanho + ')' : ''}`.trim();
           
           itensFinaisBling.push({
             codigo: uniqueSku,
             descricao: descDetalhada,
+            unidade: 'UN',
             quantidade: item.quantidade,
             valor: item.valor
           });
-          logger.warn(`[BlingService] Item "${item.descricao}" sem ID no Bling. Enviado com SKU único blindado: ${uniqueSku}`);
+          logger.warn(`[BlingService] Fallback seguro acionado (${fallbackMotivo || 'NAO_LOCALIZADO'}) para skuLocal="${item.codigo || ''}" item="${item.descricao}". Enviado com SKU único: ${uniqueSku}`);
         }
       }
 

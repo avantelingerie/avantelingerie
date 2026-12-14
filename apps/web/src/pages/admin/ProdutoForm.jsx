@@ -729,11 +729,13 @@ export default function ProdutoForm() {
         sizes: uniqueSizes
       }, { $autoCancel: false });
 
-      // Disparar sincronização com o Bling e aguardar resposta
+      // Disparar sincronização com o Bling e aguardar resposta (sem esconder falhas!)
       toast.loading('Sincronizando produto com o Bling (Isso pode levar alguns segundos)...', { id: toastId });
+      let blingSyncOk = false;
+      let blingSyncError = '';
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000); // 25 segundos de timeout para o Bling
+        const timeoutId = setTimeout(() => controller.abort(), 90000); // 90 segundos (seguro para produtos com 20+ variações sob rate-limit)
         
         const syncResponse = await apiServerClient.fetch('/bling/produtos/sincronizar', {
           method: 'POST',
@@ -745,21 +747,32 @@ export default function ProdutoForm() {
         
         const syncResult = await syncResponse.json();
         if (!syncResponse.ok || !syncResult.sucesso) {
-          toast.error(`Aviso (Bling): ${syncResult.erro || 'Falha na sincronização'}`);
+          blingSyncError = syncResult.erro || 'Falha na sincronização com o Bling';
         } else {
-          toast.success('Produto sincronizado com o Bling!');
+          blingSyncOk = true;
         }
       } catch (err) {
         console.error('Erro ao sincronizar produto com Bling:', err);
         if (err.name === 'AbortError') {
-          toast.error('Aviso: O Bling demorou muito para responder (Timeout). O produto foi salvo no sistema, mas pode não estar no Bling.');
+          blingSyncError = 'O Bling demorou mais de 90s para responder (Timeout).';
         } else {
-          toast.error('Erro de conexão ao sincronizar com o Bling.');
+          blingSyncError = 'Erro de conexão ao sincronizar com o Bling.';
         }
       }
 
-      toast.success(`Produto ${isEdit ? 'atualizado' : 'criado'} com sucesso!`, { id: toastId });
-      navigate('/admin/produtos');
+      if (blingSyncOk) {
+        toast.success(`Produto ${isEdit ? 'atualizado' : 'criado'} e sincronizado com o Bling!`, { id: toastId });
+        navigate('/admin/produtos');
+      } else {
+        toast.dismiss(toastId);
+        toast.error(
+          `Produto salvo na loja, mas NÃO foi sincronizado no Bling: ${blingSyncError}. Clique em Salvar novamente para tentar de novo.`,
+          { duration: 10000 }
+        );
+        if (!isEdit) {
+          navigate(`/admin/produtos/${savedProduct.id}/editar`, { replace: true });
+        }
+      }
     } catch (error) {
       console.error('Error saving product:', error);
       let errorMsg = error.message;

@@ -197,6 +197,29 @@ check('blingService.js implementa resolução hierárquica por ID e fallback com
   return blingContent.includes('blingProdutoId') && blingContent.includes('uniqueSku');
 });
 
+check('blingService.js NUNCA usa /produtos?pesquisa= (parâmetro inexistente na API v3) e exige match exato de SKU/nome', () => {
+  const blingContent = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/services/blingService.js'), 'utf8');
+  const usesBrokenPesquisa = /\/produtos\?[^\n'"]*pesquisa=/.test(blingContent);
+  return !usesBrokenPesquisa
+    && blingContent.includes('findExactBlingProductBySku')
+    && blingContent.includes('findExactBlingProductByName');
+});
+
+check('routes/bling.js usa executeBlingRequestWithRetry no sync de produtos e regex NCM válida', () => {
+  const blingRoute = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/bling.js'), 'utf8');
+  return blingRoute.includes('executeBlingRequestWithRetry')
+    && !blingRoute.includes('replace(/\\\\D/g');
+});
+
+check('ProdutoForm.jsx usa timeout >= 60s e não esconde falha de sincronização do Bling', () => {
+  const formContent = fs.readFileSync(path.resolve(__dirname, '../apps/web/src/pages/admin/ProdutoForm.jsx'), 'utf8');
+  const timeoutMatch = formContent.match(/controller\.abort\(\),\s*(\d+)/);
+  const timeoutMs = timeoutMatch ? Number(timeoutMatch[1]) : 0;
+  return timeoutMs >= 60000
+    && formContent.includes('blingSyncOk')
+    && formContent.includes('NÃO foi sincronizado no Bling');
+});
+
 // -------------------------------------------------------------
 // PILAR 7: DROP DA AVANTE (FEATURE FLAG & NÃO-REGRESSÃO)
 // -------------------------------------------------------------

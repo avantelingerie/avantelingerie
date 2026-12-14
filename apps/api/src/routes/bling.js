@@ -4,7 +4,7 @@ import axios from 'axios';
 import pb from '../utils/pocketbaseClient.js';
 import logger from '../utils/logger.js';
 import { getBlingToken } from '../utils/blingTokenManager.js';
-import { blingService } from '../services/blingService.js';
+import { blingService, executeBlingRequestWithRetry } from '../services/blingService.js';
 const getBlingErrorMessage = (error) => {
   if (error.response?.data?.error) {
     const err = error.response.data.error;
@@ -275,8 +275,8 @@ const sincronizarProdutoCompleto = async (req, res) => {
     // 1. Fetch parent product from PocketBase
     const product = await pb.collection('products').getOne(produto_id);
 
-    // Buscar a categoria para obter o NCM inteligente
-    const produtoNcm = product.ncm ? product.ncm.replace(/\\D/g, '') : '';
+    // Buscar a categoria para obter o NCM inteligente (somente dígitos)
+    const produtoNcm = product.ncm ? product.ncm.replace(/\D/g, '') : '';
 
     // 2. Fetch variations from PocketBase
     const variations = await pb.collection('variacoes').getFullList({
@@ -331,17 +331,19 @@ const sincronizarProdutoCompleto = async (req, res) => {
     let blingParentId;
 
     logger.info(`Verificando se produto pai já existe no Bling com SKU: ${parentSku}`);
-    const checkParentResponse = await axios.get(
-      `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}`,
-      {
-        headers: {
-          'Authorization': `Bearer ${blingApiToken}`,
-          'Accept': 'application/json',
+    const checkParentResponse = await executeBlingRequestWithRetry(() =>
+      axios.get(
+        `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}&limite=100`,
+        {
+          headers: {
+            'Authorization': `Bearer ${blingApiToken}`,
+            'Accept': 'application/json',
+          }
         }
-      }
+      )
     );
 
-        parentPayload = {
+    parentPayload = {
       nome: product.name,
       codigo: parentSku,
       formato: 'V',
@@ -360,15 +362,22 @@ const sincronizarProdutoCompleto = async (req, res) => {
       variacoes: blingVariacoes
     };
 
-    if (checkParentResponse.data && checkParentResponse.data.data && checkParentResponse.data.data.length > 0) {
-      blingParentId = checkParentResponse.data.data[0].id;
+    const normalizedParentSku = String(parentSku).trim().toUpperCase();
+    const matchedParent = (checkParentResponse.data?.data || []).find(
+      (p) => String(p?.codigo || '').trim().toUpperCase() === normalizedParentSku
+    );
+
+    if (matchedParent?.id) {
+      blingParentId = matchedParent.id;
       logger.info('Produto pai ja existe no Bling com ID: ' + blingParentId + '. Atualizando via PUT...');
       
       let existingVariacoes = [];
       try {
-        const fullProductRes = await axios.get('https://api.bling.com.br/Api/v3/produtos/' + blingParentId, {
-          headers: { 'Authorization': 'Bearer ' + blingApiToken, 'Accept': 'application/json' }
-        });
+        const fullProductRes = await executeBlingRequestWithRetry(() =>
+          axios.get('https://api.bling.com.br/Api/v3/produtos/' + blingParentId, {
+            headers: { 'Authorization': 'Bearer ' + blingApiToken, 'Accept': 'application/json' }
+          })
+        );
         if (fullProductRes.data?.data?.variacoes) {
            existingVariacoes = fullProductRes.data.data.variacoes;
         }
@@ -380,7 +389,7 @@ const sincronizarProdutoCompleto = async (req, res) => {
       if (existingVariacoes.length > 0) {
          // Merge as variacoes geradas (com precos novos) com os IDs do Bling para permitir o PUT
          putPayload.variacoes = blingVariacoes.map(newVar => {
-            const existing = existingVariacoes.find(ev => ev.codigo === newVar.codigo);
+            const existing = existingVariacoes.find(ev => String(ev.codigo || '').trim().toUpperCase() === String(newVar.codigo || '').trim().toUpperCase());
             if (existing && existing.id) {
                return { ...newVar, id: existing.id };
             }
@@ -391,31 +400,34 @@ const sincronizarProdutoCompleto = async (req, res) => {
          delete putPayload.formato;
       }
 
-        
-        await axios.put(
+      await executeBlingRequestWithRetry(() =>
+        axios.put(
           'https://api.bling.com.br/Api/v3/produtos/' + blingParentId,
           putPayload,
-        {
-          headers: {
-            'Authorization': 'Bearer ' + blingApiToken,
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-        }
+          {
+            headers: {
+              'Authorization': 'Bearer ' + blingApiToken,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+          }
+        )
       );
       logger.info('Produto e variacoes atualizados no Bling.');
     } else {
       logger.info('Cadastrando produto pai no Bling: ' + product.name);
-      const parentResponse = await axios.post(
-        'https://api.bling.com.br/Api/v3/produtos',
-        parentPayload,
-        {
-          headers: {
-            'Authorization': 'Bearer ' + blingApiToken,
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-        }
+      const parentResponse = await executeBlingRequestWithRetry(() =>
+        axios.post(
+          'https://api.bling.com.br/Api/v3/produtos',
+          parentPayload,
+          {
+            headers: {
+              'Authorization': 'Bearer ' + blingApiToken,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+          }
+        )
       );
 
       if (!parentResponse.data || !parentResponse.data.data) {
@@ -424,89 +436,130 @@ const sincronizarProdutoCompleto = async (req, res) => {
       blingParentId = parentResponse.data.data.id;
     }
 
-    // ATUALIZAR ESTOQUES DAS VARIAÇÕES
-      logger.info(`Iniciando lançamento de estoque (Balanço) das variações no Bling...`);
-      
-      // Delay de 2 segundos para dar tempo ao Bling de persistir a criação no banco de dados deles
-      await new Promise(resolve => setTimeout(resolve, 2000));
+    // ATUALIZAR PREÇO/NCM E ESTOQUES DAS VARIAÇÕES (com controle anti-429 e 1 única busca do pai)
+    logger.info(`Iniciando lançamento de preço/estoque das ${variations.length} variações no Bling...`);
 
-      // Buscar o ID do depósito padrão do Bling, exigido pela API v3
-      let depositoId = null;
-      try {
-        const depRes = await axios.get(
-          'https://api.bling.com.br/Api/v3/depositos', 
+    // Delay de 1.5s para dar tempo ao Bling de persistir as variações no banco deles
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    // Buscar o ID do depósito padrão do Bling, exigido pela API v3
+    let depositoId = null;
+    try {
+      const depRes = await executeBlingRequestWithRetry(() =>
+        axios.get(
+          'https://api.bling.com.br/Api/v3/depositos',
           { headers: { 'Authorization': `Bearer ${blingApiToken}` } }
-        );
-        if (depRes.data?.data?.length > 0) {
-          depositoId = depRes.data.data[0].id;
-          logger.info(`Depósito padrão encontrado: ${depositoId}`);
-        }
-      } catch (depErr) {
-        logger.warn(`Não foi possível obter a lista de depósitos (/depositos): ${depErr.message}`);
+        )
+      );
+      if (depRes.data?.data?.length > 0) {
+        depositoId = depRes.data.data[0].id;
+        logger.info(`Depósito padrão encontrado: ${depositoId}`);
       }
+    } catch (depErr) {
+      logger.warn(`Não foi possível obter a lista de depósitos (/depositos): ${depErr.message}`);
+    }
 
-      for (const variation of variations) {
-          try {
-            // Buscar o ID do produto filho pelo SKU
-            const childRes = await axios.get(
-              `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(variation.sku)}`,
+    // Buscar todas as variações do produto pai em 1 única requisição (evita N GETs desnecessários)
+    const childIdBySku = new Map();
+    try {
+      const refreshedParentRes = await executeBlingRequestWithRetry(() =>
+        axios.get(`https://api.bling.com.br/Api/v3/produtos/${blingParentId}`, {
+          headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' }
+        })
+      );
+      for (const v of refreshedParentRes.data?.data?.variacoes || []) {
+        if (v?.codigo && v?.id) {
+          childIdBySku.set(String(v.codigo).trim().toUpperCase(), v.id);
+        }
+      }
+    } catch (refErr) {
+      logger.warn(`Não foi possível carregar variações pelo produto pai ${blingParentId}: ${refErr.message}`);
+    }
+
+    const errosVariacoes = [];
+    for (const variation of variations) {
+      try {
+        const skuKey = String(variation.sku || '').trim().toUpperCase();
+        let childId = childIdBySku.get(skuKey) || null;
+
+        // Fallback pontual caso a variação não tenha vindo no GET do pai
+        if (!childId && variation.sku) {
+          const childRes = await executeBlingRequestWithRetry(() =>
+            axios.get(
+              `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(variation.sku)}&limite=100`,
               { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' } }
-            );
-            
-            if (childRes.data?.data?.length > 0) {
-              const childId = childRes.data.data[0].id;
-              
-              // Atualizar preco do filho via PUT
-              const childPutPayload = {
-                 nome: `${product.name} - ${variation.cor || ''} ${variation.tamanho || ''}`.trim(),
-                 codigo: variation.sku,
-                 preco: variation.preco || product.price || 0,
-                 tipo: 'P',
-                 formato: 'S',
-                 tributacao: produtoNcm ? { ncm: produtoNcm } : undefined
-              };
-              
-              try {
-                await axios.put(
-                  `https://api.bling.com.br/Api/v3/produtos/${childId}`,
-                  childPutPayload,
-                  { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' } }
-                );
-                logger.info(`Preco da variacao ${variation.sku} atualizado no Bling para ${childPutPayload.preco}`);
-              } catch (putErr) {
-                logger.warn(`Erro ao atualizar preco da variacao ${variation.sku}: ${putErr.message}`);
-              }
-              
-              if (variation.estoque > 0) {
-                const payloadEstoque = { 
-                  produto: { id: childId },
-                  operacao: 'B',
-                  quantidade: variation.estoque,
-                  preco: variation.preco || product.price || 0,
-                  custo: 0,
-                  observacoes: "Sincronizado automaticamente da Loja"
-                };
-                // depositoId exists outside loop
-                if (typeof depositoId !== 'undefined' && depositoId) payloadEstoque.deposito = { id: depositoId };
-
-                await axios.post(
-                  'https://api.bling.com.br/Api/v3/estoques',
-                  payloadEstoque,
-                  { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' } }
-                );
-                logger.info(`Estoque lancado no Bling para SKU ${variation.sku}: ${variation.estoque}`);
-              }
-            }
-          } catch (estoqueErr) {
-              logger.warn(`Erro na variacao ${variation.sku}: ${estoqueErr.message}`);
+            )
+          );
+          const matchedChild = (childRes.data?.data || []).find(
+            (c) => String(c?.codigo || '').trim().toUpperCase() === skuKey && c?.formato !== 'V'
+          );
+          if (matchedChild?.id) {
+            childId = matchedChild.id;
           }
         }
 
-      return res.status(200).json({
+        if (childId) {
+          // Atualizar preço e NCM do filho via PUT (com retry anti-429)
+          const childPutPayload = {
+            nome: `${product.name} - ${variation.cor || ''} ${variation.tamanho || ''}`.trim(),
+            codigo: variation.sku,
+            preco: variation.preco || product.price || 0,
+            tipo: 'P',
+            formato: 'S',
+            unidade: 'UN',
+            tributacao: produtoNcm ? { ncm: produtoNcm } : undefined
+          };
+
+          try {
+            await executeBlingRequestWithRetry(() =>
+              axios.put(
+                `https://api.bling.com.br/Api/v3/produtos/${childId}`,
+                childPutPayload,
+                { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' } }
+              )
+            );
+            logger.info(`Preco da variacao ${variation.sku} atualizado no Bling para ${childPutPayload.preco}`);
+          } catch (putErr) {
+            const msg = getBlingErrorMessage(putErr);
+            logger.warn(`Erro ao atualizar preco da variacao ${variation.sku}: ${msg}`);
+            errosVariacoes.push(`${variation.sku} (preço): ${msg}`);
+          }
+
+          if (variation.estoque > 0) {
+            const payloadEstoque = {
+              produto: { id: childId },
+              operacao: 'B',
+              quantidade: variation.estoque,
+              preco: variation.preco || product.price || 0,
+              custo: 0,
+              observacoes: 'Sincronizado automaticamente da Loja'
+            };
+            if (typeof depositoId !== 'undefined' && depositoId) payloadEstoque.deposito = { id: depositoId };
+
+            await executeBlingRequestWithRetry(() =>
+              axios.post(
+                'https://api.bling.com.br/Api/v3/estoques',
+                payloadEstoque,
+                { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' } }
+              )
+            );
+            logger.info(`Estoque lancado no Bling para SKU ${variation.sku}: ${variation.estoque}`);
+          }
+        } else {
+          errosVariacoes.push(`${variation.sku}: variação não encontrada no Bling após criação do pai`);
+        }
+      } catch (estoqueErr) {
+        const msg = getBlingErrorMessage(estoqueErr);
+        logger.warn(`Erro na variacao ${variation.sku}: ${msg}`);
+        errosVariacoes.push(`${variation.sku}: ${msg}`);
+      }
+    }
+
+    return res.status(200).json({
       sucesso: true,
-      mensagem: `Sincronização de produto com variações concluída.`,
+      mensagem: `Sincronização de produto com variações concluída (${variations.length} variações).`,
       bling_parent_id: blingParentId,
-      erros: null,
+      erros: errosVariacoes.length > 0 ? errosVariacoes : null,
     });
   } catch (error) {
     const errMsg = getBlingErrorMessage(error);
