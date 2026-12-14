@@ -205,9 +205,10 @@ check('blingService.js NUNCA usa /produtos?pesquisa= (parâmetro inexistente na 
     && blingContent.includes('findExactBlingProductByName');
 });
 
-check('routes/bling.js usa executeBlingRequestWithRetry no sync de produtos e regex NCM válida', () => {
+check('routes/bling.js usa executeBlingRequestWithRetry, criterio=5 (ativos+inativos) e regex NCM válida', () => {
   const blingRoute = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/bling.js'), 'utf8');
   return blingRoute.includes('executeBlingRequestWithRetry')
+    && blingRoute.includes('criterio=5')
     && !blingRoute.includes('replace(/\\\\D/g');
 });
 

@@ -330,10 +330,10 @@ const sincronizarProdutoCompleto = async (req, res) => {
     const parentSku = product.reference || `REF-${product.id.substring(0, 8).toUpperCase()}`;
     let blingParentId;
 
-    logger.info(`Verificando se produto pai já existe no Bling com SKU: ${parentSku}`);
+    logger.info(`Verificando se produto pai já existe no Bling (ativos e inativos) com SKU: ${parentSku}`);
     const checkParentResponse = await executeBlingRequestWithRetry(() =>
       axios.get(
-        `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}&limite=100`,
+        `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}&criterio=5&limite=100`,
         {
           headers: {
             'Authorization': `Bearer ${blingApiToken}`,
@@ -486,7 +486,7 @@ const sincronizarProdutoCompleto = async (req, res) => {
         if (!childId && variation.sku) {
           const childRes = await executeBlingRequestWithRetry(() =>
             axios.get(
-              `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(variation.sku)}&limite=100`,
+              `https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(variation.sku)}&criterio=5&limite=100`,
               { headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' } }
             )
           );
@@ -499,13 +499,14 @@ const sincronizarProdutoCompleto = async (req, res) => {
         }
 
         if (childId) {
-          // Atualizar preço e NCM do filho via PUT (com retry anti-429)
+          // Atualizar preço, situação e NCM do filho via PUT (com retry anti-429)
           const childPutPayload = {
             nome: `${product.name} - ${variation.cor || ''} ${variation.tamanho || ''}`.trim(),
             codigo: variation.sku,
             preco: variation.preco || product.price || 0,
             tipo: 'P',
             formato: 'S',
+            situacao: product.status === false ? 'I' : 'A',
             unidade: 'UN',
             tributacao: produtoNcm ? { ncm: produtoNcm } : undefined
           };

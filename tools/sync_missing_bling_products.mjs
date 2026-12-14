@@ -152,7 +152,7 @@ for (const { prod, vars } of missing) {
     };
 
     const checkParent = await executeBlingRequestWithRetry(() =>
-      axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}&limite=100`, { headers })
+      axios.get(`https://api.bling.com.br/Api/v3/produtos?codigo=${encodeURIComponent(parentSku)}&criterio=5&limite=100`, { headers })
     );
     const matchedParent = (checkParent.data?.data || []).find(
       (p) => String(p?.codigo || '').trim().toUpperCase() === parentSku.trim().toUpperCase()
@@ -220,7 +220,7 @@ for (const { prod, vars } of missing) {
     console.log(`  OK: blingParentId=${blingParentId} | variações mapeadas=${childIdBySku.size}/${vars.length} | estoques lançados=${stockLaunched}`);
     okCount++;
   } catch (err) {
-    console.error(`  ERRO em ${prod.id} (${prod.name}):`, err.response?.data || err.message);
+    console.error(`  ERRO em ${prod.id} (${prod.name}):`, JSON.stringify(err.response?.data || err.message, null, 2));
     failCount++;
   }
 }
