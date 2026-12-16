@@ -35,9 +35,12 @@ Este documento estabelece as **invariantes inegociáveis** do ecossistema da Ava
 - **Canal Direto da Fábrica:** Mensagens de recuperação e atendimento transacional devem sempre manter os links seguros e o contato oficial de apoio ao cliente.
 
 ### Pilar 6: Integração Bling ERP (Vendas & Itens)
-- **Anti-Rate Limit (429):** `blingService.js` deve manter `executeBlingRequestWithRetry` com tratamento para `TOO_MANY_REQUESTS`.
+- **Anti-Rate Limit (429) e Backoff:** `blingService.js` e `routes/bling.js` devem sempre usar `executeBlingRequestWithRetry` (com backoff exponencial + jitter + respeito a `Retry-After`) para `429`, `5xx`, `ECONNRESET` e `ETIMEDOUT`.
 - **Isenção Fiscal de Brindes Digitais:** Itens `is_mimo` e `is_digital` gratuitos nunca entram como itens tributáveis na venda Bling (vão apenas como observação `brindesDigitaisObservacao`).
-- **Resolução Hierárquica de Produto:** Manter resolução por `blingProdutoId` com fallback seguro via `uniqueSku`.
+- **Resolução Hierárquica Estrita de Produto (Proibido `/produtos?pesquisa=`):** `blingService.js` NUNCA deve usar `/produtos?pesquisa=` (parâmetro inexistente na API v3 que retorna o catálogo inteiro) nem vincular `data[0]` sem match exato. Deve exigir match exato via `findExactBlingProductBySku` (e `findExactBlingProductByName` apenas quando não houver SKU, rejeitando `formato: 'V'`), caindo no fallback seguro `uniqueSku` com `unidade: 'UN'` e descrição real da peça.
+- **Reativação de Produtos Inativos (`criterio=5`):** `routes/bling.js` (`sincronizarProdutoCompleto`) deve obrigatoriamente consultar `/produtos?codigo=...&criterio=5` (ativos + inativos) e usar regex NCM válida (`/\D/g`) para reativar produtos inativos via `PUT` em vez de falhar com `VALIDATION_ERROR` de código duplicado.
+- **Transparência no Painel Admin (`ProdutoForm.jsx`):** O salvamento de produto deve usar timeout >= 60s (`90s`) e NUNCA esconder erro de sincronização do Bling atrás de toast de sucesso ou redirecionamento silencioso.
+- **Consulta de NF-e no Painel de Pedidos (`shipping.js` + OAuth Bling):** `apps/api/src/routes/shipping.js` deve preservar intacta a função `consultarNfeBlingPorPedido` (estratégias `bling_pedido_id -> /Api/v3/nfe/{nfeId}`, `numeroLoja` e validação cruzada por CPF). O aplicativo OAuth `Avante AdminAPI` no Bling deve manter obrigatoriamente o escopo **`Notas Fiscais`** (visualização) habilitado e o token reconectado; nunca remover esse escopo nem alterar a lógica de leitura de NF-e sem validação real.
 
 ### Pilar 7: Drop da Avante (Feature Flag & Isolamento)
 - **Desligado por padrão:** `DROP_ENABLED` (backend) e `VITE_DROP_ENABLED` (frontend, build-time) valem `false` em `.env.example`, `Dockerfile.web` e `docker-compose.yml`. O módulo só é ativado por decisão explícita de deploy.

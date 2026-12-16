@@ -3,7 +3,7 @@ import pb from '@/lib/pocketbaseClient.js';
 import ProductCard from '@/components/ProductCard.jsx';
 import { Skeleton } from '@/components/ui/skeleton.jsx';
 
-export default function UpsellSection({ currentCartTotal, onAddToCart }) {
+export default function UpsellSection({ currentCartTotal }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -45,10 +45,9 @@ export default function UpsellSection({ currentCartTotal, onAddToCart }) {
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
         {products.map(p => (
-          <ProductCard 
-            key={p.id} 
-            produto={p} 
-            onAddToCart={(produto) => onAddToCart(produto, 1, { color: 'Padrão', size: 'M' })} 
+          <ProductCard
+            key={p.id}
+            produto={p}
           />
         ))}
       </div>

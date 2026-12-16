@@ -30,7 +30,9 @@ async function call(token, method, path, body) {
 }
 
 const qs = (o) => {
-  const p = new URLSearchParams(Object.entries(o).filter(([, v]) => v));
+  const p = new URLSearchParams(
+    Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && v !== false),
+  );
   const s = p.toString();
   return s ? `?${s}` : '';
 };
@@ -47,6 +49,11 @@ export const portal = {
   pricing: (t) => call(t, 'GET', '/drop/portal/pricing'),
   createRule: (t, b) => call(t, 'POST', '/drop/portal/pricing', b),
   simulate: (t, b) => call(t, 'POST', '/drop/portal/pricing/simulate', b),
+  wallet: (t) => call(t, 'GET', '/drop/portal/wallet'),
+  savePixKey: (t, pixKey) => call(t, 'PUT', '/drop/portal/wallet/pix-key', { pix_key: pixKey }),
+  payouts: (t) => call(t, 'GET', '/drop/portal/payouts'),
+  requestPayout: (t, b) => call(t, 'POST', '/drop/portal/payouts', b),
+  orders: (t, page = 1) => call(t, 'GET', `/drop/portal/orders${qs({ page })}`),
 };
 
 export const admin = {
@@ -59,6 +66,16 @@ export const admin = {
   ruleStatus: (t, versionId, b) => call(t, 'POST', `/admin/drop/price-rules/${versionId}/status`, b),
   setDropPrice: (t, variantId, reais) =>
     call(t, 'PATCH', `/admin/drop/variants/${variantId}/drop-price`, { preco_drop: reais }),
+  settings: (t) => call(t, 'GET', '/admin/drop/settings'),
+  saveSettings: (t, b) => call(t, 'PUT', '/admin/drop/settings', b),
+  payouts: (t, status) => call(t, 'GET', `/admin/drop/payouts${qs({ status })}`),
+  decidePayout: (t, id, b) => call(t, 'POST', `/admin/drop/payouts/${id}/decision`, b),
+  revealPixKey: (t, id) => call(t, 'GET', `/admin/drop/payouts/${id}/pix-key`),
+  orders: (t, params = {}) => call(t, 'GET', `/admin/drop/orders${qs(params)}`),
+  shipOrder: (t, id, b) => call(t, 'POST', `/admin/drop/orders/${id}/ship`, b),
+  deliverOrder: (t, id, b) => call(t, 'POST', `/admin/drop/orders/${id}/deliver`, b),
+  syncTracking: (t) => call(t, 'POST', '/admin/drop/orders/sync-tracking', {}),
+  audit: (t, page = 1) => call(t, 'GET', `/admin/drop/audit${qs({ page })}`),
 };
 
 export const fileToBase64 = (file) =>

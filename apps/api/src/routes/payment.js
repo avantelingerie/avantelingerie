@@ -51,6 +51,37 @@ router.post('/create-order', async (req, res) => {
       return res.status(400).json({ error: 'O pedido deve conter pelo menos 1 peça física de lingerie.' });
     }
 
+    // Blindagem PED-016: item físico de produto com variações ativas exige variacao_id / SKU + cor e tamanho reais
+    for (const item of physicalItems) {
+      const hasVarId = Boolean(item.variacao_id || item.variation_id);
+      const hasSku = Boolean(item.sku && !String(item.sku).startsWith('AVT-'));
+      const hasAttrs = Boolean((item.selectedColor || item.cor) && (item.selectedSize || item.tamanho));
+      if (hasVarId || (hasSku && hasAttrs)) continue;
+
+      let totalVariacoes = 0;
+      try {
+        const lista = await pb.collection('variacoes').getList(1, 1, {
+          filter: pb.filter('produto_id = {:pid} && status != false', { pid: item.id }),
+          $autoCancel: false,
+        });
+        totalVariacoes = lista.totalItems;
+      } catch (errVar) {
+        logger.error(`[CreateOrder] Falha ao validar variações do produto ${item.id}: ${errVar.message}`);
+        return res.status(503).json({
+          error: 'Não foi possível validar as variações dos itens do pedido. Tente novamente.',
+        });
+      }
+
+      if (totalVariacoes > 0) {
+        const nomePeca = item.nome || item.name || item.id;
+        return res.status(400).json({
+          error: `O produto "${nomePeca}" exige seleção de cor e tamanho. Remova-o do carrinho e escolha as opções na página do produto antes de finalizar.`,
+          code: 'VARIATION_REQUIRED',
+          produto_id: item.id,
+        });
+      }
+    }
+
     let targetUserId = userId || '';
 
     // Verify if targetUserId actually exists in the database to prevent relation integrity errors

@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { ArrowLeft, Check, Eye, EyeOff, Loader2, Send, Upload } from 'lucide-react';
+import { ArrowLeft, Check, Eye, EyeOff, Loader2, Lock, Send, Upload } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
 import { portal, fmtBRL, toCents, fileToBase64 } from '@/lib/dropApi.js';
+import DropPoliciesFaqTab from './DropPoliciesFaqTab.jsx';
+import { WalletTab, OrdersTab } from './DropWalletAndOrdersTabs.jsx';
 
 const IMG_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const MAX_IMG_BYTES = 5 * 1024 * 1024;
@@ -145,8 +147,14 @@ function StatusCard({ reseller }) {
   );
 }
 
+const fmtOriginCep = (v) => {
+  const d = String(v ?? '').replace(/\D/g, '');
+  return d.length === 8 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+};
+
 function ShowcaseTab({ token }) {
   const [form, setForm] = useState(DEFAULT_SHOWCASE);
+  const [shippingOrigin, setShippingOrigin] = useState(null);
   const [status, setStatus] = useState('draft');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState('');
@@ -156,7 +164,9 @@ function ShowcaseTab({ token }) {
     portal
       .showcase(token)
       .then((d) => {
-        if (!alive || !d?.showcase) return;
+        if (!alive) return;
+        if (d?.shipping_origin) setShippingOrigin(d.shipping_origin);
+        if (!d?.showcase) return;
         const sc = d.showcase;
         const st = d.settings || {};
         const tj = st.theme_json || {};
@@ -376,6 +386,61 @@ function ShowcaseTab({ token }) {
           Enviar para Revisão
         </button>
       </div>
+
+      {shippingOrigin && (
+        <section className="rounded-xl border border-stone-300 bg-stone-50/70 p-5">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-stone-900">
+              <Lock className="h-4 w-4 text-stone-500" aria-hidden="true" />
+              Origem de Expedição &amp; Cálculo de Frete (Fábrica Avante)
+            </h3>
+            <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+              Somente leitura
+            </span>
+          </div>
+          <p className="mb-4 text-xs text-stone-600">
+            Endereço oficial da fábrica Avante usado automaticamente como ponto de partida no cálculo do frete das vendas da sua vitrine. Gerenciado exclusivamente pela administração.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-4">
+            <label className="block">
+              <span className="mb-1 block text-xs font-medium text-stone-500">CEP de Origem</span>
+              <input
+                readOnly
+                disabled
+                value={fmtOriginCep(shippingOrigin.origin_cep)}
+                className="w-full cursor-not-allowed rounded-lg border border-stone-200 bg-stone-100 px-3 py-2 text-sm text-stone-600"
+              />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="mb-1 block text-xs font-medium text-stone-500">Cidade</span>
+              <input
+                readOnly
+                disabled
+                value={shippingOrigin.origin_city || ''}
+                className="w-full cursor-not-allowed rounded-lg border border-stone-200 bg-stone-100 px-3 py-2 text-sm text-stone-600"
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-medium text-stone-500">UF</span>
+              <input
+                readOnly
+                disabled
+                value={shippingOrigin.origin_state || ''}
+                className="w-full cursor-not-allowed rounded-lg border border-stone-200 bg-stone-100 px-3 py-2 text-sm text-stone-600"
+              />
+            </label>
+            <label className="block sm:col-span-4">
+              <span className="mb-1 block text-xs font-medium text-stone-500">Endereço da fábrica</span>
+              <input
+                readOnly
+                disabled
+                value={shippingOrigin.origin_address || ''}
+                className="w-full cursor-not-allowed rounded-lg border border-stone-200 bg-stone-100 px-3 py-2 text-sm text-stone-600"
+              />
+            </label>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -578,9 +643,12 @@ function PricingTab({ token }) {
           <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
             <div><dt className="text-xs text-neutral-500">Custo-base Drop</dt><dd className="font-semibold">{fmtBRL(result.base_price)}</dd></div>
             <div><dt className="text-xs text-neutral-500">Preço de Venda</dt><dd className="font-semibold text-neutral-900">{fmtBRL(result.sale_price)}</dd></div>
-            <div><dt className="text-xs text-neutral-500">Seu Ganho / Peça</dt><dd className="font-semibold text-emerald-700">{fmtBRL(result.result_amount)}</dd></div>
-            <div><dt className="text-xs text-neutral-500">Piso – Teto</dt><dd className="font-semibold">{fmtBRL(result.floor_price)} – {result.ceiling_price ? fmtBRL(result.ceiling_price) : 'Livre'}</dd></div>
+            <div><dt className="text-xs text-neutral-500">Lucro Est. no PIX (-1%)</dt><dd className="font-semibold text-emerald-700">{fmtBRL(result.result_amount - Math.round(result.sale_price * 0.01))}</dd></div>
+            <div><dt className="text-xs text-neutral-500">Lucro Est. no Cartão (-5%)</dt><dd className="font-semibold text-emerald-700">{fmtBRL(result.result_amount - Math.round(result.sale_price * 0.05))}</dd></div>
           </dl>
+          <p className="text-xs text-neutral-500">
+            Piso – Teto: <strong>{fmtBRL(result.floor_price)} – {result.ceiling_price ? fmtBRL(result.ceiling_price) : 'Livre'}</strong> · Taxa do gateway (1% PIX / 5% Cartão sobre o total pago).
+          </p>
           {warnings.length > 0 && (
             <p className="text-xs font-medium text-amber-800">Avisos: {warnings.join(', ')}</p>
           )}
@@ -610,55 +678,81 @@ export default function DropPortalPage() {
 
   if (state.loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-neutral-600" />
+      <div className="min-h-screen bg-[#FCF9F5]">
+        <div className="h-[88px] bg-[#121212]" />
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <Loader2 className="h-6 w-6 animate-spin text-neutral-600" />
+        </div>
       </div>
     );
   }
 
   if (!state.applied) {
-    return <div className="mx-auto max-w-4xl px-4 py-12"><ApplyForm token={token} onDone={loadMe} /></div>;
+    return (
+      <div className="min-h-screen bg-[#FCF9F5]">
+        <div className="h-[88px] bg-[#121212]" />
+        <div className="mx-auto max-w-4xl px-4 py-12"><ApplyForm token={token} onDone={loadMe} /></div>
+      </div>
+    );
   }
 
   if (state.reseller?.status !== 'approved' || !state.reseller?.drop_enabled) {
-    return <div className="mx-auto max-w-4xl px-4 py-12"><StatusCard reseller={state.reseller} /></div>;
+    return (
+      <div className="min-h-screen bg-[#FCF9F5]">
+        <div className="h-[88px] bg-[#121212]" />
+        <div className="mx-auto max-w-4xl px-4 py-12"><StatusCard reseller={state.reseller} /></div>
+      </div>
+    );
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-neutral-900">Minha Vitrine — Drop da Avante</h1>
-          <p className="text-sm text-neutral-600">Personalize sua loja, escolha seu catálogo e defina seus preços.</p>
+    <div className="min-h-screen bg-[#FCF9F5]">
+      <div className="bg-[#121212] pt-24 pb-8 text-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#c59b5f]">Área Exclusiva da Parceira</p>
+            <h1 className="mt-1 font-serif text-2xl font-semibold text-white md:text-3xl">Minha Vitrine — Drop da Avante</h1>
+            <p className="mt-1 text-sm text-neutral-300">Personalize sua loja, escolha seu catálogo, acompanhe vendas, carteira e políticas oficiais.</p>
+          </div>
+          <Link to="/portal-revenda" className="inline-flex items-center gap-2 rounded-md border border-[#c59b5f]/50 bg-white/5 px-4 py-2 text-sm font-medium text-[#e5c998] hover:bg-white/10">
+            <ArrowLeft className="h-4 w-4" /> Voltar ao Atacado
+          </Link>
         </div>
-        <Link to="/portal-revenda" className={btnGhostCls}>
-          <ArrowLeft className="h-4 w-4" /> Voltar ao Atacado
-        </Link>
       </div>
 
-      <div className="flex gap-2 border-b pb-2">
-        {[
-          { id: 'vitrine', label: 'Minha Vitrine' },
-          { id: 'catalogo', label: 'Meu Catálogo' },
-          { id: 'precos', label: 'Meus Preços & Simulador' },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-              tab === t.id ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+        <div className="flex flex-wrap gap-2 border-b border-stone-300 pb-3">
+          {[
+            { id: 'vitrine', label: 'Minha Vitrine' },
+            { id: 'catalogo', label: 'Meu Catálogo' },
+            { id: 'precos', label: 'Meus Preços & Simulador' },
+            { id: 'vendas', label: 'Minhas Vendas' },
+            { id: 'carteira', label: 'Carteira & Saques' },
+            { id: 'politicas', label: 'Políticas & FAQ' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                tab === t.id
+                  ? 'border-[#a98048] bg-[#121212] text-[#e5c998] shadow-sm'
+                  : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
 
-      <div className="rounded-xl border bg-white p-6 shadow-sm">
-        {tab === 'vitrine' && <ShowcaseTab token={token} />}
-        {tab === 'catalogo' && <CatalogTab token={token} />}
-        {tab === 'precos' && <PricingTab token={token} />}
+        <div className="rounded-xl border border-stone-300 bg-white p-6 shadow-sm">
+          {tab === 'vitrine' && <ShowcaseTab token={token} />}
+          {tab === 'catalogo' && <CatalogTab token={token} />}
+          {tab === 'precos' && <PricingTab token={token} />}
+          {tab === 'vendas' && <OrdersTab token={token} />}
+          {tab === 'carteira' && <WalletTab token={token} />}
+          {tab === 'politicas' && <DropPoliciesFaqTab />}
+        </div>
       </div>
     </div>
   );

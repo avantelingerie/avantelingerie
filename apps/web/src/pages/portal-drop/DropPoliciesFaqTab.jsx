@@ -1,0 +1,374 @@
+import React, { useState } from 'react';
+import {
+  Banknote,
+  ChevronDown,
+  Coins,
+  Heart,
+  MessageCircle,
+  PackageCheck,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Wallet,
+} from 'lucide-react';
+
+const SUMMARY = [
+  { icon: Coins, title: 'Você define o preço', text: 'Dentro da faixa piso/teto, com ganho claro por peça.' },
+  { icon: Wallet, title: 'Saldo transparente', text: 'PIX: 9 dias após entrega. Cartão: 30 dias da venda + 9d pós-entrega.' },
+  { icon: Banknote, title: 'Saque mínimo R$ 50', text: 'Ciclo semanal, direto na sua chave Pix cadastrada.' },
+  { icon: PackageCheck, title: 'A Avante cuida de tudo', text: 'Produção, estoque, embalagem, envio, NF-e e logística reversa.' },
+];
+
+const SECTIONS = [
+  {
+    id: 'pricing',
+    icon: Coins,
+    title: 'Guia de Precificação & Ganhos',
+    items: [
+      {
+        q: 'Como é formado o meu ganho?',
+        a: (
+          <>
+            <p>
+              Cada peça tem um <strong>custo de fábrica</strong> (preço Drop). Você escolhe o preço de venda da sua
+              vitrine livremente dentro da faixa de <strong>piso e teto</strong> definida pela Avante. O seu lucro é:
+            </p>
+            <p className="mt-2 rounded-lg border border-[#c59b5f]/25 bg-[#FCF9F5] p-3 text-center font-medium text-neutral-800">
+              Seu lucro líquido = Preço de venda − Custo de fábrica − Taxa do gateway
+            </p>
+          </>
+        ),
+      },
+      {
+        q: 'Quais são as taxas de pagamento?',
+        a: (
+          <>
+            <p>
+              Existe uma única taxa, a do gateway de pagamento, calculada <strong>sobre o total pago</strong> pela cliente:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li><strong>1%</strong> nas vendas no PIX.</li>
+              <li><strong>5%</strong> nas vendas no Cartão de Crédito.</li>
+            </ul>
+            <p className="mt-2">
+              A cliente pode parcelar em até <strong>6x</strong> no cartão. Os juros do parcelamento são pagos pela
+              cliente final e não reduzem o seu lucro.
+            </p>
+          </>
+        ),
+      },
+      {
+        q: 'Exemplo prático de precificação',
+        a: (
+          <>
+            <p>Peça com custo de fábrica de R$ 60,00, vendida por R$ 129,90 (desconsiderando frete para ilustração):</p>
+            <div className="mt-3 overflow-hidden rounded-lg border border-[#c59b5f]/30 text-sm">
+              <div className="grid grid-cols-3 bg-[#FCF9F5] px-3 py-2 font-semibold text-neutral-700">
+                <span />
+                <span className="text-right">PIX (1%)</span>
+                <span className="text-right">Cartão (5%)</span>
+              </div>
+              <div className="grid grid-cols-3 border-t px-3 py-2">
+                <span>Preço de venda</span><span className="text-right">R$ 129,90</span><span className="text-right">R$ 129,90</span>
+              </div>
+              <div className="grid grid-cols-3 border-t px-3 py-2">
+                <span>Custo fábrica</span><span className="text-right">− R$ 60,00</span><span className="text-right">− R$ 60,00</span>
+              </div>
+              <div className="grid grid-cols-3 border-t px-3 py-2">
+                <span>Taxa do gateway</span><span className="text-right">− R$ 1,30</span><span className="text-right">− R$ 6,50</span>
+              </div>
+              <div className="grid grid-cols-3 border-t bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
+                <span>Seu lucro líquido</span><span className="text-right">R$ 68,60</span><span className="text-right">R$ 63,40</span>
+              </div>
+            </div>
+            <p className="mt-2 text-xs text-neutral-500">
+              Valores ilustrativos. Use o Simulador na aba “Meus Preços & Simulador” para simular cada peça antes de publicar.
+            </p>
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'wallet',
+    icon: Wallet,
+    title: 'Liberação de Saldo & Saques',
+    items: [
+      {
+        q: 'Quando o meu saldo é liberado?',
+        a: (
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong>PIX:</strong> liberado <strong>9 dias após a confirmação da entrega</strong> (7 dias do direito de
+              arrependimento do CDC + 2 dias de segurança).
+            </li>
+            <li>
+              <strong>Cartão de Crédito:</strong> liberado em <strong>30 dias após a venda</strong>, desde que a entrega já
+              esteja confirmada e já tenham transcorrido os 9 dias pós-entrega (7 dias CDC + 2 dias de segurança).
+            </li>
+            <li>
+              <strong>Sem entrega confirmada:</strong> o valor permanece como projeção em trânsito até a entrega ser
+              confirmada sem contestação ou devolução.
+            </li>
+          </ul>
+        ),
+      },
+      {
+        q: 'Como funcionam os saques?',
+        a: (
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Valor mínimo de <strong>R$ 50,00</strong> por solicitação de saque.</li>
+            <li>Ciclo <strong>semanal</strong>: as solicitações são analisadas e pagas pela equipe financeira da Avante.</li>
+            <li>Pagamento via <strong>Pix</strong> direto para a chave cadastrada na aba “Carteira & Saques”.</li>
+          </ul>
+        ),
+      },
+      {
+        q: 'O que acontece se uma venda for estornada ou devolvida?',
+        a: (
+          <p>
+            Em caso de reembolso ou chargeback, a comissão daquele pedido é estornada. Se o estorno ocorrer antes da
+            liberação, o saldo pendente é cancelado sem prejuízo. Se ocorrer após o saque já ter sido pago, gera um{' '}
+            <strong>saldo negativo</strong> que é abatido automaticamente das próximas vendas, bloqueando novos saques até
+            ser quitado — tudo registrado de forma transparente no seu extrato.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'shipping',
+    icon: Truck,
+    title: 'Entregas, Prazos & Rastreamento',
+    items: [
+      {
+        q: 'Qual é o prazo de entrega para informar à minha cliente?',
+        a: (
+          <p>
+            A contagem inicia-se sempre no <strong>dia útil seguinte à confirmação do pagamento</strong>. O prazo médio
+            geral é de <strong>5 a 15 dias úteis</strong>, variando conforme o CEP e a transportadora selecionada no
+            Melhor Envio. O código de rastreamento é enviado automaticamente por e-mail assim que o pedido é postado.
+          </p>
+        ),
+      },
+      {
+        q: 'E se a embalagem chegar violada ou avariada?',
+        a: (
+          <p>
+            Oriente a cliente a <strong>recusar o recebimento no ato</strong> caso note sinais de violação, rasgos ou
+            avarias graves, e notificar a Central de Atendimento da Avante em até <strong>48 horas úteis</strong>.
+          </p>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'returns',
+    icon: RefreshCw,
+    title: 'Trocas, Devoluções & Direito de Arrependimento (CDC)',
+    items: [
+      {
+        q: 'Quem cuida das trocas e devoluções?',
+        a: (
+          <p>
+            Todo o pós-venda logístico é <strong>100% centralizado pela Avante Lingerie</strong>. Você não precisa
+            receber peças de volta nem arcar com fretes de logística reversa.
+          </p>
+        ),
+      },
+      {
+        q: 'Quais são os prazos garantidos pelo CDC?',
+        a: (
+          <ul className="list-disc space-y-1 pl-5">
+            <li><strong>Direito de Arrependimento:</strong> até <strong>7 dias corridos</strong> após a entrega.</li>
+            <li><strong>Defeito de Fabricação:</strong> até <strong>30 dias</strong> (com frete de retorno pago pela Avante).</li>
+          </ul>
+        ),
+      },
+      {
+        q: 'Quais requisitos a peça precisa cumprir?',
+        a: (
+          <p>
+            Peças <strong>sem sinal de uso</strong>, livres de lavagens ou odores, com as{' '}
+            <strong>etiquetas originais afixadas</strong> e embalagens preservadas.
+          </p>
+        ),
+      },
+      {
+        q: 'Qual é a regra de higiene para moda íntima?',
+        a: (
+          <p className="rounded-lg border-l-4 border-[#c59b5f] bg-[#FCF9F5] p-3">
+            Por motivos de higiene pessoal e saúde pública, <strong>calcinhas, bodies e meias-calças não possuem troca ou
+            devolução por arrependimento</strong>. A única exceção é defeito comprovado de fabricação ou envio incorreto
+            pela nossa equipe.
+          </p>
+        ),
+      },
+      {
+        q: 'Troca de tamanho penaliza a minha comissão?',
+        a: (
+          <ul className="list-disc space-y-1 pl-5">
+            <li><strong>Troca simples de tamanho (sem reembolso):</strong> sua comissão permanece <strong>mantida normalmente</strong>.</li>
+            <li><strong>Devolução com reembolso ou cancelamento:</strong> a comissão daquele pedido é estornada.</li>
+          </ul>
+        ),
+      },
+      {
+        q: 'Qual o prazo de reembolso para a cliente?',
+        a: (
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Análise técnica da peça devolvida: até <strong>2 dias úteis</strong>.</li>
+            <li><strong>PIX:</strong> reembolso em até <strong>7 dias úteis</strong>.</li>
+            <li><strong>Cartão de crédito:</strong> estorno solicitado imediatamente à operadora, constando em até <strong>2 faturas subsequentes</strong>.</li>
+          </ul>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'partnership',
+    icon: Heart,
+    title: 'Direitos, Deveres & Boas Práticas da Parceria',
+    items: [
+      {
+        q: 'Qual é a natureza jurídica da parceria?',
+        a: (
+          <p>
+            As revendedoras atuam como <strong>empreendedoras autônomas</strong>, sem vínculo empregatício, societário ou
+            de subordinação com a Avante Lingerie LTDA. A operação segue a LGPD e as normas oficiais da marca.
+          </p>
+        ),
+      },
+      {
+        q: 'O que é responsabilidade da Avante e o que é responsabilidade da revendedora?',
+        a: (
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-lg border border-[#c59b5f]/20 bg-[#FCF9F5] p-3.5">
+              <p className="font-semibold text-[#a98048]">Responsabilidade da Avante</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                <li>Fabricação própria, controle de qualidade e estoque</li>
+                <li>Separação, embalagem e envio via transportadora</li>
+                <li>Emissão da Nota Fiscal (NF-e) e processamento de pagamento</li>
+                <li>Pós-venda logístico, trocas, defeitos e devoluções</li>
+              </ul>
+            </div>
+            <div className="rounded-lg border border-[#c59b5f]/20 bg-[#FCF9F5] p-3.5">
+              <p className="font-semibold text-[#a98048]">Responsabilidade da Revendedora</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                <li>Divulgação ética e atendimento pré-venda acolhedor</li>
+                <li>Definir seus preços de forma consciente usando o simulador</li>
+                <li>Informar corretamente prazos e a regra de higiene de peças íntimas</li>
+                <li>Não prometer condições, descontos ou prazos fora da política oficial</li>
+              </ul>
+            </div>
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
+export default function DropPoliciesFaqTab() {
+  const [openKey, setOpenKey] = useState('pricing-0');
+
+  const toggle = (key) => setOpenKey((prev) => (prev === key ? '' : key));
+
+  return (
+    <div className="space-y-8">
+      {/* Cabeçalho Editorial Premium */}
+      <div className="rounded-2xl border border-[#c59b5f]/30 bg-gradient-to-br from-[#FCF9F5] via-white to-[#FCF9F5] p-6 md:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#c59b5f]/40 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#a98048]">
+          <Sparkles className="h-3.5 w-3.5" />
+          Central da Parceira Avante
+        </div>
+        <h2 className="mt-3 font-serif text-2xl font-semibold text-neutral-900 md:text-3xl">
+          Políticas, Direitos &amp; Guia Prático de Vendas
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">
+          Tudo o que você precisa saber para precificar com segurança, orientar suas clientes com elegância e construir
+          uma parceria transparente e lucrativa com a Avante Lingerie.
+        </p>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SUMMARY.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="rounded-xl border border-[#c59b5f]/20 bg-white p-4 shadow-sm">
+              <Icon className="h-5 w-5 text-[#c59b5f]" />
+              <p className="mt-2 text-sm font-semibold text-neutral-900">{title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Acordeão por Categoria */}
+      <div className="space-y-6">
+        {SECTIONS.map((sec) => {
+          const Icon = sec.icon;
+          return (
+            <section key={sec.id} className="space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FCF9F5] text-[#a98048] ring-1 ring-[#c59b5f]/30">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <h3 className="text-base font-semibold text-neutral-900">{sec.title}</h3>
+              </div>
+
+              <div className="divide-y divide-[#c59b5f]/15 overflow-hidden rounded-xl border border-neutral-200 bg-white">
+                {sec.items.map((item, idx) => {
+                  const key = `${sec.id}-${idx}`;
+                  const isOpen = openKey === key;
+                  return (
+                    <div key={key}>
+                      <button
+                        type="button"
+                        onClick={() => toggle(key)}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#FCF9F5]"
+                      >
+                        <span className="text-sm font-medium text-neutral-900">{item.q}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-[#a98048] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="border-t border-[#c59b5f]/10 bg-white px-5 py-4 text-sm leading-relaxed text-neutral-700">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Guia Rápido para Explicar à Cliente + Canais Oficiais */}
+      <div className="rounded-2xl border border-[#c59b5f]/35 bg-[#121212] p-6 text-white">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-xl space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#d6b384]">
+              <ShieldCheck className="h-4 w-4" />
+              Canais Oficiais de Pós-Venda (Para suas Clientes)
+            </div>
+            <p className="text-sm leading-relaxed text-neutral-300">
+              Sempre que sua cliente precisar de troca, devolução, análise de defeito ou suporte sobre a entrega, ela
+              pode acionar diretamente a equipe da Avante Lingerie:
+            </p>
+          </div>
+          <div className="space-y-1.5 rounded-xl border border-[#c59b5f]/30 bg-white/5 px-4 py-3 text-xs text-neutral-200">
+            <p className="flex items-center gap-2">
+              <MessageCircle className="h-4 w-4 text-[#c59b5f]" />
+              <span>WhatsApp Pós-Venda: <strong>(22) 98122-5010</strong></span>
+            </p>
+            <p>E-mail: <strong>contato@avantelingerie.com.br</strong></p>
+            <p className="text-neutral-400">Nova Friburgo — RJ · Foro da Comarca de Nova Friburgo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

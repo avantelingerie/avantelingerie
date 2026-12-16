@@ -9,6 +9,10 @@ import {
   listMyCatalog, upsertCatalogPublication, listRulesWithVersions,
   upsertPriceRule, activateRuleVersion, simulatePricing, submitShowcaseForReview,
 } from '../../services/drop/catalogService.js';
+import { getWalletSummary } from '../../services/drop/ledgerService.js';
+import { saveResellerPixKey, requestPayout, listPayouts } from '../../services/drop/payoutService.js';
+import { listResellerOrdersLGPD } from '../../services/drop/dropLogisticsService.js';
+import { getShippingOrigin } from '../../services/drop/financialSettingsService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -51,8 +55,12 @@ router.get('/me', requireDropUser, wrap(async (req, res) => {
 }));
 
 router.get('/showcase', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
-  const result = await getMyShowcase(pb(req), req.dropReseller);
-  res.json(result);
+  const client = pb(req);
+  const [result, shipping_origin] = await Promise.all([
+    getMyShowcase(client, req.dropReseller),
+    getShippingOrigin(client),
+  ]);
+  res.json({ ...result, shipping_origin });
 }));
 
 router.put('/showcase', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
@@ -141,6 +149,34 @@ router.post('/pricing/simulate', requireDropUser, requireApprovedReseller, wrap(
     overrideRule: req.body?.overrideRule || null,
   });
   res.json(result);
+}));
+
+router.get('/wallet', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  res.json(await getWalletSummary(pb(req), req.dropReseller.id));
+}));
+
+router.put('/wallet/pix-key', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const pixKey = req.body?.pix_key ?? req.body?.pixKey;
+  res.json(await saveResellerPixKey(pb(req), req.dropReseller, { pixKey }, rid(req)));
+}));
+
+router.get('/payouts', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  res.json(await listPayouts(pb(req), { resellerId: req.dropReseller.id, page, perPage }));
+}));
+
+router.post('/payouts', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const amountCents = req.body?.amountCents ?? req.body?.amount_cents;
+  const idempotencyKey = req.headers['idempotency-key'] || req.body?.idempotencyKey || req.body?.idempotency_key || '';
+  const payout = await requestPayout(pb(req), req.dropReseller, { amountCents, idempotencyKey }, rid(req));
+  res.status(201).json(payout);
+}));
+
+router.get('/orders', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  res.json(await listResellerOrdersLGPD(pb(req), req.dropReseller.id, { page, perPage }));
 }));
 
 export default router;

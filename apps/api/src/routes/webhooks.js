@@ -8,6 +8,8 @@ import { blingService } from '../services/blingService.js';
 import { notificationService } from '../services/notificationService.js';
 import { getBlingToken } from '../utils/blingTokenManager.js';
 import { mercadoPagoService } from '../services/mercadoPagoService.js';
+import { normalizeGatewayEvent } from '../services/drop/gateways/index.js';
+import { handleDropPaymentEvent } from '../services/drop/dropWebhookService.js';
 
 const router = express.Router();
 
@@ -535,6 +537,13 @@ router.post('/mercadopago', async (req, res) => {
     }
 
     logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${pedido.numero_pedido || orderId} localizado. Status MP: ${payment.status}, Status Loja: ${pedido.status}`);
+
+    // Isolamento Drop da Avante (Pilar 7): pedidos Drop seguem serviço próprio quando DROP_ENABLED=true; pedidos normais intactos.
+    if (pedido.drop_order === true && process.env.DROP_ENABLED === 'true') {
+      const dropEvent = normalizeGatewayEvent('mercadopago', payment, { body: payload, query });
+      const dropResult = await handleDropPaymentEvent(pb, dropEvent, correlationId);
+      return res.status(200).json({ status: 'drop_processed', ...dropResult });
+    }
 
     // 5. Conciliação Financeira e de Moeda (Nemotron P0)
     if (payment.currency_id && payment.currency_id !== 'BRL') {

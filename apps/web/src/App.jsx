@@ -156,7 +156,7 @@ const StoreLayout = ({ children }) => {
                       location.pathname === '/faq' ||
                       location.pathname === '/quero-revender' ||
                       location.pathname === '/drop-avante' ||
-                      location.pathname === '/portal-revenda' ||
+                      location.pathname.startsWith('/portal-revenda') ||
                       location.pathname.includes('/order-confirmation') ||
                       location.pathname.includes('/categoria');
 

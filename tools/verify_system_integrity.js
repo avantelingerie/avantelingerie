@@ -140,6 +140,16 @@ check('payment.js /create-order rejeita pedidos contendo apenas mimos/digitais s
   return paymentRoute.includes('physicalItems.length === 0') && paymentRoute.includes('pelo menos 1 peça física de lingerie');
 });
 
+check('UpsellSection.jsx não injeta variação fabricada (color: Padrão) nem ignora seleção de cor/tamanho', () => {
+  const upsellSrc = fs.readFileSync(path.resolve(__dirname, '../apps/web/src/components/UpsellSection.jsx'), 'utf8');
+  return !/color\s*:\s*['"]Padrão['"]/.test(upsellSrc) && !/onAddToCart\s*=/.test(upsellSrc);
+});
+
+check('payment.js /create-order valida variações obrigatórias de produtos físicos (anti-AVT sem SKU)', () => {
+  const paymentRoute = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/payment.js'), 'utf8');
+  return paymentRoute.includes("pb.collection('variacoes')") && paymentRoute.includes('VARIATION_REQUIRED');
+});
+
 // -------------------------------------------------------------
 // PILAR 4: BLINDAGEM DO PAINEL GOOGLE ADS & ANALYTICS
 // -------------------------------------------------------------
@@ -221,6 +231,13 @@ check('ProdutoForm.jsx usa timeout >= 60s e não esconde falha de sincronizaçã
     && formContent.includes('NÃO foi sincronizado no Bling');
 });
 
+check('routes/shipping.js preserva consultarNfeBlingPorPedido e leitura direta /Api/v3/nfe/{nfeId}', () => {
+  const shippingRoute = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/shipping.js'), 'utf8');
+  return shippingRoute.includes('consultarNfeBlingPorPedido')
+    && shippingRoute.includes('https://api.bling.com.br/Api/v3/nfe/${nfeId}')
+    && shippingRoute.includes('notaFiscal?.id');
+});
+
 // -------------------------------------------------------------
 // PILAR 7: DROP DA AVANTE (FEATURE FLAG & NÃO-REGRESSÃO)
 // -------------------------------------------------------------
@@ -236,6 +253,17 @@ const dropBackendFiles = [
   'apps/api/src/services/drop/priceTokenService.js',
   'apps/api/src/services/drop/catalogService.js',
   'apps/api/src/services/drop/attributionService.js',
+  'apps/api/src/services/drop/locks.js',
+  'apps/api/src/services/drop/pixCryptoService.js',
+  'apps/api/src/services/drop/financialSettingsService.js',
+  'apps/api/src/services/drop/ledgerService.js',
+  'apps/api/src/services/drop/payoutService.js',
+  'apps/api/src/services/drop/gateways/mercadopagoAdapter.js',
+  'apps/api/src/services/drop/gateways/stripeAdapter.js',
+  'apps/api/src/services/drop/gateways/index.js',
+  'apps/api/src/services/drop/dropWebhookService.js',
+  'apps/api/src/services/drop/dropLogisticsService.js',
+  'apps/api/src/services/drop/dropTrackingScheduler.js',
   'apps/api/src/services/drop/dropCheckoutService.js',
   'apps/api/src/routes/drop/index.js',
   'apps/api/src/routes/drop/public.js',
@@ -303,6 +331,7 @@ check('Migrações Drop e hook de imutabilidade existem em apps/pocketbase', () 
   const files = [
     'apps/pocketbase/pb_migrations/1788000000_create_drop_collections.js',
     'apps/pocketbase/pb_migrations/1788000010_add_drop_fields_to_existing.js',
+    'apps/pocketbase/pb_migrations/1788000020_drop_stage4_financial.js',
     'apps/pocketbase/pb_hooks/drop-immutability.pb.js'
   ];
   return files.every(f => fs.existsSync(path.resolve(__dirname, '..', f)));

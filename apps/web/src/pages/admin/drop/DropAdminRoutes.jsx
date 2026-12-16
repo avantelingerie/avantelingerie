@@ -1,17 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Loader2, Users, Store, Percent, Check, X, Pause, Play } from 'lucide-react';
+import { Loader2, Users, Store, Percent, Check, X, Pause, Play, Wallet, Truck, Sliders, Shield } from 'lucide-react';
 import { adminPb } from '@/context/AdminAuthContext.jsx';
 import { admin, fmtBRL, toCents } from '@/lib/dropApi.js';
+import { FinancePayoutsTab, LogisticsOrdersTab, SettingsTab, AuditTab } from './DropAdminFinance.jsx';
 
-const card = 'bg-white border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 rounded-xl p-4 text-zinc-900 dark:text-white shadow-sm';
-const input = 'w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white px-3 py-2 text-sm';
+const card = 'bg-white border border-stone-300 dark:bg-zinc-900 dark:border-zinc-800 rounded-xl p-4 text-stone-900 dark:text-white shadow-sm';
+const input = 'w-full rounded-lg border border-stone-400/90 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-stone-900 placeholder-stone-500 dark:text-white dark:placeholder-zinc-500 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#c59b5f]';
 const btn = 'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors disabled:opacity-50';
 const btnGold = `${btn} bg-[#c59b5f] border-[#c59b5f] text-black hover:opacity-90`;
-const btnGhost = `${btn} border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800`;
-const th = 'text-left text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400 px-3 py-2';
-const td = 'px-3 py-2 text-sm border-t border-zinc-100 dark:border-zinc-800';
+const btnGhost = `${btn} border-stone-400 text-stone-800 hover:bg-stone-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800`;
+const th = 'text-left text-xs uppercase tracking-wide font-semibold text-stone-700 bg-stone-100 border-b border-stone-300 dark:bg-transparent dark:border-transparent dark:font-normal dark:text-zinc-400 px-3 py-2';
+const td = 'px-3 py-2 text-sm border-t border-stone-200/90 dark:border-zinc-800 group-hover:bg-[#FCF9F5] dark:group-hover:bg-transparent';
 
 const adminToken = () => adminPb.authStore.token;
 
@@ -96,7 +97,7 @@ function Resellers() {
             <tbody>
               {rows.length === 0 && <tr><td className={td} colSpan={5}>Nenhuma revendedora.</td></tr>}
               {rows.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                   <td className={td}>{r.full_name || r.legal_name}</td>
                   <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>
                   <td className={td}>{r.person_type}</td>
@@ -158,7 +159,7 @@ function Showcases() {
             <tbody>
               {rows.length === 0 && <tr><td className={td} colSpan={4}>Nenhuma vitrine.</td></tr>}
               {rows.map((s) => (
-                <tr key={s.id}>
+                <tr key={s.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                   <td className={td}>{s.expand?.reseller?.full_name || s.reseller}</td>
                   <td className={td}>/v/{s.slug}</td>
                   <td className={td}><StatusBadge value={s.status} /></td>
@@ -290,7 +291,7 @@ function PriceRules() {
               <tbody>
                 {flatVersions.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma regra cadastrada.</td></tr>}
                 {flatVersions.map((v) => (
-                  <tr key={v.id}>
+                  <tr key={v.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                     <td className={td}>v{v.version}</td>
                     <td className={td}>{v.calculation_type}</td>
                     <td className={td}>
@@ -328,12 +329,16 @@ const tabs = [
   { to: 'revendedoras', label: 'Revendedoras', icon: Users },
   { to: 'vitrines', label: 'Vitrines', icon: Store },
   { to: 'precos', label: 'Regras de Preço', icon: Percent },
+  { to: 'financeiro', label: 'Financeiro & Saques', icon: Wallet },
+  { to: 'entregas', label: 'Entregas & Alertas', icon: Truck },
+  { to: 'configuracoes', label: 'Configurações', icon: Sliders },
+  { to: 'auditoria', label: 'Auditoria', icon: Shield },
 ];
 
 export default function DropAdminRoutes() {
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-bold text-zinc-900 dark:text-white">Drop da Avante</h1>
+      <h1 className="text-xl font-bold text-stone-900 dark:text-white">Drop da Avante</h1>
       <nav className="flex gap-2 flex-wrap">
         {tabs.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -342,8 +347,8 @@ export default function DropAdminRoutes() {
             className={({ isActive }) =>
               `inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                 isActive
-                  ? 'bg-[#c59b5f]/15 border-[#c59b5f] text-[#c59b5f]'
-                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                  ? 'bg-[#FCF9F5] border-[#a98048] text-[#8a6532] font-semibold shadow-sm dark:bg-[#c59b5f]/15 dark:border-[#c59b5f] dark:text-[#c59b5f]'
+                  : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-100 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800'
               }`
             }
           >
@@ -357,6 +362,10 @@ export default function DropAdminRoutes() {
         <Route path="revendedoras" element={<Resellers />} />
         <Route path="vitrines" element={<Showcases />} />
         <Route path="precos" element={<PriceRules />} />
+        <Route path="financeiro" element={<FinancePayoutsTab />} />
+        <Route path="entregas" element={<LogisticsOrdersTab />} />
+        <Route path="configuracoes" element={<SettingsTab />} />
+        <Route path="auditoria" element={<AuditTab />} />
         <Route path="*" element={<Navigate to="revendedoras" replace />} />
       </Routes>
     </div>

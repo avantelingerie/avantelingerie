@@ -8,6 +8,12 @@ import {
   moderateShowcase, listRulesWithVersions, upsertPriceRule, activateRuleVersion,
 } from '../services/drop/catalogService.js';
 import { writeAuditLog } from '../services/drop/auditService.js';
+import { getFinancialSettings, updateFinancialSettings } from '../services/drop/financialSettingsService.js';
+import { listPayouts, decidePayout, revealPayoutPixKey } from '../services/drop/payoutService.js';
+import { compensateNegativeBalance } from '../services/drop/ledgerService.js';
+import {
+  listDropOrdersForAdmin, markDropOrderShipped, confirmDropOrderDelivery, syncShippedDropOrdersTracking,
+} from '../services/drop/dropLogisticsService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -130,6 +136,63 @@ router.patch('/variants/:id/drop-price', requireDropAdmin, wrap(async (req, res)
     requestId: rid(req),
   });
   res.json(after);
+}));
+
+router.get('/settings', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await getFinancialSettings(pb(req)));
+}));
+
+router.put('/settings', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await updateFinancialSettings(pb(req), req.adminUser, req.body || {}, rid(req)));
+}));
+
+router.get('/payouts', requireDropAdmin, wrap(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  const status = String(req.query.status || '').trim() || undefined;
+  res.json(await listPayouts(pb(req), { status, page, perPage }));
+}));
+
+router.post('/payouts/:id/decision', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await decidePayout(pb(req), req.adminUser, req.params.id, req.body || {}, rid(req)));
+}));
+
+router.get('/payouts/:id/pix-key', requireDropAdmin, wrap(async (req, res) => {
+  const data = await revealPayoutPixKey(pb(req), req.adminUser, req.params.id, rid(req));
+  res.set('Cache-Control', 'no-store');
+  res.json(data);
+}));
+
+router.post('/wallets/:resellerId/compensate', requireDropAdmin, wrap(async (req, res) => {
+  const amountCents = req.body?.amountCents ?? req.body?.amount_cents;
+  const reason = req.body?.reason || '';
+  const entry = await compensateNegativeBalance(
+    pb(req),
+    req.adminUser,
+    { resellerId: req.params.resellerId, amountCents, reason },
+    rid(req),
+  );
+  res.status(201).json(entry);
+}));
+
+router.get('/orders', requireDropAdmin, wrap(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  const status = String(req.query.status || '').trim() || undefined;
+  const staleOnly = req.query.staleOnly === 'true' || req.query.staleOnly === '1';
+  res.json(await listDropOrdersForAdmin(pb(req), { status, staleOnly, page, perPage }));
+}));
+
+router.post('/orders/sync-tracking', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await syncShippedDropOrdersTracking(pb(req), {}, rid(req)));
+}));
+
+router.post('/orders/:id/ship', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await markDropOrderShipped(pb(req), req.adminUser, req.params.id, req.body || {}, rid(req)));
+}));
+
+router.post('/orders/:id/deliver', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await confirmDropOrderDelivery(pb(req), req.adminUser, req.params.id, req.body || {}, rid(req)));
 }));
 
 export default router;

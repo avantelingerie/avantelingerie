@@ -2,34 +2,12 @@ import defaultPb from '../../utils/pocketbaseClient.js';
 import { HttpError } from './showcaseService.js';
 import { writeAuditLog } from './auditService.js';
 import { verifyPriceToken } from './priceTokenService.js';
+import { withVariantLocks } from './locks.js';
 import {
   loadActiveRulesForShowcase, isEligibleForDrop, priceVariant,
 } from './catalogService.js';
 
-// ---------- Lock serializado por chave (single-process) ----------
-const tails = new Map();
-function acquire(key) {
-  const prev = tails.get(key) || Promise.resolve();
-  let release;
-  const gate = new Promise((r) => { release = r; });
-  const tail = prev.then(() => gate);
-  tails.set(key, tail);
-  return prev.then(() => () => {
-    release();
-    if (tails.get(key) === tail) tails.delete(key);
-  });
-}
-
-export async function withVariantLocks(variantIds, fn) {
-  const keys = [...new Set(variantIds)].sort();
-  const releases = [];
-  try {
-    for (const k of keys) releases.push(await acquire(`variant:${k}`));
-    return await fn();
-  } finally {
-    for (const r of releases.reverse()) r();
-  }
-}
+export { withVariantLocks };
 
 const reqField = (v, msg) => {
   if (!v || !String(v).trim()) throw new HttpError(422, msg);
@@ -176,6 +154,9 @@ export async function createDropOrder(
         drop_order: true,
         drop_showcase: showcase.id,
         drop_reseller: showcase.reseller,
+        drop_shipping_cents: ship,
+        drop_payment_method: paymentMethod === 'pix' ? 'pix' : 'card',
+        drop_gateway_provider: 'mercadopago',
         drop_payment_status: 'pending',
         drop_operation_status: 'pending',
         drop_logistics_status: 'pending',

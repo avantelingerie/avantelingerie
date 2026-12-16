@@ -41,6 +41,7 @@ export default function PedidoDetalhePage() {
     'Jadlog',
     'Azul Cargo Express',
     'Total Express',
+    'Buslog',
     'Outra'
   ];
 
@@ -57,6 +58,7 @@ export default function PedidoDetalhePage() {
     if (lower.includes('jadlog')) return 'Jadlog';
     if (lower.includes('azul')) return 'Azul Cargo Express';
     if (lower.includes('total')) return 'Total Express';
+    if (lower.includes('buslog')) return 'Buslog';
     return 'Outra';
   };
 
@@ -65,8 +67,18 @@ export default function PedidoDetalhePage() {
       const data = await pedidosService.getPedidoById(id);
       setPedido(data);
       if (data) {
-        setCodigoRastreioInput(data.codigo_rastreio || data.rastreamento || '');
-        setTransportadoraInput(normalizeCarrierOption(data.transportadora));
+        const track = data.codigo_rastreio || data.rastreamento || '';
+        setCodigoRastreioInput(track);
+        let transp = data.transportadora;
+        if (!transp || /^outra/i.test(String(transp))) {
+          if (/^LGI-/i.test(String(track))) {
+            transp = 'Loggi';
+          } else {
+            const fromForma = normalizeCarrierOption(data.forma_envio || data.metodo_envio);
+            if (fromForma && fromForma !== 'Outra') transp = fromForma;
+          }
+        }
+        setTransportadoraInput(normalizeCarrierOption(transp));
         if (data.chave_nfe) {
           setChaveNfeInput(data.chave_nfe);
         }
@@ -213,6 +225,10 @@ export default function PedidoDetalhePage() {
         ? rawUrl
         : `/hcgi/api${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`;
       window.open(printUrl, '_blank');
+
+      if (res?.transportadora) {
+        setTransportadoraInput(normalizeCarrierOption(res.transportadora));
+      }
 
       await fetchPedido();
     } catch (err) {
@@ -576,6 +592,7 @@ export default function PedidoDetalhePage() {
                     <SelectItem value="Jadlog">Jadlog (.Package / .Com)</SelectItem>
                     <SelectItem value="Azul Cargo Express">Azul Cargo Express</SelectItem>
                     <SelectItem value="Total Express">Total Express</SelectItem>
+                    <SelectItem value="Buslog">Buslog Rodoviário</SelectItem>
                     <SelectItem value="Outra">Outra Transportadora</SelectItem>
                   </SelectContent>
                 </Select>

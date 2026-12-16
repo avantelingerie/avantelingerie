@@ -1117,6 +1117,35 @@ router.get('/consultar-nfe-bling/:pedidoId', async (req, res) => {
   }
 });
 
+const MELHOR_ENVIO_SERVICE_NAMES = {
+  1: 'Correios PAC',
+  2: 'Correios SEDEX',
+  3: 'Jadlog .Package',
+  4: 'Jadlog .Com',
+  15: 'Azul Cargo Expresso',
+  16: 'Azul Cargo Amanhã',
+  22: 'Buslog Rodoviário',
+  31: 'Loggi Express',
+  33: 'J&T Express',
+  34: 'Loggi Ponto',
+  35: 'Total Express',
+};
+
+const resolveCarrierNameFromService = ({ serviceId, trackingCode, fallback } = {}) => {
+  const idNum = Number(serviceId);
+  if (idNum && MELHOR_ENVIO_SERVICE_NAMES[idNum]) {
+    return MELHOR_ENVIO_SERVICE_NAMES[idNum];
+  }
+  const code = String(trackingCode || '').trim();
+  if (/^LGI-/i.test(code)) return 'Loggi Express';
+  if (/^TX/i.test(code)) return 'Total Express';
+  if (/^BR\d/i.test(code)) return 'Correios';
+
+  const fb = String(fallback || '').trim();
+  if (fb && !/^outra/i.test(fb)) return fb;
+  return 'Loggi Express';
+};
+
 // Helper: Resolve Service ID do Melhor Envio a partir do nome da transportadora
 const mapCarrierToServiceId = (carrierName = '') => {
   const transStr = String(carrierName).toLowerCase();
@@ -1130,6 +1159,7 @@ const mapCarrierToServiceId = (carrierName = '') => {
   if (transStr.includes('sedex')) return 2;
   if (transStr.includes('pac') || transStr.includes('correios')) return 1;
   if (transStr.includes('total')) return 35;
+  if (transStr.includes('buslog')) return 22;
   return 31; // Padrão mais econômico
 };
 
@@ -1522,9 +1552,18 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
       }
     }
 
-    // 8. Se ainda não obteve código de rastreamento novo, preserva o existente
+    // 8. Se ainda não obteve código de rastreamento novo, preserva o existente e resolve o nome real da transportadora
     const finalTracking = trackingCode || pedido.rastreamento || pedido.codigo_rastreio || '';
-    const carrierName = transportadora || pedido.transportadora || 'Loggi';
+    const carrierName = resolveCarrierNameFromService({
+      serviceId: chosenServiceId,
+      trackingCode: finalTracking,
+      fallback:
+        transportadora && !/^outra/i.test(String(transportadora))
+          ? transportadora
+          : (pedido.transportadora && !/^outra/i.test(String(pedido.transportadora))
+              ? pedido.transportadora
+              : (pedido.forma_envio || pedido.metodo_envio)),
+    });
 
     // 9. Atualiza pedido no PocketBase
     const updateData = {
@@ -1561,6 +1600,7 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
       mensagem: 'Etiqueta unificada gerada e pedido atualizado com sucesso!',
       pedido: updatedPedido,
       codigoRastreio: finalTracking,
+      transportadora: carrierName,
       chaveNfe: chaveNfe || null,
       printUrl: mePrintUrl || thermalUrl,
       thermalUrl: thermalUrl,
@@ -1743,9 +1783,17 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
       logger.warn('[ShippingAPI] Aviso ao gerar QR Code PNG:', e.message);
     }
 
-    // 6. Resolução Dinâmica da Transportadora e Logos (Sem Quebra de Layout)
-    const carrierRaw = String(pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || 'Loggi').trim();
-    const carrierCombined = `${pedido.transportadora || ''} ${pedido.forma_envio || ''} ${pedido.metodo_envio || ''}`.toLowerCase();
+    // 6. Resolução Dinâmica da Transportadora e Logos (Sem Quebra de Layout e nunca imprimindo "OUTRA")
+    const carrierStored = String(pedido.transportadora || '').trim();
+    const carrierRaw =
+      !carrierStored || /^outra/i.test(carrierStored)
+        ? resolveCarrierNameFromService({
+            serviceId: pedido.servico_frete_id,
+            trackingCode: cleanTracking,
+            fallback: pedido.forma_envio || pedido.metodo_envio,
+          })
+        : carrierStored;
+    const carrierCombined = `${carrierRaw} ${!(/^outra/i.test(carrierStored)) ? (pedido.forma_envio || '') : ''} ${pedido.metodo_envio || ''}`.toLowerCase();
     let carrierLogoHtml = '';
     let serviceTxt = 'Padrão';
     let serviceClass = '';

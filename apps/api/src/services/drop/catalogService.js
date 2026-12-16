@@ -11,6 +11,56 @@ const PUB_STATUSES = ['active', 'hidden'];
 
 export const isEligibleForDrop = (p) => !!p && p.status !== false && !p.is_mimo && !p.is_digital;
 
+const MEDIA_PASSTHROUGH = /^(https?:\/\/|\/|data:)/i;
+
+export function resolveMediaUrl(collection, recordId, val) {
+  if (typeof val !== 'string') return '';
+  const v = val.trim();
+  if (!v) return '';
+  if (MEDIA_PASSTHROUGH.test(v)) return v;
+  if (!recordId) return '';
+  return `/hcgi/platform/api/files/${collection}/${recordId}/${encodeURIComponent(v)}`;
+}
+
+const toArray = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+
+export function resolveProductImages(product) {
+  if (!product) return { imagem_principal: '', imagens: [] };
+  const raw = [
+    ...toArray(product.imagem_principal),
+    ...toArray(product.image),
+    ...toArray(product.imagens),
+  ];
+  const seen = new Set();
+  const urls = [];
+  for (const item of raw) {
+    const url = resolveMediaUrl('products', product.id, item);
+    if (url && !seen.has(url)) {
+      seen.add(url);
+      urls.push(url);
+    }
+  }
+  return { imagem_principal: urls[0] || '', imagens: urls };
+}
+
+/**
+ * Resolve a imagem de uma variação.
+ * Na Avante, v.imagem_url armazena filename pertencente à coleção 'products' (products/{product.id}/{filename}).
+ * v.imagem é o campo de arquivo próprio da coleção 'variacoes'.
+ */
+export function resolveVariantImage(product, variant) {
+  if (!variant) return '';
+  if (variant.imagem_url) {
+    const fromProduct = resolveMediaUrl('products', product?.id, variant.imagem_url);
+    if (fromProduct) return fromProduct;
+  }
+  if (variant.imagem && variant.id) {
+    const fromVariant = resolveMediaUrl('variacoes', variant.id, variant.imagem);
+    if (fromVariant) return fromVariant;
+  }
+  return '';
+}
+
 const one = (pb, col, filter, params) =>
   pb.collection(col).getFirstListItem(pb.filter(filter, params)).catch(() => null);
 
@@ -257,6 +307,7 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
   const now = Date.now();
   const items = eligible.map((prod) => {
     const pub = pubMap.get(prod.id) || null;
+    const { imagem_principal, imagens } = resolveProductImages(prod);
     const prodVars = (variantsByProduct.get(prod.id) || []).map((v) => ({
       id: v.id,
       sku: v.sku,
@@ -264,6 +315,7 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
       tamanho: v.tamanho,
       estoque: v.estoque || 0,
       preco_drop: v.preco_drop || 0,
+      imagem_url: resolveVariantImage(prod, v),
       pricing: priceVariant({ variant: v, product: prod, showcaseId: showcase.id, rules, now }),
     }));
     return {
@@ -271,7 +323,8 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
         id: prod.id,
         name: prod.name || prod.nome || '',
         categoria_id: prod.categoria_id || '',
-        imagem_principal: prod.imagem_principal || prod.image || '',
+        imagem_principal,
+        imagens,
       },
       publication: pub,
       variants: prodVars,
@@ -408,11 +461,13 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
   ]);
   if (!pubs.length) return { showcase: resolved.showcase, items: [] };
 
-  const [products, variants] = await Promise.all([
+  const [products, variants, categories] = await Promise.all([
     pb.collection('products').getFullList(),
     pb.collection('variacoes').getFullList(),
+    pb.collection('categorias').getFullList().catch(() => []),
   ]);
   const productMap = new Map(products.map((p) => [p.id, p]));
+  const categoryMap = new Map(categories.map((c) => [c.id, c.nome || c.name || '']));
   const variantsByProduct = new Map();
   for (const v of variants) {
     if (v.status === false) continue;
@@ -424,6 +479,7 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
   for (const pub of pubs) {
     const product = productMap.get(pub.product);
     if (!isEligibleForDrop(product)) continue;
+    const images = resolveProductImages(product);
     const pricedVariants = [];
     for (const v of variantsByProduct.get(product.id) || []) {
       const priced = priceVariant({ variant: v, product, showcaseId, rules, now });
@@ -443,7 +499,7 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
         cor: v.cor,
         tamanho: v.tamanho,
         estoque: v.estoque || 0,
-        imagem_url: v.imagem_url || '',
+        imagem_url: resolveVariantImage(product, v),
         sale_price: priced.sale_price,
         price_token,
       });
@@ -454,7 +510,9 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
       name: pub.title_override || product.name || product.nome || '',
       description: pub.description_override || product.desc_geral || '',
       categoria_id: product.categoria_id || '',
-      imagem_principal: product.imagem_principal || product.image || '',
+      categoria_nome: categoryMap.get(product.categoria_id) || '',
+      imagem_principal: images.imagem_principal,
+      imagens: images.imagens,
       sort_order: pub.sort_order || 0,
       variants: pricedVariants,
     });

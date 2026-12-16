@@ -193,13 +193,22 @@ export default function CartPage() {
   };
 
   const proceedToCheckout = () => {
+    const legacyInvalid = (cart || []).filter((item) => {
+      if (item.is_digital || item.is_mimo || item.is_combo_item) return false;
+      const hasVarId = Boolean(item.variacao_id || item.variation_id);
+      const hasLegacyFake = item.color === 'Padrão' || item.selectedColor === 'Padrão';
+      const hasAttrs = Boolean((item.selectedColor || item.cor) && (item.selectedSize || item.tamanho));
+      return !hasVarId && (hasLegacyFake || !hasAttrs);
+    });
+
+    if (legacyInvalid.length > 0) {
+      const nomes = legacyInvalid.map((i) => i.name || i.nome || i.nome_produto).join(', ');
+      toast.error(`Remova do carrinho e selecione cor e tamanho na página do produto: ${nomes}`, { duration: 6000 });
+      return;
+    }
+
     toast.success('Redirecionando para pagamento seguro...', { duration: 1500 });
     navigate('/checkout');
-  };
-
-  const handleUpsellAdd = (produto, qty, variation) => {
-    addToCart({ ...produto, ...variation, quantity: qty });
-    toast.success(`${produto.name || produto.nome_produto} adicionado!`);
   };
 
   const handleUpgradeSubmit = async (e) => {
@@ -869,9 +878,8 @@ export default function CartPage() {
               </div>
             </div>
 
-            <UpsellSection 
-              currentCartTotal={subtotal} 
-              onAddToCart={handleUpsellAdd} 
+            <UpsellSection
+              currentCartTotal={subtotal}
             />
 
             {/* TESTIMONIALS SECTION */}

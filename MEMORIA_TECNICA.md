@@ -3156,3 +3156,68 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
   - `npm run lint --prefix apps/web`: **0 erros**.
   - `cd apps/web && npx vite build`: **3.133 módulos transformados em 17.81s**.
   - Teste E2E real em `POST /shipping/track` com `TXAQ670364439TX`: HTTP 200, `Pedido #PED-010`, `Total Express`, `Pacote saiu para a entrega` (step 4 / 85%), previsão `23/12/2026`, `Última atualização: 11/12/2026 às 08:16` e todos os **14 eventos** idênticos ao Melhor Rastreio (além de HTTP 404 para código inexistente e HTTP 400 para payload vazio).
+
+
+---
+
+## 14/12/2026 — Blindagem Definitiva Bling ERP (Fim da Troca de Produto + Reativação com `criterio=5` + 112 SKUs Sincronizados)
+
+- **Problemas Relatados**:
+  1. No pedido `#69` (`PED-015`, Cintia Raquel da Silva), as 2 unidades de *Camisola Sensual em Renda* (`AVL-CAM-7420-VERMELHO-M` e `AVL-CAM-7420-ROSA-PANTERA-G`) apareciam no Bling trocadas por *Calcinha Tailandesa Pérolas* (`AVL-CAL-TAILAN-BRANCA-GG`) — erro que já havia ocorrido silenciosamente em `#66` (`PED-012`) e `#67` (`PED-013`).
+  2. Os pedidos `#68` (`PED-014`, Guilherme) e `#69` (`PED-015`, Cintia) falhavam no botão em lote "Gerar NF-e dos pedidos selecionados" com `"Esta venda possui tentativa de geração de nota fiscal"` (`notaFiscal: { id: -1 }`).
+  3. 7 produtos ativos da loja (112 SKUs) não apareciam ativos no Bling após salvar no painel admin.
+- **Causas Raízes Confirmadas**:
+  1. `apps/api/src/services/blingService.js` usava `GET /Api/v3/produtos?pesquisa=...` no fallback por nome. Na API v3 do Bling, `pesquisa` não existe em `/produtos` e é ignorado, retornando o catálogo inteiro sem filtro — fazendo `data[0].id` vincular sempre o 1º produto da conta (`AVL-CAL-TAILAN-BRANCA-GG`).
+  2. `apps/api/src/routes/bling.js` (`sincronizarProdutoCompleto`) consultava `GET /Api/v3/produtos?codigo=...` **sem `&criterio=5`** (padrão da v3 só retorna ativos), não encontrava produtos que estavam `situacao: 'I'` (inativos) no Bling e tentava `POST /produtos`, recebendo `VALIDATION_ERROR` de código duplicado; além de disparar até 72 requisições sem anti-429 e ter regex NCM quebrada (`/\\D/g`).
+  3. `apps/web/src/pages/admin/ProdutoForm.jsx` usava timeout de apenas `25s` e sobrescrevia o erro do Bling com `toast.success` + `navigate('/admin/produtos')`, escondendo a falha.
+- **Correções & Blindagem Aplicadas**:
+  1. `apps/api/src/services/blingService.js`: Removido `/produtos?pesquisa=`; criados `normalizeBlingText`, `findExactBlingProductBySku` e `findExactBlingProductByName` (rejeitando `formato: 'V'`); busca por `?nome=` restrita a itens sem SKU; `unidade: 'UN'` e log estruturado no fallback seguro; `executeBlingRequestWithRetry` exportado com backoff exponencial + jitter + `Retry-After` (429/5xx/timeouts).
+  2. `apps/api/src/routes/bling.js`: Aplicado `executeBlingRequestWithRetry` em todo `sincronizarProdutoCompleto`, adicionado `criterio=5` para encontrar e reativar produtos inativos via `PUT`, eliminados N `GET`s por SKU (1 único `GET /produtos/{id}`), corrigida regex NCM para `/\D/g`.
+  3. `apps/web/src/pages/admin/ProdutoForm.jsx`: Timeout elevado para `90s`; erro do Bling agora exibe toast vermelho persistente (10s) sem sobrescrever com sucesso nem sair da edição.
+  4. `tools/sync_missing_bling_products.mjs`: Criado script CLI (`--dry-run` / `--apply`) e executada reativação dos **7 produtos ativos (112/112 SKUs)** no Bling (`0` faltantes confirmados).
+  5. `tools/verify_system_integrity.js` e `.agents/rules/09-blindagem-do-ecossistema.md`: Pilar 6 expandido com 3 novas travas permanentes (`48/48` checks).
+- **Validação Empírica**:
+  - Auditorias prévias Nemotron (2 rodadas) com todos os ajustes aplicados.
+  - `npm run test:shield`: **48/48 aprovadas**.
+  - Testes unitários de match exato (`8/8`) e retry/backoff (`3/3`): **100% aprovados**.
+  - `npm run lint --prefix apps/web`: **0 erros**; `vite build`: **3.133 módulos em 21.32s**.
+  - NF-es `000024` (Guilherme) e `000025` (Cintia) emitidas e **Autorizadas** na SEFAZ.
+
+- **Resolução do "Puxar NF-e do Bling" no Painel de Pedidos (14/12/2026 - Tarde)**:
+  - **Sintoma:** Ao clicar em "Puxar NF-e do Bling" nos pedidos `PED-014` e `PED-015`, o painel exibia *"Nenhuma NF-e de saída emitida localizada no Bling"*, mesmo com as NF-es `000024` e `000025` autorizadas.
+  - **Causa Raiz `[OBSERVADO]`:** `GET /Api/v3/pedidos/vendas/{id}` encontrava corretamente os IDs `27711034690` (`PED-014`) e `27712658268` (`PED-015`), mas `GET /Api/v3/nfe/{id}` retornava HTTP `403 insufficient_scope` porque o aplicativo `Avante AdminAPI` no Bling estava sem o escopo **`Notas Fiscais`**.
+  - **Solução & Blindagem:** Habilitado o escopo **`Notas Fiscais`** (leitura) no `Avante AdminAPI` e reconectado o OAuth no Admin → Integrações (sem alterar nenhum código em produção). Validado na prática puxando a NF-e direto pelo painel de pedidos. Adicionada trava permanente no Pilar 6 (`tools/verify_system_integrity.js`, `.agents/rules/09-blindagem-do-ecossistema.md` e `.agents/memory/MEMORY.md`).
+
+
+---
+
+## Sessão 15/12/2026 — Projeto Drop da Avante (Etapas 4 e 5 + Vitrine Fashion + Checkout + Origem da Fábrica)
+
+### Decisões de Negócio Fechadas (em `docs/DROP_AVANTE_DECISOES.md`)
+- **D3-rev2:** Taxa única do gateway descontada do ganho da revendedora sobre o total pago: **1% PIX** / **5% Cartão de crédito** (parcelado até 6x com juros pagos pelo cliente final). Extrato exibe *"Taxa do gateway (1% PIX / 5% Cartão sobre o total pago)"*.
+- **D4-rev2:** Regra de segurança pós-entrega: **7 dias CDC + 2 dias segurança = 9 dias**. PIX libera em `delivered_at + 9d`; Cartão em `MAX(paid_at + 30d, delivered_at + 9d)`. Sem entrega confirmada nunca libera.
+- **D5:** Saque mínimo R$ 50,00, ciclo semanal, aprovação manual Pix, trava automática em saldo negativo pós-saque.
+
+### Construções Concluídas (Claude Arquiteto API + Auditoria/Integração/Testes Ada)
+1. **Etapa 4 — Financeiro, Webhooks, Entregas, Carteira, Saques e FAQ Premium:**
+   - Migração `1788000020_drop_stage4_financial.js`; serviços `locks.js`, `pixCryptoService.js` (AES-256-GCM), `financialSettingsService.js`, `ledgerService.js` (append-only), `payoutService.js`, `gateways/` (Mercado Pago + Stripe pronto), `dropWebhookService.js`, `dropLogisticsService.js`; telas `DropPoliciesFaqTab.jsx`, `DropWalletAndOrdersTabs.jsx`, `DropPortalPage.jsx` e `DropAdminFinance.jsx`.
+2. **Etapa 5 — Scheduler de Rastreio & Modo Claro Nítido:**
+   - `dropTrackingScheduler.js` em `apps/api/src/main.js` (6h, lê `DROP_ENABLED` em runtime).
+   - Novo padrão de **Modo Claro nítido** (`stone-300`/`stone-400`/`stone-100`, hover `#FCF9F5`, abas `#a98048`) aprovado pelo usuário no Admin Drop (lembrete gravado para replicar em todo o Admin após o Drop).
+3. **Vitrine Fashion White-Label (`/v/:slug`) & Correção de Imagens:**
+   - Headline editorial + filtro de categorias com sublinhado na cor da vitrine, rodapé protagonista da revendedora (zero menção a Avante/Nova Friburgo), seletor de cores (swatches) + tamanhos (chips), selo `"Envio com rastreio"`.
+   - `resolveVariantImage` em `catalogService.js` (resolvendo `variacoes.imagem_url` na coleção `products/{product.id}/{filename}` — 24/24 URLs validadas com HTTP 200) + `resolveBagLineImage` na Sacola e Resumo.
+4. **Checkout Drop Completo (`ShowcaseApp.jsx`):**
+   - Placeholders 100% genéricos, máscaras (`CPF`, `CEP`, `UF`), ViaCEP automático, validação matemática de CPF (`isValidCPF`), bloqueio no botão "Confirmar pedido" listando pendências e rolando até o 1º erro.
+5. **Endereço de Origem da Fábrica (Ponto de Partida do Frete):**
+   - Migração `1788000030_drop_origin_address.js`, `POST /drop/shipping/calculate` (isolado em `routes/drop/public.js` sem tocar `routes/shipping.js`), editável exclusivamente no **Admin Drop → Configurações** e exibido em **modo somente leitura com cadeado** na **Central da Revendedora → Minha Vitrine**.
+
+### Validações Reais Registradas
+- `npm run test:shield`: **60/60 PASS**
+- `npm run test:drop`: **34/34 PASS** (PocketBase 0.38.0 real + hooks Goja + novas migrações)
+- `npm run lint --prefix apps/web`: **0 erros**
+- `POST /drop/shipping/calculate` (CEP `20040020`, produto real): **HTTP 200** com `origin_cep: "28623620"` e 4 transportadoras reais do Melhor Envio.
+
+### Ponto de Parada (Encerramento do Dia)
+- Todos os servidores locais desligados e `apps/web/vite.config.js` restaurado para `https://avantelingerie.com.br`.
+- **Amanhã:** conferência visual final das telas novas → build final (`VITE_DROP_ENABLED=false`) → `git commit` e `git push` para Dark Launch na VPS.

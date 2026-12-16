@@ -35,6 +35,10 @@ process.on('SIGINT', async () => {
 
 process.on('SIGTERM', async () => {
 	logger.info('SIGTERM signal received');
+	try {
+		const { dropTrackingScheduler } = await import('./services/drop/dropTrackingScheduler.js');
+		dropTrackingScheduler.stop();
+	} catch { /* ignore */ }
 	await new Promise(resolve => setTimeout(resolve, 3000));
 	logger.info('Exiting');
 	process.exit();
@@ -98,6 +102,10 @@ setTimeout(async () => {
         }
         
         console.log("SUCESSO: Banco destravado e BLINDADO!");
+
+        // Scheduler de rastreio do Drop (DROP_ENABLED é checado a cada tick)
+        const { dropTrackingScheduler } = await import('./services/drop/dropTrackingScheduler.js');
+        dropTrackingScheduler.start(pb);
     } catch (e) {
         console.log("Erro na destrava:", e.message);
     }
