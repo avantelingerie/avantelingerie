@@ -16,6 +16,26 @@ import {
 
 const router = express.Router();
 
+// Whitelist oficial de serviços do Melhor Envio ativos na operação da Avante Lingerie (Olaria / Nova Friburgo):
+// 1 = Correios PAC, 2 = Correios SEDEX (AGF Imperador - Olaria)
+// 22 = Buslog Rodoviário, 31 = Loggi Express, 33 = J&T Express, 34 = Loggi Ponto, 36 = iMile Standard (Claramel - Olaria)
+const ALLOWED_MELHOR_ENVIO_SERVICE_IDS = new Set([1, 2, 22, 31, 33, 34, 36]);
+
+const SERVICE_ID_TO_ME_COMPANY_ID = {
+  1: 1,   // Correios
+  2: 1,   // Correios
+  22: 12, // Buslog
+  31: 14, // Loggi
+  33: 15, // J&T Express
+  34: 14, // Loggi
+  36: 16, // iMile
+};
+
+const isAllowedMelhorEnvioOption = (option) => {
+  if (!option) return false;
+  return ALLOWED_MELHOR_ENVIO_SERVICE_IDS.has(Number(option.id));
+};
+
 // Helper to clean CEP
 const cleanCepStr = (cep) => (cep || '').replace(/\D/g, '');
 
@@ -56,7 +76,7 @@ router.post('/calculate', async (req, res, next) => {
     }
 
     // 2. Fetch Origin CEP
-    let fromCep = '28623620'; // Fallback to Nova Friburgo
+    let fromCep = '28623660'; // Fallback to Nova Friburgo (Olaria)
     try {
       const configRecords = await pb.collection('configuracoes_estoque').getFullList({ $autoCancel: false });
       if (configRecords.length > 0 && configRecords[0].cep_origem) {
@@ -158,9 +178,9 @@ router.post('/calculate', async (req, res, next) => {
       }
     });
 
-    // 6. Map options and apply free shipping if qualified
+    // 6. Map options and apply free shipping if qualified (apenas modalidades ativas na whitelist oficial)
     const shippingOptions = meResponse.data
-      .filter(option => !option.error)
+      .filter(option => !option.error && isAllowedMelhorEnvioOption(option))
       .map(option => {
         const price = parseFloat(option.custom_price || option.price);
         return {
@@ -1129,6 +1149,7 @@ const MELHOR_ENVIO_SERVICE_NAMES = {
   33: 'J&T Express',
   34: 'Loggi Ponto',
   35: 'Total Express',
+  36: 'iMile Standard',
 };
 
 const resolveCarrierNameFromService = ({ serviceId, trackingCode, fallback } = {}) => {
@@ -1152,6 +1173,7 @@ const mapCarrierToServiceId = (carrierName = '') => {
   if (transStr.includes('loggi ponto')) return 34;
   if (transStr.includes('loggi')) return 31;
   if (transStr.includes('j&t') || transStr.includes('jet')) return 33;
+  if (transStr.includes('imile')) return 36;
   if (transStr.includes('azul') && transStr.includes('expresso')) return 15;
   if (transStr.includes('azul')) return 16;
   if (transStr.includes('jadlog') && (transStr.includes('.com') || transStr.includes('com'))) return 4;
@@ -1163,24 +1185,51 @@ const mapCarrierToServiceId = (carrierName = '') => {
   return 31; // Padrão mais econômico
 };
 
-// Helper: Busca agência de postagem ativa no Melhor Envio (exigida por Total Express, Jadlog, Loggi Ponto, etc.)
+// Helper: Busca agência de postagem ativa no Melhor Envio priorizando Claramel (Olaria) e AGF Imperador (Correios)
 const resolveMelhorEnvioAgency = async ({ serviceId, carrierName, meHeaders }) => {
+  const serviceIdNum = Number(serviceId);
+  const targetCompanyId = SERVICE_ID_TO_ME_COMPANY_ID[serviceIdNum] || null;
   const carrierKeyword = String(carrierName || '').toLowerCase().split(' ')[0];
   const queries = [
     'https://api.melhorenvio.com/v2/me/shipment/agencies?country=BR&state=RJ&city=Nova%20Friburgo',
     `https://api.melhorenvio.com/v2/me/shipment/agencies?country=BR&state=RJ&service=${encodeURIComponent(serviceId)}`
   ];
 
+  const isClaramelAgency = (ag) => {
+    const cep = cleanCepStr(ag?.address?.postal_code || '');
+    const addr = String(ag?.address?.address || '').toLowerCase();
+    const name = String(ag?.name || '').toLowerCase();
+    return cep === '28623440' || addr.includes('manoel louren') || name.includes('claramel');
+  };
+
+  const isOlariaAgency = (ag) => String(ag?.address?.district || '').toLowerCase().includes('olaria');
+
+  const scoreAgency = (ag) => {
+    const name = String(ag?.name || '').toLowerCase();
+    // Para Correios, prioriza AGF Imperador (Olaria)
+    if (targetCompanyId === 1) {
+      if (name.includes('imperador') || isOlariaAgency(ag)) return 100;
+      return 10;
+    }
+    // Para privadas (Loggi, J&T, iMile, Buslog), prioriza Claramel em Olaria (ponto dedicado primeiro, depois Pegaki)
+    if (isClaramelAgency(ag)) {
+      return name.includes('pegaki') ? 90 : 100;
+    }
+    if (isOlariaAgency(ag)) return 50;
+    return 10;
+  };
+
   for (const url of queries) {
     try {
       const agRes = await axios.get(url, { headers: meHeaders, timeout: 10000 });
       const agencies = Array.isArray(agRes.data) ? agRes.data : (agRes.data?.data || []);
-      const match = agencies.find((ag) => {
+      const matches = agencies.filter((ag) => {
         if (!ag || ag.status === 'unavailable' || ag.active === false) return false;
-        if (Array.isArray(ag.services) && ag.services.some(s => Number(s?.id ?? s) === Number(serviceId))) return true;
+        if (Array.isArray(ag.services) && ag.services.some(s => Number(s?.id ?? s) === serviceIdNum)) return true;
         if (Array.isArray(ag.companies)) {
           return ag.companies.some(c =>
-            (Array.isArray(c.services) && c.services.some(s => Number(s?.id ?? s) === Number(serviceId))) ||
+            (targetCompanyId && Number(c?.id) === targetCompanyId) ||
+            (Array.isArray(c.services) && c.services.some(s => Number(s?.id ?? s) === serviceIdNum)) ||
             (carrierKeyword && String(c.name || '').toLowerCase().includes(carrierKeyword))
           );
         }
@@ -1189,9 +1238,11 @@ const resolveMelhorEnvioAgency = async ({ serviceId, carrierName, meHeaders }) =
         }
         return false;
       });
-      if (match?.id) {
-        logger.info(`[ShippingAPI] Agência Melhor Envio localizada: #${match.id} (${match.name || 'Agência'}) para serviço ${serviceId}`);
-        return match.id;
+      if (matches.length > 0) {
+        matches.sort((a, b) => scoreAgency(b) - scoreAgency(a));
+        const best = matches[0];
+        logger.info(`[ShippingAPI] Agência Melhor Envio localizada: #${best.id} (${best.name || 'Agência'}) para serviço ${serviceId}`);
+        return best.id;
       }
     } catch (err) {
       logger.warn(`[ShippingAPI] Falha ao consultar agências em ${url}:`, err.message);
@@ -1323,6 +1374,13 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
     let chosenServiceId = Number(serviceId) || (!adminChangedCarrier ? Number(pedido.servico_frete_id) : 0);
     if (!chosenServiceId) {
       chosenServiceId = mapCarrierToServiceId(transportadora || pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || 'Loggi Express');
+    }
+
+    if (!ALLOWED_MELHOR_ENVIO_SERVICE_IDS.has(Number(chosenServiceId))) {
+      return res.status(422).json({
+        sucesso: false,
+        erro: 'A transportadora selecionada está desativada na operação da loja. Selecione uma das transportadoras ativas: Loggi, J&T Express, iMile, Buslog Rodoviário ou Correios (PAC/SEDEX).'
+      });
     }
 
     // 5. Calcula dimensões e peso respeitando as travas mínimas das transportadoras

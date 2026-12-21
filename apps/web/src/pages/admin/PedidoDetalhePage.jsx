@@ -36,12 +36,10 @@ export default function PedidoDetalhePage() {
   const CARRIER_OPTIONS = [
     'Loggi',
     'J&T Express',
+    'iMile',
+    'Buslog',
     'Correios PAC',
     'Correios SEDEX',
-    'Jadlog',
-    'Azul Cargo Express',
-    'Total Express',
-    'Buslog',
     'Outra'
   ];
 
@@ -53,12 +51,13 @@ export default function PedidoDetalhePage() {
     const lower = val.toLowerCase();
     if (lower.includes('j&t') || lower.includes('jt')) return 'J&T Express';
     if (lower.includes('loggi')) return 'Loggi';
+    if (lower.includes('imile')) return 'iMile';
+    if (lower.includes('buslog')) return 'Buslog';
     if (lower.includes('sedex')) return 'Correios SEDEX';
     if (lower.includes('pac')) return 'Correios PAC';
-    if (lower.includes('jadlog')) return 'Jadlog';
-    if (lower.includes('azul')) return 'Azul Cargo Express';
-    if (lower.includes('total')) return 'Total Express';
-    if (lower.includes('buslog')) return 'Buslog';
+    if (lower.includes('jadlog') || lower.includes('azul') || lower.includes('total') || lower.includes('latam')) {
+      return 'J&T Express';
+    }
     return 'Outra';
   };
 
@@ -587,12 +586,10 @@ export default function PedidoDetalhePage() {
                   <SelectContent>
                     <SelectItem value="Loggi">Loggi (Express / Ponto)</SelectItem>
                     <SelectItem value="J&T Express">J&T Express</SelectItem>
+                    <SelectItem value="iMile">iMile</SelectItem>
+                    <SelectItem value="Buslog">Buslog Rodoviário</SelectItem>
                     <SelectItem value="Correios PAC">Correios PAC</SelectItem>
                     <SelectItem value="Correios SEDEX">Correios SEDEX</SelectItem>
-                    <SelectItem value="Jadlog">Jadlog (.Package / .Com)</SelectItem>
-                    <SelectItem value="Azul Cargo Express">Azul Cargo Express</SelectItem>
-                    <SelectItem value="Total Express">Total Express</SelectItem>
-                    <SelectItem value="Buslog">Buslog Rodoviário</SelectItem>
                     <SelectItem value="Outra">Outra Transportadora</SelectItem>
                   </SelectContent>
                 </Select>

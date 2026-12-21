@@ -287,7 +287,7 @@ export async function simulatePricing(pb = defaultPb, { showcaseId, variantId, o
 export async function listMyCatalog(pb = defaultPb, reseller) {
   const showcase = await one(pb, 'drop_showcases', 'reseller = {:r}', { r: reseller.id });
   if (!showcase) return { showcase: null, items: [], eligibleProducts: [] };
-  const [pubs, products, variants, rules] = await Promise.all([
+  const [pubs, products, variants, rules, categories] = await Promise.all([
     pb.collection('drop_catalog_publications').getFullList({
       filter: pb.filter('showcase = {:s}', { s: showcase.id }),
       sort: 'sort_order,-created',
@@ -295,9 +295,11 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
     pb.collection('products').getFullList({ sort: '-created' }),
     pb.collection('variacoes').getFullList({ sort: 'sku' }),
     loadActiveRulesForShowcase(pb, showcase.id),
+    pb.collection('categorias').getFullList().catch(() => []),
   ]);
   const eligible = products.filter(isEligibleForDrop);
   const pubMap = new Map(pubs.map((p) => [p.product, p]));
+  const categoryMap = new Map(categories.map((c) => [c.id, c.nome || c.name || '']));
   const variantsByProduct = new Map();
   for (const v of variants) {
     if (v.status === false) continue;
@@ -323,6 +325,7 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
         id: prod.id,
         name: prod.name || prod.nome || '',
         categoria_id: prod.categoria_id || '',
+        categoria_nome: categoryMap.get(prod.categoria_id) || '',
         imagem_principal,
         imagens,
       },
@@ -441,12 +444,25 @@ export async function resolvePublicShowcase(pb = defaultPb, slug) {
           description: settings.description || '',
           logo: settings.logo || '',
           banner: settings.banner || '',
+          banner_2: settings.banner_2 || '',
+          banner_3: settings.banner_3 || '',
           theme_json: settings.theme_json || null,
           contact_json: settings.contact_json || {},
           legal_display_json: settings.legal_display_json || {},
         }
       : null,
   };
+}
+
+function sanitizeWhiteLabelText(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  return s
+    .replace(/\b(?:da|na|pela|com a)\s+avante\s+lingerie\b/gi, '')
+    .replace(/\bavante\s+lingerie\b/gi, 'nossa loja')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\s+([.,;!?])/g, '$1')
+    .trim();
 }
 
 export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() } = {}) {
@@ -505,10 +521,17 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
       });
     }
     if (!pricedVariants.length) continue;
+    const descGeral = sanitizeWhiteLabelText(pub.description_override || product.desc_geral || '');
     items.push({
       product_id: product.id,
       name: pub.title_override || product.name || product.nome || '',
-      description: pub.description_override || product.desc_geral || '',
+      description: descGeral,
+      desc_geral: descGeral,
+      desc_tecido: sanitizeWhiteLabelText(product.desc_tecido || ''),
+      desc_modelagem: sanitizeWhiteLabelText(product.desc_modelagem || ''),
+      desc_cuidados: sanitizeWhiteLabelText(product.desc_cuidados || ''),
+      desc_diferenciais: sanitizeWhiteLabelText(product.desc_diferenciais || ''),
+      desc_compra_segura: sanitizeWhiteLabelText(product.desc_compra_segura || ''),
       categoria_id: product.categoria_id || '',
       categoria_nome: categoryMap.get(product.categoria_id) || '',
       imagem_principal: images.imagem_principal,

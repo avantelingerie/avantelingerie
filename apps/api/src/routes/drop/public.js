@@ -118,8 +118,12 @@ router.post('/shipping/calculate', wrap(async (req, res) => {
     throw new HttpError(502, 'Não foi possível calcular o frete para este CEP. Tente novamente.');
   }
 
+  // Whitelist oficial da fábrica (Olaria / Nova Friburgo):
+  // 1 = Correios PAC, 2 = Correios SEDEX, 22 = Buslog, 31 = Loggi Express, 33 = J&T Express, 34 = Loggi Ponto, 36 = iMile
+  const ALLOWED_DROP_ME_SERVICES = new Set([1, 2, 22, 31, 33, 34, 36]);
+
   const valid = (Array.isArray(data) ? data : [])
-    .filter((o) => o && !o.error && Number(o.custom_price || o.price) > 0)
+    .filter((o) => o && !o.error && ALLOWED_DROP_ME_SERVICES.has(Number(o.id)) && Number(o.custom_price || o.price) > 0)
     .map((o) => {
       const price = parseFloat(o.custom_price || o.price);
       return {

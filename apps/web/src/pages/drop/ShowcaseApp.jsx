@@ -1,16 +1,26 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ShoppingBag, MessageCircle, Truck, QrCode, CreditCard, ArrowLeft, Loader2, ShieldCheck, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ShoppingBag, MessageCircle, Truck, QrCode, CreditCard, ArrowLeft, Loader2, ShieldCheck, RefreshCw, AlertCircle, CheckCircle2, Sparkles, Search, X } from 'lucide-react';
 import apiServerClient from '@/lib/apiServerClient.js';
 import { fmtBRL } from '@/lib/dropApi.js';
+import { getDropBgPattern } from '@/lib/dropBgPatterns.js';
+import { getDropFont } from '@/lib/dropFonts.js';
 import { isValidCPF } from '@/utils/documentValidators.js';
 import useDropCart from '@/hooks/useDropCart.js';
 import ShowcaseProductView from './ShowcaseProductView.jsx';
+import ShowcaseFooter from './ShowcaseFooter.jsx';
+import ShowcaseFaq from './ShowcaseFaq.jsx';
 
 const Ctx = createContext(null);
 const useShowcase = () => useContext(Ctx);
 
 const RADIUS_MAP = { sm: '6px', md: '12px', lg: '20px' };
+
+const GRID_MAP = {
+  'grid-2': 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto',
+  'grid-3': 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-3',
+  editorial: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4',
+};
 
 const fileUrl = (settings, name) =>
   name && settings?.id ? `/hcgi/platform/api/files/drop_showcase_settings/${settings.id}/${name}` : null;
@@ -32,187 +42,850 @@ const utmFromUrl = () => {
   return o;
 };
 
+const normalizeText = (value) =>
+  String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
 const Notice = ({ children }) => (
   <div className="max-w-xl mx-auto my-16 p-6 text-center">{children}</div>
 );
 
+function SearchBar({ className = '' }) {
+  const { slug, searchQuery, setSearchQuery } = useShowcase();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const homePath = `/v/${slug}`;
+
+  const ensureHome = () => {
+    if (location.pathname !== homePath) navigate(homePath, { replace: true });
+  };
+
+  const handleChange = (e) => {
+    setSearchQuery(e.target.value);
+    ensureHome();
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    ensureHome();
+    e.currentTarget.querySelector('input')?.blur();
+  };
+
+  const [active, setActive] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const highlight = active || hovered || Boolean(searchQuery);
+
+  return (
+    <form onSubmit={handleSubmit} role="search" className={`w-full max-w-md ${className}`}>
+      <div
+        className="relative"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <Search
+          size={16}
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-200"
+          style={{ color: highlight ? 'var(--drop-primary)' : '#a8a29e' }}
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={handleChange}
+          onFocus={() => setActive(true)}
+          onBlur={() => setActive(false)}
+          placeholder="Escreva o que deseja..."
+          aria-label="Pesquisar produtos"
+          autoComplete="off"
+          enterKeyHint="search"
+          className="h-10 w-full rounded-[10px] border bg-white pl-10 pr-9 text-sm text-stone-800 outline-none transition-all duration-200 placeholder:text-stone-400 [&::-webkit-search-cancel-button]:hidden"
+          style={{
+            borderRadius: '10px',
+            borderWidth: '1.5px',
+            borderColor: highlight ? 'var(--drop-primary)' : '#d6d3d1',
+            boxShadow: active ? '0 0 0 3px color-mix(in srgb, var(--drop-primary) 14%, transparent)' : 'none',
+          }}
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            aria-label="Limpar busca"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 transition-colors hover:text-stone-700"
+          >
+            <X size={15} />
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+
 function ShowcaseLayout({ children }) {
-  const { settings, slug, cart } = useShowcase();
+  const { settings, slug, cart, setSearchQuery } = useShowcase();
   const t = settings?.theme_json || {};
   const legal = settings?.legal_display_json || {};
   const contact = settings?.contact_json || {};
   const logo = fileUrl(settings, settings?.logo);
+  const fonts = getDropFont(t.font);
+
+  useEffect(() => {
+    if (!fonts?.google) return undefined;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${fonts.google}&display=swap`;
+    link.dataset.dropFont = '1';
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [fonts?.google]);
+
   const style = {
     '--drop-primary': t.primary || '#3A2E2A',
     '--drop-accent': t.accent || '#c59b5f',
     '--drop-bg': t.background || t.bg || '#FFFBF8',
     '--drop-text': t.text || '#1f1f1f',
     '--drop-radius': RADIUS_MAP[t.radius] || t.radius || '12px',
+    '--drop-font-body': fonts.body,
+    '--drop-font-heading': fonts.heading,
     background: 'var(--drop-bg)',
     color: 'var(--drop-text)',
+    fontFamily: 'var(--drop-font-body)',
   };
   const legalName = legal.legal_name || legal.razao_social || legal.nome || settings?.display_name || '';
   const place = [contact.city || legal.cidade, contact.state || legal.uf].filter(Boolean).join('/');
   const wa = contact.whatsapp ? String(contact.whatsapp).replace(/\D/g, '') : '';
+  const bgPattern = getDropBgPattern(t.bg_pattern);
 
   return (
-    <div className="min-h-screen flex flex-col" style={style}>
+    <div className="relative min-h-screen flex flex-col" style={style}>
+      {/* Estampa ou ambiente decorativo suave configurado pela revendedora */}
+      {bgPattern.image && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none z-0 ${
+            bgPattern.mode === 'cover' ? 'fixed inset-0' : 'absolute inset-0'
+          }`}
+          style={{
+            backgroundImage: `url('${bgPattern.image}')`,
+            backgroundRepeat: bgPattern.mode === 'cover' ? 'no-repeat' : 'repeat',
+            backgroundSize: bgPattern.mode === 'cover' ? 'cover' : bgPattern.size,
+            backgroundPosition: 'center',
+            opacity: bgPattern.opacity,
+            ...(bgPattern.blur ? { filter: `blur(${bgPattern.blur}px)`, transform: 'scale(1.02)' } : {}),
+          }}
+        />
+      )}
+
       <header className="sticky top-0 z-30 border-b border-stone-200/90 bg-white/95 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-          <Link to={`/v/${slug}`} className="flex items-center gap-3">
+        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
+          <Link
+            to={`/v/${slug}`}
+            onClick={() => setSearchQuery('')}
+            className="flex items-center gap-3 shrink-0"
+          >
             {logo && <img src={logo} alt="" className="h-10 w-10 object-cover rounded-full border border-stone-200" />}
             <span className="text-lg font-semibold tracking-wide" style={{ color: 'var(--drop-primary)' }}>
               {settings?.display_name}
             </span>
           </Link>
-          <div className="flex items-center gap-4">
+
+          <div className="hidden md:flex flex-1 justify-center px-6">
+            <SearchBar />
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             {wa && (
               <a
                 href={`https://wa.me/${wa}`}
                 target="_blank"
                 rel="noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900"
+                className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900"
               >
                 <MessageCircle size={15} /> Atendimento
               </a>
             )}
             <Link
               to={`/v/${slug}/sacola`}
+              aria-label={
+                cart.count > 0
+                  ? `Sacola com ${cart.count} item(ns), total ${fmtBRL(cart.subtotal)}`
+                  : 'Sacola'
+              }
               className="relative inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-95 transition"
               style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
             >
-              <ShoppingBag size={16} /> Sacola
+              <ShoppingBag size={16} />
+              <span>Sacola</span>
               {cart.count > 0 && (
-                <span
-                  className="absolute -top-2 -right-2 min-w-[1.25rem] h-5 px-1 rounded-full text-[11px] font-bold flex items-center justify-center text-white shadow"
-                  style={{ background: 'var(--drop-accent)' }}
-                >
-                  {cart.count}
-                </span>
+                <>
+                  <span className="h-4 w-px bg-white/30" aria-hidden="true" />
+                  <span className="text-xs sm:text-sm font-semibold tabular-nums">
+                    {fmtBRL(cart.subtotal)}
+                  </span>
+                  <span
+                    className="absolute -top-2 -right-2 min-w-[1.25rem] h-5 px-1 rounded-full text-[11px] font-bold flex items-center justify-center text-white shadow"
+                    style={{ background: 'var(--drop-accent)' }}
+                  >
+                    {cart.count}
+                  </span>
+                </>
               )}
             </Link>
           </div>
         </div>
+        <div className="px-4 pb-3 md:hidden">
+          <SearchBar className="max-w-none" />
+        </div>
       </header>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-8">{children}</main>
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 py-8">{children}</main>
 
-      <footer className="border-t border-stone-200 bg-white mt-10">
-        <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col items-center text-center gap-3.5">
-          {logo && (
-            <img src={logo} alt="" className="h-14 w-14 object-cover rounded-full border border-stone-200 shadow-xs" />
-          )}
-          <p
-            className="font-serif text-xl font-semibold tracking-tight"
-            style={{ color: 'var(--drop-primary)' }}
-          >
-            {settings?.display_name}
-          </p>
-          {place && <p className="text-sm text-stone-500">{place}</p>}
-          {wa && (
-            <a
-              href={`https://wa.me/${wa}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition shadow-xs"
-              style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+      <div className="relative z-10">
+        <ShowcaseFooter
+          slug={slug}
+          settings={settings}
+          logo={logo}
+          legalName={legalName}
+          place={place}
+          cartCount={cart.count}
+          onResetSearch={() => setSearchQuery('')}
+        />
+      </div>
+    </div>
+  );
+}
+
+const BENEFITS = [
+  { Icon: CreditCard, text: 'Parcele em até 6x no cartão' },
+  { Icon: QrCode, text: 'PIX com aprovação imediata' },
+  { Icon: Truck, text: 'Envio com rastreio para todo o Brasil' },
+  { Icon: ShieldCheck, text: 'Compra 100% segura e protegida' },
+  { Icon: RefreshCw, text: 'Troca facilitada em até 7 dias' },
+  { Icon: Sparkles, text: 'Acabamento premium e toque macio' },
+];
+
+const MARQUEE_MASK =
+  'linear-gradient(to right, transparent, black 8%, black 92%, transparent)';
+
+function BenefitsMarquee() {
+  const renderTrack = (ariaHidden) => (
+    <ul
+      className="drop-marquee-track flex shrink-0 items-center"
+      aria-hidden={ariaHidden || undefined}
+    >
+      {BENEFITS.map(({ Icon, text }) => (
+        <li key={text} className="flex shrink-0 items-center">
+          <span className="flex items-center gap-2.5 px-5 md:px-7">
+            <span
+              className="flex h-6 w-6 items-center justify-center rounded-full"
+              style={{
+                backgroundColor:
+                  'color-mix(in srgb, var(--drop-primary) 10%, transparent)',
+              }}
             >
-              <MessageCircle size={16} /> Falar no WhatsApp
-            </a>
-          )}
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-stone-600 pt-2">
-            <li className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={14} style={{ color: 'var(--drop-accent)' }} /> Compra 100% segura
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <CreditCard size={14} style={{ color: 'var(--drop-accent)' }} /> PIX e Cartão em até 6x
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <RefreshCw size={14} style={{ color: 'var(--drop-accent)' }} /> Troca garantida 7 dias
-            </li>
-          </ul>
+              <Icon
+                size={15}
+                strokeWidth={1.75}
+                style={{ color: 'var(--drop-primary)' }}
+                aria-hidden="true"
+              />
+            </span>
+            <span className="whitespace-nowrap text-xs font-medium tracking-wide text-stone-700 md:text-[13px]">
+              {text}
+            </span>
+          </span>
+          <span
+            className="h-1 w-1 shrink-0 rounded-full bg-stone-300"
+            aria-hidden="true"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <section
+      aria-label="Benefícios da loja"
+      className="drop-marquee mb-7 overflow-hidden border-y border-stone-200/80 bg-white/80 py-3"
+      style={{ WebkitMaskImage: MARQUEE_MASK, maskImage: MARQUEE_MASK }}
+    >
+      <style>{`
+        @keyframes drop-marquee {
+          0%   { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .drop-marquee-inner {
+          display: flex;
+          width: max-content;
+          animation: drop-marquee 28s linear infinite;
+          will-change: transform;
+        }
+        .drop-marquee:hover .drop-marquee-inner {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      <div className="drop-marquee-inner flex w-max">
+        {renderTrack(false)}
+        {renderTrack(true)}
+      </div>
+    </section>
+  );
+}
+
+function CategoryCircles({ categories, selected, onSelect }) {
+  return (
+    <nav aria-label="Categorias" className="mb-7">
+      <div className="flex items-start justify-center gap-6 md:gap-9 overflow-x-auto py-1 px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        {categories.map((cat) => {
+          const isSelected = selected === cat.name;
+          const showPhoto = !cat.isAll && !!cat.image;
+
+          return (
+            <button
+              key={cat.name}
+              type="button"
+              onClick={() => onSelect(cat.name)}
+              aria-pressed={isSelected}
+              className="group flex flex-col items-center shrink-0 focus:outline-none"
+            >
+              <div
+                className={`w-[78px] h-[78px] md:w-[90px] md:h-[90px] rounded-full p-[3px] bg-white transition-all duration-300 ${
+                  isSelected
+                    ? 'border-2 shadow-md'
+                    : 'border border-stone-200 hover:border-stone-400 group-hover:scale-[1.04]'
+                }`}
+                style={isSelected ? { borderColor: 'var(--drop-primary)' } : undefined}
+              >
+                <div
+                  className="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-stone-100"
+                  style={
+                    !showPhoto
+                      ? { backgroundColor: 'color-mix(in srgb, var(--drop-primary) 9%, #faf7f5)' }
+                      : undefined
+                  }
+                >
+                  {showPhoto ? (
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                    />
+                  ) : (
+                    <Sparkles
+                      size={26}
+                      strokeWidth={1.5}
+                      style={{ color: 'var(--drop-primary)' }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+              </div>
+
+              <span
+                className={`mt-2 text-xs md:text-[13px] tracking-wide transition-colors text-center max-w-[94px] leading-tight ${
+                  isSelected
+                    ? 'font-semibold'
+                    : 'font-medium text-stone-600 group-hover:text-stone-900'
+                }`}
+                style={isSelected ? { color: 'var(--drop-primary)' } : undefined}
+              >
+                {cat.name}
+              </span>
+
+              {isSelected && (
+                <span
+                  className="w-4 h-[2px] rounded-full mt-1 mx-auto"
+                  style={{ backgroundColor: 'var(--drop-primary)' }}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+const SPRIG_THEMES = {
+  floral: {
+    variant: 'rose',
+    stem: '#6E8F72',
+    leafFill: '#B6D0B4',
+    leafStroke: '#5F8064',
+    petalFill: '#F4A6B8',
+    petalInner: '#E57993',
+    petalStroke: '#C95674',
+    center: '#D98E4E',
+  },
+  'rose-mist-petals': {
+    variant: 'rose',
+    stem: '#B47B8C',
+    leafFill: '#F7C6D4',
+    leafStroke: '#C97B93',
+    petalFill: '#F9B8CB',
+    petalInner: '#EC86A5',
+    petalStroke: '#CF5E82',
+    center: '#F2C166',
+  },
+  'vintage-rose-watercolor': {
+    variant: 'rose',
+    stem: '#7B4652',
+    leafFill: '#C79AA3',
+    leafStroke: '#7B4652',
+    petalFill: '#D47B8B',
+    petalInner: '#B45064',
+    petalStroke: '#8F3346',
+    center: '#E2B478',
+  },
+  'frame-marsala-blossom': {
+    variant: 'rose',
+    stem: '#6D2E3B',
+    leafFill: '#B5707E',
+    leafStroke: '#6D2E3B',
+    petalFill: '#C95C70',
+    petalInner: '#9E3147',
+    petalStroke: '#7A1F33',
+    center: '#E6B87A',
+  },
+  'frame-garden-watercolor': {
+    variant: 'rose',
+    stem: '#4E7D78',
+    leafFill: '#9BC4BE',
+    leafStroke: '#446F6A',
+    petalFill: '#F28A9E',
+    petalInner: '#E05B78',
+    petalStroke: '#C23E5C',
+    center: '#F2C14E',
+  },
+  'white-flowers-3d': {
+    variant: 'rose',
+    stem: '#8C969E',
+    leafFill: '#DDE3E8',
+    leafStroke: '#7F8B94',
+    petalFill: '#FFFFFF',
+    petalInner: '#F1F3F5',
+    petalStroke: '#9AA5AE',
+    center: '#D4B475',
+  },
+  'botanical-silk': {
+    variant: 'botanical',
+    stem: '#7D6F63',
+    leafFill: '#D7CCC0',
+    leafStroke: '#7D6F63',
+    accent: '#D8A3A8',
+  },
+  'watercolor-gold-leaves': {
+    variant: 'botanical',
+    stem: '#B8893E',
+    leafFill: '#F2DFC2',
+    leafStroke: '#B8893E',
+    accent: '#E39AA8',
+  },
+  'boutique-gold': {
+    variant: 'filigree',
+    stroke: '#B5893D',
+    fill: '#E6C98B',
+  },
+  'showroom-minimal': {
+    variant: 'filigree',
+    stroke: '#9B8358',
+    fill: '#E3D5B8',
+  },
+  'frame-golden-lavender': {
+    variant: 'botanical',
+    stem: '#B8893E',
+    leafFill: '#EFE0B8',
+    leafStroke: '#B8893E',
+    accent: '#9B7BB5',
+  },
+  'frame-hummingbird-floral': {
+    variant: 'rose',
+    stem: '#3E8E8C',
+    leafFill: '#A3D8D6',
+    leafStroke: '#367A78',
+    petalFill: '#F4A6C8',
+    petalInner: '#DC75A6',
+    petalStroke: '#B84E84',
+    center: '#F2C14E',
+  },
+  'frame-autumn-leaves': {
+    variant: 'botanical',
+    stem: '#9E4B2B',
+    leafFill: '#EBA06E',
+    leafStroke: '#B5572F',
+    accent: '#D97B38',
+  },
+  'frame-jesus-pastoral': {
+    variant: 'rose',
+    stem: '#7B8A6E',
+    leafFill: '#C5D1B8',
+    leafStroke: '#6D7D60',
+    petalFill: '#EBC2BA',
+    petalInner: '#D6998F',
+    petalStroke: '#B37368',
+    center: '#D9B166',
+  },
+  'frame-jesus-garden': {
+    variant: 'rose',
+    stem: '#6D8F6B',
+    leafFill: '#B9D6B5',
+    leafStroke: '#5B7D59',
+    petalFill: '#F4A9B4',
+    petalInner: '#E5798B',
+    petalStroke: '#C25368',
+    center: '#F2C14E',
+  },
+  'frame-boho-nude': {
+    variant: 'rose',
+    stem: '#7D8B74',
+    leafFill: '#C5D1BE',
+    leafStroke: '#6B7A62',
+    petalFill: '#E8C5B0',
+    petalInner: '#D6A488',
+    petalStroke: '#B07C60',
+    center: '#5C4B42',
+  },
+  'frame-peach-sketch': {
+    variant: 'rose',
+    stem: '#A66346',
+    leafFill: '#F3C9B3',
+    leafStroke: '#A66346',
+    petalFill: '#F7BEA0',
+    petalInner: '#E5926C',
+    petalStroke: '#B56340',
+    center: '#D98E4E',
+  },
+};
+
+// Ornamento botânico adaptativo ao fundo escolhido (transparente, sem caixa de fundo)
+function BotanicalSprig({ mirrored = false, bgPattern = 'none', className = '' }) {
+  const theme = SPRIG_THEMES[bgPattern];
+  const mirrorStyle = mirrored ? { transform: 'scaleX(-1)' } : undefined;
+
+  if (theme?.variant === 'filigree') {
+    return (
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 64 32"
+        fill="none"
+        stroke={theme.stroke}
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={mirrorStyle}
+        className={`h-8 w-12 shrink-0 md:w-16 ${className}`}
+      >
+        <path d="M4 16 C 14 16, 20 11, 28 16 C 20 21, 14 16, 4 16 Z" fill={theme.fill} fillOpacity="0.45" />
+        <path d="M28 16 C 34 11, 41 11, 45 16 C 41 21, 34 21, 28 16 Z" fill={theme.fill} fillOpacity="0.65" />
+        <path d="M52 7 L 54.4 13.6 L 61 16 L 54.4 18.4 L 52 25 L 49.6 18.4 L 43 16 L 49.6 13.6 Z" fill={theme.fill} />
+        <circle cx="36.5" cy="16" r="1.5" fill={theme.stroke} />
+      </svg>
+    );
+  }
+
+  if (theme?.variant === 'botanical') {
+    return (
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 64 32"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={mirrorStyle}
+        className={`h-8 w-12 shrink-0 md:w-16 ${className}`}
+      >
+        <path d="M3 22 C 16 20, 32 16, 56 14" stroke={theme.stem} strokeWidth="1.25" />
+        <path d="M12 20 C 11 15, 14 11, 19 11 C 19 15.5, 16.5 18.5, 12 20 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M24 18 C 23 13, 26.5 9.5, 31.5 9.5 C 31.5 14, 28.5 17, 24 18 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M37 16 C 36.5 11.5, 39.5 8.5, 44.5 8.5 C 44.5 12.5, 41.5 15, 37 16 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M20 19.5 C 21 24, 25 26.5, 29.5 26 C 28.5 22, 24.5 19.8, 20 19.5 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M34 17.5 C 35 22, 39 24.5, 43.5 24 C 42.5 20, 38.5 17.8, 34 17.5 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <circle cx="57" cy="13.5" r="3" fill={theme.accent} stroke={theme.stem} strokeWidth="1" />
+        <circle cx="51" cy="10.5" r="2" fill={theme.accent} fillOpacity="0.85" />
+      </svg>
+    );
+  }
+
+  if (theme?.variant === 'rose') {
+    return (
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 64 32"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={mirrorStyle}
+        className={`h-8 w-12 shrink-0 md:w-16 ${className}`}
+      >
+        <path d="M2 22 C 12 22, 18 17, 28 16.5 C 34 16.2, 38 16, 41 16" stroke={theme.stem} strokeWidth="1.3" />
+        <path d="M2 22 C 0.8 20.5, 1 18.5, 2.6 17.8 C 4 18.6, 4 20.8, 2 22 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M12 20.2 C 11 16.5, 13.5 13.5, 17.5 12.8 C 18 16.2, 16 19, 12 20.2 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M22.5 17.6 C 22.2 14, 24.6 11.4, 28.4 10.8 C 28.8 14, 26.8 16.6, 22.5 17.6 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M18 19.4 C 18.6 22.8, 21.6 25, 25.4 25.2 C 25 21.8, 22.2 19.6, 18 19.4 Z" fill={theme.leafFill} stroke={theme.leafStroke} strokeWidth="1.1" />
+        <path d="M36 14.6 C 34.8 12.4, 35.4 10, 37.4 9 C 38.6 11, 38.2 13.2, 36 14.6 Z" fill={theme.petalFill} stroke={theme.petalStroke} strokeWidth="1.1" />
+        {/* Rosa preenchida com pétalas vivas (sem fundo) */}
+        <circle cx="50.5" cy="14.8" r="8.4" fill={theme.petalFill} stroke={theme.petalStroke} strokeWidth="1.2" />
+        <circle cx="50.5" cy="14.8" r="5.2" fill={theme.petalInner} stroke={theme.petalStroke} strokeWidth="1.1" />
+        <path d="M48.2 15.8 C 46.6 14.2, 47 11.6, 49 10.6 C 51.2 9.6, 53.6 11, 53.8 13.4" stroke={theme.petalStroke} strokeWidth="1.1" />
+        <path d="M53.8 13.4 C 55 15.6, 53.8 18.4, 51.4 19 C 49.4 19.4, 47.6 18.2, 47.2 16.4" stroke={theme.petalStroke} strokeWidth="1.1" />
+        <circle cx="50.7" cy="14.7" r="2" fill={theme.center} />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 64 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={mirrorStyle}
+      className={`h-8 w-12 shrink-0 text-stone-400 md:w-16 ${className}`}
+    >
+      {/* Haste principal (curva suave até a flor) */}
+      <path d="M2 22 C 12 22, 18 17, 28 16.5 C 34 16.2, 38 16, 41 16" />
+
+      {/* Broto na ponta externa */}
+      <path d="M2 22 C 0.8 20.5, 1 18.5, 2.6 17.8 C 4 18.6, 4 20.8, 2 22 Z" />
+
+      {/* Folhas superiores */}
+      <path d="M12 20.2 C 11 16.5, 13.5 13.5, 17.5 12.8 C 18 16.2, 16 19, 12 20.2 Z" />
+      <path d="M22.5 17.6 C 22.2 14, 24.6 11.4, 28.4 10.8 C 28.8 14, 26.8 16.6, 22.5 17.6 Z" />
+
+      {/* Folha inferior */}
+      <path d="M18 19.4 C 18.6 22.8, 21.6 25, 25.4 25.2 C 25 21.8, 22.2 19.6, 18 19.4 Z" />
+
+      {/* Rosa: pétalas externas (5) */}
+      <path d="M48 16 C 43.2 14.6, 41.6 9.6, 45 6.6 C 47 5, 49.8 5.4, 51 7.4" />
+      <path d="M51 7.4 C 54.6 5.2, 59 7.6, 58.6 11.6 C 58.4 13.4, 57 14.8, 55.4 15.2" />
+      <path d="M55.4 15.2 C 58.8 17.4, 58.2 22.4, 54.4 23.8 C 52.6 24.4, 50.6 23.8, 49.6 22.4" />
+      <path d="M49.6 22.4 C 45.8 24, 41.8 21.2, 42.2 17.6 C 42.3 16.8, 42.7 16.2, 43.2 15.8" />
+      <path d="M43.2 15.8 C 41.8 13.6, 42.4 10.6, 44.6 9" />
+
+      {/* Rosa: pétalas internas */}
+      <path d="M48.2 15.8 C 46.6 14.2, 47 11.6, 49 10.6 C 51.2 9.6, 53.6 11, 53.8 13.4" />
+      <path d="M53.8 13.4 C 55 15.6, 53.8 18.4, 51.4 19 C 49.4 19.4, 47.6 18.2, 47.2 16.4" />
+
+      {/* Rosa: miolo em espiral */}
+      <path d="M50 15.2 C 49.2 14.2, 50.2 13, 51.4 13.4 C 52.6 13.8, 52.6 15.4, 51.4 16 C 50.4 16.4, 49.6 15.8, 49.6 15" />
+
+      {/* Botão pequeno de acento acima da rosa */}
+      <path d="M36 14.6 C 34.8 12.4, 35.4 10, 37.4 9 C 38.6 11, 38.2 13.2, 36 14.6 Z" />
+    </svg>
+  );
+}
+
+function ShowcaseHeadline({ title, subtitle, bgPattern = 'none' }) {
+  const headline = title || 'Coleção Exclusiva';
+  const sub = subtitle || 'Peças delicadas, pensadas para realçar sua essência.';
+
+  return (
+    <header className="mt-2 mb-8 px-2 text-center">
+      <div className="mx-auto flex w-full items-center gap-3 md:gap-4">
+        <div className="hidden flex-1 items-center gap-2 sm:flex" aria-hidden="true">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-stone-300/80 to-stone-300" />
+          <BotanicalSprig bgPattern={bgPattern} />
         </div>
-        <div className="border-t border-stone-100 py-4 px-4">
-          <p className="max-w-6xl mx-auto text-center text-[11px] text-stone-400">
-            © {new Date().getFullYear()} {legalName} · Pagamento seguro via Mercado Pago · Logística e garantia operadas por parceiro oficial.
-          </p>
+
+        <h1
+          className="max-w-full shrink-0 text-xl font-semibold tracking-tight sm:max-w-[70%] sm:text-2xl md:text-[26px] md:leading-tight"
+          style={{ color: 'var(--drop-primary)', fontFamily: 'var(--drop-font-heading)' }}
+        >
+          {headline}
+        </h1>
+
+        <div className="hidden flex-1 items-center gap-2 sm:flex" aria-hidden="true">
+          <BotanicalSprig mirrored bgPattern={bgPattern} />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-stone-300/80 to-stone-300" />
         </div>
-      </footer>
+      </div>
+
+      <p className="mx-auto mt-2.5 max-w-3xl text-xs leading-relaxed tracking-wide text-stone-500 sm:whitespace-nowrap sm:text-sm md:text-[15px]">
+        {sub}
+      </p>
+    </header>
+  );
+}
+
+function ShowcaseBanners({ settings }) {
+  const layout = settings?.theme_json?.banner_layout || 'single';
+  const available = [
+    fileUrl(settings, settings?.banner),
+    fileUrl(settings, settings?.banner_2),
+    fileUrl(settings, settings?.banner_3),
+  ].filter(Boolean);
+
+  if (available.length === 0) return null;
+
+  const frameCls = 'w-full overflow-hidden border border-stone-200/80 shadow-sm bg-stone-100';
+  const radiusStyle = { borderRadius: 'var(--drop-radius)' };
+
+  if (layout === 'mosaic' && available.length >= 2) {
+    const [main, ...sides] = available;
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 items-stretch">
+        <div className={`${frameCls} md:col-span-2`} style={radiusStyle}>
+          <img
+            src={main}
+            alt="Banner principal da vitrine"
+            className="w-full h-full aspect-[16/9] md:aspect-auto md:max-h-[420px] object-cover"
+          />
+        </div>
+        <div
+          className={`grid gap-3 md:gap-4 ${
+            sides.length >= 2 ? 'grid-cols-2 md:grid-cols-1 md:grid-rows-2' : 'grid-cols-1'
+          }`}
+        >
+          {sides.slice(0, 2).map((src, idx) => (
+            <div key={src} className={frameCls} style={radiusStyle}>
+              <img
+                src={src}
+                alt={`Banner destaque ${idx + 2}`}
+                className="w-full h-full aspect-[16/9] md:aspect-auto md:max-h-[202px] object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (layout === 'double' && available.length >= 2) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        {available.slice(0, 2).map((src, idx) => (
+          <div key={src} className={frameCls} style={radiusStyle}>
+            <img
+              src={src}
+              alt={`Banner ${idx + 1} da vitrine`}
+              className="w-full aspect-[16/10] max-h-[340px] object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${frameCls} mb-5`} style={radiusStyle}>
+      <img
+        src={available[0]}
+        alt="Banner da vitrine"
+        className="w-full max-h-[360px] object-cover"
+      />
     </div>
   );
 }
 
 function Home() {
-  const { settings, items, slug } = useShowcase();
-  const banner = fileUrl(settings, settings?.banner);
+  const { settings, items, slug, searchQuery, setSearchQuery } = useShowcase();
   const [activeCat, setActiveCat] = useState('Todas');
+  const trimmedQuery = searchQuery.trim();
 
-  const categories = useMemo(() => {
-    const names = items.map((p) => p.categoria_nome || 'Destaques');
-    return ['Todas', ...Array.from(new Set(names))];
+  const categoryCards = useMemo(() => {
+    const firstByCategory = new Map();
+    for (const p of items || []) {
+      const name = p.categoria_nome || 'Destaques';
+      if (!firstByCategory.has(name)) {
+        firstByCategory.set(name, p.imagem_principal || '');
+      }
+    }
+    return [
+      { name: 'Todas', image: null, isAll: true },
+      ...Array.from(firstByCategory, ([name, image]) => ({ name, image, isAll: false })),
+    ];
   }, [items]);
 
-  const visibleItems = useMemo(
-    () =>
-      activeCat === 'Todas'
-        ? items
-        : items.filter((p) => (p.categoria_nome || 'Destaques') === activeCat),
-    [items, activeCat],
-  );
+  const visibleItems = useMemo(() => {
+    const q = normalizeText(searchQuery);
+    return items.filter((p) => {
+      const matchesCat = Boolean(q) || activeCat === 'Todas' || (p.categoria_nome || 'Destaques') === activeCat;
+      if (!matchesCat) return false;
+      if (!q) return true;
+      const variantsText = (p.variants || [])
+        .map((v) => `${v.cor || ''} ${v.tamanho || ''}`)
+        .join(' ');
+      const haystack = normalizeText(
+        `${p.name || ''} ${p.description || ''} ${p.categoria_nome || ''} ${variantsText}`,
+      );
+      return q.split(/\s+/).every((term) => haystack.includes(term));
+    });
+  }, [items, activeCat, searchQuery]);
 
   return (
     <>
-      {banner && (
-        <img
-          src={banner}
-          alt=""
-          className="w-full max-h-80 object-cover mb-8 border border-stone-200/80 shadow-sm"
-          style={{ borderRadius: 'var(--drop-radius)' }}
+      <ShowcaseBanners settings={settings} />
+
+      <BenefitsMarquee />
+
+      {items.length > 0 && (
+        <CategoryCircles
+          categories={categoryCards}
+          selected={activeCat}
+          onSelect={setActiveCat}
         />
       )}
 
-      <h1
-        className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-center mb-6"
-        style={{ color: 'var(--drop-primary)' }}
-      >
-        {settings?.description || 'Coleção Exclusiva'}
-      </h1>
+      <ShowcaseHeadline
+        title={settings?.description}
+        subtitle={settings?.subheadline}
+        bgPattern={settings?.theme_json?.bg_pattern || 'none'}
+      />
 
-      {items.length > 0 && (
-        <nav
-          aria-label="Categorias"
-          className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mb-10"
-        >
-          {categories.map((cat) => {
-            const selected = cat === activeCat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCat(cat)}
-                aria-current={selected ? 'true' : undefined}
-                className={`pb-1.5 text-sm tracking-wide border-b-2 transition ${
-                  selected
-                    ? 'text-stone-500 font-semibold'
-                    : 'border-transparent hover:opacity-70'
-                }`}
-                style={
-                  selected
-                    ? { borderBottomColor: 'var(--drop-primary)' }
-                    : { color: 'var(--drop-primary)' }
-                }
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </nav>
+      {trimmedQuery && (
+        <div className="mb-5 flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm text-stone-600">
+          <span>
+            Mostrando <strong className="text-stone-900">{visibleItems.length}</strong>{' '}
+            {visibleItems.length === 1 ? 'resultado' : 'resultados'} para &ldquo;<strong className="text-stone-900">{trimmedQuery}</strong>&rdquo;
+          </span>
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="shrink-0 text-xs font-semibold underline underline-offset-2 hover:opacity-80"
+            style={{ color: 'var(--drop-primary)' }}
+          >
+            Limpar busca
+          </button>
+        </div>
       )}
 
       {items.length === 0 ? (
         <Notice>Nenhum produto disponível no momento.</Notice>
+      ) : visibleItems.length === 0 ? (
+        <Notice>
+          <p className="text-stone-600 mb-4">
+            {trimmedQuery ? (
+              <>Nenhuma peça encontrada para &ldquo;<strong>{trimmedQuery}</strong>&rdquo;.</>
+            ) : (
+              'Nenhuma peça disponível nesta categoria.'
+            )}
+          </p>
+          {trimmedQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition"
+              style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+            >
+              Ver toda a coleção
+            </button>
+          )}
+        </Notice>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className={`grid gap-5 ${GRID_MAP[settings?.theme_json?.layout] || GRID_MAP.editorial}`}>
           {visibleItems.map((p) => {
             const prices = (p.variants || []).map((v) => Number(v.sale_price) || 0);
             const min = prices.length ? Math.min(...prices) : 0;
@@ -260,6 +933,8 @@ function Home() {
           })}
         </div>
       )}
+
+      <ShowcaseFaq whatsapp={settings?.contact_json?.whatsapp} />
     </>
   );
 }
@@ -269,10 +944,16 @@ function ProductRoute() {
   const { items, cart, slug } = useShowcase();
   const nav = useNavigate();
   const product = items.find((p) => p.product_id === productId);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [productId]);
   if (!product) return <Notice>Produto não encontrado nesta vitrine.</Notice>;
   return (
     <ShowcaseProductView
+      key={product.product_id}
       product={product}
+      allItems={items}
+      slug={slug}
       cart={cart}
       onBack={(target) => nav(target === 'bag' ? `/v/${slug}/sacola` : `/v/${slug}`)}
     />
@@ -1097,6 +1778,7 @@ function CheckoutView() {
 export default function ShowcaseApp() {
   const { slug } = useParams();
   const [state, setState] = useState({ status: 'loading', showcase: null, settings: null, items: [] });
+  const [searchQuery, setSearchQuery] = useState('');
   const cart = useDropCart(state.showcase?.id);
 
   const loadCatalog = useCallback(async () => {
@@ -1152,7 +1834,7 @@ export default function ShowcaseApp() {
   if (state.status === 'error') return <Notice>Não foi possível carregar esta vitrine. Tente novamente.</Notice>;
 
   return (
-    <Ctx.Provider value={{ ...state, slug, cart, reload: loadCatalog }}>
+    <Ctx.Provider value={{ ...state, slug, cart, reload: loadCatalog, searchQuery, setSearchQuery }}>
       <ShowcaseLayout>
         <Routes>
           <Route index element={<Home />} />

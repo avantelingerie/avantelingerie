@@ -34,7 +34,7 @@ const SECTIONS = [
               Cada peça tem um <strong>custo de fábrica</strong> (preço Drop). Você escolhe o preço de venda da sua
               vitrine livremente dentro da faixa de <strong>piso e teto</strong> definida pela Avante. O seu lucro é:
             </p>
-            <p className="mt-2 rounded-lg border border-[#c59b5f]/25 bg-[#FCF9F5] p-3 text-center font-medium text-neutral-800">
+            <p className="mt-2 rounded-lg border border-[#c59b5f]/45 bg-[#FCF9F5] p-3 text-center font-medium text-neutral-800">
               Seu lucro líquido = Preço de venda − Custo de fábrica − Taxa do gateway
             </p>
           </>
@@ -69,21 +69,21 @@ const SECTIONS = [
                 <span className="text-right">PIX (1%)</span>
                 <span className="text-right">Cartão (5%)</span>
               </div>
-              <div className="grid grid-cols-3 border-t px-3 py-2">
+              <div className="grid grid-cols-3 border-t border-stone-300 px-3 py-2">
                 <span>Preço de venda</span><span className="text-right">R$ 129,90</span><span className="text-right">R$ 129,90</span>
               </div>
-              <div className="grid grid-cols-3 border-t px-3 py-2">
+              <div className="grid grid-cols-3 border-t border-stone-300 px-3 py-2">
                 <span>Custo fábrica</span><span className="text-right">− R$ 60,00</span><span className="text-right">− R$ 60,00</span>
               </div>
-              <div className="grid grid-cols-3 border-t px-3 py-2">
+              <div className="grid grid-cols-3 border-t border-stone-300 px-3 py-2">
                 <span>Taxa do gateway</span><span className="text-right">− R$ 1,30</span><span className="text-right">− R$ 6,50</span>
               </div>
-              <div className="grid grid-cols-3 border-t bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
+              <div className="grid grid-cols-3 border-t border-stone-300 bg-emerald-50 px-3 py-2 font-semibold text-emerald-800">
                 <span>Seu lucro líquido</span><span className="text-right">R$ 68,60</span><span className="text-right">R$ 63,40</span>
               </div>
             </div>
-            <p className="mt-2 text-xs text-neutral-500">
-              Valores ilustrativos. Use o Simulador na aba “Meus Preços & Simulador” para simular cada peça antes de publicar.
+            <p className="mt-2 text-xs text-neutral-600">
+              Valores ilustrativos. Use o Simulador na aba “Catálogo &amp; Preços” para simular cada peça antes de publicar.
             </p>
           </>
         ),
@@ -244,7 +244,7 @@ const SECTIONS = [
         q: 'O que é responsabilidade da Avante e o que é responsabilidade da revendedora?',
         a: (
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-lg border border-[#c59b5f]/20 bg-[#FCF9F5] p-3.5">
+            <div className="rounded-lg border border-[#c59b5f]/40 bg-[#FCF9F5] p-3.5">
               <p className="font-semibold text-[#a98048]">Responsabilidade da Avante</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
                 <li>Fabricação própria, controle de qualidade e estoque</li>
@@ -253,7 +253,7 @@ const SECTIONS = [
                 <li>Pós-venda logístico, trocas, defeitos e devoluções</li>
               </ul>
             </div>
-            <div className="rounded-lg border border-[#c59b5f]/20 bg-[#FCF9F5] p-3.5">
+            <div className="rounded-lg border border-[#c59b5f]/40 bg-[#FCF9F5] p-3.5">
               <p className="font-semibold text-[#a98048]">Responsabilidade da Revendedora</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
                 <li>Divulgação ética e atendimento pré-venda acolhedor</li>
@@ -292,7 +292,7 @@ export default function DropPoliciesFaqTab() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SUMMARY.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-xl border border-[#c59b5f]/20 bg-white p-4 shadow-sm">
+            <div key={title} className="rounded-xl border border-[#c59b5f]/40 bg-white p-4 shadow-sm">
               <Icon className="h-5 w-5 text-[#c59b5f]" />
               <p className="mt-2 text-sm font-semibold text-neutral-900">{title}</p>
               <p className="mt-1 text-xs leading-relaxed text-neutral-600">{text}</p>
@@ -314,7 +314,7 @@ export default function DropPoliciesFaqTab() {
                 <h3 className="text-base font-semibold text-neutral-900">{sec.title}</h3>
               </div>
 
-              <div className="divide-y divide-[#c59b5f]/15 overflow-hidden rounded-xl border border-neutral-200 bg-white">
+              <div className="divide-y divide-[#c59b5f]/35 overflow-hidden rounded-xl border border-neutral-300 bg-white">
                 {sec.items.map((item, idx) => {
                   const key = `${sec.id}-${idx}`;
                   const isOpen = openKey === key;
@@ -333,7 +333,7 @@ export default function DropPoliciesFaqTab() {
                         />
                       </button>
                       {isOpen && (
-                        <div className="border-t border-[#c59b5f]/10 bg-white px-5 py-4 text-sm leading-relaxed text-neutral-700">
+                        <div className="border-t border-[#c59b5f]/30 bg-white px-5 py-4 text-sm leading-relaxed text-neutral-700">
                           {item.a}
                         </div>
                       )}

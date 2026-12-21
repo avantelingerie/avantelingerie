@@ -118,7 +118,22 @@ Este documento consolida os identificadores definitivos, credenciais, configura�
      - **Endereço de Origem da Fábrica (Ponto de Partida do Frete):** migração `1788000030_drop_origin_address.js` (`origin_cep`, `origin_address`, `origin_city`, `origin_state`), editável exclusivamente no **Admin Drop → Configurações** (`DropAdminFinance.jsx`), visível em **modo somente leitura com cadeado** na **Central da Revendedora → Minha Vitrine** (`DropPortalPage.jsx`), e novo endpoint isolado `POST /drop/shipping/calculate` (`routes/drop/public.js`, mantendo `routes/shipping.js` intocado — Pilar 7).
      - **Contas demo locais (somente PB local, sem impacto em produção):** `teste.drop@avante.local` / `TesteDrop123!` (`/v/ana-boutique-teste`) e `admin.drop@avante.local` / `AdminDrop123!`.
      - **Estado ao encerrar 15/12/2026:** servidores locais desligados, `vite.config.js` restaurado, `60/60` `test:shield`, `34/34` `test:drop`, `0` erros ESLint.
-     - **Ponto exato de retomada amanhã:** (1) conferência visual final das telas novas → (2) build final (`VITE_DROP_ENABLED=false`) + `git commit`/`push` para Dark Launch na VPS (`DROP_ENABLED=false`) → (3) validação contábil/jurídica (**D6**) antes de ligar em produção → (4) replicar Modo Claro nítido no restante do Admin.
+  4. **Evolução 16/12/2026 — Blindagens em Produção + Vitrine Drop Premium + Portal Unificado:**
+     - **Produção (já no ar via deploy do usuário):**
+       - Resgate e pagamento de `PED-016` (Paula Fernanda Urias Cardoso — boleto → cartão 6x Mercado Pago Checkout Pro) + emissão NF-e SEFAZ.
+       - **Blindagem 4 Camadas de Variação/SKU** (anti-`AVT-...` sem NCM no Bling): `UpsellSection.jsx`, `CartPage.jsx`, `apps/api/src/routes/payment.js` (`400 VARIATION_REQUIRED`) + 2 verificações permanentes no Pilar 3 (`test:shield` agora **62/62**).
+       - **Correção da Transportadora na Etiqueta Gainscha** (anti-`"OUTRA"`): `apps/api/src/routes/shipping.js` (`MELHOR_ENVIO_SERVICE_NAMES`, `resolveCarrierNameFromService`, `buslog -> 22`, persistência real em `POST /gerar-etiqueta-unificada` e fallback em `GET /etiqueta-unificada/:pedidoId`) + `PedidoDetalhePage.jsx` (`Buslog Rodoviário` + inferência).
+     - **Vitrine Pública Drop (`/v/:slug`) — `ShowcaseApp.jsx`:**
+       - `BenefitsMarquee`: faixa contínua animada (`translate3d`, `28s linear infinite`, pausa no hover) com 6 ícones e mensagens persuasivas white-label.
+       - `CategoryCircles`: categorias em círculos com foto real (`object-cover object-top`) + círculo `"Todas"` com ícone delicado `Sparkles` + headline invertida logo abaixo dos círculos.
+       - `SearchBar`: centralizada no header, cantos `10px`, borda cinza em repouso que muda para `--drop-primary` no hover/foco/digitação, busca sem acentos + valor da sacola (`fmtBRL`) exibido ao lado direito.
+       - `ShowcaseHeadline` + `BotanicalSprig` (v2): headline centralizada (`text-[26px]` na cor da loja), subheadline curta em 1 linha (`"Peças delicadas, pensadas para realçar sua essência."`), linhas laterais finas em cinza suave e rosa estilizada espelhada dos dois lados.
+     - **Portal da Revendedora (`/portal-revenda/drop`) — `DropPortalPage.jsx`, `DropWalletAndOrdersTabs.jsx`, `DropPoliciesFaqTab.jsx`, `catalogService.js`:**
+       - Unificação de *"Meu Catálogo"* + *"Meus Preços & Simulador"* na aba única **`Catálogo & Preços`** (reduzindo para **5 abas** distribuídas 100% em largura `sm:grid-cols-5`).
+       - Faixa superior expansível (`Regra geral da vitrine` + `MassRulesPanel` com `Valor (%)` e botões alinhados em grid `1.4fr_1fr_1fr` altura `42px`), prateleira visual com foto/categoria/lucro estimado PIX e Cartão + `PriceDrawer` inline por peça.
+       - **Refinamento do Modo Claro nítido** em todo o `portal-drop/` (bordas +1 degrau em passada única, cinzas levemente mais escuros preservando `#121212` e textos da FAQ atualizados para `"Catálogo & Preços"`).
+     - **Estado ao encerrar 16/12/2026:** servidor local (`task-797`) desligado, `apps/web/vite.config.js` restaurado (`https://avantelingerie.com.br`), `62/62` `test:shield`, `0` erros ESLint Web, build de produção `VITE_DROP_ENABLED=false` validado.
+     - **Ponto exato de retomada amanhã:** (1) continuar revisão visual / ajustes finais da vitrine ou do portal Drop se desejar → (2) testar fluxo completo de compra ponta a ponta no Drop local ou avançar para `git commit`/`push` (Dark Launch na VPS com `DROP_ENABLED=false`) → (3) validação contábil/jurídica (**D6**) antes de ligar em produção → (4) replicar Modo Claro nítido no restante do Admin.
 
 
 

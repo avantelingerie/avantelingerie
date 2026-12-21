@@ -11,7 +11,12 @@ export class HttpError extends Error {
   }
 }
 
-const MEDIA_LIMITS = { logo: 2 * 1024 * 1024, banner: 5 * 1024 * 1024 };
+const MEDIA_LIMITS = {
+  logo: 2 * 1024 * 1024,
+  banner: 5 * 1024 * 1024,
+  banner_2: 5 * 1024 * 1024,
+  banner_3: 5 * 1024 * 1024,
+};
 
 const stripTags = (v, max = 500) =>
   String(v ?? '').replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim().slice(0, max);
@@ -24,8 +29,29 @@ function sanitizeFlat(obj, allowed) {
   return out;
 }
 
-const CONTACT_KEYS = ['whatsapp', 'instagram', 'email', 'city', 'state'];
+const CONTACT_KEYS = ['whatsapp', 'instagram', 'facebook', 'email', 'city', 'state'];
 const LEGAL_KEYS = ['legal_name', 'trade_name', 'document_last4', 'person_type'];
+const SAFE_URL = /^https?:\/\/[^\s<>"']+$/i;
+
+function normalizeSocial(value, base) {
+  const v = stripTags(value, 200).replace(/\s+/g, '');
+  if (!v) return '';
+  if (/^(javascript|data|vbscript):/i.test(v)) return '';
+  if (SAFE_URL.test(v)) return v;
+  const cleaned = v.replace(/^@+/, '').replace(/^\/+/, '');
+  if (/^(www\.|m\.)?(instagram|facebook|fb)\.com\//i.test(cleaned)) return `https://${cleaned}`;
+  const handle = cleaned.replace(/[^A-Za-z0-9._-]/g, '');
+  return handle ? `${base}${handle}` : '';
+}
+
+function sanitizeContact(obj) {
+  const out = sanitizeFlat(obj, CONTACT_KEYS);
+  if (out.whatsapp) out.whatsapp = out.whatsapp.replace(/\D/g, '').slice(0, 15);
+  if (out.instagram) out.instagram = normalizeSocial(out.instagram, 'https://instagram.com/');
+  if (out.facebook) out.facebook = normalizeSocial(out.facebook, 'https://facebook.com/');
+  if (out.state) out.state = out.state.toUpperCase().slice(0, 2);
+  return out;
+}
 
 export async function applyAsReseller(pb = defaultPb, user, payload = {}, requestId) {
   const personType = payload.person_type;
@@ -166,7 +192,7 @@ export async function upsertMyShowcase(pb = defaultPb, reseller, payload = {}, r
     display_name: displayName,
     description: stripTags(payload.description, 500),
     theme_json: themeCheck.theme,
-    contact_json: sanitizeFlat(payload.contact_json, CONTACT_KEYS),
+    contact_json: sanitizeContact(payload.contact_json),
     legal_display_json: sanitizeFlat(payload.legal_display_json, LEGAL_KEYS),
   };
   const current = await findSettings(pb, showcase.id);
@@ -186,7 +212,9 @@ export async function upsertMyShowcase(pb = defaultPb, reseller, payload = {}, r
 }
 
 export async function updateShowcaseMedia(pb = defaultPb, reseller, { field, buffer, filename, mimeType }, requestId) {
-  if (!['logo', 'banner'].includes(field)) throw new HttpError(422, 'field deve ser logo ou banner');
+  if (!['logo', 'banner', 'banner_2', 'banner_3'].includes(field)) {
+    throw new HttpError(422, 'field deve ser logo, banner, banner_2 ou banner_3');
+  }
   const check = validateImageUpload({
     mimeType, sizeBytes: buffer?.length ?? 0, maxBytes: MEDIA_LIMITS[field], fieldName: field,
   });

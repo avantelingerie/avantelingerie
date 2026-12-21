@@ -5,10 +5,40 @@ export const RESERVED_SLUGS = new Set([
 ]);
 
 export const LAYOUTS = ['grid-2', 'grid-3', 'editorial'];
-export const FONTS = ['serif-classic', 'sans-modern', 'display'];
+export const FONTS = [
+  'serif-classic',
+  'sans-modern',
+  'display',
+  'boutique-paris',
+  'romantic-editorial',
+  'elegant-modern',
+  'delicate-soft',
+  'haute-couture',
+];
 export const RADII = ['sm', 'md', 'lg'];
+export const BG_PATTERNS = [
+  'none',
+  'floral',
+  'botanical-silk',
+  'white-flowers-3d',
+  'watercolor-gold-leaves',
+  'rose-mist-petals',
+  'vintage-rose-watercolor',
+  'boutique-gold',
+  'showroom-minimal',
+  'frame-marsala-blossom',
+  'frame-garden-watercolor',
+  'frame-golden-lavender',
+  'frame-hummingbird-floral',
+  'frame-autumn-leaves',
+  'frame-jesus-pastoral',
+  'frame-jesus-garden',
+  'frame-boho-nude',
+  'frame-peach-sketch',
+];
+export const BANNER_LAYOUTS = ['single', 'double', 'mosaic'];
 const COLOR_KEYS = ['primary', 'accent', 'background', 'text'];
-const THEME_KEYS = [...COLOR_KEYS, 'layout', 'font', 'radius'];
+const THEME_KEYS = [...COLOR_KEYS, 'layout', 'font', 'radius', 'bg_pattern', 'footer_bg', 'banner_layout'];
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const SLUG_RE = /^[a-z0-9-]{3,30}$/;
 
@@ -55,6 +85,16 @@ export function validateTheme(input) {
   if (!LAYOUTS.includes(input.layout)) errors.push(`layout inválido (${LAYOUTS.join(', ')})`);
   if (!FONTS.includes(input.font)) errors.push(`font inválida (${FONTS.join(', ')})`);
   if (!RADII.includes(input.radius)) errors.push(`radius inválido (${RADII.join(', ')})`);
+  const bgPattern = input.bg_pattern === undefined || input.bg_pattern === '' ? 'none' : input.bg_pattern;
+  if (!BG_PATTERNS.includes(bgPattern)) errors.push(`bg_pattern inválido (${BG_PATTERNS.join(', ')})`);
+  const footerBgRaw = input.footer_bg === undefined || input.footer_bg === '' ? '#22242a' : input.footer_bg;
+  if (typeof footerBgRaw !== 'string' || !HEX.test(footerBgRaw)) {
+    errors.push('footer_bg deve ser hex #RRGGBB');
+  }
+  const bannerLayout = input.banner_layout === undefined || input.banner_layout === '' ? 'single' : input.banner_layout;
+  if (!BANNER_LAYOUTS.includes(bannerLayout)) {
+    errors.push(`banner_layout inválido (${BANNER_LAYOUTS.join(', ')})`);
+  }
   if (errors.length) return { valid: false, theme: null, errors, suggestions };
 
   const theme = {
@@ -65,6 +105,9 @@ export function validateTheme(input) {
     layout: input.layout,
     font: input.font,
     radius: input.radius,
+    bg_pattern: bgPattern,
+    footer_bg: footerBgRaw.toLowerCase(),
+    banner_layout: bannerLayout,
   };
 
   const textRatio = contrastRatio(theme.text, theme.background);

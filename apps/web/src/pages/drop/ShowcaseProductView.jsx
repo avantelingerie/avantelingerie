@@ -1,5 +1,17 @@
 import React, { useMemo, useState } from 'react';
-import { ShoppingBag, ShieldCheck, RefreshCw, Truck, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Award,
+  Feather,
+  Heart,
+  RefreshCw,
+  Ruler,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Truck,
+} from 'lucide-react';
 import { fmtBRL } from '@/lib/dropApi.js';
 
 const SWATCHES = [
@@ -52,7 +64,16 @@ const sizeRank = (t) => {
   return Number.isFinite(num) ? 100 + num : 999;
 };
 
-export default function ShowcaseProductView({ product, cart, onBack }) {
+const DESCRIPTION_SECTIONS = [
+  { key: 'desc_geral', label: 'Sobre a Peça', Icon: Sparkles },
+  { key: 'desc_tecido', label: 'Tecido & Conforto', Icon: Feather },
+  { key: 'desc_modelagem', label: 'Modelagem & Caimento', Icon: Ruler },
+  { key: 'desc_diferenciais', label: 'Diferenciais', Icon: Award },
+  { key: 'desc_cuidados', label: 'Cuidados com a Peça', Icon: Heart },
+  { key: 'desc_compra_segura', label: 'Compra Segura', Icon: ShieldCheck },
+];
+
+export default function ShowcaseProductView({ product, allItems = [], slug = '', cart, onBack }) {
   const variants = useMemo(() => product?.variants || [], [product]);
 
   const colors = useMemo(() => {
@@ -72,6 +93,38 @@ export default function ShowcaseProductView({ product, cart, onBack }) {
   const [variantId, setVariantId] = useState('');
   const [activeImg, setActiveImg] = useState('');
   const [msg, setMsg] = useState('');
+
+  const descriptionTabs = useMemo(() => {
+    const tabs = [];
+    for (const sec of DESCRIPTION_SECTIONS) {
+      const content =
+        sec.key === 'desc_geral'
+          ? String(product?.desc_geral || product?.description || '').trim()
+          : String(product?.[sec.key] || '').trim();
+      if (content) tabs.push({ ...sec, content });
+    }
+    return tabs;
+  }, [product]);
+
+  const [activeDescKey, setActiveDescKey] = useState(() => descriptionTabs[0]?.key || 'desc_geral');
+  const activeTab = descriptionTabs.find((t) => t.key === activeDescKey) || descriptionTabs[0] || null;
+
+  const relatedProducts = useMemo(() => {
+    if (!product?.categoria_id && !product?.categoria_nome) return [];
+    const curCatName = String(product.categoria_nome || '').trim().toLowerCase();
+    return (allItems || [])
+      .filter((item) => {
+        if (!item || item.product_id === product.product_id) return false;
+        if (product.categoria_id && item.categoria_id) {
+          return item.categoria_id === product.categoria_id;
+        }
+        if (curCatName && item.categoria_nome) {
+          return String(item.categoria_nome).trim().toLowerCase() === curCatName;
+        }
+        return false;
+      })
+      .slice(0, 4);
+  }, [allItems, product]);
 
   const gallery = useMemo(() => {
     const seen = new Set();
@@ -117,6 +170,11 @@ export default function ShowcaseProductView({ product, cart, onBack }) {
       price_token: variant.price_token,
     });
     onBack?.('bag');
+  };
+
+  const scrollToDescription = () => {
+    const el = document.getElementById('drop-product-description');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -173,7 +231,15 @@ export default function ShowcaseProductView({ product, cart, onBack }) {
         </div>
 
         {/* Informações & Seletor em 2 passos */}
-        <div className="bg-white border border-stone-200/90 p-6 md:p-7 shadow-sm" style={{ borderRadius: 'var(--drop-radius)' }}>
+        <div className="bg-white/95 backdrop-blur-xs border border-stone-200/90 p-6 md:p-7 shadow-sm" style={{ borderRadius: 'var(--drop-radius)' }}>
+          {product.categoria_nome && (
+            <p
+              className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-1.5"
+              style={{ color: 'var(--drop-accent)' }}
+            >
+              {product.categoria_nome}
+            </p>
+          )}
           <h1 className="text-2xl font-semibold tracking-tight text-stone-900 leading-snug">{product.name}</h1>
 
           <div className="mt-4 pb-4 border-b border-stone-200">
@@ -183,8 +249,20 @@ export default function ShowcaseProductView({ product, cart, onBack }) {
             <p className="text-xs text-stone-500 mt-1">em até 6x no cartão ou à vista no PIX</p>
           </div>
 
-          {product.description && (
-            <p className="text-stone-600 mt-4 text-sm leading-relaxed whitespace-pre-line">{product.description}</p>
+          {descriptionTabs.length > 0 && (
+            <div className="mt-4">
+              <p className="text-stone-600 text-sm leading-relaxed line-clamp-3 whitespace-pre-line">
+                {descriptionTabs[0].content}
+              </p>
+              <button
+                type="button"
+                onClick={scrollToDescription}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold hover:underline transition"
+                style={{ color: 'var(--drop-primary)' }}
+              >
+                Ver descrição completa e detalhes da peça ↓
+              </button>
+            </div>
           )}
 
           {/* Passo 1: Cor / Estampa */}
@@ -271,6 +349,162 @@ export default function ShowcaseProductView({ product, cart, onBack }) {
           </ul>
         </div>
       </div>
+
+      {/* 1. Descrição Editorial Premium do Produto */}
+      {descriptionTabs.length > 0 && activeTab && (
+        <section
+          id="drop-product-description"
+          aria-labelledby="drop-product-desc-title"
+          className="mt-12 w-full bg-white/95 backdrop-blur-xs border border-stone-200/90 shadow-xs px-5 py-8 sm:px-8 sm:py-10 scroll-mt-24"
+          style={{ borderRadius: 'var(--drop-radius)' }}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-stone-200/80">
+            <div>
+              <p
+                className="text-[11px] font-semibold uppercase tracking-[0.2em] mb-1"
+                style={{ color: 'var(--drop-accent)' }}
+              >
+                Detalhes da Peça
+              </p>
+              <h2
+                id="drop-product-desc-title"
+                className="font-serif text-2xl font-semibold tracking-tight"
+                style={{ color: 'var(--drop-primary)' }}
+              >
+                Descrição do Produto
+              </h2>
+            </div>
+            {product.categoria_nome && (
+              <span className="inline-flex items-center self-start sm:self-auto rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-600">
+                Categoria: {product.categoria_nome}
+              </span>
+            )}
+          </div>
+
+          {descriptionTabs.length > 1 && (
+            <div
+              role="tablist"
+              aria-label="Seções da descrição"
+              className="mt-5 flex flex-wrap gap-2"
+            >
+              {descriptionTabs.map(({ key, label, Icon }) => {
+                const selected = key === activeTab.key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveDescKey(key)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                      selected
+                        ? 'text-white border-transparent shadow-xs'
+                        : 'bg-white border-stone-200 text-stone-700 hover:border-stone-400 hover:text-stone-950'
+                    }`}
+                    style={selected ? { background: 'var(--drop-primary)' } : undefined}
+                  >
+                    <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="mt-6 rounded-xl border border-stone-100 bg-stone-50/50 p-5 sm:p-6">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span
+                className="flex h-7 w-7 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--drop-primary) 10%, transparent)',
+                  color: 'var(--drop-primary)',
+                }}
+              >
+                <activeTab.Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <h3 className="text-sm font-semibold text-stone-900">{activeTab.label}</h3>
+            </div>
+            <div className="text-sm sm:text-[15px] text-stone-700 leading-relaxed whitespace-pre-line max-w-4xl">
+              {activeTab.content}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2. Quem comprou também levou (SOMENTE produtos da mesma categoria) */}
+      {relatedProducts.length > 0 && (
+        <section aria-labelledby="drop-related-title" className="mt-14 w-full">
+          <div className="text-center mb-7">
+            {product.categoria_nome && (
+              <p
+                className="text-[11px] font-semibold uppercase tracking-[0.2em] mb-1.5"
+                style={{ color: 'var(--drop-accent)' }}
+              >
+                Mais em {product.categoria_nome}
+              </p>
+            )}
+            <div className="flex items-center justify-center gap-3">
+              <span className="hidden sm:block h-px w-10 bg-stone-300/80" aria-hidden="true" />
+              <h2
+                id="drop-related-title"
+                className="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight"
+                style={{ color: 'var(--drop-primary)' }}
+              >
+                Quem comprou também levou
+              </h2>
+              <span className="hidden sm:block h-px w-10 bg-stone-300/80" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            {relatedProducts.map((item) => {
+              const itemPrices = (item.variants || []).map((v) => Number(v.sale_price) || 0).filter((n) => n > 0);
+              const itemMin = itemPrices.length ? Math.min(...itemPrices) : 0;
+              const itemColors = new Set((item.variants || []).map((v) => v.cor).filter(Boolean)).size;
+              return (
+                <Link
+                  key={item.product_id}
+                  to={`/v/${slug}/p/${item.product_id}`}
+                  className="group bg-white border border-stone-200/90 overflow-hidden hover:shadow-lg transition flex flex-col"
+                  style={{ borderRadius: 'var(--drop-radius)' }}
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+                    {item.imagem_principal ? (
+                      <img
+                        src={item.imagem_principal}
+                        alt={item.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-stone-100 to-stone-200" />
+                    )}
+                    {itemColors > 1 && (
+                      <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-stone-800 shadow-sm backdrop-blur-sm">
+                        {itemColors} cores
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-3.5 flex-1 flex flex-col justify-between">
+                    <p className="text-sm font-medium text-stone-800 line-clamp-2 leading-snug">{item.name}</p>
+                    <div className="mt-2.5">
+                      <p className="text-base font-bold" style={{ color: 'var(--drop-primary)' }}>
+                        a partir de {fmtBRL(itemMin)}
+                      </p>
+                      <p className="text-[11px] text-stone-500">em até 6x no cartão</p>
+                      <span
+                        className="mt-2.5 block text-center text-xs font-semibold py-1.5 border border-stone-300 text-stone-700 group-hover:text-white group-hover:border-transparent transition"
+                        style={{ borderRadius: 'var(--drop-radius)' }}
+                      >
+                        Ver peça
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

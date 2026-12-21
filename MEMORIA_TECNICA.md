@@ -3221,3 +3221,92 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
 ### Ponto de Parada (Encerramento do Dia)
 - Todos os servidores locais desligados e `apps/web/vite.config.js` restaurado para `https://avantelingerie.com.br`.
 - **Amanhã:** conferência visual final das telas novas → build final (`VITE_DROP_ENABLED=false`) → `git commit` e `git push` para Dark Launch na VPS.
+
+
+---
+
+## Fechamento do Dia — 16/12/2026
+
+### 1. Loja Principal (Produção — Deploy já realizado pelo usuário)
+- **Resgate `PED-016` (Paula Fernanda Urias Cardoso):** conversão `boleto` → `credito` no PocketBase de produção + link direto Mercado Pago Checkout Pro 6x; pedido pago e NF-e emitida na SEFAZ.
+- **Blindagem 4 Camadas de Variação/SKU (anti-`AVT-...` sem NCM no Bling):**
+  - `apps/web/src/components/UpsellSection.jsx` e `apps/web/src/pages/CartPage.jsx`: removida adição cega sem variação/SKU + guarda para itens legados no checkout.
+  - `apps/api/src/routes/payment.js`: trava server-side `400 VARIATION_REQUIRED` em `POST /create-order`.
+  - `tools/verify_system_integrity.js`: +2 verificações permanentes no Pilar 3 (`test:shield` subiu para **62/62**).
+- **Correção da Transportadora na Etiqueta Gainscha (anti-`"OUTRA"`):**
+  - `apps/api/src/routes/shipping.js`: `MELHOR_ENVIO_SERVICE_NAMES`, `resolveCarrierNameFromService`, suporte a `buslog -> 22`, persistência real em `POST /gerar-etiqueta-unificada` e fallback em `GET /etiqueta-unificada/:pedidoId` (Pilar 6 `consultarNfeBlingPorPedido` preservado).
+  - `apps/web/src/pages/admin/PedidoDetalhePage.jsx`: adicionado `Buslog Rodoviário` + inferência inteligente.
+
+### 2. Projeto Drop da Avante (Local — pronto para retomada amanhã)
+- **Vitrine Pública (`/v/:slug` — `apps/web/src/pages/drop/ShowcaseApp.jsx`):**
+  - `BenefitsMarquee`: faixa contínua animada (`translate3d`, `28s linear infinite`, pausa no hover) com 6 benefícios white-label e ícones à esquerda.
+  - `CategoryCircles`: categorias em círculos com foto real + círculo `"Todas"` com ícone delicado `Sparkles` + headline posicionada logo abaixo.
+  - `SearchBar` centralizada no header (`rounded-[10px]`, borda cinza em repouso que muda para `--drop-primary` no hover/foco/texto) + valor da sacola (`fmtBRL`) exibido à direita.
+  - `ShowcaseHeadline` + `BotanicalSprig` (v2): headline centralizada (`text-[26px]` na cor da loja), subheadline em 1 linha (`"Peças delicadas, pensadas para realçar sua essência."`), linhas laterais suaves em cinza claro e rosa estilizada espelhada nos dois lados.
+- **Portal da Revendedora (`/portal-revenda/drop` — `DropPortalPage.jsx`, `DropWalletAndOrdersTabs.jsx`, `DropPoliciesFaqTab.jsx`, `catalogService.js`):**
+  - Unificação de *"Meu Catálogo"* + *"Meus Preços & Simulador"* em **`Catálogo & Preços`** (**5 abas** distribuídas em `sm:grid-cols-5` ocupando 100% da largura do painel).
+  - `MassRulesPanel` alinhado em grid `sm:grid-cols-[1.4fr_1fr_1fr]` (`h-[42px]`) + prateleira visual com foto/categoria/lucro estimado PIX & Cartão + `PriceDrawer` inline por peça.
+  - Refinamento de nitidez do **Modo Claro** em todo `portal-drop/` (bordas +1 degrau, cinzas mais legíveis, blocos `#121212` preservados e texto da FAQ atualizado para `"Catálogo & Preços"`).
+
+### 3. Estado Final & Ponto de Retomada
+- Servidor local (`task-797`) desligado.
+- `apps/web/vite.config.js` restaurado para produção (`https://avantelingerie.com.br`, `git diff` vazio).
+- Portão final validado: `npm run test:shield` (**62/62**), `npm run lint --prefix apps/web` (**0 erros**), `VITE_DROP_ENABLED=false npm run build --prefix apps/web` (build limpo).
+- **Amanhã:** (1) ajustes finais visuais/funcionais do Drop local se houver → (2) teste ponta a ponta ou `git commit`/`push` para Dark Launch (`DROP_ENABLED=false`) → (3) validação contábil/jurídica (**D6**) → (4) replicar Modo Claro nítido no restante do Admin.
+
+
+---
+
+## Fechamento do Dia — 17/12/2026
+
+### 1. Evoluções no Projeto Drop da Avante (Local — validado)
+- **Rodapé Premium White-Label (`ShowcaseFooter.jsx`, `DropPortalPage.jsx`, `showcaseService.js`):**
+  - Fundo `#22242A` (cor exata solicitada) + sub-rodapé harmônico via `color-mix`, 4 colunas organizadas (Marca & Redes, Atendimento, Compra & Garantia, Segurança & Selos) e barra de pagamentos oficial (**Mercado Pago** + Visa, Mastercard, Elo, Amex, PIX).
+  - Ícones de **Instagram, Facebook e WhatsApp** integrados à aba `Minha Vitrine` com sanitização server-side `sanitizeContact`.
+  - **Cor personalizável do rodapé** (`theme_json.footer_bg`) com 6 sugestões prontas + seletor livre e adaptação automática de contraste para fundos claros ou escuros.
+- **4 Estilos de Fundo da Vitrine (`dropBgPatterns.js`, `themeValidator.js`, `DropPortalPage.jsx`, `ShowcaseApp.jsx`):**
+  - Seletor visual com miniatura para **Fundo Liso**, **Floral Rosas Aquarela** (`floral-bg.jpg`), **Renda Champagne** (`lace-gold-bg.jpg`) e **Botânico Minimalista** (`botanical-silk-bg.jpg`).
+- **FAQ Premium da Vitrine (`ShowcaseFaq.jsx`):**
+  - 8 perguntas e respostas white-label em acordeão 2 colunas alinhado à largura dos cards (`max-w-6xl`) + CTA WhatsApp.
+- **Página do Produto Drop (`ShowcaseProductView.jsx`, `catalogService.js`):**
+  - Painel editorial **Descrição do Produto** com até 6 abas automáticas (`desc_geral`, `desc_tecido`, `desc_modelagem`, `desc_diferenciais`, `desc_cuidados`, `desc_compra_segura`) higienizadas para white-label (`sanitizeWhiteLabelText`).
+  - Seção **"Quem comprou também levou"** filtrada estritamente pela **mesma categoria**.
+- **3 Formatos de Banner + Prévia da Logo (`1788000040_drop_extra_banners.js`, `DropPortalPage.jsx`, `ShowcaseApp.jsx`):**
+  - **Banner Único** (`1440×440`), **Banner Duplo** (`2× 720×440`) e **Mosaico Editorial** (`960×520` + `2× 480×250`), com prévia ao vivo e alerta explícito quando falta imagem em algum slot.
+- **Auditoria Claude Arquiteto (Sonnet 5.5 via API — `msg_011Ci7xrPuUg8rqkYUUDtibh`) + Correções aplicadas:**
+  - Aplicados na vitrine `theme_json.layout` (`grid-2`, `grid-3`, `editorial` 4 cols) e `theme_json.font` (`serif-classic`, `sans-modern`, `display` com Google Fonts isoladas), `ShowcaseBanners` resiliente e `sanitizeContact` anti-XSS.
+
+### 2. Estado Final & Ponto de Retomada
+- Servidores locais (`task-266`: Vite `:3000`, API `:3001`, PocketBase `:8090`) encerrados.
+- `apps/web/vite.config.js` restaurado para produção (`https://avantelingerie.com.br`, `git diff` vazio).
+- Portão validado: `npm run test:shield` (**62/62 PASS**), `npm run lint --prefix apps/web` (**0 erros**), `node --check` (**PASS**).
+- **Amanhã:** (1) decisão sobre **D9-rev2** (Apps VIP — 1 grátis ou 3 por +R$ 9,90 pós-pagamento — no Drop Avante: destino dos R$ 9,90, jornada e entrega digital) → (2) testar Banner Duplo/Mosaico com 2+ imagens no local → (3) `npm run test:drop` + build final + `git commit`/`push` (Dark Launch `DROP_ENABLED=false`) → (4) validação contábil/jurídica (**D6**) → (5) replicar Modo Claro nítido no restante do Admin.
+
+
+---
+
+## Fechamento do Dia — 19/12/2026
+
+### 1. Evoluções no Projeto Drop da Avante (Local — validado 62/62 `test:shield`, 0 erros ESLint, `vite build` limpo)
+- **Biblioteca Expandida de Fundos da Vitrine (18 opções no total — `dropBgPatterns.js`, `themeValidator.js`, `ShowcaseApp.jsx`, `DropPortalPage.jsx`):**
+  - Adicionadas novas estampas seamless em alta resolução e molduras/ambientes 16:9 em modo `cover` fixo (100% próprios, sem marca d'água e sem URLs externas):
+    - `Flores Brancas 3D`, `Aquarela Rosé & Dourado`, `Névoa Rosé & Pétalas`, `Aquarela Rosa Antigo`, `Boutique Dourada Suave`, `Showroom Minimalista`, `Moldura Ramos Marsala`, `Moldura Jardim Aquarela`, `Aquarela Dourada & Lavanda`, `Beija-Flor & Flor Aquarela`, `Folhas de Outono Aquarela`, `Jesus & Flores Suaves`, `Jesus & Jardim Luminoso`, `Moldura Boho Nude & Sálvia`, `Moldura Pêssego Botânico`.
+  - Removido `Renda Champagne` (`lace-gold`) a pedido do usuário (arquivo `lace-gold-bg.jpg` apagado e retirado da whitelist).
+  - Removido o desfoque (`blur`) das boutiques e elevada a nitidez/opacidade das estampas e molduras (aprovado pelo usuário).
+- **8 Combinações de Fontes + Prévia ao Vivo (`dropFonts.js`, `themeValidator.js`, `DropPortalPage.jsx`, `ShowcaseApp.jsx`):**
+  - Adicionadas 5 novas combinações (`Boutique Parisiense`, `Romântica Editorial`, `Elegância Moderna`, `Delicada & Jovem`, `Alta Costura`) com prévia ao vivo no painel **Minha Vitrine**.
+- **FAQ Translúcido (`ShowcaseFaq.jsx`):**
+  - Efeito vidro fosco suave (`bg-white/55 backdrop-blur-sm`) deixando o fundo da vitrine transparecer delicadamente.
+- **Busca Global na Vitrine (`ShowcaseApp.jsx`):**
+  - Ao digitar na barra de pesquisa, filtra em **todas as categorias** dos produtos publicados naquela vitrine Drop.
+- **Ornamentos Florais Adaptativos na Headline (`ShowcaseApp.jsx` → `BotanicalSprig`):**
+  - Ornamento SVG transparente que muda automaticamente de estilo e cores vivas conforme o fundo escolhido (mantendo o raminho cinza clássico no `Fundo Liso`).
+- **Tela de Candidatura Premium ("Drop da Avante: Nosso Futuro, Seu Sucesso.") + Correção de Bug (`DropPortalPage.jsx`):**
+  - Redesenhados `ApplyForm` e `StatusCard` no padrão luxo preto & dourado com 4 pilares, passo a passo `01→03`, seletor PF/PJ em botões e máscara automática de CPF/CNPJ.
+  - Corrigido bug em `DropPortalPage`: erro temporário de rede no `GET /drop/portal/me` agora exibe tela de "Tentar novamente" em vez de mostrar `ApplyForm` por engano para revendedora já aprovada.
+  - Fluxo real de candidatura validado ponta a ponta no PocketBase local (`nova.parceira@avante.local` → `drop_resellers` `pending` → `StatusCard`).
+
+### 2. Estado Final & Ponto de Retomada
+- Todos os servidores locais (`Vite :3000`, `API :3001`, `PocketBase :8090`) encerrados e cache `.vite` limpo.
+- `apps/web/vite.config.js` restaurado para produção (`https://avantelingerie.com.br`, `git diff` vazio).
+- **Amanhã:** (1) conferir os 7 novos fundos (incluindo os 2 de Jesus) e aprovar a conta `Teste` em `/admin/drop` se quiser testar o ciclo completo → (2) decisão sobre **`D9-rev2`** (estender os 3 Apps VIP para o Drop) → (3) `npm run test:drop` + build final `VITE_DROP_ENABLED=false` + `git commit`/`push` (Dark Launch) → (4) validação contábil/jurídica (**D6**) → (5) replicar Modo Claro nítido no restante do Admin.

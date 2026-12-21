@@ -882,7 +882,7 @@ export default function ProductPage() {
         ]);
       } else {
         setShippingResult([
-          { nome: 'Jadlog Expresso (Melhor Envio)', prazo: '4 a 7 dias úteis', valor: 'R$ 32,50' },
+          { nome: 'J&T Express / Loggi (Melhor Envio)', prazo: '4 a 7 dias úteis', valor: 'R$ 32,50' },
           { nome: 'PAC (Melhor Envio)', prazo: '8 a 15 dias úteis', valor: 'R$ 22,90' }
         ]);
       }

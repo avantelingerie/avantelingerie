@@ -67,7 +67,7 @@ export default function CategoriasManager() {
       nome: cat.nome,
       slug: cat.slug,
       ativo: cat.ativo,
-      
+      video_capa: cat.video_capa || '',
     });
     setIsAdding(false);
   };
@@ -83,16 +83,18 @@ export default function CategoriasManager() {
       return;
     }
 
-    const payload = { ...formData };
-    
+    const payload = {
+      ...formData,
+      video_capa: (formData.video_capa || '').trim(),
+    };
 
     try {
       if (isAdding) {
         await pb.collection('categorias').create(payload, { $autoCancel: false });
-        toast.success(`Categoria criada com sucesso! NCM: ${payload.ncm}`);
+        toast.success('Categoria criada com sucesso!');
       } else {
         await pb.collection('categorias').update(editingId, payload, { $autoCancel: false });
-        toast.success(`Categoria atualizada com sucesso! NCM: ${payload.ncm}`);
+        toast.success('Categoria atualizada com sucesso!');
       }
       setIsAdding(false);
       setEditingId(null);
