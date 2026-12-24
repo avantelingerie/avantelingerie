@@ -538,8 +538,12 @@ router.post('/mercadopago', async (req, res) => {
 
     logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${pedido.numero_pedido || orderId} localizado. Status MP: ${payment.status}, Status Loja: ${pedido.status}`);
 
-    // Isolamento Drop da Avante (Pilar 7): pedidos Drop seguem serviço próprio quando DROP_ENABLED=true; pedidos normais intactos.
-    if (pedido.drop_order === true && process.env.DROP_ENABLED === 'true') {
+    // Isolamento Drop da Avante (Pilar 7): pedidos Drop NUNCA caem no fluxo da loja principal, mesmo se DROP_ENABLED estiver desligado.
+    if (pedido.drop_order === true) {
+      if (process.env.DROP_ENABLED !== 'true') {
+        logger.warn(`[MercadoPagoWebhook][${correlationId}] Pedido Drop ${orderId} ignorado pois DROP_ENABLED != true.`);
+        return res.status(200).json({ status: 'drop_disabled_ignored' });
+      }
       const dropEvent = normalizeGatewayEvent('mercadopago', payment, { body: payload, query });
       const dropResult = await handleDropPaymentEvent(pb, dropEvent, correlationId);
       return res.status(200).json({ status: 'drop_processed', ...dropResult });

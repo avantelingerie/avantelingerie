@@ -35,6 +35,7 @@ export const BG_PATTERNS = [
   'frame-jesus-garden',
   'frame-boho-nude',
   'frame-peach-sketch',
+  'frame-eucalyptus-butterflies',
 ];
 export const BANNER_LAYOUTS = ['single', 'double', 'mosaic'];
 const COLOR_KEYS = ['primary', 'accent', 'background', 'text'];

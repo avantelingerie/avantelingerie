@@ -722,8 +722,195 @@ export function SettingsTab({ token: tokenProp }) {
 }
 
 /* 4. AuditTab */
-export function AuditTab({ token: tokenProp }) {
+const ACTOR_LABELS = {
+  admin: { label: 'Admin', tone: 'gold' },
+  reseller: { label: 'Revendedora', tone: 'blue' },
+  customer: { label: 'Cliente', tone: 'green' },
+  system: { label: 'Sistema', tone: 'zinc' },
+};
+
+const AUDIT_ACTION_INFO = {
+  'reseller.apply': {
+    title: 'Candidatura enviada',
+    desc: 'Revendedora solicitou entrada no programa Drop da Avante.',
+  },
+  'reseller.approve': {
+    title: 'Revendedora aprovada',
+    desc: 'Cadastro liberado pelo Admin para montar vitrine e vender.',
+  },
+  'reseller.reject': {
+    title: 'Candidatura recusada',
+    desc: 'Solicitação de entrada reprovada pelo Admin.',
+  },
+  'reseller.suspend': {
+    title: 'Revendedora suspensa',
+    desc: 'Conta da revendedora pausada por decisão administrativa.',
+  },
+  'showcase.update': {
+    title: 'Vitrine personalizada',
+    desc: 'Alteração de nome, cores, fundo, fonte, layout ou textos da vitrine.',
+  },
+  'showcase.submit': {
+    title: 'Vitrine enviada para aprovação',
+    desc: 'Revendedora concluiu a vitrine e pediu publicação ao Admin.',
+  },
+  'showcase.publish': {
+    title: 'Vitrine publicada',
+    desc: 'Vitrine aprovada e liberada para receber pedidos de clientes.',
+  },
+  'showcase.pause': {
+    title: 'Vitrine pausada',
+    desc: 'Vitrine tirada temporariamente do ar.',
+  },
+  'showcase.suspend': {
+    title: 'Vitrine suspensa',
+    desc: 'Vitrine bloqueada pelo Admin.',
+  },
+  'catalog.update': {
+    title: 'Catálogo atualizado',
+    desc: 'Produto ativado, ocultado ou reordenado na vitrine.',
+  },
+  'price_rule.create': {
+    title: 'Regra de preço criada',
+    desc: 'Nova margem, acréscimo ou faixa de preço cadastrada.',
+  },
+  'price_rule.activate': {
+    title: 'Regra de preço ativada',
+    desc: 'Regra entrou em vigor para cálculo dos preços na vitrine.',
+  },
+  'price_rule.cancel': {
+    title: 'Regra de preço cancelada',
+    desc: 'Regra desativada e retirada de vigor.',
+  },
+  'drop_order.create': {
+    title: 'Pedido Drop criado',
+    desc: 'Cliente finalizou o checkout e reservou estoque na vitrine.',
+  },
+  'drop_payment.approved': {
+    title: 'Pagamento aprovado',
+    desc: 'Confirmação financeira recebida do Mercado Pago / gateway.',
+  },
+  'drop_payment.refunded': {
+    title: 'Pagamento estornado',
+    desc: 'Valor devolvido ao cliente e resultado revertido na carteira.',
+  },
+  'drop_payment.charged_back': {
+    title: 'Chargeback registrado',
+    desc: 'Contestação no cartão; valor debitado da carteira da revendedora.',
+  },
+  'drop_payment.cancelled': {
+    title: 'Pagamento cancelado',
+    desc: 'Pedido cancelado antes da confirmação do pagamento.',
+  },
+  'drop_payment.amount_mismatch': {
+    title: 'Alerta de valor divergente',
+    desc: 'Valor recebido no gateway diferiu do total do pedido (bloqueado por segurança).',
+  },
+  'drop_order.stock_restored': {
+    title: 'Estoque devolvido',
+    desc: 'Peças retornaram automaticamente ao estoque após cancelamento.',
+  },
+  'drop_order.bling_synced': {
+    title: 'Pedido enviado ao Bling ERP',
+    desc: 'Venda sincronizada com o Bling para emissão de NF-e.',
+  },
+  'drop_order.bling_failed': {
+    title: 'Falha ao enviar ao Bling',
+    desc: 'Erro não-bloqueante na sincronização; verificar integração Bling.',
+  },
+  'drop_order.notified': {
+    title: 'E-mails pós-venda enviados',
+    desc: 'Confirmação enviada ao cliente e aviso de venda à revendedora.',
+  },
+  'drop_order.notify_failed': {
+    title: 'Falha no envio de e-mail',
+    desc: 'Erro não-bloqueante ao disparar notificação via Resend.',
+  },
+  'custom_domain.request': {
+    title: 'Domínio próprio solicitado',
+    desc: 'Revendedora pediu conexão de domínio próprio para sua vitrine.',
+  },
+  'custom_domain.purchase_request': {
+    title: 'Registro de domínio solicitado (Avante)',
+    desc: 'Revendedora escolheu domínio disponível validado na Hostinger para registro pela Avante.',
+  },
+  'custom_domain.payment_paid': {
+    title: 'Pagamento de domínio confirmado',
+    desc: 'Admin confirmou o recebimento do PIX para registro do domínio.',
+  },
+  'custom_domain.check_dns': {
+    title: 'Verificação de DNS (revendedora)',
+    desc: 'Revendedora testou a propagação DNS do domínio próprio.',
+  },
+  'custom_domain.verify_dns': {
+    title: 'Verificação de DNS (Admin)',
+    desc: 'Admin verificou o apontamento DNS do domínio.',
+  },
+  'custom_domain.auto_configure_failed': {
+    title: 'Hostinger 1-Clique indisponível',
+    desc: 'Domínio fora da conta Hostinger ou sem token; orientação gerada para WhatsApp.',
+  },
+  'custom_domain.dns_pending': {
+    title: 'DNS aguardando propagação',
+    desc: 'Domínio marcado como pendente até o DNS apontar para a VPS.',
+  },
+  'custom_domain.activate': {
+    title: 'Domínio próprio ativado',
+    desc: 'Domínio liberado para a vitrine e autorizado no HTTPS automático (Caddy).',
+  },
+  'custom_domain.reject': {
+    title: 'Domínio próprio rejeitado',
+    desc: 'Solicitação de domínio rejeitada pelo Admin.',
+  },
+  'custom_domain.disable': {
+    title: 'Domínio próprio desativado',
+    desc: 'Domínio desvinculado pelo Admin.',
+  },
+  'payout.request': {
+    title: 'Saque PIX solicitado',
+    desc: 'Revendedora pediu transferência do saldo disponível.',
+  },
+  'payout.approve': {
+    title: 'Saque PIX aprovado',
+    desc: 'Solicitação de saque aprovada pelo Admin para pagamento.',
+  },
+  'payout.pay': {
+    title: 'Saque PIX pago',
+    desc: 'Pagamento confirmado e baixado na carteira da revendedora.',
+  },
+  'payout.reject': {
+    title: 'Saque PIX rejeitado',
+    desc: 'Solicitação recusada e saldo devolvido à carteira da revendedora.',
+  },
+  'payout.pix_key_revealed': {
+    title: 'Chave PIX revelada (LGPD)',
+    desc: 'Admin visualizou a chave PIX criptografada para efetuar o pagamento.',
+  },
+  'settings.update': {
+    title: 'Configurações atualizadas',
+    desc: 'Taxas, prazos de liberação ou endereço da fábrica alterados.',
+  },
+};
+
+function describeAuditAction(action) {
+  const raw = String(action || '');
+  if (AUDIT_ACTION_INFO[raw]) return AUDIT_ACTION_INFO[raw];
+  if (raw.startsWith('showcase.media.')) {
+    const slot = raw.replace('showcase.media.', '');
+    return {
+      title: `Mídia da vitrine alterada (${slot})`,
+      desc: 'Upload ou troca de logo/banner exibido na vitrine da revendedora.',
+    };
+  }
+  return {
+    title: raw || 'Evento registrado',
+    desc: 'Registro técnico imutável do módulo Drop da Avante.',
+  };
+}
+
+export function AuditTab({ token: tokenProp } = {}) {
   const [page, setPage] = useState(1);
+  const [actorFilter, setActorFilter] = useState('');
   const [data, setData] = useState(null);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -733,7 +920,7 @@ export function AuditTab({ token: tokenProp }) {
     setLoading(true);
     setError('');
     try {
-      const res = await admin.audit(getToken(tokenProp), page);
+      const res = await admin.audit(getToken(tokenProp), page, actorFilter);
       setData(res);
       setItems(extractList(res));
     } catch (e) {
@@ -741,12 +928,35 @@ export function AuditTab({ token: tokenProp }) {
     } finally {
       setLoading(false);
     }
-  }, [tokenProp, page]);
+  }, [tokenProp, page, actorFilter]);
 
   useEffect(() => { load(); }, [load]);
 
   return (
     <div className="space-y-4">
+      <Card className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-stone-900 dark:text-white">
+            Histórico Imutável de Auditoria
+          </h2>
+          <p className="text-xs text-stone-600 dark:text-zinc-400">
+            Registro permanente de segurança: mostra quem executou cada ação, qual revendedora foi envolvida e o que mudou.
+          </p>
+        </div>
+        <select
+          className={`${INPUT_CLS} !w-auto`}
+          value={actorFilter}
+          onChange={(e) => { setActorFilter(e.target.value); setPage(1); }}
+          aria-label="Filtrar por responsável"
+        >
+          <option value="">Todos os responsáveis</option>
+          <option value="reseller">Somente Revendedoras</option>
+          <option value="admin">Somente Admin</option>
+          <option value="customer">Somente Clientes</option>
+          <option value="system">Somente Sistema</option>
+        </select>
+      </Card>
+
       <ErrorBox error={error} />
       <Card className="overflow-x-auto p-0">
         {loading && items.length === 0 ? (
@@ -758,25 +968,54 @@ export function AuditTab({ token: tokenProp }) {
             <thead className="border-b border-stone-300 bg-stone-100 text-xs font-semibold uppercase text-stone-700 dark:border-zinc-800 dark:bg-transparent dark:font-normal dark:text-zinc-400">
               <tr>
                 <th className="px-4 py-3">Data</th>
-                <th className="px-4 py-3">Ator</th>
-                <th className="px-4 py-3">Ação</th>
-                <th className="px-4 py-3">Entidade</th>
+                <th className="px-4 py-3">Quem fez</th>
+                <th className="px-4 py-3">O que aconteceu (e para que serve)</th>
+                <th className="px-4 py-3">Vitrine / Registro envolvido</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-300/80 dark:divide-zinc-800">
-              {items.map((l) => (
-                <tr key={l.id} className="text-stone-900 hover:bg-[#FCF9F5] dark:text-zinc-200 dark:hover:bg-transparent">
-                  <td className="whitespace-nowrap px-4 py-3 text-xs">{fmtDateTime(l.created)}</td>
-                  <td className="px-4 py-3 text-xs">
-                    <Badge tone="zinc">{l.actor_type || 'system'}</Badge>{' '}
-                    <span className="font-mono">{l.actor}</span>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs font-semibold">{l.action}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-stone-600 dark:text-zinc-400">
-                    {l.entity_type}:{l.entity_id}
-                  </td>
-                </tr>
-              ))}
+              {items.map((l) => {
+                const actorInfo = ACTOR_LABELS[l.actor_type] || ACTOR_LABELS.system;
+                const act = describeAuditAction(l.action);
+                return (
+                  <tr key={l.id} className="text-stone-900 hover:bg-[#FCF9F5] dark:text-zinc-200 dark:hover:bg-transparent">
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-stone-700 dark:text-zinc-300">
+                      {fmtDateTime(l.created)}
+                    </td>
+                    <td className="px-4 py-3 text-xs">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <Badge tone={actorInfo.tone}>{actorInfo.label}</Badge>
+                        <span className="font-semibold text-stone-900 dark:text-white">
+                          {l.actor_name || l.actor}
+                        </span>
+                      </div>
+                      {l.actor && l.actor_name && l.actor_name !== l.actor && (
+                        <p className="mt-0.5 font-mono text-[10px] text-stone-500 dark:text-zinc-500">
+                          ID: {l.actor}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-semibold text-stone-900 dark:text-white">{act.title}</p>
+                      <p className="mt-0.5 text-[11px] text-stone-600 dark:text-zinc-400">{act.desc}</p>
+                      <p className="mt-0.5 font-mono text-[10px] text-stone-400 dark:text-zinc-500">{l.action}</p>
+                    </td>
+                    <td className="px-4 py-3 text-xs">
+                      <p className="font-medium text-stone-900 dark:text-zinc-200">
+                        {l.entity_label || `${l.entity_type}:${l.entity_id}`}
+                      </p>
+                      {l.reseller_name && !String(l.entity_label || '').includes(l.reseller_name) && (
+                        <p className="mt-0.5 text-[11px] text-stone-600 dark:text-zinc-400">
+                          Revendedora: <strong>{l.reseller_name}</strong>
+                        </p>
+                      )}
+                      <p className="mt-0.5 font-mono text-[10px] text-stone-400 dark:text-zinc-500">
+                        {l.entity_type}:{l.entity_id}
+                      </p>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}

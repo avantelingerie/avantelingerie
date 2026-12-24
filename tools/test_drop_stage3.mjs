@@ -307,4 +307,64 @@ describe('Etapa 3A — Atribuição HttpOnly, Checkout Isolado e Concorrência d
     const vFinal = await pbAdmin.collection('variacoes').getOne(lastUnitVarId);
     assert.equal(vFinal.estoque, 0);
   });
+
+  test('Apps VIP na sacola Drop: 1 App Grátis (R$ 0), Combo 3 Apps (+R$ 9,90 100% Avante fora de drop_order_items) e bloqueio anti-fraude 422', async () => {
+    const rAttr = await fetch(`${apiBase}/drop/attribution`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: 'ana-s3' }),
+    });
+    const cookieHeader = (rAttr.headers.get('set-cookie') || '').split(';')[0];
+    const cat = await (await fetch(`${apiBase}/drop/catalog?slug=ana-s3`)).json();
+    const vToken = cat.items[0].variants.find((v) => v.id === varId).price_token;
+
+    // 1. Tentativa de injetar preço falso no mimoChoice -> 422
+    const rFraud = await fetch(`${apiBase}/drop/checkout`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        items: [{ variant_id: varId, quantity: 1, price_token: vToken }],
+        customer: BASE_CUSTOMER, address: BASE_ADDRESS, shippingCents: 1000, paymentMethod: 'pix', consentAccepted: true,
+        mimoChoice: { type: 'combo', priceCents: 0 },
+      }),
+    });
+    assert.equal(rFraud.status, 422);
+
+    // 2. 1 App VIP Grátis -> +R$ 0,00
+    const rFree = await fetch(`${apiBase}/drop/checkout`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        items: [{ variant_id: varId, quantity: 1, price_token: vToken }],
+        customer: BASE_CUSTOMER, address: BASE_ADDRESS, shippingCents: 1000, paymentMethod: 'pix', consentAccepted: true,
+        mimoChoice: { type: 'free', appId: 'espelho-secreto' },
+      }),
+    });
+    const freeBody = await rFree.json();
+    assert.equal(rFree.status, 201, `rFree failed (${rFree.status}): ${JSON.stringify(freeBody)}`);
+    assert.equal(freeBody.order.drop_mimo_type, 'free');
+    assert.equal(freeBody.order.drop_mimo_cents, 0);
+    assert.equal(freeBody.totals.mimo_cents, 0);
+    assert.equal(freeBody.totals.total_cents, 11000); // R$ 100 + R$ 10 frete
+    assert.equal(freeBody.mimo_apps.length, 1);
+    assert.equal(freeBody.mimo_apps[0].id, 'espelho-secreto');
+    assert.equal(freeBody.items.length, 1); // só peça física em drop_order_items
+
+    // 3. Combo 3 Apps VIP -> +R$ 9,90 (990 cents), 100% Avante (fora de drop_order_items)
+    const rCombo = await fetch(`${apiBase}/drop/checkout`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        items: [{ variant_id: varId, quantity: 1, price_token: vToken }],
+        customer: BASE_CUSTOMER, address: BASE_ADDRESS, shippingCents: 1000, paymentMethod: 'pix', consentAccepted: true,
+        mimoChoice: { type: 'combo' },
+      }),
+    });
+    assert.equal(rCombo.status, 201);
+    const comboBody = await rCombo.json();
+    assert.equal(comboBody.order.drop_mimo_type, 'combo');
+    assert.equal(comboBody.order.drop_mimo_cents, 990);
+    assert.equal(comboBody.totals.mimo_cents, 990);
+    assert.equal(comboBody.totals.total_cents, 11990); // R$ 100 + R$ 10 frete + R$ 9,90 combo
+    assert.equal(Number(comboBody.order.valor_total), 119.9);
+    assert.equal(comboBody.mimo_apps.length, 3);
+    assert.equal(comboBody.items.length, 1); // drop_order_items mantém SOMENTE peça física (comissão da revendedora intocada!)
+    assert.equal(comboBody.items[0].sale_price, 10000);
+  });
 });

@@ -259,12 +259,16 @@ const dropBackendFiles = [
   'apps/api/src/services/drop/ledgerService.js',
   'apps/api/src/services/drop/payoutService.js',
   'apps/api/src/services/drop/gateways/mercadopagoAdapter.js',
+  'apps/api/src/services/drop/gateways/dropMercadoPagoGateway.js',
   'apps/api/src/services/drop/gateways/stripeAdapter.js',
   'apps/api/src/services/drop/gateways/index.js',
+  'apps/api/src/services/drop/dropNotificationService.js',
   'apps/api/src/services/drop/dropWebhookService.js',
   'apps/api/src/services/drop/dropLogisticsService.js',
   'apps/api/src/services/drop/dropTrackingScheduler.js',
+  'apps/api/src/services/drop/dropMimoApps.js',
   'apps/api/src/services/drop/dropCheckoutService.js',
+  'apps/api/src/services/drop/rankingService.js',
   'apps/api/src/routes/drop/index.js',
   'apps/api/src/routes/drop/public.js',
   'apps/api/src/routes/drop/checkout.js',
@@ -332,9 +336,20 @@ check('Migrações Drop e hook de imutabilidade existem em apps/pocketbase', () 
     'apps/pocketbase/pb_migrations/1788000000_create_drop_collections.js',
     'apps/pocketbase/pb_migrations/1788000010_add_drop_fields_to_existing.js',
     'apps/pocketbase/pb_migrations/1788000020_drop_stage4_financial.js',
+    'apps/pocketbase/pb_migrations/1788000050_drop_custom_domains.js',
+    'apps/pocketbase/pb_migrations/1788000060_drop_domain_purchase_offer.js',
     'apps/pocketbase/pb_hooks/drop-immutability.pb.js'
   ];
   return files.every(f => fs.existsSync(path.resolve(__dirname, '..', f)));
+});
+
+check('Fase 2 (Domínio Próprio + Hostinger 1-Clique) isolada atrás de /drop e /admin/drop sem quebrar Caddyfile', () => {
+  const pub = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/drop/public.js'), 'utf8');
+  const adm = fs.readFileSync(path.resolve(__dirname, '../apps/api/src/routes/admin-drop.js'), 'utf8');
+  const caddy = fs.readFileSync(path.resolve(__dirname, '../Caddyfile'), 'utf8');
+  return pub.includes("'/caddy/allow-domain'")
+    && adm.includes("'/domains/:id/auto-configure'")
+    && caddy.includes('avantelingerie.com.br, www.avantelingerie.com.br {');
 });
 
 // -------------------------------------------------------------

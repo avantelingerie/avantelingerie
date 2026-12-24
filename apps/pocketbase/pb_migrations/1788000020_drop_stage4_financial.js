@@ -191,6 +191,17 @@ migrate((app) => {
   }
 
   try {
+    const ledger = app.findCollectionByNameOrId("drop_ledger_entries");
+    const et = ledger.fields.getByName("entry_type");
+    if (et && Array.isArray(et.values)) {
+      et.values = et.values.filter((v) => v !== "payout_release");
+    }
+    app.save(ledger);
+  } catch (e) {
+    if (!String(e.message || e).includes("no rows in result set")) throw e;
+  }
+
+  try {
     const settings = app.findCollectionByNameOrId("drop_platform_settings");
     app.delete(settings);
   } catch (e) {

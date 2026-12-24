@@ -6,6 +6,9 @@ import { HttpError } from '../../services/drop/showcaseService.js';
 import { getFinancialSettings } from '../../services/drop/financialSettingsService.js';
 import { resolvePublicShowcase, getPublicCatalog } from '../../services/drop/catalogService.js';
 import { createAttribution, ATTR_COOKIE_NAME, ATTR_TTL_DAYS } from '../../services/drop/attributionService.js';
+import { computeShippingItemsHash, signShippingToken } from '../../services/drop/priceTokenService.js';
+import { isDomainAllowedForCaddy, resolveShowcaseSlugByHost } from '../../services/drop/customDomainService.js';
+import { mercadoPagoService } from '../../services/mercadoPagoService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -26,7 +29,30 @@ const attrLimiter = rateLimit({
 });
 
 router.get('/showcases/resolve', wrap(async (req, res) => {
-  res.json(await resolvePublicShowcase(pb(req), req.query.slug));
+  const client = pb(req);
+  let slug = String(req.query.slug || '').trim();
+  if (!slug && req.query.host) {
+    slug = await resolveShowcaseSlugByHost(client, req.query.host);
+    if (!slug) throw new HttpError(404, 'Vitrine não encontrada para este domínio.');
+  }
+  res.json(await resolvePublicShowcase(client, slug));
+}));
+
+// Endpoint interno para Caddy On-Demand TLS (200 = emite certificado; 403 = bloqueia).
+router.get('/caddy/allow-domain', async (req, res) => {
+  const allowed = await isDomainAllowedForCaddy(pb(req), req.query.domain).catch(() => false);
+  res.status(allowed ? 200 : 403).end();
+});
+
+// Chave pública do Mercado Pago para tokenização PCI-DSS de Cartão Transparente na vitrine Drop (nunca expõe accessToken).
+router.get('/payment/public-key', wrap(async (_req, res) => {
+  const creds = await mercadoPagoService.getCredentials().catch(() => null);
+  res.json({
+    publicKey: creds?.publicKey || '',
+    isConfigured: Boolean(creds?.isConfigured && creds?.isActive && creds?.publicKey),
+    maxInstallments: Math.min(6, Math.max(1, Number(creds?.maxInstallments) || 6)),
+    minInstallmentAmount: Number(creds?.minInstallmentAmount) || 9.9,
+  });
 }));
 
 router.get('/catalog', wrap(async (req, res) => {
@@ -63,11 +89,21 @@ async function getMelhorEnvioToken(client) {
   return process.env.MELHOR_ENVIO_TOKEN || null;
 }
 
-router.post('/shipping/calculate', wrap(async (req, res) => {
+const shippingLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas consultas de frete. Aguarde um momento.' },
+});
+
+router.post('/shipping/calculate', shippingLimiter, wrap(async (req, res) => {
   const { toCep, items } = req.body || {};
   const cleanToCep = String(toCep ?? '').replace(/\D/g, '');
   if (cleanToCep.length !== 8) throw new HttpError(422, 'CEP de destino inválido (8 dígitos).');
-  if (!Array.isArray(items) || items.length === 0) throw new HttpError(422, 'Itens obrigatórios para calcular frete.');
+  if (!Array.isArray(items) || items.length === 0 || items.length > 30) {
+    throw new HttpError(422, 'Itens obrigatórios para calcular frete (1 a 30 itens).');
+  }
 
   const client = pb(req);
   const settings = await getFinancialSettings(client);
@@ -122,10 +158,14 @@ router.post('/shipping/calculate', wrap(async (req, res) => {
   // 1 = Correios PAC, 2 = Correios SEDEX, 22 = Buslog, 31 = Loggi Express, 33 = J&T Express, 34 = Loggi Ponto, 36 = iMile
   const ALLOWED_DROP_ME_SERVICES = new Set([1, 2, 22, 31, 33, 34, 36]);
 
+  const itemsHash = computeShippingItemsHash(items);
+
   const valid = (Array.isArray(data) ? data : [])
     .filter((o) => o && !o.error && ALLOWED_DROP_ME_SERVICES.has(Number(o.id)) && Number(o.custom_price || o.price) > 0)
     .map((o) => {
       const price = parseFloat(o.custom_price || o.price);
+      const shippingCents = Math.round(price * 100);
+      const carrierLabel = `${o.company?.name || ''} ${o.name || ''}`.trim();
       return {
         id: o.id,
         name: o.name,
@@ -134,6 +174,13 @@ router.post('/shipping/calculate', wrap(async (req, res) => {
         originalPrice: price,
         delivery_time: o.delivery_time,
         isFree: false,
+        shipping_token: signShippingToken({
+          cep: cleanToCep,
+          service_id: String(o.id),
+          shipping_cents: shippingCents,
+          carrier: carrierLabel,
+          items_hash: itemsHash,
+        }),
       };
     });
 
@@ -145,6 +192,34 @@ router.post('/shipping/calculate', wrap(async (req, res) => {
   const others = valid.filter((o) => o.id !== pac?.id && o.id !== sedex?.id).sort((a, b) => a.price - b.price);
   filtered.push(...others.slice(0, 2));
   filtered.sort((a, b) => a.price - b.price);
+
+  // Retirada no Local: liberada exclusivamente para a faixa oficial de CEP de Nova Friburgo (28600-000 a 28636-999)
+  const toCepNum = parseInt(cleanToCep, 10);
+  const isFriburgoRange = toCepNum >= 28600000 && toCepNum <= 28636999;
+
+  if (isFriburgoRange) {
+    filtered.unshift({
+      id: 'retirada_local',
+      name: 'Retirada no Local',
+      company: '',
+      price: 0,
+      originalPrice: 0,
+      delivery_time: 'Disponível em até 1 dia útil',
+      isFree: true,
+      isLocalPickup: true,
+      pickup_info: {
+        horario: 'Segunda a quinta das 8h até as 17h e sexta das 8h até as 13h.',
+        requisito: 'É imprescindível apresentar o número do pedido acompanhado por um documento com foto.',
+      },
+      shipping_token: signShippingToken({
+        cep: cleanToCep,
+        service_id: 'retirada_local',
+        shipping_cents: 0,
+        carrier: 'Retirada no Local',
+        items_hash: itemsHash,
+      }),
+    });
+  }
 
   res.json({ sucesso: true, origin_cep: fromCep, options: filtered });
 }));

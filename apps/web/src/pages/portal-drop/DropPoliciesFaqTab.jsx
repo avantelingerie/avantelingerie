@@ -275,46 +275,54 @@ export default function DropPoliciesFaqTab() {
   const toggle = (key) => setOpenKey((prev) => (prev === key ? '' : key));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Cabeçalho Editorial Premium */}
-      <div className="rounded-2xl border border-[#c59b5f]/30 bg-gradient-to-br from-[#FCF9F5] via-white to-[#FCF9F5] p-6 md:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#c59b5f]/40 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#a98048]">
+      <div className="rounded-2xl border border-[#cbbba3] bg-gradient-to-br from-[#F7F1E7] via-white to-[#FBF8F3] p-6 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_16px_38px_rgba(24,20,16,0.12)] md:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#cbbba3] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">
           <Sparkles className="h-3.5 w-3.5" />
           Central da Parceira Avante
         </div>
-        <h2 className="mt-3 font-serif text-2xl font-semibold text-neutral-900 md:text-3xl">
+        <h2 className="mt-3 font-serif text-2xl font-semibold text-neutral-950 md:text-3xl">
           Políticas, Direitos &amp; Guia Prático de Vendas
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">
+        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-neutral-700">
           Tudo o que você precisa saber para precificar com segurança, orientar suas clientes com elegância e construir
           uma parceria transparente e lucrativa com a Avante Lingerie.
         </p>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {SUMMARY.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-xl border border-[#c59b5f]/40 bg-white p-4 shadow-sm">
-              <Icon className="h-5 w-5 text-[#c59b5f]" />
-              <p className="mt-2 text-sm font-semibold text-neutral-900">{title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600">{text}</p>
+            <div
+              key={title}
+              className="rounded-2xl border border-[#cbbba3] bg-white p-4 shadow-[0_3px_12px_rgba(24,20,16,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b08646] hover:shadow-[0_12px_28px_rgba(24,20,16,0.11)]"
+            >
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
+                <Icon className="h-4 w-4" />
+              </span>
+              <p className="mt-3 text-sm font-bold text-neutral-950">{title}</p>
+              <p className="mt-1 text-xs font-medium leading-relaxed text-neutral-700">{text}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Acordeão por Categoria */}
-      <div className="space-y-6">
+      <div className="space-y-5">
         {SECTIONS.map((sec) => {
           const Icon = sec.icon;
           return (
-            <section key={sec.id} className="space-y-2.5">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FCF9F5] text-[#a98048] ring-1 ring-[#c59b5f]/30">
+            <section
+              key={sec.id}
+              className="rounded-2xl border border-[#cbbba3] bg-white p-5 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_16px_38px_rgba(24,20,16,0.12)] sm:p-6"
+            >
+              <div className="mb-4 flex items-center gap-3 border-b border-stone-300 pb-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
                   <Icon className="h-4 w-4" />
                 </span>
-                <h3 className="text-base font-semibold text-neutral-900">{sec.title}</h3>
+                <h3 className="font-serif text-lg font-semibold text-neutral-950">{sec.title}</h3>
               </div>
 
-              <div className="divide-y divide-[#c59b5f]/35 overflow-hidden rounded-xl border border-neutral-300 bg-white">
+              <div className="divide-y divide-stone-300 overflow-hidden rounded-xl border border-stone-300 bg-white">
                 {sec.items.map((item, idx) => {
                   const key = `${sec.id}-${idx}`;
                   const isOpen = openKey === key;
@@ -323,17 +331,17 @@ export default function DropPoliciesFaqTab() {
                       <button
                         type="button"
                         onClick={() => toggle(key)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#FCF9F5]"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#FAF6F0]"
                       >
-                        <span className="text-sm font-medium text-neutral-900">{item.q}</span>
+                        <span className="text-sm font-semibold text-neutral-950">{item.q}</span>
                         <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-[#a98048] transition-transform duration-200 ${
+                          className={`h-4 w-4 shrink-0 text-[#8a6328] transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
                       {isOpen && (
-                        <div className="border-t border-[#c59b5f]/30 bg-white px-5 py-4 text-sm leading-relaxed text-neutral-700">
+                        <div className="border-t border-stone-300 bg-[#FDFCFA] px-5 py-4 text-sm leading-relaxed text-neutral-800">
                           {item.a}
                         </div>
                       )}
@@ -347,25 +355,25 @@ export default function DropPoliciesFaqTab() {
       </div>
 
       {/* Guia Rápido para Explicar à Cliente + Canais Oficiais */}
-      <div className="rounded-2xl border border-[#c59b5f]/35 bg-[#121212] p-6 text-white">
+      <div className="rounded-2xl border border-[#b08646]/50 bg-gradient-to-br from-[#121212] via-[#1b1714] to-[#121212] p-6 text-white shadow-[0_8px_28px_rgba(18,18,18,0.18)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-xl space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#d6b384]">
-              <ShieldCheck className="h-4 w-4" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#e5c998]">
+              <ShieldCheck className="h-4 w-4 text-[#c59b5f]" />
               Canais Oficiais de Pós-Venda (Para suas Clientes)
             </div>
-            <p className="text-sm leading-relaxed text-neutral-300">
+            <p className="text-sm leading-relaxed text-neutral-200">
               Sempre que sua cliente precisar de troca, devolução, análise de defeito ou suporte sobre a entrega, ela
               pode acionar diretamente a equipe da Avante Lingerie:
             </p>
           </div>
-          <div className="space-y-1.5 rounded-xl border border-[#c59b5f]/30 bg-white/5 px-4 py-3 text-xs text-neutral-200">
+          <div className="space-y-1.5 rounded-xl border border-[#c59b5f]/40 bg-white/5 px-4 py-3 text-xs text-neutral-100">
             <p className="flex items-center gap-2">
               <MessageCircle className="h-4 w-4 text-[#c59b5f]" />
               <span>WhatsApp Pós-Venda: <strong>(22) 98122-5010</strong></span>
             </p>
             <p>E-mail: <strong>contato@avantelingerie.com.br</strong></p>
-            <p className="text-neutral-400">Nova Friburgo — RJ · Foro da Comarca de Nova Friburgo</p>
+            <p className="text-neutral-300">Nova Friburgo — RJ · Foro da Comarca de Nova Friburgo</p>
           </div>
         </div>
       </div>

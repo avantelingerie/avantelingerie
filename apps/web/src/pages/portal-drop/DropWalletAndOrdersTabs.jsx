@@ -16,17 +16,25 @@ import {
 import { portal, fmtBRL, toCents } from '@/lib/dropApi.js';
 
 const PAYOUT_STATUS = {
-  requested: { label: 'Solicitado', cls: 'bg-amber-100 text-amber-800' },
-  approved: { label: 'Aprovado', cls: 'bg-blue-100 text-blue-800' },
-  paid: { label: 'Pago', cls: 'bg-emerald-100 text-emerald-800' },
-  rejected: { label: 'Recusado', cls: 'bg-red-100 text-red-800' },
+  requested: { label: 'Solicitado', cls: 'border border-amber-300 bg-amber-50 text-amber-900' },
+  approved: { label: 'Aprovado', cls: 'border border-blue-300 bg-blue-50 text-blue-900' },
+  paid: { label: 'Pago', cls: 'border border-emerald-300 bg-emerald-50 text-emerald-900' },
+  rejected: { label: 'Recusado', cls: 'border border-red-300 bg-red-50 text-red-900' },
 };
 
 const ENTRY_STATUS = {
-  pending: { label: 'Pendente', cls: 'bg-amber-100 text-amber-800' },
-  available: { label: 'Disponível', cls: 'bg-emerald-100 text-emerald-800' },
-  blocked: { label: 'Bloqueado', cls: 'bg-red-100 text-red-800' },
-  reversed: { label: 'Estornado', cls: 'bg-red-100 text-red-800' },
+  pending: { label: 'Pendente', cls: 'border border-amber-300 bg-amber-50 text-amber-900' },
+  available: { label: 'Disponível', cls: 'border border-emerald-300 bg-emerald-50 text-emerald-900' },
+  blocked: { label: 'Bloqueado', cls: 'border border-red-300 bg-red-50 text-red-900' },
+  reversed: { label: 'Estornado', cls: 'border border-red-300 bg-red-50 text-red-900' },
+};
+
+const ENTRY_TYPE_LABELS = {
+  sale_result: 'Lucro de venda',
+  payout: 'Saque PIX',
+  payout_release: 'Liberação de saque',
+  reversal: 'Estorno',
+  adjustment: 'Ajuste',
 };
 
 const PAYMENT_STATUS = {
@@ -43,6 +51,9 @@ const LOGISTICS_STATUS = {
   shipped: 'Enviado',
   delivered: 'Entregue',
 };
+
+const cardCls =
+  'rounded-2xl border border-[#cbbba3] bg-white p-5 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_16px_38px_rgba(24,20,16,0.12)] focus-within:border-[#9e773a] focus-within:shadow-[0_16px_38px_rgba(24,20,16,0.13)] sm:p-6';
 
 const fmtDate = (v) => {
   if (!v) return '—';
@@ -62,18 +73,26 @@ const newKey = () =>
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 function Badge({ map, value }) {
-  const s = map[value] || { label: value || '—', cls: 'bg-neutral-100 text-neutral-700' };
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${s.cls}`}>{s.label}</span>;
+  const s = map[value] || { label: value || '—', cls: 'border border-stone-300 bg-stone-100 text-neutral-800' };
+  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${s.cls}`}>{s.label}</span>;
 }
 
-function StatCard({ icon: Icon, label, value, tone = 'text-neutral-900' }) {
+function StatCard({ icon: Icon, label, value, tone = 'text-neutral-950', highlight = false }) {
   return (
-    <div className="rounded-xl border border-neutral-300 bg-white p-4">
-      <div className="flex items-center gap-2 text-xs text-neutral-600">
-        <Icon className="h-4 w-4 text-[#c59b5f]" aria-hidden="true" />
-        {label}
+    <div
+      className={`rounded-2xl border p-4 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_14px_34px_rgba(24,20,16,0.12)] sm:p-5 ${
+        highlight
+          ? 'border-[#b08646] bg-gradient-to-br from-[#F7F1E7] via-white to-white'
+          : 'border-[#cbbba3] bg-white'
+      }`}
+    >
+      <div className="flex items-center gap-2 text-xs font-semibold text-neutral-700">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
+          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+        <span>{label}</span>
       </div>
-      <div className={`mt-1 text-xl font-semibold ${tone}`}>{value}</div>
+      <div className={`mt-2.5 font-serif text-2xl font-bold tracking-tight ${tone}`}>{value}</div>
     </div>
   );
 }
@@ -269,22 +288,22 @@ export function WalletTab({ token }) {
   const canRequest = summary.can_request_payout && hasPix;
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard icon={Wallet} label="Disponível para saque" value={fmtBRL(summary.available_cents)} tone="text-emerald-700" />
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <StatCard icon={Wallet} label="Disponível para saque" value={fmtBRL(summary.available_cents)} tone="text-emerald-700" highlight />
         <StatCard icon={Clock} label="A liberar (pendente)" value={fmtBRL(summary.pending_cents)} />
         <StatCard icon={TrendingUp} label="Em trânsito (projeção)" value={fmtBRL(summary.projected_cents)} />
         <StatCard icon={Banknote} label="Total já sacado" value={fmtBRL(summary.paid_out_cents)} />
       </div>
 
       {summary.reserved_payout_cents > 0 && (
-        <p className="text-sm text-neutral-600">
-          Em saque solicitado (reservado): <strong>{fmtBRL(summary.reserved_payout_cents)}</strong>
-        </p>
+        <div className="rounded-xl border border-[#cbbba3] bg-[#F7F1E7] px-4 py-2.5 text-xs font-medium text-neutral-800">
+          Em saque solicitado (reservado): <strong className="font-bold text-neutral-950">{fmtBRL(summary.reserved_payout_cents)}</strong>
+        </div>
       )}
 
       {summary.negative_balance_cents > 0 && (
-        <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             Há um saldo negativo de <strong>{fmtBRL(summary.negative_balance_cents)}</strong> referente a estornos.
@@ -293,67 +312,76 @@ export function WalletTab({ token }) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-neutral-300 bg-[#FCF9F5] p-4">
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#cbbba3] bg-gradient-to-r from-[#F7F1E7] via-[#FBF8F3] to-white p-5 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_14px_34px_rgba(24,20,16,0.12)]">
         <div className="flex-1 text-sm">
-          <div className="flex items-center gap-2 font-medium text-neutral-900">
-            <KeyRound className="h-4 w-4 text-[#a98048]" aria-hidden="true" />
-            Chave PIX: {hasPix ? 'cadastrada' : 'não cadastrada'}
+          <div className="flex items-center gap-2 font-bold text-neutral-950">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#cbbba3] bg-white text-[#8a6328]">
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            Chave PIX: <span className={hasPix ? 'text-emerald-800' : 'text-amber-800'}>{hasPix ? 'cadastrada' : 'não cadastrada'}</span>
           </div>
-          <p className="mt-1 text-xs text-neutral-600">
-            Saque mínimo {fmtBRL(settings.min_payout_cents)} · Ciclo semanal ({settings.payout_cycle_days}d) ·
+          <p className="mt-1.5 text-xs font-medium text-neutral-700">
+            Saque mínimo <strong className="text-neutral-950">{fmtBRL(settings.min_payout_cents)}</strong> · Ciclo semanal ({settings.payout_cycle_days}d) ·
             Taxa do gateway: {(settings.pix_fee_bps / 100).toFixed(0)}% PIX / {(settings.card_fee_bps / 100).toFixed(0)}% Cartão sobre o total pago
           </p>
-          <p className="text-xs text-neutral-600">
+          <p className="mt-0.5 text-xs font-medium text-neutral-700">
             Liberação PIX: {settings.pix_release_days_after_delivery}d após entrega · Cartão:{' '}
             {settings.card_release_days_after_paid}d após venda + mínimo {settings.card_release_days_after_delivery}d após entrega.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowPix(true)}
-          className="rounded-md border border-neutral-400 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-100"
-        >
-          {hasPix ? 'Alterar chave PIX' : 'Cadastrar chave PIX'}
-        </button>
-        <button
-          type="button"
-          disabled={!canRequest}
-          onClick={() => setShowPayout(true)}
-          title={!hasPix ? 'Cadastre uma chave PIX primeiro' : !summary.can_request_payout ? 'Saldo abaixo do mínimo ou bloqueado' : ''}
-          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
-        >
-          Solicitar saque
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowPix(true)}
+            className="rounded-xl border border-stone-400 bg-white px-4 py-2.5 text-xs font-semibold text-neutral-900 transition hover:border-[#8a6328] hover:bg-[#FAF6F0]"
+          >
+            {hasPix ? 'Alterar chave PIX' : 'Cadastrar chave PIX'}
+          </button>
+          <button
+            type="button"
+            disabled={!canRequest}
+            onClick={() => setShowPayout(true)}
+            title={!hasPix ? 'Cadastre uma chave PIX primeiro' : !summary.can_request_payout ? 'Saldo abaixo do mínimo ou bloqueado' : ''}
+            className="rounded-xl bg-[#121212] px-4 py-2.5 text-xs font-semibold text-[#f3dfb8] shadow-xs transition hover:bg-neutral-800 disabled:opacity-40"
+          >
+            Solicitar saque
+          </button>
+        </div>
       </div>
 
-      <section>
-        <h3 className="mb-2 text-sm font-semibold text-neutral-900">Extrato Financeiro</h3>
+      <section className={cardCls}>
+        <div className="mb-4 border-b border-stone-300 pb-3">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">Movimentações</p>
+          <h3 className="font-serif text-lg font-semibold text-neutral-950">Extrato Financeiro</h3>
+        </div>
         {entries.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-neutral-400 p-6 text-center text-sm text-neutral-600">
+          <p className="rounded-xl border border-dashed border-stone-400 bg-[#FAF6F0]/60 p-6 text-center text-sm font-medium text-neutral-700">
             Nenhuma movimentação registrada ainda.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-neutral-300 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-stone-300 bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-100 text-xs uppercase text-neutral-600">
+              <thead className="border-b border-stone-300 bg-[#F7F1E7] text-[11px] font-bold uppercase tracking-wider text-neutral-800">
                 <tr>
-                  <th className="px-3 py-2">Data</th>
-                  <th className="px-3 py-2">Tipo</th>
-                  <th className="px-3 py-2">Detalhamento</th>
-                  <th className="px-3 py-2">Liberação</th>
-                  <th className="px-3 py-2">Status</th>
-                  <th className="px-3 py-2 text-right">Valor</th>
+                  <th className="px-3.5 py-2.5">Data</th>
+                  <th className="px-3.5 py-2.5">Tipo</th>
+                  <th className="px-3.5 py-2.5">Detalhamento</th>
+                  <th className="px-3.5 py-2.5">Liberação</th>
+                  <th className="px-3.5 py-2.5">Status</th>
+                  <th className="px-3.5 py-2.5 text-right">Valor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-300">
+              <tbody className="divide-y divide-stone-300">
                 {entries.map((e) => {
                   const credit = e.direction === 'credit';
                   const b = e.breakdown;
                   return (
-                    <tr key={e.id}>
-                      <td className="whitespace-nowrap px-3 py-2">{fmtDate(e.created)}</td>
-                      <td className="px-3 py-2 font-medium">{e.entry_type}</td>
-                      <td className="px-3 py-2 text-xs text-neutral-600">
+                    <tr key={e.id} className="transition-colors hover:bg-[#FAF6F0]/70">
+                      <td className="whitespace-nowrap px-3.5 py-2.5 font-medium text-neutral-800">{fmtDate(e.created)}</td>
+                      <td className="whitespace-nowrap px-3.5 py-2.5 font-semibold text-neutral-950">
+                        {ENTRY_TYPE_LABELS[e.entry_type] || e.entry_type}
+                      </td>
+                      <td className="px-3.5 py-2.5 text-xs font-medium text-neutral-700">
                         {b ? (
                           <>
                             Produtos {fmtBRL(b.gross_products_cents)} − Fábrica {fmtBRL(b.factory_cost_cents)} −{' '}
@@ -361,9 +389,9 @@ export function WalletTab({ token }) {
                           </>
                         ) : '—'}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2">{fmtDate(e.available_at)}</td>
-                      <td className="px-3 py-2"><Badge map={ENTRY_STATUS} value={e.status} /></td>
-                      <td className={`whitespace-nowrap px-3 py-2 text-right font-semibold ${credit ? 'text-emerald-700' : 'text-red-700'}`}>
+                      <td className="whitespace-nowrap px-3.5 py-2.5 font-medium text-neutral-800">{fmtDate(e.available_at)}</td>
+                      <td className="px-3.5 py-2.5"><Badge map={ENTRY_STATUS} value={e.status} /></td>
+                      <td className={`whitespace-nowrap px-3.5 py-2.5 text-right font-bold ${credit ? 'text-emerald-700' : 'text-red-700'}`}>
                         {credit ? '+' : '−'}{fmtBRL(e.amount_cents)}
                       </td>
                     </tr>
@@ -375,37 +403,40 @@ export function WalletTab({ token }) {
         )}
       </section>
 
-      <section>
-        <h3 className="mb-2 text-sm font-semibold text-neutral-900">Solicitações de Saque</h3>
+      <section className={cardCls}>
+        <div className="mb-4 border-b border-stone-300 pb-3">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">Transferências PIX</p>
+          <h3 className="font-serif text-lg font-semibold text-neutral-950">Solicitações de Saque</h3>
+        </div>
         {payouts.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-neutral-400 p-6 text-center text-sm text-neutral-600">
+          <p className="rounded-xl border border-dashed border-stone-400 bg-[#FAF6F0]/60 p-6 text-center text-sm font-medium text-neutral-700">
             Nenhum saque solicitado ainda.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-neutral-300 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-stone-300 bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-neutral-100 text-xs uppercase text-neutral-600">
+              <thead className="border-b border-stone-300 bg-[#F7F1E7] text-[11px] font-bold uppercase tracking-wider text-neutral-800">
                 <tr>
-                  <th className="px-3 py-2">Solicitado em</th>
-                  <th className="px-3 py-2">Chave PIX</th>
-                  <th className="px-3 py-2">Status</th>
-                  <th className="px-3 py-2">Pago em</th>
-                  <th className="px-3 py-2 text-right">Valor</th>
+                  <th className="px-3.5 py-2.5">Solicitado em</th>
+                  <th className="px-3.5 py-2.5">Chave PIX</th>
+                  <th className="px-3.5 py-2.5">Status</th>
+                  <th className="px-3.5 py-2.5">Pago em</th>
+                  <th className="px-3.5 py-2.5 text-right">Valor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-300">
+              <tbody className="divide-y divide-stone-300">
                 {payouts.map((p) => (
-                  <tr key={p.id}>
-                    <td className="whitespace-nowrap px-3 py-2">{fmtDateTime(p.created)}</td>
-                    <td className="px-3 py-2">•••• {p.pix_key_last4 || '----'}</td>
-                    <td className="px-3 py-2">
+                  <tr key={p.id} className="transition-colors hover:bg-[#FAF6F0]/70">
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-medium text-neutral-800">{fmtDateTime(p.created)}</td>
+                    <td className="px-3.5 py-2.5 font-mono text-xs font-semibold text-neutral-800">•••• {p.pix_key_last4 || '----'}</td>
+                    <td className="px-3.5 py-2.5">
                       <Badge map={PAYOUT_STATUS} value={p.status} />
                       {p.status === 'rejected' && p.reason && (
-                        <div className="mt-1 text-xs text-red-600">{p.reason}</div>
+                        <div className="mt-1 text-xs font-medium text-red-700">{p.reason}</div>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2">{fmtDate(p.paid_at)}</td>
-                    <td className="whitespace-nowrap px-3 py-2 text-right font-semibold">{fmtBRL(p.amount_cents)}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 font-medium text-neutral-800">{fmtDate(p.paid_at)}</td>
+                    <td className="whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-neutral-950">{fmtBRL(p.amount_cents)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -456,55 +487,62 @@ export function OrdersTab({ token }) {
   if (loading && !data.items.length) return <Spinner />;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
+    <section className={cardCls}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-stone-300 pb-3.5">
         <div>
-          <h3 className="text-base font-semibold text-neutral-900">Histórico de Vendas da sua Vitrine</h3>
-          <p className="text-xs text-neutral-600">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">Acompanhamento de Pedidos</p>
+          <h3 className="font-serif text-lg font-semibold text-neutral-950">Histórico de Vendas da sua Vitrine</h3>
+          <p className="mt-0.5 text-xs font-medium text-neutral-700">
             Dados pessoais da cliente final são protegidos conforme a LGPD (exibimos apenas primeiro nome e cidade/UF).
           </p>
         </div>
       </div>
 
       {data.items.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-neutral-400 py-12 text-center text-sm text-neutral-600">
-          <Package className="h-8 w-8 text-neutral-300" />
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-stone-400 bg-[#FAF6F0]/60 py-12 text-center text-sm font-medium text-neutral-700">
+          <Package className="h-8 w-8 text-[#a98048]" />
           Nenhuma venda registrada ainda na sua vitrine.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-neutral-300 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-stone-300 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-100 text-xs uppercase text-neutral-600">
+            <thead className="border-b border-stone-300 bg-[#F7F1E7] text-[11px] font-bold uppercase tracking-wider text-neutral-800">
               <tr>
-                <th className="px-3 py-2">Pedido</th>
-                <th className="px-3 py-2">Data</th>
-                <th className="px-3 py-2">Cliente (LGPD)</th>
-                <th className="px-3 py-2">Meio</th>
-                <th className="px-3 py-2">Pagamento</th>
-                <th className="px-3 py-2">Entrega</th>
-                <th className="px-3 py-2 text-right">Produtos</th>
-                <th className="px-3 py-2 text-right">Lucro Líquido</th>
+                <th className="px-3.5 py-2.5">Pedido</th>
+                <th className="px-3.5 py-2.5">Data</th>
+                <th className="px-3.5 py-2.5">Cliente (LGPD)</th>
+                <th className="px-3.5 py-2.5">Meio</th>
+                <th className="px-3.5 py-2.5">Pagamento</th>
+                <th className="px-3.5 py-2.5">Entrega</th>
+                <th className="px-3.5 py-2.5 text-right">Produtos</th>
+                <th className="px-3.5 py-2.5 text-right">Lucro Líquido</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-300">
+            <tbody className="divide-y divide-stone-300">
               {data.items.map((o) => (
-                <tr key={o.id}>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-xs font-semibold">{o.numero_pedido}</td>
-                  <td className="whitespace-nowrap px-3 py-2">{fmtDate(o.data_pedido)}</td>
-                  <td className="px-3 py-2">
+                <tr key={o.id} className="transition-colors hover:bg-[#FAF6F0]/70">
+                  <td className="whitespace-nowrap px-3.5 py-2.5 font-mono text-xs font-bold text-neutral-950">{o.numero_pedido}</td>
+                  <td className="whitespace-nowrap px-3.5 py-2.5 font-medium text-neutral-800">{fmtDate(o.data_pedido)}</td>
+                  <td className="px-3.5 py-2.5 font-semibold text-neutral-900">
                     {o.customer_first_name || 'Cliente'}
                     {(o.city || o.state) && (
-                      <span className="ml-1 text-xs text-neutral-600">({[o.city, o.state].filter(Boolean).join('/')})</span>
+                      <span className="ml-1 text-xs font-medium text-neutral-700">({[o.city, o.state].filter(Boolean).join('/')})</span>
                     )}
                   </td>
-                  <td className="px-3 py-2 uppercase text-xs">{o.drop_payment_method || '—'}</td>
-                  <td className="px-3 py-2 text-xs">{PAYMENT_STATUS[o.drop_payment_status] || o.drop_payment_status}</td>
-                  <td className="px-3 py-2 text-xs">
-                    {LOGISTICS_STATUS[o.drop_logistics_status] || o.drop_logistics_status}
-                    {o.drop_delivered_at && <div className="text-[11px] text-neutral-500">{fmtDate(o.drop_delivered_at)}</div>}
+                  <td className="px-3.5 py-2.5">
+                    <span className="inline-block rounded-full border border-[#d4c3aa] bg-[#F7F1E7] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#7a5620]">
+                      {o.drop_payment_method === 'card' ? 'Cartão' : o.drop_payment_method || '—'}
+                    </span>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2 text-right">{fmtBRL(o.profit?.gross_products_cents)}</td>
-                  <td className="whitespace-nowrap px-3 py-2 text-right font-semibold text-emerald-700">
+                  <td className="px-3.5 py-2.5 text-xs font-semibold text-neutral-800">
+                    {PAYMENT_STATUS[o.drop_payment_status] || o.drop_payment_status}
+                  </td>
+                  <td className="px-3.5 py-2.5 text-xs font-semibold text-neutral-800">
+                    {LOGISTICS_STATUS[o.drop_logistics_status] || o.drop_logistics_status}
+                    {o.drop_delivered_at && <div className="text-[11px] font-medium text-neutral-600">{fmtDate(o.drop_delivered_at)}</div>}
+                  </td>
+                  <td className="whitespace-nowrap px-3.5 py-2.5 text-right font-semibold text-neutral-900">{fmtBRL(o.profit?.gross_products_cents)}</td>
+                  <td className="whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-emerald-700">
                     {fmtBRL(o.profit?.net_result_cents)}
                   </td>
                 </tr>
@@ -515,6 +553,6 @@ export function OrdersTab({ token }) {
       )}
 
       <Pager page={data.page || page} totalPages={data.totalPages || 1} onChange={setPage} disabled={loading} />
-    </div>
+    </section>
   );
 }

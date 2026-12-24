@@ -1,11 +1,13 @@
+import { createHash } from 'node:crypto';
 import defaultPb from '../../utils/pocketbaseClient.js';
 import { HttpError } from './showcaseService.js';
 import { writeAuditLog } from './auditService.js';
-import { verifyPriceToken } from './priceTokenService.js';
+import { computeShippingItemsHash, verifyPriceToken, verifyShippingToken } from './priceTokenService.js';
 import { withVariantLocks } from './locks.js';
 import {
   loadActiveRulesForShowcase, isEligibleForDrop, priceVariant,
 } from './catalogService.js';
+import { resolveDropMimoChoice } from './dropMimoApps.js';
 
 export { withVariantLocks };
 
@@ -14,6 +16,7 @@ const reqField = (v, msg) => {
 };
 const centsToReais = (c) => Math.round(c) / 100;
 const STALE = 'O preço deste item foi atualizado. Recarregue a sacola.';
+const STALE_SHIPPING = 'A cotação do frete expirou ou mudou. Recalcule o frete e tente novamente.';
 
 function normalizeAndValidate({ items, customer, address, consentAccepted }) {
   if (consentAccepted !== true) throw new HttpError(422, 'É necessário aceitar a política de privacidade (LGPD)');
@@ -45,12 +48,35 @@ function normalizeAndValidate({ items, customer, address, consentAccepted }) {
 
 export async function createDropOrder(
   pb = defaultPb,
-  { showcase, items, customer, address, shippingCents = 0, paymentMethod = 'pix', consentAccepted, mpGateway } = {},
+  { showcase, items, customer, address, shippingCents = 0, shippingToken, paymentMethod = 'pix', consentAccepted, mimoChoice, cardData, mpGateway } = {},
   requestId,
 ) {
   if (!showcase?.id || showcase.status !== 'published') throw new HttpError(400, 'Vitrine inválida');
   const normItems = normalizeAndValidate({ items, customer, address, consentAccepted });
-  const ship = Number.isInteger(shippingCents) && shippingCents >= 0 ? shippingCents : 0;
+  const mimo = resolveDropMimoChoice(mimoChoice);
+  const cleanCep = String(address.cep).replace(/\D/g, '');
+
+  let ship = 0;
+  let shipClaims = null;
+  if (shippingToken !== undefined && shippingToken !== null && String(shippingToken).trim() !== '') {
+    try {
+      shipClaims = verifyShippingToken(shippingToken);
+    } catch {
+      throw new HttpError(409, STALE_SHIPPING);
+    }
+    if (shipClaims.cep !== cleanCep) throw new HttpError(409, STALE_SHIPPING);
+    if (shipClaims.service_id === 'retirada_local') {
+      const cepNum = parseInt(cleanCep, 10);
+      if (!(cepNum >= 28600000 && cepNum <= 28636999)) {
+        throw new HttpError(409, STALE_SHIPPING);
+      }
+    }
+    ship = shipClaims.shipping_cents;
+  } else if (process.env.NODE_ENV === 'production') {
+    throw new HttpError(422, 'Cotação de frete obrigatória. Calcule o frete novamente.');
+  } else {
+    ship = Number.isInteger(shippingCents) && shippingCents >= 0 ? shippingCents : 0;
+  }
 
   const rules = await loadActiveRulesForShowcase(pb, showcase.id);
   const now = Date.now();
@@ -98,6 +124,15 @@ export async function createDropOrder(
         validated.push({ it, claims, variant, product, recalc });
       }
 
+      if (shipClaims?.items_hash) {
+        const expectedHash = computeShippingItemsHash(
+          validated.map((v) => ({ product_id: v.product.id, quantity: v.it.quantity })),
+        );
+        if (shipClaims.items_hash !== expectedHash) {
+          throw new HttpError(409, STALE_SHIPPING);
+        }
+      }
+
       // 2) Débito de estoque sob lock com rollback
       for (const v of validated) {
         const fresh = await pb.collection('variacoes').getOne(v.variant.id);
@@ -128,9 +163,11 @@ export async function createDropOrder(
       }
 
       // 4) Pedido (drop_order=true, 4 máquinas de estado, ZERO promoção B2B)
+      // Regra comercial: mimo.priceCents (+R$ 9,90 no combo) soma ao total pago (100% Avante)
+      // e NÃO entra em drop_order_items nem no ledger/comissão da revendedora.
       const subtotal = validated.reduce((s, v) => s + v.recalc.sale_price * v.it.quantity, 0);
-      const total = subtotal + ship;
-      if (total < 1) throw new HttpError(422, 'Total inválido');
+      const total = subtotal + ship + mimo.priceCents;
+      if (!Number.isInteger(total) || total < 1) throw new HttpError(422, 'Total inválido');
       const numero = `DRP-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
       const order = await pb.collection('pedidos').create({
@@ -141,20 +178,34 @@ export async function createDropOrder(
         data_pedido: new Date().toISOString(),
         status: 'pendente',
         valor_total: centsToReais(total),
+        valor_frete: centsToReais(ship),
         endereco_entrega: address.endereco.trim(),
         cidade: address.cidade.trim(),
         estado: address.estado.trim(),
         cep: String(address.cep).replace(/\D/g, ''),
-        itens: validated.map((v) => ({
-          variacao_id: v.variant.id,
-          nome: `${v.product.name || v.product.nome || 'Produto'} ${v.variant.cor || ''} ${v.variant.tamanho || ''}`.trim(),
-          quantidade: v.it.quantity,
-          preco: centsToReais(v.recalc.sale_price),
-        })),
+        itens: [
+          ...validated.map((v) => ({
+            variacao_id: v.variant.id,
+            nome: `${v.product.name || v.product.nome || 'Produto'} ${v.variant.cor || ''} ${v.variant.tamanho || ''}`.trim(),
+            quantidade: v.it.quantity,
+            preco: centsToReais(v.recalc.sale_price),
+          })),
+          ...mimo.apps.map((a) => ({
+            variacao_id: `mimo-${a.id}`,
+            nome: `App VIP: ${a.name}`,
+            quantidade: 1,
+            preco: 0,
+            is_mimo: true,
+            is_digital: true,
+            mimo_app_id: a.id,
+          })),
+        ],
         drop_order: true,
         drop_showcase: showcase.id,
         drop_reseller: showcase.reseller,
         drop_shipping_cents: ship,
+        drop_mimo_type: mimo.type,
+        drop_mimo_cents: mimo.priceCents,
         drop_payment_method: paymentMethod === 'pix' ? 'pix' : 'card',
         drop_gateway_provider: 'mercadopago',
         drop_payment_status: 'pending',
@@ -196,9 +247,13 @@ export async function createDropOrder(
         }).catch(() => null);
       }
 
-      // 7) Auditoria + consentimento LGPD
+      // 7) Auditoria + consentimento LGPD (sem PII em claro na tabela imutável)
+      const customerActorHash = createHash('sha256')
+        .update(String(order.cliente_email || '').trim().toLowerCase())
+        .digest('hex')
+        .slice(0, 16);
       await writeAuditLog(pb, {
-        actor: order.cliente_email,
+        actor: `customer:${customerActorHash}`,
         actorType: 'customer',
         tenant: showcase.reseller,
         action: 'drop_order.create',
@@ -209,6 +264,8 @@ export async function createDropOrder(
           numero_pedido: numero,
           showcase: showcase.id,
           total_cents: total,
+          mimo_type: mimo.type,
+          mimo_cents: mimo.priceCents,
           items: validated.length,
           consent_accepted: true,
           consent_at: new Date().toISOString(),
@@ -221,13 +278,25 @@ export async function createDropOrder(
       if (mpGateway && typeof mpGateway.createPayment === 'function') {
         try {
           payment = await mpGateway.createPayment({
+            order,
             external_reference: order.id,
             amount: centsToReais(total),
+            shippingCents: ship,
             method: paymentMethod,
             payer: { email: order.cliente_email, name: order.cliente_nome, cpf: customer.cpf },
             description: `Pedido ${numero}`,
+            cardData: paymentMethod === 'card' ? cardData : undefined,
           });
-        } catch {
+          if (payment?.status === 'rejected') {
+            throw new HttpError(402, payment.human_message || 'Pagamento no cartão recusado. Verifique os dados ou tente outro cartão/PIX.');
+          }
+          if (payment?.payment_id) {
+            await pb.collection('pedidos').update(order.id, {
+              mercadopago_payment_id: String(payment.payment_id),
+            }).catch(() => null);
+          }
+        } catch (payErr) {
+          if (payErr?.status === 402) throw payErr;
           payment = { provider: 'mercadopago', status: 'error', error: 'Falha ao gerar pagamento' };
         }
       }
@@ -236,7 +305,8 @@ export async function createDropOrder(
         order,
         items: orderItems,
         payment,
-        totals: { subtotal_cents: subtotal, shipping_cents: ship, total_cents: total },
+        mimo_apps: mimo.apps,
+        totals: { subtotal_cents: subtotal, shipping_cents: ship, mimo_cents: mimo.priceCents, total_cents: total },
       };
     } catch (err) {
       await runRollback();

@@ -1,13 +1,19 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ShoppingBag, MessageCircle, Truck, QrCode, CreditCard, ArrowLeft, Loader2, ShieldCheck, RefreshCw, AlertCircle, CheckCircle2, Sparkles, Search, X } from 'lucide-react';
+import { ShoppingBag, Truck, QrCode, CreditCard, ArrowLeft, Loader2, ShieldCheck, RefreshCw, AlertCircle, CheckCircle2, Sparkles, Search, X, Ruler, Tag, ChevronDown } from 'lucide-react';
 import apiServerClient from '@/lib/apiServerClient.js';
 import { fmtBRL } from '@/lib/dropApi.js';
 import { getDropBgPattern } from '@/lib/dropBgPatterns.js';
 import { getDropFont } from '@/lib/dropFonts.js';
 import { isValidCPF } from '@/utils/documentValidators.js';
-import useDropCart from '@/hooks/useDropCart.js';
+import useDropCart, { DROP_MIMO_APPS } from '@/hooks/useDropCart.js';
 import ShowcaseProductView from './ShowcaseProductView.jsx';
+import ShowcaseProductCard from './ShowcaseProductCard.jsx';
+import ShowcaseSizeGuideModal from './ShowcaseSizeGuideModal.jsx';
+import DropBagMimoOffer from './DropBagMimoOffer.jsx';
+import DropOrderConfirmation from './DropOrderConfirmation.jsx';
+import DropCreditCardForm from './DropCreditCardForm.jsx';
+import { collectSizes, hasSizeInStock } from './showcaseUtils.js';
 import ShowcaseFooter from './ShowcaseFooter.jsx';
 import ShowcaseFaq from './ShowcaseFaq.jsx';
 
@@ -125,7 +131,21 @@ function SearchBar({ className = '' }) {
 }
 
 function ShowcaseLayout({ children }) {
-  const { settings, slug, cart, setSearchQuery } = useShowcase();
+  const { settings, items, slug, cart, setSearchQuery, selectedSize, setSelectedSize } = useShowcase();
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
+  const nav = useNavigate();
+  const loc = useLocation();
+  const storeSizes = useMemo(() => collectSizes(items), [items]);
+
+  const handlePickHeaderSize = (sz) => {
+    setSelectedSize(sz);
+    setSizeMenuOpen(false);
+    const homePath = `/v/${slug}`;
+    if (loc.pathname !== homePath && loc.pathname !== `${homePath}/`) {
+      nav(homePath);
+    }
+  };
   const t = settings?.theme_json || {};
   const legal = settings?.legal_display_json || {};
   const contact = settings?.contact_json || {};
@@ -180,14 +200,14 @@ function ShowcaseLayout({ children }) {
       )}
 
       <header className="sticky top-0 z-30 border-b border-stone-200/90 bg-white/95 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
           <Link
             to={`/v/${slug}`}
             onClick={() => setSearchQuery('')}
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-none"
           >
-            {logo && <img src={logo} alt="" className="h-10 w-10 object-cover rounded-full border border-stone-200" />}
-            <span className="text-lg font-semibold tracking-wide" style={{ color: 'var(--drop-primary)' }}>
+            {logo && <img src={logo} alt="" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 object-cover rounded-full border border-stone-200" />}
+            <span className="truncate text-sm sm:text-lg font-semibold tracking-wide" style={{ color: 'var(--drop-primary)' }}>
               {settings?.display_name}
             </span>
           </Link>
@@ -196,47 +216,131 @@ function ShowcaseLayout({ children }) {
             <SearchBar />
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            {wa && (
-              <a
-                href={`https://wa.me/${wa}`}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900"
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            {/* Menu hover/clique de Tamanhos entre a barra de pesquisa e Medidas */}
+            {storeSizes.length > 0 && (
+              <div
+                className="relative"
+                onMouseEnter={() => setSizeMenuOpen(true)}
+                onMouseLeave={() => setSizeMenuOpen(false)}
               >
-                <MessageCircle size={15} /> Atendimento
-              </a>
+                <button
+                  type="button"
+                  onClick={() => setSizeMenuOpen((o) => !o)}
+                  aria-expanded={sizeMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label={selectedSize ? `Tamanho ${selectedSize}` : 'Tamanhos'}
+                  title="Tamanhos"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-1.5 sm:px-2 py-1 text-xs font-medium transition ${
+                    selectedSize
+                      ? 'text-white shadow-xs px-2.5'
+                      : 'text-stone-900 hover:opacity-75'
+                  }`}
+                  style={selectedSize ? { background: 'var(--drop-primary)' } : undefined}
+                >
+                  <Tag
+                    size={21}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className={selectedSize ? undefined : 'text-stone-900'}
+                  />
+                  <span className={selectedSize ? 'inline text-xs font-semibold' : 'hidden sm:inline text-stone-900 font-medium'}>
+                    {selectedSize ? `Tam. ${selectedSize}` : 'Tamanhos'}
+                  </span>
+                  <ChevronDown
+                    size={13}
+                    className={`hidden sm:inline transition-transform ${sizeMenuOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {sizeMenuOpen && (
+                  <div className="absolute right-0 sm:left-1/2 sm:-translate-x-1/2 top-full pt-2 z-40">
+                    <div
+                      role="menu"
+                      className="min-w-[210px] rounded-xl border border-stone-200/90 bg-white/95 p-3 shadow-xl backdrop-blur-md"
+                    >
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-500">
+                        Filtrar por tamanho
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handlePickHeaderSize('')}
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                            !selectedSize
+                              ? 'border-transparent text-white shadow-xs'
+                              : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
+                          }`}
+                          style={!selectedSize ? { background: 'var(--drop-primary)' } : undefined}
+                        >
+                          Todos
+                        </button>
+                        {storeSizes.map((sz) => {
+                          const active = selectedSize === sz;
+                          return (
+                            <button
+                              key={sz}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => handlePickHeaderSize(active ? '' : sz)}
+                              className={`min-w-[2.25rem] rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                                active
+                                  ? 'border-transparent text-white shadow-xs'
+                                  : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
+                              }`}
+                              style={active ? { background: 'var(--drop-primary)' } : undefined}
+                            >
+                              {sz}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
+
+            <button
+              type="button"
+              onClick={() => setSizeGuideOpen(true)}
+              aria-label="Guia de Medidas"
+              title="Medidas"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-900 hover:opacity-75 transition"
+            >
+              <Ruler size={21} strokeWidth={1.8} className="text-stone-900" aria-hidden="true" />
+              <span className="hidden sm:inline">Medidas</span>
+            </button>
+
             <Link
               to={`/v/${slug}/sacola`}
               aria-label={
                 cart.count > 0
-                  ? `Sacola com ${cart.count} item(ns), total ${fmtBRL(cart.subtotal)}`
+                  ? `Sacola com ${cart.count} item(ns), total ${fmtBRL(cart.totalWithMimo)}`
                   : 'Sacola'
               }
-              className="relative inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-95 transition"
-              style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+              className="inline-flex items-center gap-1.5 sm:gap-2 py-1 hover:opacity-75 transition"
             >
-              <ShoppingBag size={16} />
-              <span>Sacola</span>
-              {cart.count > 0 && (
-                <>
-                  <span className="h-4 w-px bg-white/30" aria-hidden="true" />
-                  <span className="text-xs sm:text-sm font-semibold tabular-nums">
-                    {fmtBRL(cart.subtotal)}
-                  </span>
+              <span className="relative inline-flex" style={{ color: 'var(--drop-primary)' }}>
+                <ShoppingBag size={23} strokeWidth={1.8} aria-hidden="true" />
+                {cart.count > 0 && (
                   <span
-                    className="absolute -top-2 -right-2 min-w-[1.25rem] h-5 px-1 rounded-full text-[11px] font-bold flex items-center justify-center text-white shadow"
-                    style={{ background: 'var(--drop-accent)' }}
+                    className="absolute -top-1.5 -right-1.5 min-w-[1rem] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center text-white"
+                    style={{ background: 'var(--drop-primary)' }}
                   >
                     {cart.count}
                   </span>
-                </>
-              )}
+                )}
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-stone-900 tabular-nums tracking-tight whitespace-nowrap">
+                {fmtBRL(cart.totalWithMimo)}
+              </span>
             </Link>
           </div>
         </div>
-        <div className="px-4 pb-3 md:hidden">
+        <div className="px-3 pb-3 md:hidden">
           <SearchBar className="max-w-none" />
         </div>
       </header>
@@ -254,6 +358,35 @@ function ShowcaseLayout({ children }) {
           onResetSearch={() => setSearchQuery('')}
         />
       </div>
+
+      {/* Item 4a: Botão Flutuante de WhatsApp da Revendedora (redondo, verde intenso e pulsante) */}
+      {wa && (
+        <a
+          href={`https://wa.me/${wa}?text=${encodeURIComponent('Olá! Vim pela sua loja online e gostaria de tirar uma dúvida sobre uma peça.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar no WhatsApp"
+          title="Fale conosco no WhatsApp"
+          className="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full bg-[#16A34A]/65 animate-ping"
+          />
+          <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#22C55E] via-[#16A34A] to-[#128C4A] text-white shadow-[0_8px_24px_rgba(22,163,74,0.48)] ring-2 ring-white/80 transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
+            <svg
+              viewBox="0 0 32 32"
+              className="h-7 w-7 fill-current"
+              aria-hidden="true"
+            >
+              <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.78-1.78a12.74 12.74 0 0 0 6.12 1.56h.01c7.06 0 12.8-5.74 12.8-12.79 0-3.42-1.33-6.63-3.75-9.05A12.72 12.72 0 0 0 16.004 3.2Zm0 23.43h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.6 10.6 0 0 1-1.63-5.65c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.62-10.63 10.62Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z" />
+            </svg>
+          </span>
+        </a>
+      )}
+
+      {/* Item 4b: Modal Guia de Medidas (Padrão BR White-Label) */}
+      <ShowcaseSizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
     </div>
   );
 }
@@ -339,7 +472,8 @@ function BenefitsMarquee() {
 function CategoryCircles({ categories, selected, onSelect }) {
   return (
     <nav aria-label="Categorias" className="mb-7">
-      <div className="flex items-start justify-center gap-6 md:gap-9 overflow-x-auto py-1 px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="overflow-x-auto py-1 px-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex w-max min-w-full items-start justify-start sm:justify-center gap-5 md:gap-9 mx-auto">
         {categories.map((cat) => {
           const isSelected = selected === cat.name;
           const showPhoto = !cat.isAll && !!cat.image;
@@ -407,6 +541,7 @@ function CategoryCircles({ categories, selected, onSelect }) {
             </button>
           );
         })}
+        </div>
       </div>
     </nav>
   );
@@ -693,7 +828,7 @@ function ShowcaseHeadline({ title, subtitle, bgPattern = 'none' }) {
   const sub = subtitle || 'Peças delicadas, pensadas para realçar sua essência.';
 
   return (
-    <header className="mt-2 mb-8 px-2 text-center">
+    <header className="mb-5 sm:mb-7 px-2 text-center">
       <div className="mx-auto flex w-full items-center gap-3 md:gap-4">
         <div className="hidden flex-1 items-center gap-2 sm:flex" aria-hidden="true">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent via-stone-300/80 to-stone-300" />
@@ -713,7 +848,7 @@ function ShowcaseHeadline({ title, subtitle, bgPattern = 'none' }) {
         </div>
       </div>
 
-      <p className="mx-auto mt-2.5 max-w-3xl text-xs leading-relaxed tracking-wide text-stone-500 sm:whitespace-nowrap sm:text-sm md:text-[15px]">
+      <p className="mx-auto mt-2.5 max-w-3xl text-xs leading-relaxed tracking-wide text-stone-600 sm:whitespace-nowrap sm:text-sm md:text-[15px]">
         {sub}
       </p>
     </header>
@@ -736,7 +871,7 @@ function ShowcaseBanners({ settings }) {
   if (layout === 'mosaic' && available.length >= 2) {
     const [main, ...sides] = available;
     return (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-0 items-stretch">
         <div className={`${frameCls} md:col-span-2`} style={radiusStyle}>
           <img
             src={main}
@@ -765,7 +900,7 @@ function ShowcaseBanners({ settings }) {
 
   if (layout === 'double' && available.length >= 2) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-0">
         {available.slice(0, 2).map((src, idx) => (
           <div key={src} className={frameCls} style={radiusStyle}>
             <img
@@ -780,18 +915,24 @@ function ShowcaseBanners({ settings }) {
   }
 
   return (
-    <div className={`${frameCls} mb-5`} style={radiusStyle}>
+    <div
+      className={`${frameCls} mb-0 border-b-0`}
+      style={{
+        borderTopLeftRadius: 'var(--drop-radius)',
+        borderTopRightRadius: 'var(--drop-radius)',
+      }}
+    >
       <img
         src={available[0]}
         alt="Banner da vitrine"
-        className="w-full max-h-[360px] object-cover"
+        className="block w-full max-h-[360px] object-cover"
       />
     </div>
   );
 }
 
 function Home() {
-  const { settings, items, slug, searchQuery, setSearchQuery } = useShowcase();
+  const { settings, items, slug, searchQuery, setSearchQuery, selectedSize, setSelectedSize } = useShowcase();
   const [activeCat, setActiveCat] = useState('Todas');
   const trimmedQuery = searchQuery.trim();
 
@@ -814,6 +955,7 @@ function Home() {
     return items.filter((p) => {
       const matchesCat = Boolean(q) || activeCat === 'Todas' || (p.categoria_nome || 'Destaques') === activeCat;
       if (!matchesCat) return false;
+      if (selectedSize && !hasSizeInStock(p, selectedSize)) return false;
       if (!q) return true;
       const variantsText = (p.variants || [])
         .map((v) => `${v.cor || ''} ${v.tamanho || ''}`)
@@ -823,7 +965,7 @@ function Home() {
       );
       return q.split(/\s+/).every((term) => haystack.includes(term));
     });
-  }, [items, activeCat, searchQuery]);
+  }, [items, activeCat, searchQuery, selectedSize]);
 
   return (
     <>
@@ -839,102 +981,86 @@ function Home() {
         />
       )}
 
-      <ShowcaseHeadline
-        title={settings?.description}
-        subtitle={settings?.subheadline}
-        bgPattern={settings?.theme_json?.bg_pattern || 'none'}
-      />
+      <section
+        className="mt-2 border border-white/75 bg-white/55 shadow-sm px-2.5 py-5 sm:px-7 sm:py-8"
+        style={{ borderRadius: 'var(--drop-radius)' }}
+      >
+        <ShowcaseHeadline
+          title={settings?.description}
+          subtitle={settings?.subheadline}
+          bgPattern={settings?.theme_json?.bg_pattern || 'none'}
+        />
 
-      {trimmedQuery && (
-        <div className="mb-5 flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm text-stone-600">
-          <span>
-            Mostrando <strong className="text-stone-900">{visibleItems.length}</strong>{' '}
-            {visibleItems.length === 1 ? 'resultado' : 'resultados'} para &ldquo;<strong className="text-stone-900">{trimmedQuery}</strong>&rdquo;
-          </span>
-          <button
-            type="button"
-            onClick={() => setSearchQuery('')}
-            className="shrink-0 text-xs font-semibold underline underline-offset-2 hover:opacity-80"
-            style={{ color: 'var(--drop-primary)' }}
+        {selectedSize && (
+          <div
+            className="mb-4 sm:mb-5 flex items-center justify-between gap-3 border border-white/70 bg-white/80 px-3.5 py-2.5 text-xs sm:text-sm text-stone-700 backdrop-blur-sm"
+            style={{ borderRadius: 'var(--drop-radius)' }}
           >
-            Limpar busca
-          </button>
-        </div>
-      )}
+            <span>
+              Exibindo <strong className="text-stone-900">{visibleItems.length}</strong>{' '}
+              {visibleItems.length === 1 ? 'peça' : 'peças'} disponíveis no tamanho{' '}
+              <strong className="text-stone-900">{selectedSize}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedSize('')}
+              className="shrink-0 text-xs font-semibold underline underline-offset-2 hover:opacity-80"
+              style={{ color: 'var(--drop-primary)' }}
+            >
+              Mostrar todos os tamanhos
+            </button>
+          </div>
+        )}
 
-      {items.length === 0 ? (
-        <Notice>Nenhum produto disponível no momento.</Notice>
-      ) : visibleItems.length === 0 ? (
-        <Notice>
-          <p className="text-stone-600 mb-4">
-            {trimmedQuery ? (
-              <>Nenhuma peça encontrada para &ldquo;<strong>{trimmedQuery}</strong>&rdquo;.</>
-            ) : (
-              'Nenhuma peça disponível nesta categoria.'
-            )}
-          </p>
-          {trimmedQuery && (
+        {trimmedQuery && (
+          <div className="mb-4 sm:mb-5 flex items-center justify-between gap-3 rounded-lg border border-white/70 bg-white/80 px-3.5 py-2.5 text-xs sm:text-sm text-stone-600">
+            <span>
+              Mostrando <strong className="text-stone-900">{visibleItems.length}</strong>{' '}
+              {visibleItems.length === 1 ? 'resultado' : 'resultados'} para &ldquo;<strong className="text-stone-900">{trimmedQuery}</strong>&rdquo;
+            </span>
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition"
-              style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+              className="shrink-0 text-xs font-semibold underline underline-offset-2 hover:opacity-80"
+              style={{ color: 'var(--drop-primary)' }}
             >
-              Ver toda a coleção
+              Limpar busca
             </button>
-          )}
-        </Notice>
-      ) : (
-        <div className={`grid gap-5 ${GRID_MAP[settings?.theme_json?.layout] || GRID_MAP.editorial}`}>
-          {visibleItems.map((p) => {
-            const prices = (p.variants || []).map((v) => Number(v.sale_price) || 0);
-            const min = prices.length ? Math.min(...prices) : 0;
-            const colorCount = new Set((p.variants || []).map((v) => v.cor).filter(Boolean)).size;
-            return (
-              <Link
-                key={p.product_id}
-                to={`/v/${slug}/p/${p.product_id}`}
-                className="group bg-white border border-stone-200/90 overflow-hidden hover:shadow-lg transition flex flex-col"
-                style={{ borderRadius: 'var(--drop-radius)' }}
-              >
-                <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
-                  {p.imagem_principal ? (
-                    <img
-                      src={p.imagem_principal}
-                      alt={p.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-stone-100 to-stone-200" />
-                  )}
-                  {colorCount > 1 && (
-                    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-stone-800 shadow-sm backdrop-blur-sm">
-                      {colorCount} cores
-                    </span>
-                  )}
-                </div>
-                <div className="p-3.5 flex-1 flex flex-col justify-between">
-                  <p className="text-sm font-medium text-stone-800 line-clamp-2 leading-snug">{p.name}</p>
-                  <div className="mt-2.5">
-                    <p className="text-base font-bold" style={{ color: 'var(--drop-primary)' }}>
-                      a partir de {fmtBRL(min)}
-                    </p>
-                    <p className="text-[11px] text-stone-500">em até 6x no cartão</p>
-                    <span
-                      className="mt-2.5 block text-center text-xs font-semibold py-1.5 border border-stone-300 text-stone-700 group-hover:text-white group-hover:border-transparent transition"
-                      style={{ borderRadius: 'var(--drop-radius)' }}
-                    >
-                      Ver peça
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+          </div>
+        )}
 
-      <ShowcaseFaq whatsapp={settings?.contact_json?.whatsapp} />
+        {items.length === 0 ? (
+          <Notice>Nenhum produto disponível no momento.</Notice>
+        ) : visibleItems.length === 0 ? (
+          <Notice>
+            <p className="text-stone-600 mb-4">
+              {trimmedQuery ? (
+                <>Nenhuma peça encontrada para &ldquo;<strong>{trimmedQuery}</strong>&rdquo;.</>
+              ) : (
+                'Nenhuma peça disponível nesta categoria.'
+              )}
+            </p>
+            {trimmedQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition"
+                style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+              >
+                Ver toda a coleção
+              </button>
+            )}
+          </Notice>
+        ) : (
+          <div className={`grid gap-2.5 sm:gap-5 ${GRID_MAP[settings?.theme_json?.layout] || GRID_MAP.editorial}`}>
+            {visibleItems.map((p) => (
+              <ShowcaseProductCard key={p.product_id} product={p} slug={slug} />
+            ))}
+          </div>
+        )}
+
+        <ShowcaseFaq whatsapp={settings?.contact_json?.whatsapp} embedded />
+      </section>
     </>
   );
 }
@@ -992,7 +1118,10 @@ function Bag() {
       </Link>
       <h1 className="text-2xl font-semibold text-stone-900 mb-6">Sua sacola</h1>
       <div className="grid lg:grid-cols-3 gap-8 items-start">
-        <div className="lg:col-span-2 space-y-3">
+        <div
+          className="lg:col-span-2 border border-white/75 bg-white/55 shadow-sm p-3.5 sm:p-6 space-y-3"
+          style={{ borderRadius: 'var(--drop-radius)' }}
+        >
           {cart.lines.map((l) => {
             const { src, fallback } = resolveBagLineImage(l, items);
             return (
@@ -1026,13 +1155,49 @@ function Bag() {
             </div>
             );
           })}
+
+          <DropBagMimoOffer
+            mimoChoice={cart.mimoChoice}
+            onSelectFree={cart.setMimoFree}
+            onSelectCombo={cart.setMimoCombo}
+            embedded
+          />
         </div>
 
-        <div className="bg-white border border-stone-200 p-5 shadow-sm space-y-4" style={{ borderRadius: 'var(--drop-radius)' }}>
+        <div className="bg-white border border-stone-200 p-5 shadow-sm space-y-4 lg:sticky lg:top-24" style={{ borderRadius: 'var(--drop-radius)' }}>
           <h2 className="text-base font-semibold text-stone-900">Resumo</h2>
-          <div className="flex justify-between text-sm text-stone-600">
-            <span>Subtotal ({cart.count} {cart.count === 1 ? 'peça' : 'peças'})</span>
-            <span className="font-semibold text-stone-900">{fmtBRL(cart.subtotal)}</span>
+          <div className="space-y-2 text-sm">
+            <div className="flex justify-between text-stone-600">
+              <span>Subtotal ({cart.count} {cart.count === 1 ? 'peça' : 'peças'})</span>
+              <span className="font-semibold text-stone-900">{fmtBRL(cart.subtotal)}</span>
+            </div>
+            {cart.selectedMimoApps.length > 0 && (
+              <div className="flex items-center justify-between gap-2 text-stone-600">
+                <span className="flex items-center gap-2 min-w-0">
+                  <img
+                    src={
+                      cart.mimoChoice?.type === 'combo'
+                        ? '/assets/mimos/caixa-presente-ganhouu.png'
+                        : cart.selectedMimoApps[0].coverImage
+                    }
+                    alt=""
+                    className="w-12 h-12 object-contain shrink-0 drop-shadow-xs"
+                  />
+                  <span className="truncate text-xs">
+                    {cart.mimoChoice?.type === 'combo'
+                      ? 'Combo 3 Apps VIP'
+                      : `App VIP: ${cart.selectedMimoApps[0].name}`}
+                  </span>
+                </span>
+                <span className={`font-semibold whitespace-nowrap ${cart.mimoPriceCents > 0 ? 'text-stone-900' : 'text-emerald-700'}`}>
+                  {cart.mimoPriceCents > 0 ? `+${fmtBRL(cart.mimoPriceCents)}` : 'Grátis'}
+                </span>
+              </div>
+            )}
+            <div className="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200">
+              <span>Total</span>
+              <span style={{ color: 'var(--drop-primary)' }}>{fmtBRL(cart.totalWithMimo)}</span>
+            </div>
           </div>
           <p className="text-xs text-stone-500">Frete calculado no próximo passo pelo seu CEP.</p>
           <Link
@@ -1158,7 +1323,7 @@ const EMPTY_CHECKOUT = {
 };
 
 function CheckoutView() {
-  const { cart, slug, reload, items } = useShowcase();
+  const { cart, slug, reload, items, settings, showcase } = useShowcase();
   const [f, setF] = useState(EMPTY_CHECKOUT);
   const [errors, setErrors] = useState({});
   const [cepValid, setCepValid] = useState(null); // null | true | false
@@ -1175,6 +1340,24 @@ function CheckoutView() {
 
   const lastCepRef = useRef('');
   const lookupSeqRef = useRef(0);
+  const cardFormRef = useRef(null);
+  const submittingRef = useRef(false);
+
+  const cartLinesKey = useMemo(
+    () => cart.lines.map((l) => `${l.variant_id}:${l.quantity}`).sort().join('|'),
+    [cart.lines],
+  );
+  const prevCartKeyRef = useRef(cartLinesKey);
+  useEffect(() => {
+    if (prevCartKeyRef.current !== cartLinesKey) {
+      prevCartKeyRef.current = cartLinesKey;
+      setShippingOpts([]);
+      setSelectedShip(null);
+      setShippingState('idle');
+      setShippingError('');
+      lastCepRef.current = '';
+    }
+  }, [cartLinesKey]);
 
   const setField = (name, value) => {
     setF((prev) => ({ ...prev, [name]: value }));
@@ -1216,13 +1399,16 @@ function CheckoutView() {
         if (!res.ok) throw new Error('shipping_failed');
 
         const opts = (Array.isArray(data?.options) ? data.options : [])
-          .filter((o) => o && o.id !== 'retirada_local')
+          .filter(Boolean)
           .map((o) => ({
             id: String(o.id),
             label: `${o.company || ''} ${o.name || 'Envio'}`.trim(),
             days: o.delivery_time || '',
             cents: o.isFree ? 0 : Math.round(Number(o.price || 0) * 100),
             isFree: Boolean(o.isFree),
+            isLocalPickup: Boolean(o.isLocalPickup || o.id === 'retirada_local'),
+            pickupInfo: o.pickup_info || null,
+            shipping_token: o.shipping_token || '',
           }))
           .sort((a, b) => a.cents - b.cents);
 
@@ -1318,30 +1504,7 @@ function CheckoutView() {
   };
 
   if (done) {
-    const pay = done.payment || {};
-    const pix = pay.pix_copy_paste || pay.qr_code;
-    return (
-      <Notice>
-        <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-emerald-600" />
-        <h1 className="text-2xl font-bold text-stone-900 mb-2">Pedido confirmado!</h1>
-        <p className="text-sm text-stone-600 mb-4">
-          Pedido <strong>{done.order?.numero_pedido || done.order?.id || ''}</strong> · Total <strong>{fmtBRL(done.totals?.total_cents)}</strong>
-        </p>
-        {pix && (
-          <textarea
-            readOnly
-            className="w-full text-xs border border-stone-300 p-2 rounded-lg"
-            rows={4}
-            value={pix}
-            onFocus={(ev) => ev.target.select()}
-          />
-        )}
-        {pay.qr_code_base64 && (
-          <img className="mx-auto mt-3 w-48" alt="QR Code PIX" src={`data:image/png;base64,${pay.qr_code_base64}`} />
-        )}
-        <Link className="underline block mt-5 text-sm font-medium" to={`/v/${slug}`}>Voltar à vitrine</Link>
-      </Notice>
-    );
+    return <DropOrderConfirmation data={done} slug={slug} settings={settings} />;
   }
 
   if (cart.lines.length === 0) {
@@ -1349,7 +1512,7 @@ function CheckoutView() {
   }
 
   const shippingCents = selectedShip ? selectedShip.cents : 0;
-  const totalCents = cart.subtotal + shippingCents;
+  const totalCents = cart.subtotal + cart.mimoPriceCents + shippingCents;
   const cepDigits = onlyDigits(f.cep);
 
   const scrollToField = (name) => {
@@ -1362,7 +1525,7 @@ function CheckoutView() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (busy) return;
+    if (busy || submittingRef.current) return;
     setError('');
     setWarn('');
 
@@ -1380,8 +1543,21 @@ function CheckoutView() {
     }
     setSummaryError('');
 
+    submittingRef.current = true;
     setBusy(true);
     try {
+      let cardData;
+      if (f.paymentMethod === 'card') {
+        if (!cardFormRef.current) {
+          throw new Error('Preencha os dados do cartão de crédito antes de finalizar.');
+        }
+        const tokenRes = await cardFormRef.current.createToken();
+        if (!tokenRes || tokenRes.error || !tokenRes.token) {
+          throw new Error(tokenRes?.error || 'Verifique os dados do cartão de crédito e tente novamente.');
+        }
+        cardData = tokenRes;
+      }
+
       const res = await apiServerClient.fetch('/drop/checkout', {
         method: 'POST',
         credentials: 'include',
@@ -1398,8 +1574,11 @@ function CheckoutView() {
             cep: cepDigits,
           },
           shippingCents,
+          shippingToken: selectedShip?.shipping_token || undefined,
           paymentMethod: f.paymentMethod,
           consentAccepted: true,
+          mimoChoice: cart.mimoChoice,
+          ...(cardData ? { cardData } : {}),
         }),
       });
       const data = await readJson(res);
@@ -1410,11 +1589,29 @@ function CheckoutView() {
         return;
       }
       if (!res.ok) throw new Error(data?.message || data?.error || `Erro ${res.status}`);
+      const payStatus = String(data?.payment?.status || '').toLowerCase();
+      if (['rejected', 'cancelled', 'error'].includes(payStatus)) {
+        setError(data?.payment?.human_message || 'Pagamento recusado. Revise os dados do cartão ou tente pagar via PIX.');
+        return;
+      }
+      try {
+        const safeOrder = data?.order
+          ? { ...data.order, cliente_cpf: undefined }
+          : data?.order;
+        sessionStorage.setItem(
+          `drop_last_order_${showcase?.id || slug}`,
+          JSON.stringify({ ts: Date.now(), data: { ...data, order: safeOrder } }),
+        );
+      } catch {
+        /* storage opcional */
+      }
       cart.clear();
       setDone(data);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.message || 'Não foi possível concluir o pedido. Tente novamente.');
     } finally {
+      submittingRef.current = false;
       setBusy(false);
     }
   };
@@ -1437,7 +1634,11 @@ function CheckoutView() {
       </div>
 
       <form onSubmit={submit} noValidate className="grid lg:grid-cols-3 gap-8 items-start">
-        <div className="lg:col-span-2 bg-white border border-stone-200 p-6 shadow-sm space-y-5" style={{ borderRadius: 'var(--drop-radius)' }}>
+        <div
+          className="lg:col-span-2 border border-white/75 bg-white/55 shadow-sm p-3 sm:p-5"
+          style={{ borderRadius: 'var(--drop-radius)' }}
+        >
+          <div className="bg-white border border-stone-200/90 p-4 sm:p-6 shadow-xs space-y-5" style={{ borderRadius: 'var(--drop-radius)' }}>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-700">Dados pessoais</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2" data-field="nome">
@@ -1554,7 +1755,11 @@ function CheckoutView() {
                       />
                       <span>
                         <strong className="text-stone-900">{opt.label}</strong>
-                        {opt.days && <span className="ml-1.5 text-xs text-stone-500">({opt.days} dias úteis)</span>}
+                        {opt.days && (
+                          <span className="ml-1.5 text-xs text-stone-500">
+                            ({typeof opt.days === 'number' || /^\d+$/.test(String(opt.days)) ? `${opt.days} dias úteis` : opt.days})
+                          </span>
+                        )}
                       </span>
                     </span>
                     <span className="font-semibold text-stone-900">
@@ -1562,6 +1767,20 @@ function CheckoutView() {
                     </span>
                   </label>
                 ))}
+                {selectedShip?.isLocalPickup && (
+                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/75 p-3.5 text-xs text-stone-700 space-y-1.5">
+                    <p className="font-semibold text-emerald-900">Informações para Retirada no Local</p>
+                    <p>
+                      <strong>Horário de atendimento:</strong>{' '}
+                      {selectedShip.pickupInfo?.horario || 'Segunda a quinta das 8h até as 17h e sexta das 8h até as 13h.'}
+                    </p>
+                    <p className="text-stone-800">
+                      <strong>Importante:</strong>{' '}
+                      {selectedShip.pickupInfo?.requisito ||
+                        'É imprescindível apresentar o número do pedido acompanhado por um documento com foto.'}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
             <CheckoutFieldError message={errors.shipping} />
@@ -1623,7 +1842,7 @@ function CheckoutView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="col-span-2" data-field="cidade">
               <CheckoutLabel>Cidade</CheckoutLabel>
               <input
@@ -1679,6 +1898,15 @@ function CheckoutView() {
             ))}
           </div>
 
+          {f.paymentMethod === 'card' && (
+            <DropCreditCardForm
+              ref={cardFormRef}
+              totalCents={totalCents}
+              defaultCpf={f.cpf}
+              defaultName={f.nome}
+            />
+          )}
+
           <div data-field="consent" className="pt-2">
             <label className={`flex gap-2.5 text-xs rounded-lg p-2.5 border transition cursor-pointer ${errors.consent ? 'border-red-400 bg-red-50/40 text-red-900' : 'border-transparent text-stone-600'}`}>
               <input
@@ -1697,6 +1925,7 @@ function CheckoutView() {
 
           {warn && <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-lg">{warn}</p>}
           {error && <p className="text-sm text-red-700 bg-red-50 border border-red-200 p-3 rounded-lg font-medium">{error}</p>}
+          </div>
         </div>
 
         {/* Resumo lateral */}
@@ -1737,6 +1966,29 @@ function CheckoutView() {
               <span>Produtos</span>
               <span>{fmtBRL(cart.subtotal)}</span>
             </div>
+            {cart.selectedMimoApps.length > 0 && (
+              <div className="flex items-center justify-between gap-2 text-stone-600">
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <img
+                    src={
+                      cart.mimoChoice?.type === 'combo'
+                        ? '/assets/mimos/caixa-presente-ganhouu.png'
+                        : cart.selectedMimoApps[0].coverImage
+                    }
+                    alt=""
+                    className="w-11 h-11 object-contain shrink-0 drop-shadow-xs"
+                  />
+                  <span className="truncate text-xs">
+                    {cart.mimoChoice?.type === 'combo'
+                      ? 'Combo 3 Apps VIP'
+                      : `App VIP: ${cart.selectedMimoApps[0].name}`}
+                  </span>
+                </span>
+                <span className={`font-medium whitespace-nowrap ${cart.mimoPriceCents > 0 ? 'text-stone-900' : 'text-emerald-700'}`}>
+                  {cart.mimoPriceCents > 0 ? `+${fmtBRL(cart.mimoPriceCents)}` : 'Grátis'}
+                </span>
+              </div>
+            )}
             <div className="flex justify-between text-stone-600">
               <span>Frete</span>
               <span>
@@ -1775,42 +2027,121 @@ function CheckoutView() {
   );
 }
 
-export default function ShowcaseApp() {
-  const { slug } = useParams();
-  const [state, setState] = useState({ status: 'loading', showcase: null, settings: null, items: [] });
+function OrderConfirmedRoute() {
+  const { slug, settings, showcase } = useShowcase();
+  const loc = useLocation();
+  const params = new URLSearchParams(loc.search);
+  const isDev = Boolean(import.meta.env.DEV);
+  const isPreview = isDev && params.get('preview') === '1';
+  const forceApproved = isPreview;
+
+  const saved = useMemo(() => {
+    try {
+      const storageKey = `drop_last_order_${showcase?.id || slug}`;
+      const raw = sessionStorage.getItem(storageKey);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && 'ts' in parsed && 'data' in parsed) {
+        if (Date.now() - Number(parsed.ts) > 30 * 60 * 1000) {
+          sessionStorage.removeItem(storageKey);
+          return null;
+        }
+        return parsed.data;
+      }
+      return parsed;
+    } catch {
+      /* ignore */
+    }
+    return null;
+  }, [showcase?.id, slug]);
+
+  if (saved) {
+    return <DropOrderConfirmation data={saved} slug={slug} settings={settings} forceApproved={forceApproved} />;
+  }
+
+  if (isPreview) {
+    const demoData = {
+      order: {
+        numero_pedido: 'DRP-EXEMPLO-VIP',
+        cliente_nome: 'Cliente Demonstração',
+        cliente_email: 'cliente@exemplo.com',
+        endereco_entrega: 'Av. Central, 120 - Centro',
+        cidade: 'Nova Friburgo',
+        estado: 'RJ',
+        cep: '28610000',
+        drop_payment_status: 'approved',
+        valor_total: 127.6,
+        valor_frete: 0,
+        drop_mimo_cents: 990,
+        itens: [
+          { variacao_id: 'demo-1', nome: 'Pijama Feminino Longo Suede Light · Preto / M', quantidade: 1, preco: 74.25 },
+          { variacao_id: 'demo-2', nome: 'Cropped Regata Canelada Gola Alta · Vinho / G', quantidade: 1, preco: 43.45 },
+        ],
+      },
+      totals: { subtotal_cents: 11770, shipping_cents: 0, mimo_cents: 990, total_cents: 12760 },
+      mimo_apps: DROP_MIMO_APPS,
+      payment: { status: 'approved' },
+    };
+    return <DropOrderConfirmation data={demoData} slug={slug} settings={settings} forceApproved />;
+  }
+
+  return (
+    <Notice>
+      <p className="mb-4 text-stone-600">Nenhum pedido recente encontrado nesta sessão.</p>
+      <Link
+        className="inline-block px-5 py-2.5 text-sm font-semibold text-white"
+        style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
+        to={`/v/${slug}`}
+      >
+        Voltar para a vitrine
+      </Link>
+    </Notice>
+  );
+}
+
+export default function ShowcaseApp({ customHost = '' } = {}) {
+  const { slug: paramSlug } = useParams();
+  const [state, setState] = useState({ status: 'loading', showcase: null, settings: null, items: [], slug: paramSlug || '' });
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSize, setSelectedSize] = useState('');
+  const activeSlug = state.slug || paramSlug || '';
   const cart = useDropCart(state.showcase?.id);
 
   const loadCatalog = useCallback(async () => {
-    const res = await apiServerClient.fetch(`/drop/catalog?slug=${encodeURIComponent(slug || '')}`, {
+    if (!activeSlug) return [];
+    const res = await apiServerClient.fetch(`/drop/catalog?slug=${encodeURIComponent(activeSlug)}`, {
       credentials: 'include',
     });
     const data = await readJson(res);
     const items = data?.items || [];
     setState((s) => ({ ...s, items }));
     return items;
-  }, [slug]);
+  }, [activeSlug]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const res = await apiServerClient.fetch(`/drop/showcases/resolve?slug=${encodeURIComponent(slug || '')}`, {
+        const resolveUrl = paramSlug
+          ? `/drop/showcases/resolve?slug=${encodeURIComponent(paramSlug)}`
+          : `/drop/showcases/resolve?host=${encodeURIComponent(customHost)}`;
+        const res = await apiServerClient.fetch(resolveUrl, {
           credentials: 'include',
         });
         if (!res.ok) {
-          if (alive) setState({ status: 'not_found', showcase: null, settings: null, items: [] });
+          if (alive) setState({ status: 'not_found', showcase: null, settings: null, items: [], slug: '' });
           return;
         }
         const resolved = await readJson(res);
+        const resolvedSlug = resolved?.showcase?.slug || paramSlug || '';
         apiServerClient.fetch('/drop/attribution', {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug, utm: utmFromUrl() }),
+          body: JSON.stringify({ slug: resolvedSlug, utm: utmFromUrl() }),
         }).catch(() => {});
 
-        const catRes = await apiServerClient.fetch(`/drop/catalog?slug=${encodeURIComponent(slug || '')}`, {
+        const catRes = await apiServerClient.fetch(`/drop/catalog?slug=${encodeURIComponent(resolvedSlug)}`, {
           credentials: 'include',
         });
         const catData = await readJson(catRes);
@@ -1820,27 +2151,34 @@ export default function ShowcaseApp() {
             showcase: resolved.showcase,
             settings: resolved.settings,
             items: catData?.items || [],
+            slug: resolvedSlug,
           });
         }
       } catch {
-        if (alive) setState({ status: 'error', showcase: null, settings: null, items: [] });
+        if (alive) setState({ status: 'error', showcase: null, settings: null, items: [], slug: '' });
       }
     })();
     return () => { alive = false; };
-  }, [slug]);
+  }, [paramSlug, customHost]);
 
   if (state.status === 'loading') return <Notice>Carregando vitrine…</Notice>;
   if (state.status === 'not_found') return <Notice>Vitrine não encontrada ou indisponível.</Notice>;
   if (state.status === 'error') return <Notice>Não foi possível carregar esta vitrine. Tente novamente.</Notice>;
 
   return (
-    <Ctx.Provider value={{ ...state, slug, cart, reload: loadCatalog, searchQuery, setSearchQuery }}>
+    <Ctx.Provider value={{ ...state, slug: activeSlug, cart, reload: loadCatalog, searchQuery, setSearchQuery, selectedSize, setSelectedSize }}>
       <ShowcaseLayout>
         <Routes>
           <Route index element={<Home />} />
           <Route path="p/:productId" element={<ProductRoute />} />
           <Route path="sacola" element={<Bag />} />
           <Route path="checkout" element={<CheckoutView />} />
+          <Route path="pedido-confirmado" element={<OrderConfirmedRoute />} />
+          <Route path="v/:slug" element={<Home />} />
+          <Route path="v/:slug/p/:productId" element={<ProductRoute />} />
+          <Route path="v/:slug/sacola" element={<Bag />} />
+          <Route path="v/:slug/checkout" element={<CheckoutView />} />
+          <Route path="v/:slug/pedido-confirmado" element={<OrderConfirmedRoute />} />
         </Routes>
       </ShowcaseLayout>
     </Ctx.Provider>

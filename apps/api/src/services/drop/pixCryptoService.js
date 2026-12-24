@@ -4,6 +4,9 @@ const ALGO = 'aes-256-gcm';
 const VERSION = 'v1';
 
 function getKey() {
+  if (process.env.NODE_ENV === 'production' && !process.env.DROP_PIX_SECRET) {
+    throw new Error('DROP_PIX_SECRET é obrigatório em produção');
+  }
   const secret =
     process.env.DROP_PIX_SECRET || process.env.DROP_PRICE_SECRET || 'dev-only-drop-pix-secret';
   return createHash('sha256').update(secret).digest(); // 32 bytes

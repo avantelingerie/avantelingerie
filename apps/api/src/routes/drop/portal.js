@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
+import rateLimit from 'express-rate-limit';
 import pocketbaseClient from '../../utils/pocketbaseClient.js';
 import { requireDropUser, requireApprovedReseller } from '../../middleware/requireDropAuth.js';
 import {
@@ -13,6 +14,10 @@ import { getWalletSummary } from '../../services/drop/ledgerService.js';
 import { saveResellerPixKey, requestPayout, listPayouts } from '../../services/drop/payoutService.js';
 import { listResellerOrdersLGPD } from '../../services/drop/dropLogisticsService.js';
 import { getShippingOrigin } from '../../services/drop/financialSettingsService.js';
+import {
+  getMyDomainStatus, requestCustomDomain, checkMyDomainDns,
+  checkDomainAvailabilityForPortal, requestDomainPurchase,
+} from '../../services/drop/customDomainService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -74,7 +79,13 @@ router.put('/showcase/media', requireDropUser, requireApprovedReseller, wrap(asy
     throw new HttpError(422, 'dataBase64 é obrigatório');
   }
   const cleanB64 = dataBase64.includes(',') ? dataBase64.split(',').pop() : dataBase64;
+  if (cleanB64.length > 7 * 1024 * 1024) {
+    throw new HttpError(413, 'Arquivo de mídia excede o limite máximo de 5 MB.');
+  }
   const buffer = Buffer.from(cleanB64, 'base64');
+  if (buffer.length > 5 * 1024 * 1024) {
+    throw new HttpError(413, 'Arquivo de mídia excede o limite máximo de 5 MB.');
+  }
   const updated = await updateShowcaseMedia(
     pb(req),
     req.dropReseller,
@@ -177,6 +188,39 @@ router.get('/orders', requireDropUser, requireApprovedReseller, wrap(async (req,
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
   res.json(await listResellerOrdersLGPD(pb(req), req.dropReseller.id, { page, perPage }));
+}));
+
+router.get('/domain', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  res.json(await getMyDomainStatus(pb(req), req.dropReseller));
+}));
+
+router.post('/domain', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  res.status(201).json(await requestCustomDomain(pb(req), req.dropReseller, req.body || {}, rid(req)));
+}));
+
+const domainCheckLimiter = rateLimit({
+  windowMs: 60_000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas consultas de domínio. Aguarde um instante.' },
+});
+
+router.post('/domain/check-dns', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  res.json(await checkMyDomainDns(pb(req), req.dropReseller, rid(req)));
+}));
+
+router.post('/domain/check-availability', requireDropUser, requireApprovedReseller, domainCheckLimiter, wrap(async (req, res) => {
+  res.json(await checkDomainAvailabilityForPortal(pb(req), req.dropReseller, { query: req.body?.query }));
+}));
+
+router.post('/domain/request-purchase', requireDropUser, requireApprovedReseller, domainCheckLimiter, wrap(async (req, res) => {
+  res.status(201).json(await requestDomainPurchase(
+    pb(req),
+    req.dropReseller,
+    { domain: req.body?.domain, notes: req.body?.notes },
+    rid(req),
+  ));
 }));
 
 export default router;

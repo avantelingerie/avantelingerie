@@ -1,4 +1,8 @@
 avantelingerie.com.br, www.avantelingerie.com.br {
+    # Bloqueia acesso público externo ao endpoint interno do Caddy On-Demand TLS
+    @internal_caddy path /hcgi/api/drop/caddy/*
+    respond @internal_caddy 404
+
     # Redireciona chamadas da API para o container api
     handle /hcgi/api/* {
         uri strip_prefix /hcgi/api
@@ -26,3 +30,43 @@ avantelingerie.com.br, www.avantelingerie.com.br {
         reverse_proxy web:80
     }
 }
+
+# ==============================================================================
+# Drop da Avante — Fase 2: Domínios Próprios com HTTPS automático (On-Demand TLS)
+# IMPORTANTE: mantenha comentado até ativar DROP_ENABLED=true na VPS.
+# Quando ativar:
+#   1. Descomente o bloco global `{ on_demand_tls { ... } }` no topo do arquivo.
+#   2. Descomente o bloco `:443` abaixo e rode `docker compose restart caddy`.
+# O Caddy consulta a API na rede Docker interna (não exposta publicamente) e só
+# emite certificado TLS se o domínio estiver ativo em `drop_custom_domains`.
+# ==============================================================================
+# {
+#     on_demand_tls {
+#         ask http://api:3001/drop/caddy/allow-domain
+#     }
+# }
+#
+# :443 {
+#     tls {
+#         on_demand
+#     }
+#     handle /hcgi/api/* {
+#         uri strip_prefix /hcgi/api
+#         reverse_proxy api:3001
+#     }
+#     handle /hcgi/platform/* {
+#         uri strip_prefix /hcgi/platform
+#         reverse_proxy pocketbase:8090
+#     }
+#     handle_path /video/* {
+#         root * /var/www/public_media/video
+#         file_server
+#     }
+#     handle_path /imagens/* {
+#         root * /var/www/public_media/imagens
+#         file_server
+#     }
+#     handle {
+#         reverse_proxy web:80
+#     }
+# }

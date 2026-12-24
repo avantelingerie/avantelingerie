@@ -91,9 +91,15 @@ onRecordUpdate((e) => {
   const newStatus = e.record.getString("status");
 
   if (origStatus !== "draft") {
+    const normVal = (v) => {
+      if (v === null || v === undefined) return "";
+      const s = String(v).trim();
+      if (!s || s.startsWith("0001-01-01")) return "";
+      return s;
+    };
     for (let i = 0; i < IMMUTABLE_FIELDS.length; i++) {
       const f = IMMUTABLE_FIELDS[i];
-      if (String(e.record.get(f)) !== String(orig.get(f))) {
+      if (normVal(e.record.get(f)) !== normVal(orig.get(f))) {
         throw new ForbiddenError("Field '" + f + "' cannot be modified once rule version leaves draft.");
       }
     }

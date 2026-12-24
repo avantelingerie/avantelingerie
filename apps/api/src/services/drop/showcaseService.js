@@ -117,7 +117,15 @@ export async function decideReseller(pb = defaultPb, adminUser, resellerId, body
       .getFirstListItem(pb.filter('reseller = {:r}', { r: resellerId }))
       .catch(() => null);
     if (!wallet) {
-      await pb.collection('drop_wallets').create({ reseller: resellerId, currency: 'BRL', status: 'active' });
+      try {
+        await pb.collection('drop_wallets').create({ reseller: resellerId, currency: 'BRL', status: 'active' });
+      } catch (err) {
+        const existingWallet = await pb
+          .collection('drop_wallets')
+          .getFirstListItem(pb.filter('reseller = {:r}', { r: resellerId }))
+          .catch(() => null);
+        if (!existingWallet) throw err;
+      }
     }
   }
 

@@ -54,6 +54,11 @@ export const portal = {
   payouts: (t) => call(t, 'GET', '/drop/portal/payouts'),
   requestPayout: (t, b) => call(t, 'POST', '/drop/portal/payouts', b),
   orders: (t, page = 1) => call(t, 'GET', `/drop/portal/orders${qs({ page })}`),
+  domain: (t) => call(t, 'GET', '/drop/portal/domain'),
+  requestDomain: (t, b) => call(t, 'POST', '/drop/portal/domain', b),
+  checkDomainDns: (t) => call(t, 'POST', '/drop/portal/domain/check-dns', {}),
+  checkDomainAvailability: (t, query) => call(t, 'POST', '/drop/portal/domain/check-availability', { query }),
+  requestDomainPurchase: (t, b) => call(t, 'POST', '/drop/portal/domain/request-purchase', b),
 };
 
 export const admin = {
@@ -61,6 +66,7 @@ export const admin = {
   decide: (t, id, b) => call(t, 'POST', `/admin/drop/resellers/${id}/decision`, b),
   showcases: (t, status) => call(t, 'GET', `/admin/drop/showcases${qs({ status })}`),
   moderate: (t, id, b) => call(t, 'POST', `/admin/drop/showcases/${id}/moderate`, b),
+  ranking: (t, params = {}) => call(t, 'GET', `/admin/drop/ranking${qs(params)}`),
   rules: (t) => call(t, 'GET', '/admin/drop/price-rules?scope=platform'),
   createRule: (t, b) => call(t, 'POST', '/admin/drop/price-rules', b),
   ruleStatus: (t, versionId, b) => call(t, 'POST', `/admin/drop/price-rules/${versionId}/status`, b),
@@ -75,7 +81,10 @@ export const admin = {
   shipOrder: (t, id, b) => call(t, 'POST', `/admin/drop/orders/${id}/ship`, b),
   deliverOrder: (t, id, b) => call(t, 'POST', `/admin/drop/orders/${id}/deliver`, b),
   syncTracking: (t) => call(t, 'POST', '/admin/drop/orders/sync-tracking', {}),
-  audit: (t, page = 1) => call(t, 'GET', `/admin/drop/audit${qs({ page })}`),
+  audit: (t, page = 1, actor_type = '') => call(t, 'GET', `/admin/drop/audit${qs({ page, actor_type })}`),
+  domains: (t, status) => call(t, 'GET', `/admin/drop/domains${qs({ status })}`),
+  autoConfigureDomain: (t, id, b = {}) => call(t, 'POST', `/admin/drop/domains/${id}/auto-configure`, b),
+  decideDomain: (t, id, b) => call(t, 'POST', `/admin/drop/domains/${id}/decision`, b),
 };
 
 export const fileToBase64 = (file) =>

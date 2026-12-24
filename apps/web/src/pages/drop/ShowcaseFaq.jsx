@@ -78,7 +78,7 @@ function buildWhatsAppHref(raw) {
   return `https://wa.me/${full}`;
 }
 
-export default function ShowcaseFaq({ whatsapp }) {
+export default function ShowcaseFaq({ whatsapp, embedded = false }) {
   const [openId, setOpenId] = useState(null);
   const waHref = buildWhatsAppHref(whatsapp);
 
@@ -89,8 +89,12 @@ export default function ShowcaseFaq({ whatsapp }) {
   return (
     <section
       aria-labelledby="drop-faq-title"
-      className="mt-14 w-full bg-white/55 backdrop-blur-sm border border-white/70 ring-1 ring-stone-200/60 shadow-sm px-5 py-9 sm:px-8 sm:py-11"
-      style={{ borderRadius: 'var(--drop-radius)' }}
+      className={
+        embedded
+          ? 'mt-14 w-full border-t border-stone-200/70 pt-10 pb-2 sm:pt-12'
+          : 'mt-14 w-full border border-white/75 bg-white/55 shadow-sm px-5 py-9 sm:px-8 sm:py-11'
+      }
+      style={embedded ? undefined : { borderRadius: 'var(--drop-radius)' }}
     >
       {/* Cabeçalho editorial centralizado */}
       <div className="text-center max-w-2xl mx-auto mb-8">
@@ -126,11 +130,11 @@ export default function ShowcaseFaq({ whatsapp }) {
               className="rounded-xl border transition-all duration-200 overflow-hidden"
               style={{
                 borderColor: isOpen
-                  ? 'color-mix(in srgb, var(--drop-primary) 45%, #d6d3d1)'
-                  : 'rgba(214, 211, 209, 0.65)',
+                  ? 'color-mix(in srgb, var(--drop-primary) 45%, rgba(255, 255, 255, 0.85))'
+                  : 'rgba(255, 255, 255, 0.8)',
                 backgroundColor: isOpen
-                  ? 'color-mix(in srgb, var(--drop-primary) 4%, rgba(255, 255, 255, 0.85))'
-                  : 'rgba(255, 255, 255, 0.58)',
+                  ? 'color-mix(in srgb, var(--drop-primary) 5%, rgba(255, 255, 255, 0.92))'
+                  : 'rgba(255, 255, 255, 0.72)',
               }}
             >
               <button

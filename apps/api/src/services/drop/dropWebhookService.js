@@ -45,7 +45,108 @@ async function restoreStock(pb, pedido, requestId) {
   }).catch(() => null);
 }
 
-async function onApproved(pb, pedido, event, requestId) {
+/* ------------------------------------------------------------------ */
+/* Pós-venda (Etapa 3): Bling + e-mails. Nunca lança, nunca bloqueia. */
+/* ------------------------------------------------------------------ */
+
+async function resolveResellerEmail(pb, resellerId) {
+  if (!resellerId) return '';
+  try {
+    const reseller = await pb.collection('drop_resellers').getOne(resellerId, { $autoCancel: false });
+    if (reseller?.email) return String(reseller.email);
+    if (reseller?.user) {
+      const user = await pb.collection('users').getOne(reseller.user, { $autoCancel: false });
+      return user?.email ? String(user.email) : '';
+    }
+  } catch {
+    /* sem e-mail resolvível → notificação ignorada */
+  }
+  return '';
+}
+
+async function resolveBling(pb, integrations) {
+  if (integrations?.bling) return integrations.bling;
+  if (pb !== defaultPb) return null; // PB injetado (testes) sem Bling → pula
+  const mod = await import('../blingService.js');
+  return mod.blingService || mod.default || null;
+}
+
+async function resolveNotifications(integrations) {
+  if (integrations?.notifications) return integrations.notifications;
+  return import('./dropNotificationService.js');
+}
+
+async function syncBling(pb, pedido, integrations, requestId) {
+  const alreadySynced = /^\d+$/.test(String(pedido.bling_pedido_id ?? ''));
+  if (alreadySynced) return;
+
+  const audit = (action, after) => writeAuditLog(pb, {
+    actor: 'system', actorType: 'system', tenant: pedido.drop_reseller || '',
+    action, entityType: 'pedidos', entityId: pedido.id,
+    before: null, after, requestId,
+  }).catch(() => null);
+
+  try {
+    const bling = await resolveBling(pb, integrations);
+    if (!bling || typeof bling.sincronizarPedido !== 'function') return;
+    const result = await bling.sincronizarPedido(pedido);
+    await audit('drop_order.bling_synced', { bling_pedido_id: result?.bling_pedido_id ?? result?.id ?? null });
+  } catch (err) {
+    await audit('drop_order.bling_failed', { error: String(err?.message || err).slice(0, 300) });
+  }
+}
+
+async function notifyParties(pb, pedido, integrations, requestId) {
+  const audit = (action, after) => writeAuditLog(pb, {
+    actor: 'system', actorType: 'system', tenant: pedido.drop_reseller || '',
+    action, entityType: 'pedidos', entityId: pedido.id,
+    before: null, after, requestId,
+  }).catch(() => null);
+
+  try {
+    const notif = await resolveNotifications(integrations);
+    let showcase = null;
+    if (pedido.drop_showcase) {
+      const [sc, scSettings] = await Promise.all([
+        pb.collection('drop_showcases').getOne(pedido.drop_showcase, { $autoCancel: false }).catch(() => null),
+        pb.collection('drop_showcase_settings').getFirstListItem(
+          pb.filter('showcase = {:s}', { s: pedido.drop_showcase }),
+          { $autoCancel: false },
+        ).catch(() => null),
+      ]);
+      if (sc || scSettings) {
+        showcase = { ...(sc || {}), display_name: scSettings?.display_name || sc?.slug || '' };
+      }
+    }
+    const resellerEmail = await resolveResellerEmail(pb, pedido.drop_reseller);
+
+    const [customer, reseller] = await Promise.allSettled([
+      notif.sendDropOrderApprovedCustomerEmail({ order: pedido, showcase }),
+      notif.sendDropOrderApprovedResellerEmail({ order: pedido, resellerEmail, showcase }),
+    ]);
+
+    const summarize = (r) => (r.status === 'fulfilled'
+      ? (r.value?.skipped ? `skipped:${r.value.reason}` : 'sent')
+      : `error:${String(r.reason?.message || r.reason).slice(0, 200)}`);
+
+    const after = { customer: summarize(customer), reseller: summarize(reseller) };
+    const failed = customer.status === 'rejected' || reseller.status === 'rejected';
+    await audit(failed ? 'drop_order.notify_failed' : 'drop_order.notified', after);
+  } catch (err) {
+    await audit('drop_order.notify_failed', { error: String(err?.message || err).slice(0, 300) });
+  }
+}
+
+async function runPostApproval(pb, pedido, integrations, requestId) {
+  try {
+    await syncBling(pb, pedido, integrations, requestId);
+    await notifyParties(pb, pedido, integrations, requestId);
+  } catch {
+    /* garantia final: pós-venda jamais derruba a confirmação */
+  }
+}
+
+async function onApproved(pb, pedido, event, requestId, integrations) {
   const expectedCents = Math.round((Number(pedido.valor_total) || 0) * 100);
   if (Math.abs(event.amountCents - expectedCents) > AMOUNT_TOLERANCE_CENTS) {
     await writeAuditLog(pb, {
@@ -87,9 +188,13 @@ async function onApproved(pb, pedido, event, requestId) {
     requestId,
   }).catch(() => null);
 
+  // Ledger primeiro: falha externa nunca pode impedir o accrual.
   if (updated.drop_delivered_at) {
     await accrueOrderResult(pb, { orderId: pedido.id }, requestId);
   }
+
+  // Pós-venda não-bloqueante (Bling + e-mails).
+  await runPostApproval(pb, updated, integrations, requestId);
   return 'processed';
 }
 
@@ -149,7 +254,7 @@ async function onCancelled(pb, pedido, event, requestId) {
   return 'processed';
 }
 
-export async function handleDropPaymentEvent(pb = defaultPb, event, requestId, { nowMs = Date.now() } = {}) {
+export async function handleDropPaymentEvent(pb = defaultPb, event, requestId, { nowMs = Date.now(), integrations } = {}) {
   if (process.env.DROP_ENABLED !== 'true') return { handled: false };
   if (!event?.externalReference) return { handled: false };
 
@@ -162,22 +267,28 @@ export async function handleDropPaymentEvent(pb = defaultPb, event, requestId, {
 
     let record = existing;
     if (!record) {
-      record = await pb.collection('drop_payment_events').create({
-        provider: event.provider,
-        provider_event_id: event.providerEventId,
-        kind: event.kind,
-        order: pedido.id,
-        status: 'received',
-        payload_hash: event.rawHash,
-        raw_hash: event.rawHash,
-      });
+      try {
+        record = await pb.collection('drop_payment_events').create({
+          provider: event.provider,
+          provider_event_id: event.providerEventId,
+          kind: event.kind,
+          order: pedido.id,
+          status: 'received',
+          payload_hash: event.rawHash,
+          raw_hash: event.rawHash,
+        });
+      } catch (createErr) {
+        record = await findEvent(pb, event.provider, event.providerEventId);
+        if (!record) throw createErr;
+        if (record.status === 'processed') return { handled: true, duplicate: true };
+      }
     }
 
     try {
       const fresh = await pb.collection('pedidos').getOne(pedido.id);
       let outcome = 'processed';
 
-      if (event.kind === 'approved') outcome = await onApproved(pb, fresh, event, requestId);
+      if (event.kind === 'approved') outcome = await onApproved(pb, fresh, event, requestId, integrations);
       else if (event.kind === 'refunded' || event.kind === 'charged_back') outcome = await onReversal(pb, fresh, event, requestId, nowMs);
       else if (event.kind === 'cancelled' || event.kind === 'rejected') outcome = await onCancelled(pb, fresh, event, requestId);
 

@@ -536,6 +536,8 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
       categoria_nome: categoryMap.get(product.categoria_id) || '',
       imagem_principal: images.imagem_principal,
       imagens: images.imagens,
+      badge_desconto: Number(product.badge_desconto || product.discount_percentage) || 0,
+      preco_antigo_cents: Math.round((Number(product.preco_antigo || product.original_price) || 0) * 100),
       sort_order: pub.sort_order || 0,
       variants: pricedVariants,
     });

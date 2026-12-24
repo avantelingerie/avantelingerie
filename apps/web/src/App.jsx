@@ -394,9 +394,19 @@ const AppInterceptor = () => {
   );
 };
 
+const isCustomDropHost = () => {
+  if (import.meta.env.VITE_DROP_ENABLED !== 'true' || typeof window === 'undefined') return false;
+  const h = String(window.location.hostname || '').toLowerCase();
+  if (!h || h === 'localhost' || h === '127.0.0.1' || h === '::1') return false;
+  if (/^\d+(\.\d+){3}$/.test(h)) return false;
+  if (h === 'avantelingerie.com.br' || h.endsWith('.avantelingerie.com.br')) return false;
+  if (h.endsWith('.app-preview.com') || h.endsWith('.app-preview.io')) return false;
+  return true;
+};
+
 const GlobalStoreOverlays = () => {
   const location = useLocation();
-  if (import.meta.env.VITE_DROP_ENABLED === 'true' && location.pathname.startsWith('/v/')) {
+  if (import.meta.env.VITE_DROP_ENABLED === 'true' && (location.pathname.startsWith('/v/') || isCustomDropHost())) {
     return null;
   }
   return (
@@ -408,6 +418,19 @@ const GlobalStoreOverlays = () => {
 };
 
 export default function App() {
+  const customDropHost = isCustomDropHost();
+  if (customDropHost && DropShowcaseApp) {
+    return (
+      <ErrorBoundary>
+        <Router>
+          <Suspense fallback={null}>
+            <DropShowcaseApp customHost={window.location.hostname} />
+          </Suspense>
+          <Toaster position="bottom-right" richColors />
+        </Router>
+      </ErrorBoundary>
+    );
+  }
   return (
     <ErrorBoundary>
       <Router>

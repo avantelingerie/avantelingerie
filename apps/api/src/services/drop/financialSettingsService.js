@@ -15,6 +15,14 @@ export const DEFAULT_SETTINGS = Object.freeze({
   origin_address: 'Rua Odenir Pinheiro, nº 20 - 3º Andar, Loteamento Nosso Sonho',
   origin_city: 'Nova Friburgo',
   origin_state: 'RJ',
+  custom_domain_enabled: false,
+  hostinger_affiliate_url: '',
+  custom_domain_min_orders: 0,
+  custom_domain_dns_target: '',
+  custom_domain_support_whatsapp: '',
+  domain_sale_enabled: false,
+  domain_sale_price_cents: 12990,
+  domain_sale_tlds: 'com.br,com',
 });
 
 // Limites razoáveis: [min, max] inclusivos.
@@ -27,9 +35,26 @@ const LIMITS = {
   min_payout_cents: [0, 10_000_000],
   payout_cycle_days: [1, 90],
   tracking_stale_days: [1, 60],
+  custom_domain_min_orders: [0, 10_000],
+  domain_sale_price_cents: [0, 1_000_000],
 };
 
-const STRING_KEYS = ['origin_cep', 'origin_address', 'origin_city', 'origin_state'];
+const STRING_KEYS = [
+  'origin_cep',
+  'origin_address',
+  'origin_city',
+  'origin_state',
+  'hostinger_affiliate_url',
+  'custom_domain_dns_target',
+  'custom_domain_support_whatsapp',
+  'domain_sale_tlds',
+];
+
+const ALLOW_EMPTY_STRING_KEYS = new Set([
+  'hostinger_affiliate_url',
+  'custom_domain_dns_target',
+  'custom_domain_support_whatsapp',
+]);
 
 function normalize(record) {
   const out = { ...DEFAULT_SETTINGS };
@@ -39,12 +64,18 @@ function normalize(record) {
       if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
     }
     for (const k of STRING_KEYS) {
-      const v = typeof record[k] === 'string' ? record[k].trim() : '';
-      if (v) out[k] = v;
+      if (typeof record[k] === 'string') {
+        const v = record[k].trim();
+        if (v || ALLOW_EMPTY_STRING_KEYS.has(k)) out[k] = v;
+      }
+    }
+    for (const k of ['custom_domain_enabled', 'domain_sale_enabled']) {
+      if (typeof record[k] === 'boolean') out[k] = record[k];
     }
   }
   out.origin_cep = String(out.origin_cep).replace(/\D/g, '') || DEFAULT_SETTINGS.origin_cep;
   out.origin_state = String(out.origin_state).toUpperCase();
+  if (!String(out.domain_sale_tlds || '').trim()) out.domain_sale_tlds = DEFAULT_SETTINGS.domain_sale_tlds;
   return out;
 }
 
@@ -98,6 +129,56 @@ export async function updateFinancialSettings(pb = defaultPb, adminUser, patch =
     const v = String(patch.origin_state ?? '').trim().toUpperCase();
     if (v && !/^[A-Z]{2}$/.test(v)) throw new HttpError(422, 'origin_state deve ter 2 letras (UF)');
     clean.origin_state = v;
+  }
+  if (patch.custom_domain_enabled !== undefined) {
+    if (typeof patch.custom_domain_enabled !== 'boolean') {
+      throw new HttpError(422, 'custom_domain_enabled deve ser booleano');
+    }
+    clean.custom_domain_enabled = patch.custom_domain_enabled;
+  }
+  if (patch.hostinger_affiliate_url !== undefined) {
+    const v = String(patch.hostinger_affiliate_url ?? '').trim();
+    if (v) {
+      let parsed = null;
+      try { parsed = new URL(v); } catch { parsed = null; }
+      if (!parsed || parsed.protocol !== 'https:') {
+        throw new HttpError(422, 'hostinger_affiliate_url deve ser uma URL https:// válida');
+      }
+      if (v.length > 500) throw new HttpError(422, 'hostinger_affiliate_url deve ter no máximo 500 caracteres');
+    }
+    clean.hostinger_affiliate_url = v;
+  }
+  if (patch.custom_domain_dns_target !== undefined) {
+    const v = String(patch.custom_domain_dns_target ?? '').trim().toLowerCase().replace(/\.$/, '');
+    if (v && !/^(\d{1,3}(\.\d{1,3}){3}|([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/.test(v)) {
+      throw new HttpError(422, 'custom_domain_dns_target deve ser um IPv4 ou hostname válido');
+    }
+    clean.custom_domain_dns_target = v;
+  }
+  if (patch.custom_domain_support_whatsapp !== undefined) {
+    const v = String(patch.custom_domain_support_whatsapp ?? '').replace(/\D/g, '').slice(0, 15);
+    clean.custom_domain_support_whatsapp = v;
+  }
+  if (patch.domain_sale_enabled !== undefined) {
+    if (typeof patch.domain_sale_enabled !== 'boolean') {
+      throw new HttpError(422, 'domain_sale_enabled deve ser booleano');
+    }
+    clean.domain_sale_enabled = patch.domain_sale_enabled;
+  }
+  if (patch.domain_sale_tlds !== undefined) {
+    const list = String(patch.domain_sale_tlds ?? '')
+      .split(',')
+      .map((t) => t.trim().toLowerCase().replace(/^\./, ''))
+      .filter(Boolean);
+    if (list.length === 0 || list.length > 10) {
+      throw new HttpError(422, 'domain_sale_tlds deve conter de 1 a 10 extensões separadas por vírgula');
+    }
+    for (const t of list) {
+      if (!/^[a-z0-9]+(\.[a-z0-9]+)*$/.test(t) || t.length > 24) {
+        throw new HttpError(422, `Extensão inválida: "${t}"`);
+      }
+    }
+    clean.domain_sale_tlds = [...new Set(list)].join(',');
   }
   if (Object.keys(clean).length === 0) throw new HttpError(422, 'Nenhum campo válido para atualizar');
 

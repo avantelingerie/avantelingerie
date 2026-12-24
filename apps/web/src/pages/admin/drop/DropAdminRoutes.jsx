@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Loader2, Users, Store, Percent, Check, X, Pause, Play, Wallet, Truck, Sliders, Shield } from 'lucide-react';
+import { Loader2, Users, Store, Percent, Check, X, Pause, Play, Wallet, Truck, Sliders, Shield, Trophy, Globe } from 'lucide-react';
 import { adminPb } from '@/context/AdminAuthContext.jsx';
 import { admin, fmtBRL, toCents } from '@/lib/dropApi.js';
 import { FinancePayoutsTab, LogisticsOrdersTab, SettingsTab, AuditTab } from './DropAdminFinance.jsx';
+import DropAdminRankingTab from './DropAdminRankingTab.jsx';
+import DropAdminDomainsTab from './DropAdminDomainsTab.jsx';
 
 const card = 'bg-white border border-stone-300 dark:bg-zinc-900 dark:border-zinc-800 rounded-xl p-4 text-stone-900 dark:text-white shadow-sm';
 const input = 'w-full rounded-lg border border-stone-400/90 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-stone-900 placeholder-stone-500 dark:text-white dark:placeholder-zinc-500 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#c59b5f]';
@@ -327,7 +329,9 @@ function PriceRules() {
 
 const tabs = [
   { to: 'revendedoras', label: 'Revendedoras', icon: Users },
+  { to: 'ranking', label: 'Ranking', icon: Trophy },
   { to: 'vitrines', label: 'Vitrines', icon: Store },
+  { to: 'dominios', label: 'Domínios', icon: Globe },
   { to: 'precos', label: 'Regras de Preço', icon: Percent },
   { to: 'financeiro', label: 'Financeiro & Saques', icon: Wallet },
   { to: 'entregas', label: 'Entregas & Alertas', icon: Truck },
@@ -360,7 +364,9 @@ export default function DropAdminRoutes() {
       <Routes>
         <Route index element={<Navigate to="revendedoras" replace />} />
         <Route path="revendedoras" element={<Resellers />} />
+        <Route path="ranking" element={<DropAdminRankingTab />} />
         <Route path="vitrines" element={<Showcases />} />
+        <Route path="dominios" element={<DropAdminDomainsTab />} />
         <Route path="precos" element={<PriceRules />} />
         <Route path="financeiro" element={<FinancePayoutsTab />} />
         <Route path="entregas" element={<LogisticsOrdersTab />} />

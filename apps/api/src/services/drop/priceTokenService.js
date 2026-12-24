@@ -1,8 +1,28 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
-const getSecret = (s) => s || process.env.DROP_PRICE_SECRET || 'dev_local_drop_secret';
+const getSecret = (s) => {
+  if (s) return s;
+  if (process.env.DROP_PRICE_SECRET) return process.env.DROP_PRICE_SECRET;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('DROP_PRICE_SECRET é obrigatório em produção');
+  }
+  return 'dev_local_drop_secret';
+};
 const sign = (data, secret) => createHmac('sha256', secret).update(data).digest();
+
+export function computeShippingItemsHash(items) {
+  const normalized = (Array.isArray(items) ? items : [])
+    .map((it) => {
+      const pid = String(it?.product_id || it?.id || '').trim();
+      const qty = Math.max(1, parseInt(it?.quantity ?? it?.qty, 10) || 1);
+      return `${pid}:${qty}`;
+    })
+    .filter((entry) => !entry.startsWith(':'))
+    .sort()
+    .join('|');
+  return createHash('sha256').update(normalized).digest('base64url').slice(0, 24);
+}
 
 export function signPriceToken(payload, { ttlSeconds = 900, secret } = {}) {
   const iat = Math.floor(Date.now() / 1000);
@@ -29,6 +49,31 @@ export function verifyPriceToken(token, { secret, nowMs = Date.now() } = {}) {
   }
   if (!payload?.exp || Math.floor(nowMs / 1000) >= payload.exp) {
     throw new Error('EXPIRED_PRICE_TOKEN');
+  }
+  return payload;
+}
+
+export function signShippingToken(
+  { cep, service_id, shipping_cents, carrier = '', items_hash = '' },
+  { ttlSeconds = 1800, secret } = {},
+) {
+  return signPriceToken(
+    {
+      typ: 'drop_ship',
+      cep: String(cep || '').replace(/\D/g, ''),
+      service_id: String(service_id || ''),
+      shipping_cents: Math.max(0, Math.round(Number(shipping_cents) || 0)),
+      carrier: String(carrier || ''),
+      items_hash: String(items_hash || ''),
+    },
+    { ttlSeconds, secret },
+  );
+}
+
+export function verifyShippingToken(token, { secret, nowMs = Date.now() } = {}) {
+  const payload = verifyPriceToken(token, { secret, nowMs });
+  if (payload?.typ !== 'drop_ship' || !Number.isInteger(payload.shipping_cents) || payload.shipping_cents < 0) {
+    throw new Error('INVALID_SHIPPING_TOKEN');
   }
   return payload;
 }

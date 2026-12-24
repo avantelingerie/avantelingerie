@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Crown, Eye, EyeOff, Loader2, Lock, Package, Pencil, Search, Send, ShieldCheck, SlidersHorizontal, Sparkles, Store, Tag, Truck, Upload, Wallet } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronDown, ChevronUp, Copy, Crown, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Loader2, Lock, Package, Palette, Pencil, Search, Send, Share2, ShieldCheck, ShoppingBag, SlidersHorizontal, Sparkles, Store, Tag, Truck, Type, Upload, Wallet } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
 import { portal, fmtBRL, toCents, fileToBase64 } from '@/lib/dropApi.js';
 import { DROP_BG_PATTERNS } from '@/lib/dropBgPatterns.js';
 import { DROP_FONTS, getDropFont } from '@/lib/dropFonts.js';
 import DropPoliciesFaqTab from './DropPoliciesFaqTab.jsx';
 import { WalletTab, OrdersTab } from './DropWalletAndOrdersTabs.jsx';
+import DropDomainCard from './DropDomainCard.jsx';
 
 const IMG_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const MAX_IMG_BYTES = 5 * 1024 * 1024;
@@ -126,18 +127,65 @@ function contrastRatio(a, b) {
 }
 
 const inputCls =
-  'w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-800';
+  'w-full rounded-xl border border-stone-400 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-500 transition-all duration-200 hover:border-[#9e773a] hover:shadow-[0_4px_12px_rgba(24,20,16,0.07)] focus:border-[#8a6328] focus:bg-white focus:shadow-[0_4px_14px_rgba(138,99,40,0.12)] focus:outline-none focus:ring-2 focus:ring-[#a98048]/30';
 const btnCls =
-  'inline-flex items-center gap-2 rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#121212] px-5 py-2.5 text-sm font-semibold text-[#f3dfb8] shadow-sm transition hover:bg-neutral-800 disabled:opacity-50';
 const btnGhostCls =
-  'inline-flex items-center gap-2 rounded-md border border-neutral-400 bg-white px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-200 disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-xl border border-stone-400 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-[#8a6328] hover:bg-[#FAF6F0] disabled:opacity-50';
+
+function SectionCard({ step, icon: Icon, title, subtitle, children }) {
+  return (
+    <section className="space-y-4 rounded-2xl border border-[#cbbba3] bg-white p-5 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_16px_38px_rgba(24,20,16,0.12)] focus-within:border-[#9e773a] focus-within:shadow-[0_16px_38px_rgba(24,20,16,0.13)] sm:p-6">
+      <div className="flex items-start gap-3 border-b border-stone-300 pb-3.5">
+        {Icon && (
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
+            <Icon className="h-4 w-4" />
+          </div>
+        )}
+        <div className="min-w-0">
+          {step && (
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">
+              {step}
+            </p>
+          )}
+          <h3 className="font-serif text-lg font-semibold leading-snug text-neutral-950">{title}</h3>
+          {subtitle && <p className="mt-0.5 text-xs font-medium text-neutral-700">{subtitle}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const SHOWCASE_STATUS_META = {
+  published: {
+    label: 'Vitrine Publicada',
+    cls: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+    dot: 'bg-emerald-600',
+  },
+  in_review: {
+    label: 'Em Revisão',
+    cls: 'border-amber-300 bg-amber-50 text-amber-900',
+    dot: 'bg-amber-600',
+  },
+  draft: {
+    label: 'Rascunho',
+    cls: 'border-stone-400 bg-stone-100 text-stone-800',
+    dot: 'bg-stone-600',
+  },
+  suspended: {
+    label: 'Suspensa',
+    cls: 'border-red-300 bg-red-50 text-red-800',
+    dot: 'bg-red-600',
+  },
+};
 
 function Field({ label, children, hint }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+    <label className="block space-y-1.5">
+      <span className="text-xs font-semibold tracking-wide text-neutral-900">{label}</span>
       {children}
-      {hint && <span className="block text-xs text-neutral-600">{hint}</span>}
+      {hint && <span className="block text-xs text-neutral-700">{hint}</span>}
     </label>
   );
 }
@@ -565,60 +613,127 @@ function ShowcaseTab({ token }) {
   if (loading) return <Loader2 className="h-5 w-5 animate-spin" />;
 
   const badge = (ratio, min) => (
-    <span className={ratio >= min ? 'font-medium text-emerald-700' : 'font-medium text-red-700'}>
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+        ratio >= min
+          ? 'border border-emerald-200 bg-emerald-50 text-emerald-700'
+          : 'border border-red-200 bg-red-50 text-red-700'
+      }`}
+    >
       {ratio.toFixed(2)}:1 {ratio >= min ? '✓ OK (WCAG AA)' : `✗ mínimo ${min}:1`}
     </span>
   );
 
+  const statusMeta = SHOWCASE_STATUS_META[status] || SHOWCASE_STATUS_META.draft;
+  const publicUrl = form.slug ? `/v/${form.slug}` : '';
+  const copyShowcaseLink = async () => {
+    if (!form.slug) return toast.error('Defina o link (slug) da sua loja primeiro.');
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/v/${form.slug}`);
+      toast.success('Link da sua vitrine copiado!');
+    } catch {
+      toast.info(`Seu link: ${window.location.origin}/v/${form.slug}`);
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2 text-xs text-neutral-700">
-        <span>Status atual da vitrine: <strong className="uppercase">{status}</strong></span>
-        <span>Link: <strong>/v/{form.slug || 'sua-loja'}</strong></span>
+      {/* Cartão de Status & Link da Vitrine */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#cbbba3] bg-gradient-to-r from-[#F7F1E7] via-[#FBF8F3] to-white px-5 py-4 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_14px_32px_rgba(24,20,16,0.11)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${statusMeta.cls}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} />
+            {statusMeta.label}
+          </span>
+          <div className="text-xs font-medium text-neutral-700">
+            Endereço da sua boutique:{' '}
+            <strong className="font-bold text-neutral-950">/v/{form.slug || 'sua-loja'}</strong>
+          </div>
+        </div>
+        {publicUrl && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={copyShowcaseLink}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-400 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-900 transition hover:border-[#8a6328] hover:bg-[#FAF6F0]"
+            >
+              <Copy className="h-3.5 w-3.5 text-[#8a6328]" /> Copiar link
+            </button>
+            <a
+              href={publicUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#121212] px-3 py-1.5 text-xs font-semibold text-[#f3dfb8] transition hover:bg-neutral-800"
+            >
+              Abrir vitrine <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Field label="Nome da Sua Loja">
-          <input className={inputCls} value={form.display_name} onChange={set('display_name')} placeholder="Ex.: Ana Boutique Íntima" />
-        </Field>
-        <Field label="Link (Slug)" hint={`Endereço da sua vitrine: /v/${form.slug || 'sua-loja'}`}>
-          <input
-            className={inputCls}
-            value={form.slug}
-            onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))}
-            placeholder="ana-boutique"
-          />
-        </Field>
-      </div>
-
-      <Field label="Descrição da Loja">
-        <textarea className={inputCls} rows={3} value={form.description} onChange={set('description')} />
-      </Field>
-
-      <fieldset className="space-y-3 rounded-lg border border-stone-400 p-4">
-        <legend className="px-2 text-sm font-semibold">Cores da Sua Loja</legend>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {Object.keys(COLOR_LABELS).map((k) => (
-            <Field key={k} label={COLOR_LABELS[k]}>
-              <input
-                type="color"
-                className="h-10 w-full cursor-pointer rounded border border-stone-400"
-                value={form.colors[k]}
-                onChange={setColor(k)}
-              />
-            </Field>
-          ))}
-          <Field label="Rodapé">
+      {/* 01 · Identidade da Marca */}
+      <SectionCard
+        step="01 · Identidade da Marca"
+        icon={Store}
+        title="Nome, endereço e apresentação da sua boutique"
+        subtitle="Estes dados aparecem no cabeçalho, no link compartilhável e na apresentação da sua vitrine."
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Field label="Nome da Sua Loja">
+            <input className={inputCls} value={form.display_name} onChange={set('display_name')} placeholder="Ex.: Ana Boutique Íntima" />
+          </Field>
+          <Field label="Link (Slug)" hint={`Endereço da sua vitrine: /v/${form.slug || 'sua-loja'}`}>
             <input
-              type="color"
-              className="h-10 w-full cursor-pointer rounded border border-stone-400"
-              value={form.footer_bg || '#22242a'}
-              onChange={set('footer_bg')}
+              className={inputCls}
+              value={form.slug}
+              onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))}
+              placeholder="ana-boutique"
             />
           </Field>
         </div>
+
+        <Field label="Descrição da Loja" hint="Frase de boas-vindas ou diferencial da sua curadoria.">
+          <textarea className={inputCls} rows={3} value={form.description} onChange={set('description')} />
+        </Field>
+      </SectionCard>
+
+      {/* 02 · Paleta & Harmonia */}
+      <SectionCard
+        step="02 · Paleta & Harmonia"
+        icon={Palette}
+        title="Cores da Sua Loja"
+        subtitle="Escolha as cores principais, o fundo e o rodapé mantendo leitura nítida para suas clientes."
+      >
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          {Object.keys(COLOR_LABELS).map((k) => (
+            <label
+              key={k}
+              className="flex cursor-pointer flex-col gap-2 rounded-xl border border-stone-300 bg-[#FDFCFA] p-2.5 shadow-2xs transition hover:border-[#8a6328]"
+            >
+              <span className="text-xs font-semibold text-neutral-900">{COLOR_LABELS[k]}</span>
+              <input
+                type="color"
+                className="h-9 w-full cursor-pointer rounded-lg border border-stone-400 bg-transparent"
+                value={form.colors[k]}
+                onChange={setColor(k)}
+              />
+              <span className="font-mono text-[11px] font-medium uppercase text-neutral-700">{form.colors[k]}</span>
+            </label>
+          ))}
+          <label className="flex cursor-pointer flex-col gap-2 rounded-xl border border-stone-300 bg-[#FDFCFA] p-2.5 shadow-2xs transition hover:border-[#8a6328]">
+            <span className="text-xs font-semibold text-neutral-900">Rodapé</span>
+            <input
+              type="color"
+              className="h-9 w-full cursor-pointer rounded-lg border border-stone-400 bg-transparent"
+              value={form.footer_bg || '#22242a'}
+              onChange={set('footer_bg')}
+            />
+            <span className="font-mono text-[11px] font-medium uppercase text-neutral-700">{form.footer_bg || '#22242a'}</span>
+          </label>
+        </div>
+
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-medium text-neutral-600">Sugestões para o rodapé:</span>
+          <span className="text-xs font-semibold text-neutral-800">Sugestões para o rodapé:</span>
           {FOOTER_BG_PRESETS.map((p) => {
             const active = (form.footer_bg || '#22242a').toLowerCase() === p.hex;
             return (
@@ -626,14 +741,14 @@ function ShowcaseTab({ token }) {
                 key={p.hex}
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, footer_bg: p.hex }))}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition ${
                   active
-                    ? 'border-neutral-900 bg-neutral-900 text-white font-medium'
-                    : 'border-stone-300 bg-white text-neutral-700 hover:border-stone-500'
+                    ? 'border-[#8a6328] bg-[#121212] font-semibold text-[#f3dfb8] shadow-xs'
+                    : 'border-stone-400 bg-white font-medium text-neutral-800 hover:border-[#8a6328]'
                 }`}
               >
                 <span
-                  className="h-3 w-3 rounded-full border border-black/20"
+                  className="h-3 w-3 rounded-full border border-black/30"
                   style={{ backgroundColor: p.hex }}
                 />
                 {p.label}
@@ -641,16 +756,22 @@ function ShowcaseTab({ token }) {
             );
           })}
         </div>
-        <p className="text-xs text-neutral-600">Contraste Texto × Fundo: {badge(contrast.text, 4.5)}</p>
-        <p className="text-xs text-neutral-600">Contraste Cor Primária × Fundo: {badge(contrast.primary, 3.0)}</p>
-      </fieldset>
 
-      <fieldset className="space-y-3 rounded-lg border border-stone-400 p-4">
-        <legend className="px-2 text-sm font-semibold">Estilo do Fundo da Vitrine</legend>
-        <p className="text-xs text-neutral-600">
-          Escolha se prefere o fundo liso (na cor selecionada acima) ou uma estampa decorativa suave atrás dos produtos.
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-stone-300 bg-[#F7F1E7]/70 px-3.5 py-2.5 text-xs font-medium text-neutral-800">
+          <span className="inline-flex items-center gap-2">Texto × Fundo: {badge(contrast.text, 4.5)}</span>
+          <span className="hidden text-stone-400 sm:inline">|</span>
+          <span className="inline-flex items-center gap-2">Cor Primária × Fundo: {badge(contrast.primary, 3.0)}</span>
+        </div>
+      </SectionCard>
+
+      {/* 03 · Plano de Fundo */}
+      <SectionCard
+        step="03 · Ambientação Visual"
+        icon={Sparkles}
+        title="Estilo do Fundo da Vitrine"
+        subtitle="Escolha um fundo liso minimalista ou uma estampa editorial suave atrás dos seus produtos."
+      >
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {DROP_BG_PATTERNS.map((pat) => {
             const active = (form.bg_pattern || 'none') === pat.id;
             return (
@@ -659,14 +780,14 @@ function ShowcaseTab({ token }) {
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, bg_pattern: pat.id }))}
                 aria-pressed={active}
-                className={`group flex flex-col overflow-hidden rounded-xl border text-left transition ${
+                className={`group flex h-full flex-col overflow-hidden rounded-xl border text-left transition-all ${
                   active
-                    ? 'border-neutral-900 ring-2 ring-neutral-900/15 bg-stone-50 shadow-sm'
-                    : 'border-stone-300 bg-white hover:border-stone-500'
+                    ? 'border-[#8a6328] bg-[#FAF5EC] ring-2 ring-[#a98048]/35 shadow-sm'
+                    : 'border-stone-300 bg-white shadow-2xs hover:-translate-y-0.5 hover:border-[#8a6328] hover:shadow-sm'
                 }`}
               >
                 <div
-                  className="relative h-24 w-full border-b border-stone-200"
+                  className="relative h-24 w-full shrink-0 border-b border-stone-300"
                   style={{ backgroundColor: form.colors.background || '#ffffff' }}
                 >
                   {pat.image ? (
@@ -677,79 +798,92 @@ function ShowcaseTab({ token }) {
                         backgroundRepeat: pat.mode === 'cover' ? 'no-repeat' : 'repeat',
                         backgroundSize: pat.mode === 'cover' ? 'cover' : '180px 180px',
                         backgroundPosition: 'center',
-                        opacity: pat.mode === 'cover' ? 0.88 : 0.75,
+                        opacity: pat.mode === 'cover' ? 0.9 : 0.78,
                       }}
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center">
-                      <span className="rounded-full border border-stone-300 bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-stone-600">
+                      <span className="rounded-full border border-stone-400 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-stone-800">
                         Liso
                       </span>
                     </div>
                   )}
                   {active && (
-                    <span className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-neutral-900 text-white shadow">
+                    <span className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#121212] text-[#e5c998] shadow">
                       <Check className="h-3.5 w-3.5" />
                     </span>
                   )}
                 </div>
-                <div className="p-2.5">
-                  <p className="text-xs font-semibold text-neutral-900">{pat.label}</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-neutral-600">{pat.description}</p>
+                <div className="flex flex-1 flex-col justify-start p-3">
+                  <p className="text-xs font-bold text-neutral-950">{pat.label}</p>
+                  <p className="mt-1 text-[11px] leading-snug text-neutral-700">{pat.description}</p>
                 </div>
               </button>
             );
           })}
         </div>
-      </fieldset>
+      </SectionCard>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Field label="Layout">
-          <select className={inputCls} value={form.layout} onChange={set('layout')}>
-            <option value="grid-2">Grade 2 colunas</option>
-            <option value="grid-3">Grade 3 colunas</option>
-            <option value="editorial">Editorial (4 colunas)</option>
-          </select>
-        </Field>
-        <Field label="Fonte">
-          <select className={inputCls} value={form.font} onChange={set('font')}>
-            {DROP_FONTS.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Borda">
-          <select className={inputCls} value={form.radius} onChange={set('radius')}>
-            <option value="sm">Pequena</option>
-            <option value="md">Média</option>
-            <option value="lg">Grande</option>
-          </select>
-        </Field>
-      </div>
+      {/* 04 · Tipografia & Layout */}
+      <SectionCard
+        step="04 · Tipografia & Grade"
+        icon={Type}
+        title="Layout, Fonte e Acabamento"
+        subtitle="Defina quantas peças aparecem por linha e a personalidade tipográfica da sua loja."
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          <Field label="Layout da Grade">
+            <select className={inputCls} value={form.layout} onChange={set('layout')}>
+              <option value="grid-2">Grade 2 colunas</option>
+              <option value="grid-3">Grade 3 colunas</option>
+              <option value="editorial">Editorial (4 colunas)</option>
+            </select>
+          </Field>
+          <Field label="Fonte da Boutique">
+            <select className={inputCls} value={form.font} onChange={set('font')}>
+              {DROP_FONTS.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Arredondamento das Bordas">
+            <select className={inputCls} value={form.radius} onChange={set('radius')}>
+              <option value="sm">Pequena (editorial)</option>
+              <option value="md">Média (equilibrada)</option>
+              <option value="lg">Grande (suave)</option>
+            </select>
+          </Field>
+        </div>
 
-      {/* Prévia ao vivo da fonte escolhida */}
-      <div className="rounded-lg border border-stone-300 bg-stone-50/80 px-4 py-3">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">
-          Prévia da letra selecionada
-        </p>
-        <p
-          className="text-lg font-semibold leading-snug"
-          style={{ fontFamily: selectedFont.heading, color: form.colors.primary || '#1a1a1a' }}
-        >
-          {form.display_name || 'Sua Boutique Íntima'} — Lingerie de alta costura selecionada com carinho.
-        </p>
-        <p
-          className="mt-1 text-sm text-neutral-700"
-          style={{ fontFamily: selectedFont.body }}
-        >
-          Peças delicadas, pensadas para realçar sua essência · a partir de R$ 49,90 em até 6x no cartão.
-        </p>
-      </div>
+        {/* Prévia ao vivo da fonte escolhida */}
+        <div className="rounded-2xl border border-[#cbbba3] bg-gradient-to-br from-[#F7F1E7] to-white px-5 py-4">
+          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">
+            Prévia ao vivo da letra selecionada
+          </p>
+          <p
+            className="text-xl font-semibold leading-snug"
+            style={{ fontFamily: selectedFont.heading, color: form.colors.primary || '#1a1a1a' }}
+          >
+            {form.display_name || 'Sua Boutique Íntima'} — Lingerie de alta costura selecionada com carinho.
+          </p>
+          <p
+            className="mt-1 text-sm font-medium text-neutral-800"
+            style={{ fontFamily: selectedFont.body }}
+          >
+            Peças delicadas, pensadas para realçar sua essência · a partir de R$ 49,90 em até 6x no cartão.
+          </p>
+        </div>
+      </SectionCard>
 
-      <fieldset className="space-y-4 rounded-lg border border-stone-400 p-4">
-        <legend className="px-2 text-sm font-semibold">Redes Sociais, Contato &amp; Localidade</legend>
+      {/* 05 · Redes Sociais & Localidade */}
+      <SectionCard
+        step="05 · Atendimento & Presença"
+        icon={Share2}
+        title="Redes Sociais, Contato & Localidade"
+        subtitle="Exibidos no rodapé exclusivo da sua vitrine para gerar proximidade e confiança."
+      >
         <div className="grid gap-4 md:grid-cols-3">
           <Field label="WhatsApp da Loja" hint="DDD + número (ex.: 22999999999)">
             <input className={inputCls} placeholder="22999999999" value={form.whatsapp} onChange={set('whatsapp')} />
@@ -781,32 +915,36 @@ function ShowcaseTab({ token }) {
             <input className={inputCls} maxLength={2} placeholder="RJ" value={form.state} onChange={(e) => setForm((f) => ({ ...f, state: e.target.value.toUpperCase() }))} />
           </Field>
         </div>
-      </fieldset>
+      </SectionCard>
 
-      <fieldset className="space-y-5 rounded-lg border border-stone-400 p-4">
-        <legend className="px-2 text-sm font-semibold">Logo &amp; Banners da Vitrine</legend>
-
+      {/* 06 · Logo & Banners */}
+      <SectionCard
+        step="06 · Vitrine & Campanhas"
+        icon={ImageIcon}
+        title="Logo & Banners da Vitrine"
+        subtitle="Personalize o topo da sua loja com sua marca e banners em destaque."
+      >
         {/* Logo da Loja */}
-        <div className="flex flex-col gap-3 rounded-lg border border-stone-300 bg-stone-50/70 p-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-stone-300 bg-[#F7F1E7]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3.5">
             {showcaseMediaUrl(media, 'logo') ? (
               <img
                 src={showcaseMediaUrl(media, 'logo')}
                 alt="Logo atual"
-                className="h-14 w-14 rounded-full border border-stone-300 object-cover bg-white shrink-0"
+                className="h-14 w-14 shrink-0 rounded-full border-2 border-[#cbbba3] bg-white object-cover shadow-xs"
               />
             ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-stone-400 bg-white text-[11px] text-stone-500 shrink-0">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-dashed border-[#8a6328] bg-white text-[11px] font-semibold text-[#8a6328]">
                 Logo
               </div>
             )}
             <div>
-              <p className="text-sm font-semibold text-neutral-900">Logo da Sua Loja</p>
-              <p className="text-xs text-neutral-600">Medida recomendada: 400 × 400 px (PNG, JPG ou WebP · até 2 MB)</p>
+              <p className="text-sm font-bold text-neutral-950">Logo da Sua Loja</p>
+              <p className="text-xs font-medium text-neutral-700">Medida recomendada: 400 × 400 px (PNG, JPG ou WebP · até 2 MB)</p>
             </div>
           </div>
-          <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-stone-400 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-stone-100 shrink-0">
-            {busy === 'logo' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+          <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-400 bg-white px-4 py-2 text-xs font-semibold text-neutral-900 transition hover:border-[#8a6328] hover:bg-[#FAF6F0]">
+            {busy === 'logo' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-[#8a6328]" />}
             <span>{media.logo ? 'Trocar Logo' : 'Enviar Logo'}</span>
             <input
               type="file"
@@ -822,7 +960,7 @@ function ShowcaseTab({ token }) {
 
         {/* Formato dos Banners */}
         <div className="space-y-2.5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600">
             Formato dos Banners no Topo
           </p>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -834,29 +972,29 @@ function ShowcaseTab({ token }) {
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, banner_layout: opt.id }))}
                   aria-pressed={active}
-                  className={`flex flex-col gap-2.5 rounded-xl border p-3 text-left transition ${
+                  className={`flex flex-col gap-2.5 rounded-xl border p-3.5 text-left transition ${
                     active
-                      ? 'border-neutral-900 bg-stone-100/80 ring-2 ring-neutral-900/15 shadow-xs'
-                      : 'border-stone-300 bg-white hover:border-stone-500'
+                      ? 'border-[#a98048] bg-[#FAF6F0] ring-2 ring-[#c59b5f]/25 shadow-xs'
+                      : 'border-[#e5ddd2] bg-white hover:border-[#c59b5f]/70'
                   }`}
                 >
                   {/* Mini esquema visual do formato */}
-                  <div className="h-14 w-full rounded-md border border-stone-200 bg-stone-50 p-1.5">
+                  <div className="h-14 w-full rounded-lg border border-[#e7dfd4] bg-white p-1.5">
                     {opt.id === 'single' && (
-                      <div className="h-full w-full rounded bg-stone-300/90" />
+                      <div className="h-full w-full rounded bg-[#e8dfd2]" />
                     )}
                     {opt.id === 'double' && (
                       <div className="grid h-full w-full grid-cols-2 gap-1.5">
-                        <div className="rounded bg-stone-300/90" />
-                        <div className="rounded bg-stone-300/90" />
+                        <div className="rounded bg-[#e8dfd2]" />
+                        <div className="rounded bg-[#e8dfd2]" />
                       </div>
                     )}
                     {opt.id === 'mosaic' && (
                       <div className="grid h-full w-full grid-cols-3 gap-1.5">
-                        <div className="col-span-2 rounded bg-stone-300/90" />
+                        <div className="col-span-2 rounded bg-[#e8dfd2]" />
                         <div className="grid grid-rows-2 gap-1.5">
-                          <div className="rounded bg-stone-300/90" />
-                          <div className="rounded bg-stone-300/90" />
+                          <div className="rounded bg-[#e8dfd2]" />
+                          <div className="rounded bg-[#e8dfd2]" />
                         </div>
                       </div>
                     )}
@@ -864,10 +1002,10 @@ function ShowcaseTab({ token }) {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-xs font-semibold text-neutral-900">{opt.title}</p>
-                      <p className="text-[11px] text-neutral-600">{opt.subtitle}</p>
+                      <p className="text-[11px] text-neutral-500">{opt.subtitle}</p>
                     </div>
                     {active && (
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#121212] text-[#e5c998]">
                         <Check className="h-3 w-3" />
                       </span>
                     )}
@@ -890,11 +1028,11 @@ function ShowcaseTab({ token }) {
                 {currentLayout.slots.map((slot) => {
                   const imgUrl = showcaseMediaUrl(media, slot.field);
                   return (
-                    <div key={slot.field} className="flex flex-col justify-between gap-2.5 rounded-lg border border-stone-300 bg-white p-3">
+                    <div key={slot.field} className="flex flex-col justify-between gap-2.5 rounded-xl border border-[#e7dfd4] bg-[#FDFCFA] p-3.5">
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-2">
+                        <div className="mb-2 flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-neutral-900">{slot.label}</span>
-                          <span className="rounded bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                          <span className="rounded-full border border-[#e5d7c1] bg-[#FAF6F0] px-2.5 py-0.5 text-[10px] font-semibold text-[#8c6731]">
                             {slot.size}
                           </span>
                         </div>
@@ -902,16 +1040,16 @@ function ShowcaseTab({ token }) {
                           <img
                             src={imgUrl}
                             alt={slot.label}
-                            className={`w-full ${slot.ratio} max-h-36 rounded-md border border-stone-200 object-cover bg-stone-100`}
+                            className={`w-full ${slot.ratio} max-h-36 rounded-lg border border-stone-200 bg-stone-100 object-cover`}
                           />
                         ) : (
-                          <div className={`flex w-full ${slot.ratio} max-h-36 items-center justify-center rounded-md border border-dashed border-stone-300 bg-stone-50 text-xs text-stone-500`}>
+                          <div className={`flex w-full ${slot.ratio} max-h-36 items-center justify-center rounded-lg border border-dashed border-stone-300 bg-stone-50 text-xs text-stone-500`}>
                             Nenhuma imagem enviada
                           </div>
                         )}
                       </div>
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-stone-400 bg-stone-50 px-3 py-2 text-xs font-semibold text-neutral-800 hover:bg-stone-200/70">
-                        {busy === slot.field ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 transition hover:border-[#c59b5f] hover:bg-[#FAF6F0]">
+                        {busy === slot.field ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-[#a98048]" />}
                         <span>{imgUrl ? 'Trocar imagem' : 'Enviar imagem'} (até 5 MB)</span>
                         <input
                           type="file"
@@ -928,7 +1066,7 @@ function ShowcaseTab({ token }) {
                 })}
               </div>
               {currentLayout.id !== 'single' && missing.length > 0 && (
-                <p className="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900" role="status">
+                <p className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-900" role="status">
                   Para exibir o formato <strong>{currentLayout.title}</strong> na vitrine, envie também:{' '}
                   <strong>{missing.map((s) => s.label).join(', ')}</strong>. Enquanto faltarem imagens, a vitrine exibe apenas os banners já enviados.
                 </p>
@@ -936,30 +1074,36 @@ function ShowcaseTab({ token }) {
             </div>
           );
         })()}
-        <p className="text-xs text-neutral-600">
-          Dica: após escolher o formato de banner acima, clique em <strong>Salvar alterações</strong> abaixo para ativar o novo layout na sua vitrine.
+        <p className="text-xs text-neutral-500">
+          Dica: após escolher o formato de banner acima, clique em <strong className="text-neutral-800">Salvar alterações</strong> abaixo para ativar o novo layout na sua vitrine.
         </p>
-      </fieldset>
+      </SectionCard>
 
-      <div className="flex flex-wrap gap-3">
-        <button type="button" className={btnGhostCls} onClick={save} disabled={!!busy}>
-          {busy === 'save' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-          Salvar alterações
-        </button>
-        <button type="button" className={btnCls} onClick={submit} disabled={!!busy}>
-          {busy === 'submit' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          Enviar para Revisão
-        </button>
+      {/* Barra de Ações */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cbbba3] bg-[#F7F1E7] px-5 py-4 shadow-xs">
+        <p className="text-xs font-medium text-neutral-800">
+          Salve suas alterações sempre que atualizar cores, fundo, tipografia ou banners.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className={btnGhostCls} onClick={save} disabled={!!busy}>
+            {busy === 'save' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+            Salvar alterações
+          </button>
+          <button type="button" className={btnCls} onClick={submit} disabled={!!busy}>
+            {busy === 'submit' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            Enviar para Revisão
+          </button>
+        </div>
       </div>
 
       {shippingOrigin && (
-        <section className="rounded-xl border border-stone-400 bg-stone-100/80 p-5">
+        <section className="rounded-2xl border border-stone-400 bg-[#F3EFE8] p-5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-stone-900">
-              <Lock className="h-4 w-4 text-stone-600" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-sm font-bold text-stone-950">
+              <Lock className="h-4 w-4 text-[#8a6328]" aria-hidden="true" />
               Origem de Expedição &amp; Cálculo de Frete (Fábrica Avante)
             </h3>
-            <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+            <span className="rounded-full border border-stone-400 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-stone-800">
               Somente leitura
             </span>
           </div>
@@ -1076,16 +1220,16 @@ function MethodCards({ value, onChange }) {
             key={m.key}
             type="button"
             onClick={() => onChange(m.key)}
-            className={`rounded-xl border p-3 text-left transition ${
+            className={`rounded-xl border p-3.5 text-left transition-all ${
               on
-                ? 'border-stone-900 bg-stone-900 text-white shadow-xs'
-                : 'border-stone-300 bg-white text-stone-800 hover:border-stone-500'
+                ? 'border-[#8a6328] bg-[#121212] text-[#f3dfb8] shadow-sm'
+                : 'border-stone-400 bg-white text-neutral-900 hover:border-[#8a6328] hover:bg-[#FAF6F0]'
             }`}
           >
             <span className="flex items-center gap-1.5 text-sm font-semibold">
-              {on && <Check className="h-3.5 w-3.5 shrink-0" />} {m.title}
+              {on && <Check className="h-3.5 w-3.5 shrink-0 text-[#e5c998]" />} {m.title}
             </span>
-            <span className={`mt-1 block text-xs leading-snug ${on ? 'text-stone-300' : 'text-stone-600'}`}>
+            <span className={`mt-1 block text-xs leading-snug ${on ? 'text-neutral-300' : 'text-neutral-700'}`}>
               {m.hint}
             </span>
           </button>
@@ -1147,9 +1291,9 @@ function PriceDrawer({ entry, token, onClose, onSaved }) {
   };
 
   return (
-    <div className="space-y-3 rounded-b-xl border-t border-stone-300 bg-stone-100/80 px-4 py-4">
+    <div className="space-y-3.5 rounded-b-2xl border-t border-[#cbbba3] bg-[#F7F1E7]/85 px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-xs font-medium">
+        <div className="inline-flex rounded-xl border border-stone-400 bg-white p-0.5 text-xs font-semibold">
           {[
             ['fixed_price', 'Preço Fixo (R$)'],
             ['markup', 'Acréscimo (%)'],
@@ -1158,17 +1302,17 @@ function PriceDrawer({ entry, token, onClose, onSaved }) {
               key={k}
               type="button"
               onClick={() => switchMode(k)}
-              className={`rounded-md px-3 py-1.5 transition ${
-                mode === k ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900'
+              className={`rounded-lg px-3 py-1.5 transition ${
+                mode === k ? 'bg-[#121212] text-[#f3dfb8]' : 'text-neutral-700 hover:text-neutral-950'
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-        <span className="text-[11px] text-stone-600">
-          Custo Fábrica: <strong className="text-stone-700">{fmtBRL(base)}</strong>
-          {pr.floor_price > 0 && <> · Piso: <strong className="text-stone-700">{fmtBRL(pr.floor_price)}</strong></>}
+        <span className="text-xs font-medium text-neutral-700">
+          Custo Fábrica: <strong className="text-neutral-950">{fmtBRL(base)}</strong>
+          {pr.floor_price > 0 && <> · Piso: <strong className="text-neutral-950">{fmtBRL(pr.floor_price)}</strong></>}
         </span>
       </div>
 
@@ -1186,20 +1330,20 @@ function PriceDrawer({ entry, token, onClose, onSaved }) {
           </Field>
         </div>
 
-        <div className="grid min-w-[260px] flex-1 grid-cols-3 gap-3 rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm">
+        <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 rounded-xl border border-[#cbbba3] bg-white px-4 py-3 text-sm shadow-2xs sm:grid-cols-3">
           <div>
-            <p className="text-[11px] text-stone-600">Preço ao cliente</p>
-            <p className="font-semibold text-stone-900">{sale != null ? fmtBRL(sale) : '—'}</p>
+            <p className="text-[11px] font-medium text-neutral-700">Preço ao cliente</p>
+            <p className="font-bold text-neutral-950">{sale != null ? fmtBRL(sale) : '—'}</p>
           </div>
           <div>
-            <p className="text-[11px] text-stone-600">Seu lucro PIX (-1%)</p>
-            <p className={`font-semibold ${netPix != null && netPix < 0 ? 'text-red-600' : 'text-emerald-700'}`}>
+            <p className="text-[11px] font-medium text-neutral-700">Seu lucro PIX (-1%)</p>
+            <p className={`font-bold ${netPix != null && netPix < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
               {netPix != null ? fmtBRL(netPix) : '—'}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-stone-600">Seu lucro Cartão (-5%)</p>
-            <p className={`font-semibold ${negativeCard ? 'text-red-600' : 'text-emerald-700'}`}>
+            <p className="text-[11px] font-medium text-neutral-700">Seu lucro Cartão (-5%)</p>
+            <p className={`font-bold ${negativeCard ? 'text-red-700' : 'text-emerald-700'}`}>
               {netCard != null ? fmtBRL(netCard) : '—'}
             </p>
           </div>
@@ -1207,7 +1351,7 @@ function PriceDrawer({ entry, token, onClose, onSaved }) {
       </div>
 
       {(belowFloor || negativeCard) && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+        <p className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-900">
           {belowFloor && `Atenção: abaixo do piso permitido (${fmtBRL(pr.floor_price)}). `}
           {negativeCard && 'Neste valor o lucro no cartão ficaria negativo. '}
           O sistema aplicará automaticamente o piso mínimo de segurança.
@@ -1235,64 +1379,70 @@ function ProductRow({ entry, token, isOpen, hasCustomRule, onToggleDrawer, onTog
   const netCard = pr ? computeNet(pr.sale_price, pr.base_price, FEE_CARD) : null;
 
   return (
-    <li className={`rounded-xl border border-stone-300 bg-white transition hover:border-stone-400 ${!active ? 'opacity-80' : ''}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4">
-        <div className="flex min-w-0 flex-1 items-center gap-3.5">
+    <li className={`rounded-2xl border border-[#cbbba3] bg-white shadow-[0_4px_14px_rgba(24,20,16,0.05)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_14px_34px_rgba(24,20,16,0.11)] focus-within:border-[#9e773a] focus-within:shadow-[0_14px_34px_rgba(24,20,16,0.12)] ${!active ? 'opacity-85' : ''}`}>
+      <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="flex min-w-0 flex-1 items-start sm:items-center gap-3.5 sm:gap-4">
           {p.imagem_principal ? (
             <img
               src={p.imagem_principal}
               alt={p.name || 'Peça'}
               loading="lazy"
-              className="h-[72px] w-14 shrink-0 rounded-lg border border-stone-300 object-cover object-top"
+              className="h-[78px] w-[62px] shrink-0 rounded-xl border border-[#cbbba3] object-cover object-top shadow-2xs"
             />
           ) : (
-            <div className="flex h-[72px] w-14 shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-stone-100 text-stone-500">
+            <div className="flex h-[78px] w-[62px] shrink-0 items-center justify-center rounded-xl border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
               <Package className="h-5 w-5" />
             </div>
           )}
 
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <p className="truncate text-sm font-semibold text-stone-900">{p.name}</p>
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="truncate text-sm font-bold text-neutral-950">{p.name}</p>
               {p.categoria_nome && (
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                <span className="rounded-full border border-[#d4c3aa] bg-[#F7F1E7] px-2.5 py-0.5 text-[11px] font-semibold text-[#7a5620]">
                   {p.categoria_nome}
                 </span>
               )}
               {hasCustomRule && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
                   <Tag className="h-2.5 w-2.5" /> Preço personalizado
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-stone-500">
-              {variants.length} {variants.length === 1 ? 'variação' : 'variações'}
+            <p className="text-xs font-medium text-neutral-600">
+              {variants.length} {variants.length === 1 ? 'variação disponível' : 'variações disponíveis'}
             </p>
             {pr ? (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-stone-600">
-                <span>Custo Drop: <strong className="text-stone-800">{fmtBRL(pr.base_price)}</strong></span>
-                <span>Venda: <strong className="text-stone-900">{fmtBRL(pr.sale_price)}</strong></span>
-                <span className={netPix < 0 ? 'font-semibold text-red-600' : 'font-semibold text-emerald-700'}>
-                  Ganho est.: {fmtBRL(netPix)} (PIX)
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-neutral-700">
+                <span>Custo Fábrica: <strong className="text-neutral-950">{fmtBRL(pr.base_price)}</strong></span>
+                <span className="text-stone-400">·</span>
+                <span>Venda: <strong className="text-neutral-950">{fmtBRL(pr.sale_price)}</strong></span>
+                <span className="text-stone-400">·</span>
+                <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-bold ${
+                  netPix < 0
+                    ? 'border-red-200 bg-red-50 text-red-700'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                }`}>
+                  Lucro PIX: {fmtBRL(netPix)}
                 </span>
-                <span className="text-stone-600">
-                  / {fmtBRL(netCard)} (Cartão)
+                <span className="font-semibold text-neutral-700">
+                  Cartão: <strong className={netCard < 0 ? 'text-red-700' : 'text-emerald-800'}>{fmtBRL(netCard)}</strong>
                 </span>
               </div>
             ) : (
-              <p className="text-xs text-stone-500">Sem preço Drop configurado ainda</p>
+              <p className="text-xs font-medium text-neutral-600">Sem preço Drop configurado ainda</p>
             )}
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
           <button
             type="button"
             onClick={onToggleDrawer}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               isOpen
-                ? 'border-stone-900 bg-stone-900 text-white'
-                : 'border-stone-400 bg-white text-stone-700 hover:border-stone-600 hover:bg-stone-100'
+                ? 'border-[#8a6328] bg-[#121212] text-[#f3dfb8] shadow-xs'
+                : 'border-stone-400 bg-white text-neutral-900 hover:border-[#8a6328] hover:bg-[#FAF6F0]'
             }`}
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -1302,10 +1452,10 @@ function ProductRow({ entry, token, isOpen, hasCustomRule, onToggleDrawer, onTog
             type="button"
             disabled={togglingStatus}
             onClick={onToggleStatus}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition disabled:opacity-50 ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition disabled:opacity-50 ${
               active
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                : 'border-stone-400 bg-white text-stone-600 hover:bg-stone-100'
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                : 'border-stone-400 bg-stone-100 text-neutral-700 hover:bg-stone-200'
             }`}
           >
             {togglingStatus ? (
@@ -1313,7 +1463,7 @@ function ProductRow({ entry, token, isOpen, hasCustomRule, onToggleDrawer, onTog
             ) : active ? (
               <Eye className="h-3.5 w-3.5 text-emerald-700" />
             ) : (
-              <EyeOff className="h-3.5 w-3.5 text-stone-600" />
+              <EyeOff className="h-3.5 w-3.5 text-neutral-600" />
             )}
             {active ? 'Publicado' : 'Oculto'}
           </button>
@@ -1663,20 +1813,20 @@ function CatalogAndPricingTab({ token }) {
 
   return (
     <div className="space-y-5">
-      {/* Bloco 1: Faixa compacta de regra geral da vitrine (expansível) */}
-      <section className="rounded-xl border border-stone-300 bg-white p-4 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-700">
+      {/* Bloco 1: Faixa de regra geral da vitrine (expansível) */}
+      <section className="rounded-2xl border border-[#cbbba3] bg-white p-5 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_16px_38px_rgba(24,20,16,0.12)] focus-within:border-[#9e773a] focus-within:shadow-[0_16px_38px_rgba(24,20,16,0.13)] sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cbbba3] bg-[#F7F1E7] text-[#8a6328]">
               <SlidersHorizontal className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-600">Regra geral da vitrine</p>
-              <p className="text-sm font-semibold text-stone-900">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a6328]">Regra geral da vitrine</p>
+              <p className="font-serif text-lg font-semibold text-neutral-950">
                 {showcaseRule ? ruleSummary(showcaseRule) : 'Usando preço padrão recomendado'}
               </p>
-              <p className="text-xs text-stone-600">
-                {activeRuleCount} {activeRuleCount === 1 ? 'regra ativa' : 'regras ativas'} · Clique em <strong>Ajustar preço</strong> em qualquer peça abaixo para personalizar individualmente.
+              <p className="mt-0.5 text-xs font-medium text-neutral-700">
+                {activeRuleCount} {activeRuleCount === 1 ? 'regra ativa' : 'regras ativas'} · Clique em <strong className="text-neutral-950">Ajustar preço</strong> em qualquer peça abaixo para personalizar individualmente.
               </p>
             </div>
           </div>
@@ -1684,7 +1834,11 @@ function CatalogAndPricingTab({ token }) {
           <button
             type="button"
             onClick={() => setMassOpen((o) => !o)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-400 bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-800 transition hover:border-stone-600 hover:bg-stone-100"
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${
+              massOpen
+                ? 'border-[#8a6328] bg-[#121212] text-[#f3dfb8] shadow-xs'
+                : 'border-stone-400 bg-[#F7F1E7] text-neutral-900 hover:border-[#8a6328] hover:bg-[#EFE6D7]'
+            }`}
           >
             Configurar regra geral / por categoria
             {massOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -1694,12 +1848,12 @@ function CatalogAndPricingTab({ token }) {
         {massOpen && <MassRulesPanel token={token} items={items} rules={rules} onSaved={reloadAll} />}
       </section>
 
-      {/* Bloco 2: Prateleira visual com filtros + edição inline de preço */}
-      <div className="space-y-3 rounded-xl border border-stone-300 bg-stone-100/80 p-4">
+      {/* Bloco 2: Filtros da Prateleira */}
+      <div className="space-y-3.5 rounded-2xl border border-[#cbbba3] bg-white p-4 shadow-[0_4px_16px_rgba(24,20,16,0.06)] transition-all duration-200 hover:border-[#b08646] hover:shadow-[0_14px_32px_rgba(24,20,16,0.11)] focus-within:border-[#9e773a] focus-within:shadow-[0_14px_32px_rgba(24,20,16,0.12)] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-stone-600">
-            <strong className="text-stone-900">{publishedCount}</strong> de{' '}
-            <strong className="text-stone-900">{items.length}</strong> peças publicadas na sua vitrine
+          <p className="text-xs font-medium text-neutral-700">
+            <strong className="font-bold text-neutral-950">{publishedCount}</strong> de{' '}
+            <strong className="font-bold text-neutral-950">{items.length}</strong> peças publicadas na sua vitrine
           </p>
           <div className="flex flex-wrap gap-1.5">
             {CATALOG_STATUS_FILTERS.map((f) => {
@@ -1709,10 +1863,10 @@ function CatalogAndPricingTab({ token }) {
                   key={f.id}
                   type="button"
                   onClick={() => setStatusFilter(f.id)}
-                  className={`h-7 rounded-full border px-3 text-xs font-medium transition-colors ${
+                  className={`h-8 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                     active
-                      ? 'border-stone-900 bg-stone-900 text-white'
-                      : 'border-stone-400 bg-white text-stone-600 hover:border-stone-600'
+                      ? 'border-[#8a6328] bg-[#121212] text-[#f3dfb8]'
+                      : 'border-stone-400 bg-white text-neutral-800 hover:border-[#8a6328] hover:bg-[#FAF6F0]'
                   }`}
                 >
                   {f.label}
@@ -1722,22 +1876,22 @@ function CatalogAndPricingTab({ token }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-600" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar peça ou categoria no catálogo..."
-              className="h-10 w-full rounded-lg border border-stone-400 bg-white pl-9 pr-3 text-sm text-stone-900 placeholder:text-stone-500 focus:border-stone-900 focus:outline-none"
+              className={`${inputCls} h-10 pl-10`}
             />
           </div>
           {categories.length > 0 && (
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="h-10 rounded-lg border border-stone-400 bg-white px-3 text-sm text-stone-800 focus:border-stone-900 focus:outline-none"
+              className={`${inputCls} h-10 sm:w-56`}
             >
               <option value="all">Todas as categorias</option>
               {categories.map((name) => (
@@ -1749,21 +1903,21 @@ function CatalogAndPricingTab({ token }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-stone-300 bg-white px-6 py-10 text-center">
-          <Package className="mx-auto mb-2.5 h-8 w-8 text-stone-300" />
-          <p className="text-sm text-stone-600">Nenhuma peça encontrada com esses filtros.</p>
+        <div className="rounded-2xl border border-[#cbbba3] bg-white px-6 py-10 text-center shadow-xs">
+          <Package className="mx-auto mb-2.5 h-8 w-8 text-[#a98048]" />
+          <p className="text-sm font-medium text-neutral-700">Nenhuma peça encontrada com esses filtros.</p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={() => { setQuery(''); setCategory('all'); setStatusFilter('all'); }}
-              className="mt-3 rounded-full border border-stone-400 px-4 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
+              className="mt-3 rounded-full border border-stone-400 bg-white px-4 py-1.5 text-xs font-semibold text-neutral-900 hover:border-[#8a6328] hover:bg-[#FAF6F0]"
             >
               Limpar filtros
             </button>
           )}
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-3.5">
           {filtered.map((entry) => {
             const pid = entry.product.id;
             return (
@@ -1886,46 +2040,69 @@ export default function DropPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCF9F5]">
-      <div className="bg-[#121212] pt-24 pb-8 text-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#c59b5f]">Área Exclusiva da Parceira</p>
-            <h1 className="mt-1 font-serif text-2xl font-semibold text-white md:text-3xl">Minha Vitrine — Drop da Avante</h1>
-            <p className="mt-1 text-sm text-neutral-300">Personalize sua loja, escolha seu catálogo, acompanhe vendas, carteira e políticas oficiais.</p>
+    <div className="min-h-screen bg-[#FAF6F0]">
+      {/* Hero Editorial da Área Exclusiva da Parceira */}
+      <div className="relative overflow-hidden border-b border-[#c59b5f]/35 bg-gradient-to-br from-[#121212] via-[#1b1714] to-[#121212] pb-12 pt-24 text-white">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #c59b5f 0%, transparent 70%)' }}
+        />
+        <div className="relative mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-5 px-4">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c59b5f]/40 bg-[#c59b5f]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e5c998]">
+              <Crown className="h-3 w-3 text-[#c59b5f]" /> Área Exclusiva da Parceira · Drop da Avante
+            </span>
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-white md:text-[34px]">
+              Sua Boutique de Alta Costura
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-neutral-300">
+              Personalize sua vitrine com a sua identidade, defina suas margens e acompanhe seus ganhos com total transparência.
+            </p>
           </div>
-          <Link to="/portal-revenda" className="inline-flex items-center gap-2 rounded-md border border-[#c59b5f]/50 bg-white/5 px-4 py-2 text-sm font-medium text-[#e5c998] hover:bg-white/10">
-            <ArrowLeft className="h-4 w-4" /> Voltar ao Atacado
+          <Link
+            to="/portal-revenda"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#c59b5f]/45 bg-white/5 px-4 py-2.5 text-xs font-semibold tracking-wide text-[#f0d8a8] backdrop-blur-xs transition hover:border-[#c59b5f] hover:bg-white/10"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao Atacado
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
-        <div className="grid grid-cols-2 gap-2.5 border-b border-stone-400 pb-3 sm:grid-cols-5">
-          {[
-            { id: 'vitrine', label: 'Minha Vitrine' },
-            { id: 'catalogo', label: 'Catálogo & Preços' },
-            { id: 'vendas', label: 'Minhas Vendas' },
-            { id: 'carteira', label: 'Carteira & Saques' },
-            { id: 'politicas', label: 'Políticas & FAQ' },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`w-full rounded-lg border px-3 py-2.5 text-center text-sm font-medium transition-colors last:col-span-2 sm:last:col-span-1 ${
-                tab === t.id
-                  ? 'border-[#a98048] bg-[#121212] text-[#e5c998] shadow-sm'
-                  : 'border-stone-400 bg-white text-stone-700 hover:bg-stone-200'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+      {/* Navegação Flutuante + Conteúdo */}
+      <div className="mx-auto max-w-5xl space-y-6 px-4 pb-12">
+        <div className="relative z-10 -mt-6 rounded-2xl border border-[#cbbba3] bg-white p-1.5 shadow-[0_10px_30px_rgba(18,18,18,0.09)]">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              { id: 'vitrine', label: 'Minha Vitrine', Icon: Store },
+              { id: 'dominio', label: 'Domínio Próprio', Icon: Globe },
+              { id: 'catalogo', label: 'Catálogo & Preços', Icon: Tag },
+              { id: 'vendas', label: 'Minhas Vendas', Icon: ShoppingBag },
+              { id: 'carteira', label: 'Carteira & Saques', Icon: Wallet },
+              { id: 'politicas', label: 'Políticas & FAQ', Icon: BookOpen },
+            ].map(({ id: tabId, label, Icon: TabIcon }) => {
+              const active = tab === tabId;
+              return (
+                <button
+                  key={tabId}
+                  type="button"
+                  onClick={() => setTab(tabId)}
+                  className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-center text-xs font-semibold transition-all sm:text-[13px] ${
+                    active
+                      ? 'border-[#8a6328] bg-[#121212] text-[#f3dfb8] shadow-sm'
+                      : 'border-stone-300/80 bg-[#FDFCFA] text-neutral-800 hover:border-[#a98048] hover:bg-[#F7F1E7] hover:text-neutral-950'
+                  }`}
+                >
+                  <TabIcon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#e5c998]' : 'text-[#8a6328]'}`} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="rounded-xl border border-stone-400 bg-white p-6 shadow-md">
+        <div>
           {tab === 'vitrine' && <ShowcaseTab token={token} />}
+          {tab === 'dominio' && <DropDomainCard token={token} standalone />}
           {tab === 'catalogo' && <CatalogAndPricingTab token={token} />}
           {tab === 'vendas' && <OrdersTab token={token} />}
           {tab === 'carteira' && <WalletTab token={token} />}

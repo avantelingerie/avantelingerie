@@ -161,6 +161,15 @@ export const DROP_BG_PATTERNS = [
     size: 'cover',
     opacity: 0.8,
   },
+  {
+    id: 'frame-eucalyptus-butterflies',
+    label: 'Moldura Borboletas & Eucalipto',
+    description: 'Borboletas turquesa/menta e ramos de eucalipto sálvia nos cantos, centro limpo.',
+    image: '/drop/frame-eucalyptus-butterflies-bg.jpg',
+    mode: 'cover',
+    size: 'cover',
+    opacity: 0.82,
+  },
 ];
 
 export function getDropBgPattern(id) {

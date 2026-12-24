@@ -14,6 +14,10 @@ import { compensateNegativeBalance } from '../services/drop/ledgerService.js';
 import {
   listDropOrdersForAdmin, markDropOrderShipped, confirmDropOrderDelivery, syncShippedDropOrdersTracking,
 } from '../services/drop/dropLogisticsService.js';
+import { getAdminDropRanking } from '../services/drop/rankingService.js';
+import {
+  listCustomDomainsAdmin, autoConfigureAndActivateDomain, decideCustomDomainAdmin,
+} from '../services/drop/customDomainService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -67,12 +71,119 @@ router.get('/showcases', requireDropAdmin, wrap(async (req, res) => {
   res.json(result);
 }));
 
+router.get('/ranking', requireDropAdmin, wrap(async (req, res) => {
+  const period = String(req.query.period || 'all').trim();
+  const sortBy = String(req.query.sortBy || 'revenue').trim();
+  res.set('Cache-Control', 'no-store');
+  res.json(await getAdminDropRanking(pb(req), { period, sortBy }));
+}));
+
+const AUDIT_ACTOR_TYPES = ['admin', 'reseller', 'customer', 'system'];
+
 router.get('/audit', requireDropAdmin, wrap(async (req, res) => {
   const client = pb(req);
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 50));
-  const result = await client.collection('drop_audit_logs').getList(page, perPage, { sort: '-created' });
-  res.json(result);
+  const actorType = String(req.query.actor_type || '').trim();
+  const options = { sort: '-created', $autoCancel: false };
+  if (actorType && AUDIT_ACTOR_TYPES.includes(actorType)) {
+    options.filter = client.filter('actor_type = {:t}', { t: actorType });
+  }
+  const result = await client.collection('drop_audit_logs').getList(page, perPage, options);
+
+  // Enriquecimento somente leitura para exibir nomes reais (revendedora, admin, vitrine, pedido)
+  const [adminsList, usersList, resellersList, showcasesList, settingsList] = await Promise.all([
+    client.collection('usuarios').getFullList({ fields: 'id,nome,email', $autoCancel: false }).catch(() => []),
+    client.collection('users').getFullList({ fields: 'id,name,email', $autoCancel: false }).catch(() => []),
+    client.collection('drop_resellers').getFullList({ fields: 'id,user,full_name,legal_name', $autoCancel: false }).catch(() => []),
+    client.collection('drop_showcases').getFullList({ fields: 'id,reseller,slug', $autoCancel: false }).catch(() => []),
+    client.collection('drop_showcase_settings').getFullList({ fields: 'id,showcase,display_name', $autoCancel: false }).catch(() => []),
+  ]);
+
+  const adminById = new Map(adminsList.map((a) => [a.id, a.nome || a.email || a.id]));
+  const userById = new Map(usersList.map((u) => [u.id, u.name || u.email || u.id]));
+  const resellerById = new Map(resellersList.map((r) => [r.id, r]));
+  const resellerByUser = new Map(resellersList.map((r) => [r.user, r]));
+  const showcaseById = new Map(showcasesList.map((s) => [s.id, s]));
+  const showcaseByReseller = new Map(showcasesList.map((s) => [s.reseller, s]));
+  const settingsByShowcase = new Map(settingsList.map((st) => [st.showcase, st]));
+
+  const resellerNameOf = (r) => r?.full_name?.trim() || r?.legal_name?.trim() || (r?.user ? userById.get(r.user) : '') || '';
+
+  const orderIds = [...new Set(
+    result.items.filter((i) => i.entity_type === 'pedidos' && i.entity_id).map((i) => i.entity_id),
+  )];
+  const orderById = new Map();
+  if (orderIds.length > 0) {
+    await Promise.all(
+      orderIds.map(async (oid) => {
+        const ord = await client.collection('pedidos').getOne(oid, {
+          fields: 'id,numero_pedido,cliente_nome,drop_reseller',
+          $autoCancel: false,
+        }).catch(() => null);
+        if (ord) orderById.set(oid, ord);
+      }),
+    );
+  }
+
+  const enrichedItems = result.items.map((l) => {
+    let actorName = l.actor || '';
+    if (l.actor_type === 'system') {
+      actorName = 'Sistema automático';
+    } else if (l.actor_type === 'admin') {
+      actorName = adminById.get(l.actor) || l.actor || 'Admin';
+    } else if (l.actor_type === 'reseller') {
+      const r = resellerById.get(l.actor) || resellerByUser.get(l.actor) || resellerById.get(l.tenant);
+      actorName = resellerNameOf(r) || userById.get(l.actor) || l.actor || 'Revendedora';
+    } else if (l.actor_type === 'customer') {
+      actorName = l.actor || 'Cliente';
+    }
+
+    const tenantReseller = resellerById.get(l.tenant) || resellerByUser.get(l.tenant)
+      || (l.entity_type === 'drop_resellers' ? resellerById.get(l.entity_id) : null)
+      || (l.entity_type === 'drop_showcases' ? resellerById.get(showcaseById.get(l.entity_id)?.reseller) : null)
+      || (l.entity_type === 'pedidos' ? resellerById.get(orderById.get(l.entity_id)?.drop_reseller) : null);
+
+    const resellerName = resellerNameOf(tenantReseller) || null;
+    const sc = (l.entity_type === 'drop_showcases' ? showcaseById.get(l.entity_id) : null)
+      || (tenantReseller ? showcaseByReseller.get(tenantReseller.id) : null);
+    const scSettings = sc ? settingsByShowcase.get(sc.id) : null;
+    const showcaseName = scSettings?.display_name?.trim() || null;
+    const showcaseSlug = sc?.slug || null;
+
+    let entityLabel = '';
+    if (l.entity_type === 'drop_showcases') {
+      entityLabel = showcaseName
+        ? `Vitrine ${showcaseName}${showcaseSlug ? ` (/v/${showcaseSlug})` : ''}`
+        : (showcaseSlug ? `Vitrine /v/${showcaseSlug}` : 'Vitrine');
+    } else if (l.entity_type === 'drop_resellers') {
+      entityLabel = resellerName ? `Cadastro de ${resellerName}` : 'Cadastro de revendedora';
+    } else if (l.entity_type === 'pedidos') {
+      const ord = orderById.get(l.entity_id);
+      entityLabel = ord?.numero_pedido ? `Pedido ${ord.numero_pedido}` : 'Pedido Drop';
+    } else if (l.entity_type === 'drop_payout_requests') {
+      entityLabel = resellerName ? `Saque PIX — ${resellerName}` : 'Solicitação de saque PIX';
+    } else if (l.entity_type === 'drop_catalog_publications') {
+      entityLabel = showcaseName ? `Catálogo — ${showcaseName}` : 'Catálogo da vitrine';
+    } else if (l.entity_type === 'drop_platform_settings') {
+      entityLabel = 'Configurações da Plataforma';
+    } else if (l.entity_type === 'drop_price_rules' || l.entity_type === 'drop_price_rule_versions') {
+      entityLabel = resellerName ? `Regra de preço — ${resellerName}` : 'Regra de preço';
+    } else {
+      entityLabel = l.entity_type || 'Registro';
+    }
+
+    return {
+      ...l,
+      actor_name: actorName,
+      reseller_name: resellerName,
+      showcase_name: showcaseName,
+      showcase_slug: showcaseSlug,
+      entity_label: entityLabel,
+    };
+  });
+
+  res.json({ ...result, items: enrichedItems });
 }));
 
 router.post('/showcases/:id/moderate', requireDropAdmin, wrap(async (req, res) => {
@@ -193,6 +304,31 @@ router.post('/orders/:id/ship', requireDropAdmin, wrap(async (req, res) => {
 
 router.post('/orders/:id/deliver', requireDropAdmin, wrap(async (req, res) => {
   res.json(await confirmDropOrderDelivery(pb(req), req.adminUser, req.params.id, req.body || {}, rid(req)));
+}));
+
+router.get('/domains', requireDropAdmin, wrap(async (req, res) => {
+  const status = String(req.query.status || '').trim() || undefined;
+  res.json({ items: await listCustomDomainsAdmin(pb(req), { status }) });
+}));
+
+router.post('/domains/:id/auto-configure', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await autoConfigureAndActivateDomain(
+    pb(req),
+    req.adminUser,
+    req.params.id,
+    { forceActivate: !!req.body?.forceActivate },
+    rid(req),
+  ));
+}));
+
+router.post('/domains/:id/decision', requireDropAdmin, wrap(async (req, res) => {
+  res.json(await decideCustomDomainAdmin(
+    pb(req),
+    req.adminUser,
+    req.params.id,
+    { action: req.body?.action, reason: req.body?.reason },
+    rid(req),
+  ));
 }));
 
 export default router;

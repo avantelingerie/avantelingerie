@@ -373,11 +373,18 @@ export default defineConfig({
 		port: 3000,
 		cors: true,
 		proxy: {
-			'/hcgi/platform': {
-				target: 'https://avantelingerie.com.br',
-				changeOrigin: true,
-				secure: true
-			},
+			'/hcgi/platform': process.env.VITE_PB_PROXY_TARGET
+				? {
+					target: process.env.VITE_PB_PROXY_TARGET,
+					changeOrigin: true,
+					secure: false,
+					rewrite: (p) => p.replace(/^\/hcgi\/platform/, '')
+				}
+				: {
+					target: 'https://avantelingerie.com.br',
+					changeOrigin: true,
+					secure: true
+				},
 			'/hcgi/api': {
 				target: 'http://localhost:3001',
 				changeOrigin: true,
@@ -414,11 +421,18 @@ export default defineConfig({
 		port: 3000,
 		cors: true,
 		proxy: {
-			'/hcgi/platform': {
-				target: 'https://avantelingerie.com.br',
-				changeOrigin: true,
-				secure: true
-			},
+			'/hcgi/platform': process.env.VITE_PB_PROXY_TARGET
+				? {
+					target: process.env.VITE_PB_PROXY_TARGET,
+					changeOrigin: true,
+					secure: false,
+					rewrite: (p) => p.replace(/^\/hcgi\/platform/, '')
+				}
+				: {
+					target: 'https://avantelingerie.com.br',
+					changeOrigin: true,
+					secure: true
+				},
 			'/hcgi/api': {
 				target: 'https://avantelingerie.com.br',
 				changeOrigin: true,
