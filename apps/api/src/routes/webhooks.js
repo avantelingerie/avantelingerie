@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import Stripe from 'stripe';
 import axios from 'axios';
@@ -10,12 +11,49 @@ import { getBlingToken } from '../utils/blingTokenManager.js';
 import { mercadoPagoService } from '../services/mercadoPagoService.js';
 import { normalizeGatewayEvent } from '../services/drop/gateways/index.js';
 import { handleDropPaymentEvent } from '../services/drop/dropWebhookService.js';
+import { withLock } from '../services/drop/locks.js';
 
 const router = express.Router();
+
+function safeTimingEqual(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (bufA.length === 0 || bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
+
+function verifyBlingWebhookRequest(req) {
+  const secret = process.env.BLING_WEBHOOK_SECRET || '';
+  const hmacHeader = String(req.headers['x-bling-signature-256'] || '').trim();
+  const tokenHeader = String(req.headers['x-webhook-token'] || req.query?.token || '').trim();
+
+  // 1) Se o Bling enviar assinatura HMAC-SHA256 e houver secret/client_secret configurado, valida estritamente
+  const hmacSecret = secret || process.env.BLING_CLIENT_SECRET || '';
+  if (hmacHeader && hmacSecret) {
+    const raw = req.rawBody ? Buffer.from(req.rawBody) : Buffer.from(JSON.stringify(req.body || {}), 'utf8');
+    const expectedHex = createHmac('sha256', hmacSecret).update(raw).digest('hex');
+    const cleanHeader = hmacHeader.replace(/^sha256=/i, '');
+    if (safeTimingEqual(cleanHeader, expectedHex)) return { ok: true };
+    return { ok: false, reason: 'invalid_hmac' };
+  }
+
+  // 2) Se BLING_WEBHOOK_SECRET estiver configurado, exige token correspondente
+  if (secret) {
+    if (safeTimingEqual(tokenHeader, secret)) return { ok: true };
+    return { ok: false, reason: 'missing_or_invalid_token' };
+  }
+
+  return { ok: true, unauthenticated: true };
+}
 
 // POST /webhooks/bling - Handle Bling webhook events
 router.post('/bling', async (req, res) => {
   try {
+    const authCheck = verifyBlingWebhookRequest(req);
+    if (!authCheck.ok) {
+      logger.warn(`[Webhook Bling] Requisição rejeitada (${authCheck.reason}).`);
+      return res.status(401).json({ sucesso: false, error: 'Assinatura/token Bling inválido.' });
+    }
     const payload = req.body;
     logger.info(`[Webhook Bling] Recebido: ${JSON.stringify(payload)}`);
 
@@ -34,7 +72,10 @@ router.post('/bling', async (req, res) => {
     // 1. Verifica se é um Webhook de Atualização de Status de Pedido / DANFE (Formato Antigo/Customizado)
     const { numero_pedido, danfe_url, codigo_rastreio } = payload;
     if (numero_pedido) {
-      const pedidos = await pb.collection('pedidos').getFullList({ filter: `numero_pedido = "${numero_pedido}"` });
+      const pedidos = await pb.collection('pedidos').getFullList({
+        filter: pb.filter('numero_pedido = {:n}', { n: String(numero_pedido) }),
+        $autoCancel: false,
+      });
       if (pedidos.length > 0) {
         const pedido = pedidos[0];
         const updateData = {};
@@ -98,11 +139,17 @@ router.post('/bling', async (req, res) => {
         let records = [];
         try {
           // 1. Tenta buscar a compra pela nova coluna oficial que a Horizons criou
-          records = await pb.collection('pedidos').getFullList({ filter: `bling_pedido_id = "${blingOrderId}"`, $autoCancel: false });
+          records = await pb.collection('pedidos').getFullList({
+            filter: pb.filter('bling_pedido_id = {:bid}', { bid: String(blingOrderId) }),
+            $autoCancel: false,
+          });
           
           // 2. Fallback de segurança: se não achar, busca pelo numero original da loja
           if (records.length === 0 && numeroLoja) {
-             records = await pb.collection('pedidos').getFullList({ filter: `numero_pedido = "${numeroLoja}"`, $autoCancel: false });
+             records = await pb.collection('pedidos').getFullList({
+               filter: pb.filter('numero_pedido = {:n}', { n: String(numeroLoja) }),
+               $autoCancel: false,
+             });
           }
         } catch (e) {
           logger.error(`[Webhook Bling Cancelamento] Erro ao buscar pedido: ${e.message}`);
@@ -125,7 +172,10 @@ router.post('/bling', async (req, res) => {
                   if (item.variacao_id) {
                     variacao = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
                   } else if (item.sku) {
-                    const varRecords = await pb.collection('variacoes').getFullList({ filter: `sku = "${item.sku}"`, $autoCancel: false });
+                    const varRecords = await pb.collection('variacoes').getFullList({
+                      filter: pb.filter('sku = {:s}', { s: String(item.sku) }),
+                      $autoCancel: false,
+                    });
                     if (varRecords.length > 0) variacao = varRecords[0];
                   }
                 } catch (e) {}
@@ -184,7 +234,10 @@ router.post('/bling', async (req, res) => {
         
         if (sku && saldo !== undefined) {
           try {
-            const records = await pb.collection('variacoes').getFullList({ filter: `sku = "${sku}"`, $autoCancel: false });
+            const records = await pb.collection('variacoes').getFullList({
+              filter: pb.filter('sku = {:s}', { s: String(sku) }),
+              $autoCancel: false,
+            });
             if (records.length > 0) {
               const variacao = records[0];
               const qtd_anterior = variacao.estoque || 0;
@@ -310,65 +363,75 @@ router.post('/stripe', async (req, res) => {
       }
 
       if (pedido) {
-        const updateData = {
-          status: 'confirmado',
-        };
+        await withLock(`order:${pedido.id}`, async () => {
+          const freshPedido = await pb.collection(collectionName).getOne(pedido.id, { $autoCancel: false }).catch(() => pedido);
+          if (freshPedido.status === 'confirmado') {
+            logger.info(`[StripeWebhook] Pedido #${pedido.id} já confirmado. Idempotência garantida.`);
+            return;
+          }
 
-        const novoHistorico = pedido.historico_status || [];
-        if (!novoHistorico.some(h => h.status === 'confirmado')) {
-          novoHistorico.push({
+          const updateData = {
             status: 'confirmado',
-            timestamp: new Date().toISOString(),
-            detalhes: 'Pagamento aprovado via Stripe (Checkout)',
-          });
-          updateData.historico_status = novoHistorico;
-        }
+          };
 
-        await pb.collection(collectionName).update(pedido.id, updateData, { $autoCancel: false });
-        notificationService.sendOrderStatusNotification(pedido, 'pago').catch(err => logger.error('Erro notificacao pago:', err));
-        
-        logger.info(`[StripeWebhook] Status do pedido #${pedido.id} atualizado para 'confirmado' com sucesso.`);
-
-        // NOVO: Baixar estoque das variações no PocketBase
-        try {
-          let itens = pedido.itens;
-          if (typeof itens === 'string') {
-            itens = JSON.parse(itens);
+          const novoHistorico = freshPedido.historico_status || [];
+          if (!novoHistorico.some(h => h.status === 'confirmado')) {
+            novoHistorico.push({
+              status: 'confirmado',
+              timestamp: new Date().toISOString(),
+              detalhes: 'Pagamento aprovado via Stripe (Checkout)',
+            });
+            updateData.historico_status = novoHistorico;
           }
-          if (itens && Array.isArray(itens)) {
-            for (const item of itens) {
-              let variacao;
-              try {
-                if (item.variacao_id) {
-                  variacao = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
-                } else if (item.sku) {
-                  const records = await pb.collection('variacoes').getFullList({ filter: `sku = "${item.sku}"`, $autoCancel: false });
-                  if (records.length > 0) variacao = records[0];
-                }
-              } catch (e) {
-                // Ignora erro e cai na validação abaixo
-              }
-              if (!variacao) {
-                logger.warn(`[StripeWebhook] Variação ${item.variacao_id || item.sku || 'Desconhecida'} não encontrada. Ignorando baixa.`);
-                continue;
-              }
-              const novoEstoque = Math.max(0, (parseInt(variacao.estoque) || 0) - (parseInt(item.quantidade) || 1));
-              await pb.collection('variacoes').update(variacao.id, { estoque: novoEstoque }, { $autoCancel: false });
-              logger.info(`[StripeWebhook] Estoque baixado para variação ${variacao.id}: ${variacao.estoque} -> ${novoEstoque}`);
+
+          await pb.collection(collectionName).update(pedido.id, updateData, { $autoCancel: false });
+          notificationService.sendOrderStatusNotification(freshPedido, 'pago').catch(err => logger.error('Erro notificacao pago:', err));
+          
+          logger.info(`[StripeWebhook] Status do pedido #${pedido.id} atualizado para 'confirmado' com sucesso.`);
+
+          // Baixar estoque das variações no PocketBase (protegido pelo lock de idempotência)
+          try {
+            let itens = freshPedido.itens;
+            if (typeof itens === 'string') {
+              itens = JSON.parse(itens);
             }
+            if (itens && Array.isArray(itens)) {
+              for (const item of itens) {
+                let variacao;
+                try {
+                  if (item.variacao_id) {
+                    variacao = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
+                  } else if (item.sku) {
+                    const records = await pb.collection('variacoes').getFullList({
+                      filter: pb.filter('sku = {:s}', { s: String(item.sku) }),
+                      $autoCancel: false,
+                    });
+                    if (records.length > 0) variacao = records[0];
+                  }
+                } catch (e) {
+                  // Ignora erro e cai na validação abaixo
+                }
+                if (!variacao) {
+                  logger.warn(`[StripeWebhook] Variação ${item.variacao_id || item.sku || 'Desconhecida'} não encontrada. Ignorando baixa.`);
+                  continue;
+                }
+                const novoEstoque = Math.max(0, (parseInt(variacao.estoque) || 0) - (parseInt(item.quantidade) || 1));
+                await pb.collection('variacoes').update(variacao.id, { estoque: novoEstoque }, { $autoCancel: false });
+                logger.info(`[StripeWebhook] Estoque baixado para variação ${variacao.id}: ${variacao.estoque} -> ${novoEstoque}`);
+              }
+            }
+          } catch (errEstoque) {
+            logger.error(`[StripeWebhook] Erro geral ao processar baixa de estoque no Stripe: ${errEstoque.message}`);
           }
-        } catch (errEstoque) {
-          logger.error(`[StripeWebhook] Erro geral ao processar baixa de estoque no Stripe: ${errEstoque.message}`);
-        }
 
-        // Envia automaticamente para o Bling
-        try {
-          // O blingService.sendPedidoToBling vai lidar com o mapeamento e tratamento de erros internamente
-          await blingService.sendPedidoToBling(pedido);
-          logger.info(`[StripeWebhook] Pedido #${pedido.id} enviado para o Bling com sucesso automaticamente.`);
-        } catch (blingErr) {
-          logger.error(`[StripeWebhook] Erro ao enviar pedido #${pedido.id} para o Bling: ${blingErr.message}`);
-        }
+          // Envia automaticamente para o Bling
+          try {
+            await blingService.sendPedidoToBling(freshPedido);
+            logger.info(`[StripeWebhook] Pedido #${pedido.id} enviado para o Bling com sucesso automaticamente.`);
+          } catch (blingErr) {
+            logger.error(`[StripeWebhook] Erro ao enviar pedido #${pedido.id} para o Bling: ${blingErr.message}`);
+          }
+        });
       }
     } else {
       logger.warn('[StripeWebhook] Nenhuma orderId encontrada nos metadados do session.');
@@ -395,45 +458,53 @@ router.post('/stripe', async (req, res) => {
       }
 
       if (pedido) {
-        const updateData = {
-          status: 'cancelado',
-        };
-
-        const novoHistorico = pedido.historico_status || [];
-        if (!novoHistorico.some(h => h.status === 'cancelado')) {
-          novoHistorico.push({
-            status: 'cancelado',
-            timestamp: new Date().toISOString(),
-            detalhes: 'Pedido cancelado por expiração da sessão de pagamento na Stripe.',
-          });
-          updateData.historico_status = novoHistorico;
-        }
-
-        await pb.collection(collectionName).update(pedido.id, updateData, { $autoCancel: false });
-        logger.info(`[StripeWebhook] Status do pedido #${pedido.id} atualizado para 'cancelado' por expiração com sucesso.`);
-
-        // NOVO: Devolver estoque das variações
-        try {
-          let itens = pedido.itens;
-          if (typeof itens === 'string') {
-            try { itens = JSON.parse(itens); } catch (e) { itens = []; }
+        await withLock(`order:${pedido.id}`, async () => {
+          const freshPedido = await pb.collection(collectionName).getOne(pedido.id, { $autoCancel: false }).catch(() => pedido);
+          if (freshPedido.status === 'cancelado' || freshPedido.status === 'confirmado') {
+            logger.info(`[StripeWebhook] Expiração ignorada para pedido #${pedido.id} (status atual: ${freshPedido.status}).`);
+            return;
           }
-          if (itens && Array.isArray(itens)) {
-            for (const item of itens) {
-              if (!item.variacao_id) continue;
-              try {
-                const variacao = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
-                const novoEstoque = (parseInt(variacao.estoque) || 0) + (parseInt(item.quantidade) || 1);
-                await pb.collection('variacoes').update(item.variacao_id, { estoque: novoEstoque }, { $autoCancel: false });
-                logger.info(`[StripeWebhook] Estoque devolvido para variação ${item.variacao_id}: ${variacao.estoque} -> ${novoEstoque}`);
-              } catch (errVar) {
-                logger.warn(`[StripeWebhook] Erro ao devolver estoque da variação ${item.variacao_id}: ${errVar.message}`);
+
+          const updateData = {
+            status: 'cancelado',
+          };
+
+          const novoHistorico = freshPedido.historico_status || [];
+          if (!novoHistorico.some(h => h.status === 'cancelado')) {
+            novoHistorico.push({
+              status: 'cancelado',
+              timestamp: new Date().toISOString(),
+              detalhes: 'Pedido cancelado por expiração da sessão de pagamento na Stripe.',
+            });
+            updateData.historico_status = novoHistorico;
+          }
+
+          await pb.collection(collectionName).update(pedido.id, updateData, { $autoCancel: false });
+          logger.info(`[StripeWebhook] Status do pedido #${pedido.id} atualizado para 'cancelado' por expiração com sucesso.`);
+
+          // Devolver estoque das variações (uma única vez, protegido pelo lock)
+          try {
+            let itens = freshPedido.itens;
+            if (typeof itens === 'string') {
+              try { itens = JSON.parse(itens); } catch (e) { itens = []; }
+            }
+            if (itens && Array.isArray(itens)) {
+              for (const item of itens) {
+                if (!item.variacao_id) continue;
+                try {
+                  const variacao = await pb.collection('variacoes').getOne(item.variacao_id, { $autoCancel: false });
+                  const novoEstoque = (parseInt(variacao.estoque) || 0) + (parseInt(item.quantidade) || 1);
+                  await pb.collection('variacoes').update(item.variacao_id, { estoque: novoEstoque }, { $autoCancel: false });
+                  logger.info(`[StripeWebhook] Estoque devolvido para variação ${item.variacao_id}: ${variacao.estoque} -> ${novoEstoque}`);
+                } catch (errVar) {
+                  logger.warn(`[StripeWebhook] Erro ao devolver estoque da variação ${item.variacao_id}: ${errVar.message}`);
+                }
               }
             }
+          } catch (errEstoque) {
+            logger.error(`[StripeWebhook] Erro geral ao processar retorno de estoque: ${errEstoque.message}`);
           }
-        } catch (errEstoque) {
-          logger.error(`[StripeWebhook] Erro geral ao processar retorno de estoque: ${errEstoque.message}`);
-        }
+        });
       }
     } else {
       logger.warn('[StripeWebhook] Nenhuma orderId encontrada nos metadados do session de expiração.');
@@ -483,15 +554,21 @@ router.post('/mercadopago', async (req, res) => {
       return res.status(200).json({ status: 'ignored', reason: 'no_id' });
     }
 
-    // 1. Validação de Assinatura HMAC SHA-256 (Nemotron P0 com Fallback Seguro)
+    // 1. Validação estrita de Assinatura HMAC SHA-256 (bloqueia assinatura inválida; IPN legado sem x-signature só via query.topic=payment)
     let isSignatureValid = false;
     const creds = await mercadoPagoService.getCredentials();
     if (creds.webhookSecret) {
-      isSignatureValid = mercadoPagoService.verifyWebhookSignature(req.headers, dataId, creds.webhookSecret);
-      if (!isSignatureValid) {
-        logger.warn(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC não coincidiu ou cabeçalhos ausentes para id=${dataId}. Prosseguindo com verificação estrita via API Oficial do Mercado Pago.`);
-      } else {
+      const hasSignatureHeader = Boolean(req.headers['x-signature']);
+      const isLegacyIpn = !hasSignatureHeader && query.topic === 'payment';
+      if (!isLegacyIpn) {
+        isSignatureValid = mercadoPagoService.verifyWebhookSignature(req.headers, dataId, creds.webhookSecret);
+        if (!isSignatureValid) {
+          logger.warn(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC inválida rejeitada para id=${dataId}.`);
+          return res.status(401).json({ status: 'invalid_signature' });
+        }
         logger.info(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC verificada com sucesso.`);
+      } else {
+        logger.info(`[MercadoPagoWebhook][${correlationId}] IPN legado (topic=payment) sem x-signature — validando estritamente via API Oficial.`);
       }
     }
 
@@ -502,13 +579,13 @@ router.post('/mercadopago', async (req, res) => {
       return res.status(200).json({ status: 'ignored', eventType });
     }
 
-    // 3. Consulta detalhes oficiais do pagamento na API do Mercado Pago
+    // 3. Consulta detalhes oficiais do pagamento na API do Mercado Pago (503 em falha transitória para retry do MP)
     let payment = null;
     try {
       payment = await mercadoPagoService.getPayment(dataId);
     } catch (errPayment) {
       logger.error(`[MercadoPagoWebhook][${correlationId}] Erro ao consultar pagamento ${dataId}: ${errPayment.message}`);
-      return res.status(200).json({ status: 'payment_lookup_failed' });
+      return res.status(503).json({ status: 'payment_lookup_failed' });
     }
 
     if (!payment) {
@@ -570,15 +647,22 @@ router.post('/mercadopago', async (req, res) => {
       }
     }
 
-    // 6. Idempotência Blindada (Nemotron P0)
-    if (pedido.status === 'confirmado' && pedido.mercadopago_payment_id === String(payment.id)) {
-      logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${orderId} já confirmado para o pagamento ${payment.id}. Idempotência garantida.`);
-      return res.status(200).json({ status: 'already_confirmed' });
-    }
+    // 6. Idempotência Atômica Blindada com Lock por Pedido (impede baixa dupla em webhooks simultâneos)
+    return await withLock(`order:${orderId}`, async () => {
+      const freshPedido = await pb.collection(collectionName).getOne(orderId, { $autoCancel: false }).catch(() => pedido);
+      if (freshPedido.status === 'confirmado' && freshPedido.mercadopago_payment_id === String(payment.id)) {
+        logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${orderId} já confirmado para o pagamento ${payment.id}. Idempotência garantida.`);
+        return res.status(200).json({ status: 'already_confirmed' });
+      }
+      pedido = freshPedido;
 
-    // 7. Processamento de Status Aprovado
-    if (payment.status === 'approved') {
-      const historico = pedido.historico_status || [];
+      // 7. Processamento de Status Aprovado
+      if (payment.status === 'approved') {
+        if (pedido.status === 'confirmado') {
+          logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${orderId} já estava confirmado. Ignorando reprocessamento.`);
+          return res.status(200).json({ status: 'already_confirmed' });
+        }
+        const historico = pedido.historico_status || [];
       if (!historico.some(h => h.status === 'confirmado')) {
         historico.push({
           status: 'confirmado',
@@ -649,8 +733,11 @@ router.post('/mercadopago', async (req, res) => {
             // Se houver solicitacao de revenda pendente, marca como aprovado
             try {
               const sols = await pb.collection('solicitacoes_revendedor').getFullList({
-                filter: `user_id = "${pedido.cliente_id}" || cpf_cnpj = "${pedido.cpf}"`,
-                $autoCancel: false
+                filter: pb.filter('user_id = {:uid} || cpf_cnpj = {:cpf}', {
+                  uid: String(pedido.cliente_id || ''),
+                  cpf: String(pedido.cpf || ''),
+                }),
+                $autoCancel: false,
               });
               for (const s of sols) {
                 if (s.status !== 'aprovado') {
@@ -699,10 +786,11 @@ router.post('/mercadopago', async (req, res) => {
       return res.status(200).json({ status: 'cancellation_processed' });
     }
 
-    return res.status(200).json({ status: 'unhandled_status', mpStatus: payment.status });
+      return res.status(200).json({ status: 'unhandled_status', mpStatus: payment.status });
+    });
   } catch (errGeneral) {
     logger.error(`[MercadoPagoWebhook][${correlationId}] Erro crítico no webhook: ${errGeneral.message}`);
-    return res.status(200).json({ status: 'error_caught', message: errGeneral.message });
+    return res.status(503).json({ status: 'error_retry', message: errGeneral.message });
   }
 });
 

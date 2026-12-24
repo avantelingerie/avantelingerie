@@ -12,6 +12,14 @@ import { mercadoPagoService } from '../services/mercadoPagoService.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+import {
+  isOrderPaidForMimos,
+  normalizeAppSlug,
+  resolveOrderMimoSlugs,
+  signMimoAccessToken,
+  verifyMimoAccessToken,
+} from '../services/mimoAccessService.js';
+
 const router = express.Router();
 
 // Cache em memória de alta performance para entrega instantânea de dados de PIX e Boleto
@@ -1298,6 +1306,80 @@ router.get('/order-status/:orderId', async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// CONTROLE DE ACESSO EXCLUSIVO AOS APPS VIP (/mimos/*) — LINK ASSINADO HMAC
+// ============================================================================
+
+// GET /payment/mimo-access/verify?t=<token>&app=<slug>
+router.get('/mimo-access/verify', (req, res) => {
+  const token = String(req.query?.t || '').trim();
+  const app = String(req.query?.app || '').trim();
+  const result = verifyMimoAccessToken(token, app);
+  if (!result.valid) {
+    return res.status(403).json({ valid: false, reason: result.reason });
+  }
+  return res.json({ valid: true, orderId: result.orderId, apps: result.apps });
+});
+
+// POST /payment/mimo-access/claim — cliente recupera acesso com numero_pedido + email
+router.post('/mimo-access/claim', async (req, res) => {
+  try {
+    const numeroPedido = String(req.body?.numero_pedido || '').trim();
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const appSlug = normalizeAppSlug(req.body?.app);
+    if (!numeroPedido || !email || !appSlug) {
+      return res.status(422).json({ error: 'Informe número do pedido, e-mail e aplicativo.' });
+    }
+
+    const found = await pb.collection('pedidos').getFullList({
+      filter: pb.filter('numero_pedido = {:n}', { n: numeroPedido }),
+      $autoCancel: false,
+    });
+    const order = found.find((o) => String(o.cliente_email || '').trim().toLowerCase() === email);
+    if (!order) {
+      return res.status(403).json({ error: 'Pedido não encontrado para este e-mail.' });
+    }
+    if (!isOrderPaidForMimos(order)) {
+      return res.status(403).json({ error: 'Este pedido ainda aguarda confirmação de pagamento para liberar o App VIP.' });
+    }
+    const entitledApps = resolveOrderMimoSlugs(order);
+    if (!entitledApps.includes(appSlug)) {
+      return res.status(403).json({ error: 'Este aplicativo VIP não faz parte dos itens liberados neste pedido.' });
+    }
+    const token = signMimoAccessToken({ orderId: order.id, apps: entitledApps });
+    return res.json({ ok: true, token, app: appSlug, apps: entitledApps });
+  } catch (err) {
+    logger.error(`[MimoAccess] Erro em /claim: ${err.message}`);
+    return res.status(500).json({ error: 'Não foi possível validar seu pedido no momento.' });
+  }
+});
+
+// POST /payment/mimo-access/order-tokens — emite links assinados para pedido pago na tela de confirmação
+router.post('/mimo-access/order-tokens', async (req, res) => {
+  try {
+    const orderId = String(req.body?.orderId || '').trim();
+    if (!orderId) return res.status(422).json({ error: 'orderId é obrigatório.' });
+
+    const order = await pb.collection('pedidos').getOne(orderId, { $autoCancel: false }).catch(() => null);
+    if (!order || !isOrderPaidForMimos(order)) {
+      return res.status(403).json({ error: 'Pedido não pago ou não encontrado.' });
+    }
+    const entitledApps = resolveOrderMimoSlugs(order);
+    if (entitledApps.length === 0) {
+      return res.json({ tokens: {} });
+    }
+    const token = signMimoAccessToken({ orderId: order.id, apps: entitledApps });
+    const tokens = {};
+    for (const slug of entitledApps) {
+      tokens[slug] = token;
+    }
+    return res.json({ tokens, apps: entitledApps });
+  } catch (err) {
+    logger.error(`[MimoAccess] Erro em /order-tokens: ${err.message}`);
+    return res.status(500).json({ error: 'Erro ao gerar links de acesso.' });
   }
 });
 

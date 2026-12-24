@@ -55,7 +55,34 @@ export default function OrderConfirmation() {
   const [showGiftLockModal, setShowGiftLockModal] = useState(false);
   const [isRegeneratingPix, setIsRegeneratingPix] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [mimoTokens, setMimoTokens] = useState({});
   const autoRegenAttemptedRef = useRef(null);
+
+  useEffect(() => {
+    if (!order?.isPaid || !order?.id) return;
+    let alive = true;
+    apiServerClient
+      .fetch('/payment/mimo-access/order-tokens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.tokens) setMimoTokens(d.tokens);
+      })
+      .catch(() => null);
+    return () => {
+      alive = false;
+    };
+  }, [order?.isPaid, order?.id]);
+
+  const buildMimoUrl = (appUrl) => {
+    const base = appUrl || '/mimos/maquina-de-vendas';
+    const slugKey = String(base).split('/').filter(Boolean).pop() || '';
+    const tok = mimoTokens[slugKey];
+    return tok ? `${base}?t=${encodeURIComponent(tok)}` : base;
+  };
 
   const isPixExpired = (pixExpiracao) => {
     if (!pixExpiracao) return true;
@@ -921,7 +948,7 @@ export default function OrderConfirmation() {
 
                         {order.isPaid ? (
                           <Button
-                            onClick={() => window.open(app.appUrl, '_blank', 'noopener,noreferrer')}
+                            onClick={() => window.open(buildMimoUrl(app.appUrl), '_blank', 'noopener,noreferrer')}
                             className="w-full bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] hover:from-[#F59E0B] hover:to-[#D4AF37] text-black font-extrabold text-xs uppercase tracking-wider py-5 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <ExternalLink className="w-3.5 h-3.5" /> Acessar App
@@ -966,7 +993,7 @@ export default function OrderConfirmation() {
                     <div className="mt-5 flex flex-wrap items-center gap-3 justify-center sm:justify-start w-full">
                       {order.isPaid ? (
                         <Button
-                          onClick={() => window.open(resolvedGift.appUrl || '/mimos/maquina-de-vendas', '_blank', 'noopener,noreferrer')}
+                          onClick={() => window.open(buildMimoUrl(resolvedGift.appUrl || '/mimos/maquina-de-vendas'), '_blank', 'noopener,noreferrer')}
                           className="w-full sm:w-auto bg-gradient-to-r from-[#D4AF37] via-[#F59E0B] to-[#D4AF37] hover:from-[#F59E0B] hover:to-[#D4AF37] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider px-8 py-6 rounded-2xl shadow-[0_6px_25px_rgba(212,175,55,0.4)] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <ExternalLink className="w-4 h-4 text-black" />

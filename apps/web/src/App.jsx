@@ -40,6 +40,7 @@ import AnalyticsTracker from '@/components/AnalyticsTracker.jsx';
 import MaquinaVendasAppPage from '@/pages/mimos/MaquinaVendasAppPage.jsx';
 import CinturaEsculpidaAppPage from '@/pages/mimos/CinturaEsculpidaAppPage.jsx';
 import EspelhoSecretoAppPage from '@/pages/mimos/EspelhoSecretoAppPage.jsx';
+import MimoAccessGuard from '@/components/MimoAccessGuard.jsx';
 
 // Admin Components
 import AdminLogin from '@/pages/admin/AdminLogin.jsx';
@@ -359,16 +360,16 @@ const AppInterceptor = () => {
               />
               <Route path="/cart" element={<ErrorBoundary><CartPage /></ErrorBoundary>} />
               
-              {/* Mimos e Apps VIP Interativos */}
-              <Route path="/mimos/maquina-de-vendas" element={<ErrorBoundary><MaquinaVendasAppPage /></ErrorBoundary>} />
+              {/* Mimos e Apps VIP Interativos (acesso exclusivo via link assinado pós-compra) */}
+              <Route path="/mimos/maquina-de-vendas" element={<ErrorBoundary><MimoAccessGuard appSlug="maquina-de-vendas"><MaquinaVendasAppPage /></MimoAccessGuard></ErrorBoundary>} />
               <Route path="/mimos/maquina-vendas" element={<Navigate to="/mimos/maquina-de-vendas" replace />} />
               <Route path="/app/maquina-vendas" element={<Navigate to="/mimos/maquina-de-vendas" replace />} />
               
-              <Route path="/mimos/cintura-esculpida" element={<ErrorBoundary><CinturaEsculpidaAppPage /></ErrorBoundary>} />
+              <Route path="/mimos/cintura-esculpida" element={<ErrorBoundary><MimoAccessGuard appSlug="cintura-esculpida"><CinturaEsculpidaAppPage /></MimoAccessGuard></ErrorBoundary>} />
               <Route path="/mimos/metodo-cintura-esculpida" element={<Navigate to="/mimos/cintura-esculpida" replace />} />
               <Route path="/app/cintura-esculpida" element={<Navigate to="/mimos/cintura-esculpida" replace />} />
 
-              <Route path="/mimos/espelho-secreto" element={<ErrorBoundary><EspelhoSecretoAppPage /></ErrorBoundary>} />
+              <Route path="/mimos/espelho-secreto" element={<ErrorBoundary><MimoAccessGuard appSlug="espelho-secreto"><EspelhoSecretoAppPage /></MimoAccessGuard></ErrorBoundary>} />
               <Route path="/mimos/o-espelho-secreto" element={<Navigate to="/mimos/espelho-secreto" replace />} />
               <Route path="/app/espelho-secreto" element={<Navigate to="/mimos/espelho-secreto" replace />} />
 

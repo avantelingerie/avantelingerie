@@ -19,6 +19,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { fmtBRL } from '@/lib/dropApi.js';
+import apiServerClient from '@/lib/apiServerClient';
 
 const CONFETTI_COLORS = [
   '#deb881',
@@ -133,6 +134,7 @@ function ConfettiRain({ durationMs = 7000 }) {
 
 export default function DropOrderConfirmation({ data, slug, settings, forceApproved = false }) {
   const [copied, setCopied] = useState(false);
+  const [mimoTokens, setMimoTokens] = useState({});
 
   const order = data?.order || {};
   const pay = data?.payment || {};
@@ -147,6 +149,32 @@ export default function DropOrderConfirmation({ data, slug, settings, forceAppro
     forceApproved ||
     order.drop_payment_status === 'approved' ||
     pay.status === 'approved';
+
+  useEffect(() => {
+    if (!isApproved || !order?.id || mimoApps.length === 0) return;
+    let alive = true;
+    apiServerClient
+      .fetch('/payment/mimo-access/order-tokens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.tokens) setMimoTokens(d.tokens);
+      })
+      .catch(() => null);
+    return () => {
+      alive = false;
+    };
+  }, [isApproved, order?.id, mimoApps.length]);
+
+  const buildMimoUrl = (appUrl) => {
+    if (!appUrl) return '#';
+    const slugKey = String(appUrl).split('/').filter(Boolean).pop() || '';
+    const tok = mimoTokens[slugKey];
+    return tok ? `${appUrl}?t=${encodeURIComponent(tok)}` : appUrl;
+  };
 
   const orderNumber = order.numero_pedido || order.id || '';
   const totalCents =
@@ -343,7 +371,7 @@ export default function DropOrderConfirmation({ data, slug, settings, forceAppro
                     <p className="mt-2 text-xs font-bold text-stone-900">{app.name}</p>
                     {isApproved && app.appUrl ? (
                       <Link
-                        to={app.appUrl}
+                        to={buildMimoUrl(app.appUrl)}
                         className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold text-white hover:opacity-95 transition"
                         style={{ background: 'var(--drop-primary)', borderRadius: 'var(--drop-radius)' }}
                       >
