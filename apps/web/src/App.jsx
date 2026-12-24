@@ -161,6 +161,12 @@ const StoreLayout = ({ children }) => {
                       location.pathname.includes('/order-confirmation') ||
                       location.pathname.includes('/categoria');
 
+  const isDropArea =
+    location.pathname.startsWith('/v/') ||
+    location.pathname.startsWith('/portal-revenda/drop') ||
+    location.pathname.startsWith('/drop-avante') ||
+    location.pathname.startsWith('/admin/drop');
+
   return (
     <div className="min-h-screen flex flex-col w-full bg-background font-sans">
       <Header />
@@ -168,7 +174,7 @@ const StoreLayout = ({ children }) => {
         {children}
       </main>
       <Footer />
-      <LiaWidget />
+      {!isDropArea && <LiaWidget />}
     </div>
   );
 };
@@ -407,7 +413,13 @@ const isCustomDropHost = () => {
 
 const GlobalStoreOverlays = () => {
   const location = useLocation();
-  if (import.meta.env.VITE_DROP_ENABLED === 'true' && (location.pathname.startsWith('/v/') || isCustomDropHost())) {
+  const isDropPath =
+    location.pathname.startsWith('/v/') ||
+    location.pathname.startsWith('/portal-revenda/drop') ||
+    location.pathname.startsWith('/drop-avante') ||
+    location.pathname.startsWith('/admin/drop') ||
+    isCustomDropHost();
+  if (isDropPath) {
     return null;
   }
   return (

@@ -55,71 +55,12 @@ const playLuxuryChime = () => {
   }
 };
 
-// Itens de fallback imediatos para garantir exibição instantânea sem depender de latência de rede
-const DEFAULT_PROOF_ITEMS = [
-  {
-    id: 'proof_1',
-    customer: 'Mariana S.',
-    location: 'Campinas, SP',
-    productName: 'Cropped Renda Chantilly com Aro',
-    productImage: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=200&auto=format&fit=crop&q=80',
-    productUrl: '/categoria/croppeds',
-    timeAgo: 'há 14 min',
-    tag: 'COMPRA REALIZADA',
-    type: 'varejo'
-  },
-  {
-    id: 'proof_2',
-    customer: 'Camila R.',
-    location: 'Belo Horizonte, MG',
-    productName: 'Calcinha Cinta Modeladora Alta Compressão',
-    productImage: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=200&auto=format&fit=crop&q=80',
-    productUrl: '/categoria/calcinhas',
-    timeAgo: 'há 28 min',
-    tag: 'Mais Vendido',
-    type: 'varejo'
-  },
-  {
-    id: 'proof_3',
-    customer: 'Juliana P.',
-    location: 'São Paulo, SP',
-    productName: 'Body Sensual em Renda com Aro',
-    productImage: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=200&auto=format&fit=crop&q=80',
-    productUrl: '/categoria/bodies',
-    timeAgo: 'há 42 min',
-    tag: 'Destaque de Fábrica',
-    type: 'varejo'
-  },
-  {
-    id: 'proof_4',
-    customer: 'Patrícia F.',
-    location: 'Nova Iguaçu, RJ',
-    productName: 'Kit Mostruário Revendedora de Fábrica',
-    productImage: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=200&auto=format&fit=crop&q=80',
-    productUrl: '/quero-revender',
-    timeAgo: 'há 1 hora',
-    tag: 'Nova Revendedora',
-    type: 'atacado'
-  },
-  {
-    id: 'proof_5',
-    customer: 'Renata M.',
-    location: 'Curitiba, PR',
-    productName: 'Baby Doll Seda Gloss com Renda',
-    productImage: 'https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=200&auto=format&fit=crop&q=80',
-    productUrl: '/categoria/pijamas',
-    timeAgo: 'há 2 horas',
-    tag: 'COMPRA REALIZADA',
-    type: 'varejo'
-  }
-];
-
 export default function SocialProofToast() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Inicia com os itens padrão garantidos para nunca renderizar vazio
-  const [items, setItems] = useState(DEFAULT_PROOF_ITEMS);
+  // Somente vendas reais retornadas pela API (zero dados fictícios)
+  const [items, setItems] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [isWobbling, setIsWobbling] = useState(false);
@@ -132,22 +73,24 @@ export default function SocialProofToast() {
     }
   });
 
-  const timerRef = useRef(null);
   const itemsRef = useRef(items);
 
   useEffect(() => {
     itemsRef.current = items;
   }, [items]);
 
-  // Guarda de rota: Desativado em rotas de checkout ou administrativas
+  // Guarda de rota: desativado em checkout, admin, login e em TODAS as rotas do Drop da Avante
   const isExcludedRoute =
     location.pathname.startsWith('/checkout') ||
     location.pathname.startsWith('/admin') ||
     location.pathname.startsWith('/confirmacao') ||
     location.pathname.startsWith('/order-confirmation') ||
-    location.pathname.startsWith('/login');
+    location.pathname.startsWith('/login') ||
+    location.pathname.startsWith('/v/') ||
+    location.pathname.startsWith('/drop-avante') ||
+    location.pathname.startsWith('/portal-revenda/drop');
 
-  // 1. Carregamento dos dados reais do backend via apiServerClient (/hcgi/api)
+  // 1. Carregamento exclusivo dos pedidos reais confirmados via backend (/hcgi/api)
   useEffect(() => {
     if (isDismissed || isExcludedRoute) return;
 
@@ -157,11 +100,11 @@ export default function SocialProofToast() {
         const res = await apiServerClient.fetch('/marketing/social-proof');
         if (!res.ok) return;
         const data = await res.json();
-        if (isMounted && data.items && Array.isArray(data.items) && data.items.length > 0) {
+        if (isMounted && Array.isArray(data.items)) {
           setItems(data.items);
         }
-      } catch (err) {
-        // Fallback já está ativo em items
+      } catch {
+        // Sem dados reais disponíveis, não exibe toast fictício
       }
     };
 
@@ -172,9 +115,9 @@ export default function SocialProofToast() {
     };
   }, [isDismissed, isExcludedRoute]);
 
-  // 2. Orquestração do ciclo de exibição das notificações
+  // 2. Orquestração do ciclo de exibição somente quando houver vendas reais carregadas
   useEffect(() => {
-    if (isDismissed || isExcludedRoute) {
+    if (isDismissed || isExcludedRoute || items.length === 0) {
       setIsVisible(false);
       return;
     }
@@ -186,7 +129,7 @@ export default function SocialProofToast() {
 
     const scheduleNext = (delay) => {
       showTimeout = setTimeout(() => {
-        if (!isMounted) return;
+        if (!isMounted || itemsRef.current.length === 0) return;
 
         // Dispara aparição com som elegante e micro-atração visual
         setIsVisible(true);
@@ -204,11 +147,11 @@ export default function SocialProofToast() {
 
           setIsVisible(false);
 
-          // Avança para o próximo item do catálogo
+          // Avança para o próximo item real
           const totalItems = itemsRef.current.length || 1;
           setCurrentIndex(prev => (prev + 1) % totalItems);
 
-          // Atualiza contador e agenda a próxima aparição após 17 segundos (intervalo de 15 a 20s)
+          // Atualiza contador e agenda a próxima aparição após 17 segundos
           setImpressionsCount(prev => {
             const nextCount = prev + 1;
             if (nextCount < 10 && isMounted) {
@@ -221,7 +164,7 @@ export default function SocialProofToast() {
       }, delay);
     };
 
-    // Primeira notificação surge aos 4.5 segundos após carregar a página
+    // Primeira notificação surge aos 4.5 segundos após carregar vendas reais
     scheduleNext(4500);
 
     return () => {
@@ -230,7 +173,7 @@ export default function SocialProofToast() {
       clearTimeout(hideTimeout);
       clearTimeout(wobbleTimeout);
     };
-  }, [isDismissed, isExcludedRoute]);
+  }, [isDismissed, isExcludedRoute, items.length]);
 
   if (isDismissed || isExcludedRoute || items.length === 0) {
     return null;

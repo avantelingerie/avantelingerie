@@ -262,87 +262,116 @@ const CURATED_PROOF_ITEMS = [
 router.get('/social-proof', async (req, res) => {
   try {
     const now = Date.now();
-    if (socialProofCache.data.length > 0 && (now - socialProofCache.timestamp < SOCIAL_PROOF_CACHE_TTL)) {
+    if (socialProofCache.timestamp > 0 && (now - socialProofCache.timestamp < SOCIAL_PROOF_CACHE_TTL)) {
       return res.json({ success: true, items: socialProofCache.data, cached: true });
     }
 
-    let realProofItems = [];
+    const realProofItems = [];
     try {
-      const records = await pb.collection('pedidos').getList(1, 15, {
-        filter: 'status != "cancelado"',
+      const records = await pb.collection('pedidos').getList(1, 20, {
+        filter: '(status = "confirmado" || status = "pago" || status = "enviado" || status = "entregue") && drop_order != true',
         sort: '-created',
-        $autoCancel: false
+        $autoCancel: false,
       });
 
-      if (records && records.items && records.items.length > 0) {
-        realProofItems = records.items.map((order, idx) => {
-          // Anonimização LGPD Estrita: Apenas Primeiro Nome + Inicial do Sobrenome
-          let customerName = 'Cliente VIP';
-          if (order.cliente_nome) {
-            const parts = order.cliente_nome.trim().split(/\s+/);
-            const first = parts[0].charAt(0).toUpperCase() + parts[0].slice(1).toLowerCase();
-            const lastInitial = parts.length > 1 ? parts[parts.length - 1].charAt(0).toUpperCase() + '.' : '';
-            customerName = lastInitial ? `${first} ${lastInitial}` : first;
-          }
+      const productCache = new Map();
 
-          // Localização
-          const city = (order.cidade || '').trim();
-          const state = (order.estado || '').trim().toUpperCase();
+      if (records && Array.isArray(records.items) && records.items.length > 0) {
+        for (const order of records.items) {
+          // Anonimização LGPD Estrita: Apenas Primeiro Nome + Inicial do Sobrenome
+          const rawName = String(order.cliente_nome || '').trim();
+          if (!rawName) continue;
+          const parts = rawName.split(/\s+/);
+          const first = parts[0].charAt(0).toUpperCase() + parts[0].slice(1).toLowerCase();
+          const lastInitial = parts.length > 1 ? `${parts[parts.length - 1].charAt(0).toUpperCase()}.` : '';
+          const customerName = lastInitial ? `${first} ${lastInitial}` : first;
+
+          // Localização real do cliente
+          const city = String(order.cidade || '').trim();
+          const state = String(order.estado || '').trim().toUpperCase();
           const location = city && state ? `${city}, ${state}` : (city || state || 'Brasil');
 
-          // Item adquirido
-          const itemsList = Array.isArray(order.itens) ? order.itens : (Array.isArray(order.items) ? order.items : []);
-          const firstItem = itemsList[0] || {};
-          const productName = firstItem.nome || firstItem.name || 'Peça Exclusiva Avante';
-          
-          let productImage = firstItem.imagem || firstItem.image || '';
-          if (!productImage || productImage.includes('placeholder')) {
-            productImage = CURATED_PROOF_ITEMS[idx % CURATED_PROOF_ITEMS.length].productImage;
+          // Item físico real adquirido (ignora mimos/digitais)
+          let itemsList = order.itens || order.items || [];
+          if (typeof itemsList === 'string') {
+            try { itemsList = JSON.parse(itemsList); } catch { itemsList = []; }
+          }
+          if (!Array.isArray(itemsList)) itemsList = [];
+          const physicalItems = itemsList.filter((it) => it && !it.is_mimo && !it.is_digital);
+          const firstItem = physicalItems[0];
+          if (!firstItem) continue;
+
+          const productName = String(firstItem.nome || firstItem.name || '').trim();
+          if (!productName) continue;
+
+          const prodId = String(firstItem.produto_id || firstItem.product_id || firstItem.id || '').trim();
+          let productImage = String(firstItem.imagem || firstItem.image || '').trim();
+          if (!productImage || productImage.includes('placeholder') || productImage.includes('unsplash.com')) {
+            productImage = '';
+            if (prodId) {
+              let prod = productCache.get(prodId);
+              if (prod === undefined) {
+                prod = await pb.collection('products').getOne(prodId, { $autoCancel: false }).catch(() => null);
+                productCache.set(prodId, prod);
+              }
+              if (prod) {
+                const imgs = getProductImages(prod);
+                if (imgs.length > 0) {
+                  productImage = imgs[0].startsWith('http') || imgs[0].startsWith('/')
+                    ? imgs[0]
+                    : `/hcgi/platform/api/files/products/${prod.id}/${imgs[0]}`;
+                }
+              }
+            }
           }
 
-          // Tempo relativo crível
-          const orderDate = order.created ? new Date(order.created) : new Date(now - (idx + 1) * 22 * 60 * 1000);
-          const diffMinutes = Math.max(7, Math.floor((now - orderDate.getTime()) / (1000 * 60)));
-          let timeAgo = `há ${diffMinutes} min`;
-          if (diffMinutes >= 60 && diffMinutes < 1440) {
-            const hours = Math.floor(diffMinutes / 60);
-            timeAgo = `há ${hours} ${hours === 1 ? 'hora' : 'horas'}`;
-          } else if (diffMinutes >= 1440) {
-            timeAgo = 'ontem';
+          // Nunca exibe imagem fictícia: se não houver foto real do produto, pula o registro
+          if (!productImage) continue;
+
+          // Tempo relativo real
+          const orderDate = order.created ? new Date(order.created) : null;
+          let timeAgo = 'recentemente';
+          if (orderDate && !Number.isNaN(orderDate.getTime())) {
+            const diffMinutes = Math.max(1, Math.floor((now - orderDate.getTime()) / (1000 * 60)));
+            if (diffMinutes < 60) {
+              timeAgo = `há ${diffMinutes} min`;
+            } else if (diffMinutes < 1440) {
+              const hours = Math.floor(diffMinutes / 60);
+              timeAgo = `há ${hours} ${hours === 1 ? 'hora' : 'horas'}`;
+            } else {
+              const days = Math.floor(diffMinutes / 1440);
+              timeAgo = days === 1 ? 'ontem' : `há ${days} dias`;
+            }
           }
 
-          const isRevenda = Number(order.valor_total) >= 280 || itemsList.length >= 6;
+          const isRevenda = Number(order.valor_total) >= 280 || physicalItems.length >= 6;
 
-          return {
+          realProofItems.push({
             id: order.id,
             customer: customerName,
             location,
             productName,
             productImage,
-            productUrl: firstItem.id ? `/produto/${firstItem.id}` : '/produto',
+            productUrl: prodId ? `/produto/${prodId}` : '/categoria/todas',
             timeAgo,
-            tag: isRevenda ? 'Nova Revendedora' : 'COMPRA REALIZADA',
-            type: isRevenda ? 'atacado' : 'varejo'
-          };
-        }).filter(item => Boolean(item.productName));
+            tag: isRevenda ? 'Compra Atacado' : 'COMPRA REALIZADA',
+            type: isRevenda ? 'atacado' : 'varejo',
+          });
+        }
       }
     } catch (pbErr) {
-      console.warn('[SocialProof] PocketBase sem pedidos recentes, usando curadoria:', pbErr.message);
+      console.warn('[SocialProof] Falha ao buscar pedidos reais:', pbErr.message);
     }
-
-    const finalItems = realProofItems.length >= 4 
-      ? realProofItems 
-      : [...realProofItems, ...CURATED_PROOF_ITEMS].slice(0, 8);
 
     socialProofCache = {
       timestamp: now,
-      data: finalItems
+      data: realProofItems,
     };
 
-    return res.json({ success: true, items: finalItems });
+    return res.json({ success: true, items: realProofItems });
   } catch (error) {
     console.error('[SocialProof] Erro ao carregar:', error.message);
-    return res.json({ success: true, items: CURATED_PROOF_ITEMS });
+    return res.json({ success: true, items: [] });
   }
 });
 
