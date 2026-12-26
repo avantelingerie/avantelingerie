@@ -1,4 +1,4 @@
-const { Client, LocalAuth } = require('whatsapp-web.js');
+const { Client, LocalAuth, MessageMedia } = require('whatsapp-web.js');
 const qrcode = require('qrcode');
 const fs = require('fs');
 const axios = require('axios');
@@ -6,6 +6,8 @@ const path = require('path');
 
 const API_URL = process.env.API_URL || 'http://api:3000'; // Usa o nome do container da API
 const MEDIA_DIR = process.env.MEDIA_DIR || '/var/www/public_media/imagens';
+const PUBLIC_MEDIA_ROOT = path.resolve(process.env.PUBLIC_MEDIA_ROOT || '/var/www/public_media');
+const mediaCache = new Map();
 
 console.log('Iniciando o Porteiro (WhatsApp Bot)...');
 
@@ -165,9 +167,9 @@ app.post('/disconnect', async (req, res) => {
 });
 
 app.post('/send', async (req, res) => {
-    const { phone, message } = req.body;
-    if (!phone || !message) {
-        return res.status(400).json({ erro: 'Telefone e mensagem são obrigatórios' });
+    const { phone, message, mediaPath } = req.body || {};
+    if (!phone || (!message && !mediaPath)) {
+        return res.status(400).json({ erro: 'Telefone e mensagem (ou mídia) são obrigatórios' });
     }
     
     try {
@@ -211,7 +213,27 @@ app.post('/send', async (req, res) => {
                 chatId = `${clean}@c.us`;
             }
         }
-        const safeMessage = String(message).normalize('NFC');
+        const safeMessage = message ? String(message).normalize('NFC') : '';
+        if (mediaPath) {
+            const resolved = path.resolve(String(mediaPath));
+            const rel = path.relative(PUBLIC_MEDIA_ROOT, resolved);
+            if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(resolved)) {
+                return res.status(400).json({ erro: 'Arquivo de mídia inválido ou não encontrado em public_media' });
+            }
+            const stat = fs.statSync(resolved);
+            const cached = mediaCache.get(resolved);
+            let media;
+            if (cached && cached.mtimeMs === stat.mtimeMs) {
+                media = cached.media;
+            } else {
+                media = MessageMedia.fromFilePath(resolved);
+                mediaCache.set(resolved, { mtimeMs: stat.mtimeMs, media });
+            }
+            await client.sendMessage(chatId, media, safeMessage ? { caption: safeMessage } : undefined);
+            console.log(`[Push] Mídia + legenda enviada com sucesso para ${chatId} (${path.basename(resolved)})`);
+            return res.json({ sucesso: true, chatId, media: path.basename(resolved) });
+        }
+
         await client.sendMessage(chatId, safeMessage);
         console.log(`[Push] Mensagem enviada com sucesso para ${chatId}`);
         res.json({ sucesso: true, chatId });

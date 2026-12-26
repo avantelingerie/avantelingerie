@@ -2,6 +2,7 @@ import { Router } from 'express';
 import crypto from 'crypto';
 import axios from 'axios';
 import pb from '../utils/pocketbaseClient.js';
+import { requireDropAdmin } from '../middleware/requireDropAuth.js';
 
 const router = Router();
 
@@ -563,6 +564,262 @@ router.post('/social/publish-product', async (req, res) => {
       success: false,
       error: `Erro ao publicar no Instagram: ${errorDetails}`
     });
+  }
+});
+
+// =========================================================================
+// CAMPANHA WHATSAPP DROP DA AVANTE 2027 (VÍDEO + SEGMENTAÇÃO AUTOMÁTICA)
+// Grupo 1: Já fez compra paga (vaga garantida no automático para 03/01/2027)
+// Grupo 2: Cadastrado que ainda não fez a primeira compra (corrida até 03/01)
+// =========================================================================
+const DROP_2027_VIDEO_PATH = '/var/www/public_media/video/tour-central-revendedoras.mp4';
+const PAID_STATUS_KEYWORDS = ['pago', 'aprovado', 'confirmado', 'enviado', 'despachado', 'entregue', 'concluido', 'concluído', 'paid', 'approved'];
+
+const drop2027DispatchState = {
+  running: false,
+  startedAt: null,
+  finishedAt: null,
+  total: 0,
+  sent: 0,
+  failed: 0,
+  sentPhones: new Set(),
+  lastErrors: [],
+};
+
+function normalizeBrPhone(raw) {
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (!digits || digits.length < 10) return '';
+  if (!digits.startsWith('55') && digits.length <= 11) digits = '55' + digits;
+  if (digits.length < 12 || digits.length > 13) return '';
+  return digits;
+}
+
+function phoneDedupKey(brDigits) {
+  return brDigits.slice(-8);
+}
+
+function extractFirstName(fullName) {
+  const clean = String(fullName || '').trim();
+  if (!clean) return 'tudo bem';
+  const first = clean.split(/\s+/)[0];
+  return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+}
+
+function buildDrop2027Message(group, rawName) {
+  const firstName = extractFirstName(rawName);
+  const greeting = firstName === 'tudo bem' ? 'Oi! Tudo bem?' : `Oi, *${firstName}*! Tudo bem?`;
+
+  if (group === 'compraram') {
+    return `${greeting} ✨
+
+Passando para te dar um recado importante em primeira mão: *a nossa grande virada de 2027 já tem data marcada — começa no dia 03 de Janeiro!* 🚀👑
+
+Por você já ter feito sua compra na *Avante Lingerie*, *sua vaga no Drop da Avante já está garantida no automático!*
+
+A partir de *03/01/2027*, você vai poder montar a *sua própria loja virtual de moda íntima* — com o seu nome, suas cores, banners prontos em 1 clique, *zero estoque parado*, entrega direto da nossa fábrica em Nova Friburgo e *saque PIX sem valor mínimo*.
+
+Já dá o play nesse vídeo que preparei mostrando a sua Central por dentro 👆
+*Fica atenta por aqui e já vai se preparando*, porque 2027 vai ser o ano da sua virada com a gente! 💖`;
+  }
+
+  return `${greeting} 🌸
+
+*Atenção — ainda dá tempo de entrar na nossa grande virada de 2027!* ✨
+
+No dia *03 de Janeiro de 2027*, vamos abrir oficialmente o *Drop da Avante*: um projeto exclusivo onde você tem a *sua própria loja virtual de moda íntima direto de fábrica*, com a sua marca, banners prontos, *zero estoque parado*, envio 100% por nossa conta e *saque PIX sem valor mínimo*.
+
+Dá uma olhada nesse vídeo do que espera por você lá dentro 👆
+Quem faz a *primeira compra na loja* já garante automaticamente a entrada para começar com a gente logo no dia *03/01*!
+
+*Corre que ainda dá tempo antes da virada* — me responde aqui se quiser o link para garantir sua primeira compra e não ficar de fora! 💛`;
+}
+
+async function sendWhatsAppVideo(phone, caption, mediaPath = DROP_2027_VIDEO_PATH) {
+  const hosts = [];
+  if (process.env.WHATSAPP_API_URL) hosts.push(process.env.WHATSAPP_API_URL.replace(/\/$/, ''));
+  hosts.push('http://whatsapp-bot:3000');
+  hosts.push('http://localhost:3000');
+  const uniqueHosts = [...new Set(hosts)];
+
+  let lastErr = null;
+  for (const host of uniqueHosts) {
+    try {
+      const r = await axios.post(
+        `${host}/send`,
+        { phone, message: caption, mediaPath },
+        { headers: { 'Content-Type': 'application/json; charset=utf-8' }, timeout: 90000 }
+      );
+      return { ok: true, host, data: r.data };
+    } catch (err) {
+      lastErr = err.response?.data?.detalhe || err.response?.data?.erro || err.message;
+    }
+  }
+  return { ok: false, error: lastErr || 'WhatsApp bot indisponível' };
+}
+
+async function collectSegmentedDropContacts() {
+  const [pedidos, users] = await Promise.all([
+    pb.collection('pedidos').getFullList({ fields: 'id,status,cliente_nome,nome_cliente,cliente_telefone,cliente_email,user_id' }).catch(() => []),
+    pb.collection('users').getFullList({ fields: 'id,name,nome,email,whatsapp,telefone,phone' }).catch(() => []),
+  ]);
+
+  const paidUserIds = new Set();
+  const paidEmails = new Set();
+  const paidPhoneKeys = new Set();
+  const compraramMap = new Map();
+
+  for (const p of pedidos) {
+    const st = String(p.status || '').toLowerCase();
+    const isPaid = PAID_STATUS_KEYWORDS.some((kw) => st.includes(kw));
+    if (!isPaid) continue;
+    if (p.user_id) paidUserIds.add(p.user_id);
+    if (p.cliente_email) paidEmails.add(String(p.cliente_email).trim().toLowerCase());
+    const phone = normalizeBrPhone(p.cliente_telefone);
+    if (phone) {
+      const key = phoneDedupKey(phone);
+      paidPhoneKeys.add(key);
+      if (!compraramMap.has(key)) {
+        compraramMap.set(key, { phone, nome: p.cliente_nome || p.nome_cliente || '' });
+      }
+    }
+  }
+
+  const naoCompraramMap = new Map();
+  for (const u of users) {
+    const phone = normalizeBrPhone(u.whatsapp || u.telefone || u.phone);
+    if (!phone) continue;
+    const key = phoneDedupKey(phone);
+    const email = String(u.email || '').trim().toLowerCase();
+    const nome = u.name || u.nome || '';
+
+    if (paidUserIds.has(u.id) || (email && paidEmails.has(email)) || paidPhoneKeys.has(key)) {
+      paidPhoneKeys.add(key);
+      if (!compraramMap.has(key)) compraramMap.set(key, { phone, nome });
+    } else if (!naoCompraramMap.has(key)) {
+      naoCompraramMap.set(key, { phone, nome });
+    }
+  }
+
+  return {
+    compraram: Array.from(compraramMap.values()),
+    naoCompraram: Array.from(naoCompraramMap.values()),
+  };
+}
+
+router.get('/campanha-drop-2027/preview', requireDropAdmin, async (_req, res) => {
+  try {
+    const { compraram, naoCompraram } = await collectSegmentedDropContacts();
+    res.json({
+      success: true,
+      compraramCount: compraram.length,
+      naoCompraramCount: naoCompraram.length,
+      total: compraram.length + naoCompraram.length,
+      videoPath: DROP_2027_VIDEO_PATH,
+      dispatch: {
+        running: drop2027DispatchState.running,
+        startedAt: drop2027DispatchState.startedAt,
+        finishedAt: drop2027DispatchState.finishedAt,
+        total: drop2027DispatchState.total,
+        sent: drop2027DispatchState.sent,
+        failed: drop2027DispatchState.failed,
+        alreadySentCount: drop2027DispatchState.sentPhones.size,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+router.post('/campanha-drop-2027/teste', requireDropAdmin, async (req, res) => {
+  try {
+    const phone = normalizeBrPhone(req.body?.phone);
+    const nome = String(req.body?.nome || 'Dooner').trim();
+    if (!phone) return res.status(400).json({ success: false, error: 'Informe um telefone válido com DDD' });
+
+    const msg1 = buildDrop2027Message('compraram', nome);
+    const r1 = await sendWhatsAppVideo(phone, msg1);
+    if (!r1.ok) return res.status(502).json({ success: false, step: 'mensagem_1', error: r1.error });
+
+    await new Promise((r) => setTimeout(r, 5000));
+
+    const msg2 = buildDrop2027Message('nao_compraram', nome);
+    const r2 = await sendWhatsAppVideo(phone, msg2);
+    if (!r2.ok) return res.status(502).json({ success: false, step: 'mensagem_2', mensagem1Enviada: true, error: r2.error });
+
+    res.json({
+      success: true,
+      phone,
+      nome,
+      mensagem1: { ok: true, chatId: r1.data?.chatId },
+      mensagem2: { ok: true, chatId: r2.data?.chatId },
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+router.post('/campanha-drop-2027/disparar', requireDropAdmin, async (req, res) => {
+  try {
+    if (req.body?.confirm !== 'DISPARAR_DROP_2027') {
+      return res.status(400).json({ success: false, error: 'Confirmação explícita (confirm: "DISPARAR_DROP_2027") obrigatória.' });
+    }
+    if (drop2027DispatchState.running) {
+      return res.status(409).json({ success: false, error: 'Já existe um disparo em andamento.' });
+    }
+
+    const grupo = req.body?.grupo || 'todos';
+    const { compraram, naoCompraram } = await collectSegmentedDropContacts();
+
+    const queue = [];
+    if (grupo === 'todos' || grupo === 'compraram') {
+      for (const c of compraram) queue.push({ ...c, group: 'compraram' });
+    }
+    if (grupo === 'todos' || grupo === 'nao_compraram') {
+      for (const c of naoCompraram) queue.push({ ...c, group: 'nao_compraram' });
+    }
+
+    const pending = queue.filter((c) => !drop2027DispatchState.sentPhones.has(phoneDedupKey(c.phone)));
+    drop2027DispatchState.running = true;
+    drop2027DispatchState.startedAt = new Date().toISOString();
+    drop2027DispatchState.finishedAt = null;
+    drop2027DispatchState.total = pending.length;
+    drop2027DispatchState.sent = 0;
+    drop2027DispatchState.failed = 0;
+    drop2027DispatchState.lastErrors = [];
+
+    // Disparo assíncrono em background com cadência humana segura (25s–45s)
+    (async () => {
+      try {
+        for (let i = 0; i < pending.length; i++) {
+          const item = pending[i];
+          const caption = buildDrop2027Message(item.group, item.nome);
+          const r = await sendWhatsAppVideo(item.phone, caption);
+          if (r.ok) {
+            drop2027DispatchState.sent += 1;
+            drop2027DispatchState.sentPhones.add(phoneDedupKey(item.phone));
+          } else {
+            drop2027DispatchState.failed += 1;
+            drop2027DispatchState.lastErrors.push({ phone: item.phone.slice(-4), error: r.error });
+          }
+          if (i < pending.length - 1) {
+            const delayMs = 25000 + Math.floor(Math.random() * 20000);
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+          }
+        }
+      } finally {
+        drop2027DispatchState.running = false;
+        drop2027DispatchState.finishedAt = new Date().toISOString();
+      }
+    })();
+
+    res.status(202).json({
+      success: true,
+      message: `Disparo segmentado iniciado em segundo plano para ${pending.length} contato(s) com cadência segura (25s–45s).`,
+      total: pending.length,
+      grupo,
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
