@@ -65,7 +65,7 @@ export async function requestPayout(pb = defaultPb, reseller, { amountCents, ide
     if (walletData.summary.negative_balance_cents > 0) {
       throw new HttpError(409, 'Saques bloqueados enquanto houver saldo negativo');
     }
-    if (amount < settings.min_payout_cents) {
+    if (settings.min_payout_cents > 0 && amount < settings.min_payout_cents) {
       throw new HttpError(422, `Valor mínimo para saque é R$ ${(settings.min_payout_cents / 100).toFixed(2)}`);
     }
     if (amount > walletData.summary.available_cents) {

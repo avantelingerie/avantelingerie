@@ -207,6 +207,7 @@ export async function getWalletSummary(pb = defaultPb, resellerId, nowMs = Date.
   const canRequestPayout =
     wallet.status === 'active' &&
     buckets.negative_balance_cents === 0 &&
+    buckets.available_cents > 0 &&
     buckets.available_cents >= settings.min_payout_cents;
 
   return {

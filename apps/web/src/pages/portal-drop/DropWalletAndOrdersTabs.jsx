@@ -198,7 +198,9 @@ function PayoutModal({ token, summary, minCents, onClose, onDone }) {
   const keyRef = useRef(newKey());
 
   const cents = toCents(amount);
-  const invalid = cents < minCents || cents > summary.available_cents;
+  const hasMin = Number(minCents) > 0;
+  const effectiveMin = hasMin ? Number(minCents) : 1;
+  const invalid = cents < effectiveMin || cents > summary.available_cents;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -224,7 +226,7 @@ function PayoutModal({ token, summary, minCents, onClose, onDone }) {
           <button type="button" onClick={onClose} aria-label="Fechar"><X className="h-5 w-5" /></button>
         </div>
         <p className="mt-2 text-sm text-neutral-600">
-          Disponível: <strong>{fmtBRL(summary.available_cents)}</strong> · Mínimo: {fmtBRL(minCents)}
+          Disponível: <strong>{fmtBRL(summary.available_cents)}</strong> · {hasMin ? `Mínimo: ${fmtBRL(minCents)}` : 'Sem valor mínimo'}
         </p>
         <label className="mt-4 block text-sm font-medium" htmlFor="payout-amount">Valor (R$)</label>
         <input
@@ -237,7 +239,9 @@ function PayoutModal({ token, summary, minCents, onClose, onDone }) {
         />
         {invalid && (
           <p className="mt-1 text-xs text-red-600">
-            O valor deve estar entre {fmtBRL(minCents)} e {fmtBRL(summary.available_cents)}.
+            {hasMin
+              ? `O valor deve estar entre ${fmtBRL(minCents)} e ${fmtBRL(summary.available_cents)}.`
+              : `Informe um valor maior que R$ 0,00 e até ${fmtBRL(summary.available_cents)}.`}
           </p>
         )}
         <div className="mt-5 flex justify-end gap-2">
@@ -321,7 +325,12 @@ export function WalletTab({ token }) {
             Chave PIX: <span className={hasPix ? 'text-emerald-800' : 'text-amber-800'}>{hasPix ? 'cadastrada' : 'não cadastrada'}</span>
           </div>
           <p className="mt-1.5 text-xs font-medium text-neutral-700">
-            Saque mínimo <strong className="text-neutral-950">{fmtBRL(settings.min_payout_cents)}</strong> · Ciclo semanal ({settings.payout_cycle_days}d) ·
+            {Number(settings.min_payout_cents) > 0 ? (
+              <>Saque mínimo <strong className="text-neutral-950">{fmtBRL(settings.min_payout_cents)}</strong></>
+            ) : (
+              <strong className="text-neutral-950">Saque sem valor mínimo</strong>
+            )}{' '}
+            · Ciclo semanal ({settings.payout_cycle_days}d) ·
             Taxa do gateway: {(settings.pix_fee_bps / 100).toFixed(0)}% PIX / {(settings.card_fee_bps / 100).toFixed(0)}% Cartão sobre o total pago
           </p>
           <p className="mt-0.5 text-xs font-medium text-neutral-700">
@@ -341,7 +350,7 @@ export function WalletTab({ token }) {
             type="button"
             disabled={!canRequest}
             onClick={() => setShowPayout(true)}
-            title={!hasPix ? 'Cadastre uma chave PIX primeiro' : !summary.can_request_payout ? 'Saldo abaixo do mínimo ou bloqueado' : ''}
+            title={!hasPix ? 'Cadastre uma chave PIX primeiro' : !summary.can_request_payout ? (Number(settings.min_payout_cents) > 0 ? 'Saldo abaixo do mínimo ou bloqueado' : 'Sem saldo disponível ou carteira bloqueada') : ''}
             className="rounded-xl bg-[#121212] px-4 py-2.5 text-xs font-semibold text-[#f3dfb8] shadow-xs transition hover:bg-neutral-800 disabled:opacity-40"
           >
             Solicitar saque

@@ -6,17 +6,19 @@ import {
   Heart,
   MessageCircle,
   PackageCheck,
+  Play,
   RefreshCw,
   ShieldCheck,
   Sparkles,
   Truck,
   Wallet,
 } from 'lucide-react';
+import { DROP_TOUR_POSTER_SRC } from '@/components/drop/DropTourVideoModal.jsx';
 
 const SUMMARY = [
   { icon: Coins, title: 'Você define o preço', text: 'Dentro da faixa piso/teto, com ganho claro por peça.' },
   { icon: Wallet, title: 'Saldo transparente', text: 'PIX: 9 dias após entrega. Cartão: 30 dias da venda + 9d pós-entrega.' },
-  { icon: Banknote, title: 'Saque mínimo R$ 50', text: 'Ciclo semanal, direto na sua chave Pix cadastrada.' },
+  { icon: Banknote, title: 'Saque sem valor mínimo', text: 'Ciclo semanal, direto na sua chave Pix cadastrada.' },
   { icon: PackageCheck, title: 'A Avante cuida de tudo', text: 'Produção, estoque, embalagem, envio, NF-e e logística reversa.' },
 ];
 
@@ -118,7 +120,7 @@ const SECTIONS = [
         q: 'Como funcionam os saques?',
         a: (
           <ul className="list-disc space-y-1 pl-5">
-            <li>Valor mínimo de <strong>R$ 50,00</strong> por solicitação de saque.</li>
+            <li><strong>Sem valor mínimo</strong> por solicitação de saque — você saca qualquer saldo disponível.</li>
             <li>Ciclo <strong>semanal</strong>: as solicitações são analisadas e pagas pela equipe financeira da Avante.</li>
             <li>Pagamento via <strong>Pix</strong> direto para a chave cadastrada na aba “Carteira & Saques”.</li>
           </ul>
@@ -269,7 +271,7 @@ const SECTIONS = [
   },
 ];
 
-export default function DropPoliciesFaqTab() {
+export default function DropPoliciesFaqTab({ onOpenTour }) {
   const [openKey, setOpenKey] = useState('pricing-0');
 
   const toggle = (key) => setOpenKey((prev) => (prev === key ? '' : key));
@@ -305,6 +307,54 @@ export default function DropPoliciesFaqTab() {
           ))}
         </div>
       </div>
+
+      {/* Card Editorial: Tour em Vídeo (100% marca própria) */}
+      {onOpenTour && (
+        <div className="overflow-hidden rounded-2xl border border-[#b08646]/55 bg-gradient-to-br from-[#14110E] via-[#1c1712] to-[#12100E] p-5 text-white shadow-[0_10px_32px_rgba(18,18,18,0.16)] sm:p-6">
+          <div className="grid items-center gap-6 md:grid-cols-12">
+            <div className="space-y-3 md:col-span-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c59b5f]/45 bg-[#c59b5f]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#f0d8a8]">
+                <Play className="h-3 w-3 fill-current" /> Tour Oficial em Vídeo · 4 min
+              </span>
+              <h3 className="font-serif text-xl font-semibold text-white sm:text-2xl">
+                Prefere ver na prática? Conheça cada aba da sua Central
+              </h3>
+              <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                Assista ao passo a passo completo: como personalizar sua vitrine e aplicar banners prontos em 1 clique, configurar preços com o simulador de lucro, conectar domínio próprio e acompanhar seus saques PIX sem valor mínimo.
+              </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={onOpenTour}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#c59b5f] to-[#e6c78f] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#121212] shadow-[0_8px_24px_rgba(197,155,95,0.35)] transition hover:brightness-105"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" /> Assistir Tour Completo
+                </button>
+              </div>
+            </div>
+            <div className="md:col-span-5">
+              <button
+                type="button"
+                onClick={onOpenTour}
+                aria-label="Assistir ao tour em vídeo da Central das Revendedoras"
+                className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-[#c59b5f]/45 bg-black shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c59b5f]"
+              >
+                <img
+                  src={DROP_TOUR_POSTER_SRC}
+                  alt="Capa do Tour Oficial da Central das Revendedoras"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition group-hover:bg-black/20">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#f0d8a8]/80 bg-[#121212]/85 text-[#e6c78f] shadow-[0_0_28px_rgba(197,155,95,0.55)] transition group-hover:scale-110">
+                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Acordeão por Categoria */}
       <div className="space-y-5">

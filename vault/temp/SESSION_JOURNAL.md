@@ -1,3207 +1,6 @@
 # SESSION_JOURNAL.md (rotated - earlier entries trimmed)
 
-pt-pt&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=4756
-- status: 0
-- durationMs: 82
-
-## 2026-12-23 19:29:00.558Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:29:04.562Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=330320357.1798054137&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385423~123322203~125040403~125040411&tft=1798054140145&tfd=4427&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 4417
-
-## 2026-12-23 19:29:04.563Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:29:04.585Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798054140110&cv=11&fst=1798054140110&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=6&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 4453
-
-## 2026-12-23 19:29:04.586Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:29:05.629Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798054136662&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616985~115938465~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=13&tfd=9811
-- status: 0
-- durationMs: 100
-
-## 2026-12-23 19:29:05.629Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:36:09.083Z click
-- element: {"tag":"a","role":null,"ariaLabel":"Sacola com 1 item(ns), total R$ 43,45","name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"1R$ 43,45"}
-
-## 2026-12-23 19:36:09.181Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- via: pushState
-
-## 2026-12-23 19:36:12.421Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798054136662&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=3&tag_exp=115616985~115938465~115938468~120213116~120385422~124411063~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798048797&sct=6&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=429726&tfd=434504
-- status: 0
-- durationMs: 2200
-
-## 2026-12-23 19:36:12.422Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:36:20.952Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: popstate
-
-## 2026-12-23 19:36:27.053Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798054136662&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=4&tag_exp=115616985~115938465~115938468~120213116~120385422~124411063~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&sid=1798048797&sct=6&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=11742&tfd=451261
-- status: 0
-- durationMs: 74
-
-## 2026-12-23 19:36:27.053Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:45:17.519Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 19:45:19.530Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798055119405&cv=11&fst=1798055119405&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=14&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 108
-
-## 2026-12-23 19:45:19.531Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:45:19.538Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=56163509.1798055117&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&tft=1798055119436&tfd=3774&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 102
-
-## 2026-12-23 19:45:19.538Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:45:19.954Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798055116842&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616986~115938465~115938468~119404697~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&_et=1&tfd=4126
-- status: 0
-- durationMs: 167
-
-## 2026-12-23 19:45:19.954Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:45:24.868Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798055116842&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616986~115938465~115938468~119404697~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=20&tfd=9131
-- status: 0
-- durationMs: 75
-
-## 2026-12-23 19:45:24.868Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 19:54:26.963Z click
-- element: {"tag":"header","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidasAtendimento1R$ 43,45"}
-
-## 2026-12-23 19:54:49.763Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidasAtendimento1R$ 43,45"}
-
-## 2026-12-23 19:54:59.931Z click
-- element: {"tag":"main","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"\n        @keyframes drop-marquee {\n          0%   { transform: translate3d(0, 0, 0); }\n          100% { transform: translate3d(-50%, 0, 0); }\n        }\n        .drop-marquee-inner {\n          display: flex;\n          width: max-content;\n          animation: drop-marquee 28s linear infinite;\n          will-change: transform;\n        }\n        .drop-marquee:hover .drop-marquee-inner {\n          animation-play-state: paused;\n        }\n      Parcele em até 6x no cartãoPIX com aprovação imediataEnvio com rastreio para todo o BrasilCompra 100% segura e protegidaTroca facilitada em até 7 diasAcabamento premium e toque macioParcele em até 6x no cartãoPIX com aprovação imediataEnvio com rastreio para todo o BrasilCompra 100% segura e protegidaTroca facilitada em até 7 diasAcabamento premium e toque macioTodasPijamaCroppedConjuntosLingerie de alta costura selecionada com carinho.Peças delicadas, pensadas para realçar sua essência.23% OFFPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGa partir de R$ 74,25em até 6x de R$ 12,38 no cartãoVer peça23% OFF+3Cropped Regata Canelada Gola Altaa partir de R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça23% OFFPijama Feminino Short Doll Suede Confortável Tecido Leve e Macio Fresquinhoa partir de R$ 21,60em até 2x de R$ 10,80 no cartãoVer peça23% OFFConjunto Renda Luxo Demoa partir de R$ 99,00em até 6x de R$ 16,50 no cartãoVer peçaCompra tranquila & seguraPerguntas FrequentesReunimos as principais respostas para você escolher suas peças com total confiança.É seguro comprar nesta loja?Quais são as formas de pagamento aceitas?Como funciona o envio e o código de rastreio?A embalagem é discreta?Posso trocar ou devolver se não servir?Como escolher o tamanho ideal da minha peça?As fotos são reais das peças?Como acompanho meu pedido ou falo com a loja?Ainda ficou com alguma dúvida?Fale diretamente pelo WhatsApp — teremos prazer em ajudar na sua escolha.Tirar dúvida no WhatsApp"}
-
-## 2026-12-23 19:55:16.537Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.555Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.559Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.562Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.564Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.566Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.568Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.570Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.575Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.577Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.580Z focus
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.582Z blur
-- element: {"tag":"textarea","role":null,"ariaLabel":null,"name":null,"type":null,"id":"cz-clipboard-copier","placeholder":null,"label":"cz-clipboard-copier","value":"#A58A31","valueLength":7,"text":""}
-
-## 2026-12-23 19:55:16.737Z click
-- element: {"tag":"a","role":null,"ariaLabel":"Sacola com 1 item(ns), total R$ 43,45","name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"1R$ 43,45"}
-
-## 2026-12-23 19:55:41.097Z click
-- element: {"tag":"header","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidasAtendimento1R$ 43,45"}
-
-## 2026-12-23 20:00:43.549Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:00:46.309Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=164723495.1798056045&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798056044673&tfd=3732&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1636
-
-## 2026-12-23 20:00:46.311Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:46.329Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056044577&cv=11&fst=1798056044577&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1660
-
-## 2026-12-23 20:00:46.329Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:47.263Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056047075&cv=11&fst=1798056047075&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 165
-
-## 2026-12-23 20:00:47.263Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:47.266Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=164723495.1798056045&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798056047115&tfd=6175&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 150
-
-## 2026-12-23 20:00:47.266Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:47.278Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 2603
-
-## 2026-12-23 20:00:47.278Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:47.619Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056042638&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~120213116~120385423~124896445~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=6602
-- status: 0
-- durationMs: 75
-
-## 2026-12-23 20:00:47.619Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:00:52.640Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056042638&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~120213116~120385423~124896445~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=23&tfd=11606
-- status: 0
-- durationMs: 93
-
-## 2026-12-23 20:00:52.642Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:03.867Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:11:03.836Z load
-- url: http://localhost:3000/admin/drop/dominios
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:11:05.443Z load
-- url: http://localhost:3000/admin/drop/ranking
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:11:06.486Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1694927537.1798056664&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124411063~125040403~125040411&tft=1798056666315&tfd=7313&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 170
-
-## 2026-12-23 20:11:06.488Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:06.491Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056666292&cv=11&fst=1798056666292&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 184
-
-## 2026-12-23 20:11:06.491Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:06.650Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056665814&cv=11&fst=1798056665814&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&rcb=6&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 730
-
-## 2026-12-23 20:11:06.653Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:06.755Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&scrsrc=www.googletagmanager.com&rnd=1675411748.1798056666&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385423~123322203~125040403~125040411&tft=1798056665928&tfd=5737&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 826
-
-## 2026-12-23 20:11:06.755Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:08.005Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056662649&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=7908
-- status: 0
-- durationMs: 1094
-
-## 2026-12-23 20:11:08.005Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:08.218Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 2284
-
-## 2026-12-23 20:11:08.218Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:12.009Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056662649&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~124411064~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=12926
-- status: 0
-- durationMs: 78
-
-## 2026-12-23 20:11:12.010Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:12.819Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 712
-
-## 2026-12-23 20:11:12.820Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste: 
-
-## 2026-12-23 20:11:10.697Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056670137&cv=11&fst=1798056670137&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 313
-
-## 2026-12-23 20:11:10.698Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:10.800Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=123883976.1798056664&navt=r&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798056670586&tfd=9090&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 160
-
-## 2026-12-23 20:11:10.800Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:12.706Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za208xf1&_p=1798056662687&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=19&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=10590
-- status: 0
-- durationMs: 618
-
-## 2026-12-23 20:11:12.706Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:13.169Z network.error
-- method: POST
-- url: http://localhost:3000/hcgi/api/drop/attribution
-- status: 500
-- statusText: Internal Server Error
-- requestBody: {"slug":"ana-boutique-teste","utm":{}}
-- durationMs: 1066
-
-## 2026-12-23 20:11:13.172Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/attribution: 
-
-## 2026-12-23 20:11:14.054Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/notificacoes
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 1147
-
-## 2026-12-23 20:11:14.060Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/notificacoes: 
-
-## 2026-12-23 20:11:14.416Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/admin/drop/settings
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 271
-
-## 2026-12-23 20:11:14.420Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/admin/drop/domains
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 264
-
-## 2026-12-23 20:11:14.421Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/admin/drop/settings: 
-
-## 2026-12-23 20:11:14.426Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/admin/drop/domains: 
-
-## 2026-12-23 20:11:15.228Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056675017&cv=11&fst=1798056675017&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&rcb=6&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 190
-
-## 2026-12-23 20:11:15.228Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:15.290Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&scrsrc=www.googletagmanager.com&rnd=1675411748.1798056666&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385423~123322203~125040403~125040411&tft=1798056675049&tfd=14859&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 241
-
-## 2026-12-23 20:11:15.290Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:15.372Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 331
-
-## 2026-12-23 20:11:15.373Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
-
-## 2026-12-23 20:11:15.374Z console.warn
-- text: Coming Soon API returned non-OK status - defaulting to normal mode
-
-## 2026-12-23 20:11:15.882Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/notificacoes
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 442
-
-## 2026-12-23 20:11:16.236Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/notificacoes: 
-
-## 2026-12-23 20:11:16.772Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/admin/drop/ranking?period=all&sortBy=revenue
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 72
-
-## 2026-12-23 20:11:16.774Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/admin/drop/ranking?period=all&sortBy=revenue: 
-
-## 2026-12-23 20:11:17.282Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798056662687&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=19&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=15705
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 20:11:17.282Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:21.323Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056663594&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938468~120213116~120385423~125040403~125040411&sid=1798056662&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Franking&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Franking&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=21041
-- status: 0
-- durationMs: 90
-
-## 2026-12-23 20:11:21.324Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:24.541Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:11:25.814Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1955994224.1798056684&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119404696~119860443~120385423~123322203~125040403~125040411&tft=1798056685498&tfd=2749&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 316
-
-## 2026-12-23 20:11:25.815Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:25.817Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056685481&cv=11&fst=1798056685481&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119404696~119860443~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=4&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 323
-
-## 2026-12-23 20:11:25.817Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:25.859Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 363
-
-## 2026-12-23 20:11:25.869Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
-
-## 2026-12-23 20:11:25.870Z console.warn
-- text: Coming Soon API returned non-OK status - defaulting to normal mode
-
-## 2026-12-23 20:11:25.923Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056683896&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~119860443~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=3082
-- status: 0
-- durationMs: 93
-
-## 2026-12-23 20:11:25.923Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:25.995Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 16
-
-## 2026-12-23 20:11:25.996Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste: 
-
-## 2026-12-23 20:11:30.909Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056683896&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~119860443~120213116~120385422~124411063~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=186&tfd=8083
-- status: 0
-- durationMs: 77
-
-## 2026-12-23 20:11:30.909Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:38.665Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:11:39.707Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056699487&cv=11&fst=1798056699487&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 213
-
-## 2026-12-23 20:11:39.707Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:39.708Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=28342500.1798056698&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385423~123322203~125040403~125040411&tft=1798056699498&tfd=2370&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 210
-
-## 2026-12-23 20:11:39.708Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:39.718Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/configuracoes/modo-em-breve
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 222
-
-## 2026-12-23 20:11:39.725Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/configuracoes/modo-em-breve: 
-
-## 2026-12-23 20:11:39.726Z console.warn
-- text: Coming Soon API returned non-OK status - defaulting to normal mode
-
-## 2026-12-23 20:11:39.795Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056697599&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=14&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616986~115938465~115938468~119793973~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2573
-- status: 0
-- durationMs: 93
-
-## 2026-12-23 20:11:39.795Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:11:39.800Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 16
-
-## 2026-12-23 20:11:39.800Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste: 
-
-## 2026-12-23 20:11:44.793Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056697599&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=14&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616986~115938465~115938468~119793973~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=111&tfd=7588
-- status: 0
-- durationMs: 75
-
-## 2026-12-23 20:11:44.793Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:53.091Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:12:57.287Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056772621&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=0&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~119404696~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=5796
-- status: 0
-- durationMs: 151
-
-## 2026-12-23 20:12:57.296Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:57.308Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1194957904.1798056776&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&tft=1798056775677&tfd=4336&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1630
-
-## 2026-12-23 20:12:57.308Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:57.325Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056775580&cv=11&fst=1798056775580&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1655
-
-## 2026-12-23 20:12:57.325Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:57.327Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1648
-
-## 2026-12-23 20:12:57.327Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:57.328Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1194957904.1798056776&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&tft=1798056776622&tfd=5281&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 706
-
-## 2026-12-23 20:12:57.328Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:12:57.330Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056776590&cv=11&fst=1798056776590&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 731
-
-## 2026-12-23 20:12:57.330Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:13:02.335Z load
-- url: http://localhost:3000/admin/drop/dominios
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:13:02.672Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056772621&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=0&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938469~119404696~120213116~120385422~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=20&tfd=11001
-- status: 0
-- durationMs: 299
-
-## 2026-12-23 20:13:02.738Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:13:04.104Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056783894&cv=11&fst=1798056783894&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 183
-
-## 2026-12-23 20:13:04.104Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:13:04.109Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=1372989537.1798056782&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~125040403~125040411&tft=1798056783924&tfd=2704&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 185
-
-## 2026-12-23 20:13:04.109Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:13:04.561Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056781909&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~118012008~120213116~120385423~124896444~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=3265
-- status: 0
-- durationMs: 76
-
-## 2026-12-23 20:13:04.561Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:13:10.374Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056781909&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938469~118012008~120213116~120385423~124896444~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=18&tfd=9051
-- status: 0
-- durationMs: 101
-
-## 2026-12-23 20:13:10.375Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:02.728Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:15:03.208Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1284519950.1798056903&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124896444~125040403~125040411&tft=1798056902905&tfd=844&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 303
-
-## 2026-12-23 20:15:03.209Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:03.214Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056902879&cv=11&fst=1798056902879&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 311
-
-## 2026-12-23 20:15:03.214Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:03.276Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 370
-
-## 2026-12-23 20:15:03.276Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:04.125Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: replaceState
-
-## 2026-12-23 20:15:04.312Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798056904183&cv=11&fst=1798056904183&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 119
-
-## 2026-12-23 20:15:04.312Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:04.355Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1284519950.1798056903&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124896444~125040403~125040411&tft=1798056904201&tfd=2141&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 153
-
-## 2026-12-23 20:15:04.355Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:04.798Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798056902620&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=18&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798056662&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2471
-- status: 0
-- durationMs: 266
-
-## 2026-12-23 20:15:04.798Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:15:09.684Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798056902620&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=18&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798056662&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=42&tfd=7539
-- status: 0
-- durationMs: 84
-
-## 2026-12-23 20:15:09.684Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:18:25.951Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:18:29.399Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1184022237.1798057106&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411062~125040403~125040411&tft=1798057109258&tfd=5579&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 141
-
-## 2026-12-23 20:18:29.401Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:18:29.417Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798057109226&cv=11&fst=1798057109226&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 174
-
-## 2026-12-23 20:18:29.417Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:18:29.771Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798057105306&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=6012
-- status: 0
-- durationMs: 79
-
-## 2026-12-23 20:18:29.771Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:18:34.775Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798057105306&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=16&tfd=11017
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 20:18:34.776Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:05.766Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:35:07.036Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=16&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1594176614.1798058107&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411064~125040403~125040411&tft=1798058106847&tfd=2981&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 189
-
-## 2026-12-23 20:35:07.038Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:07.042Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798058106786&cv=11&fst=1798058106786&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411064~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=16&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 198
-
-## 2026-12-23 20:35:07.042Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:07.053Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 204
-
-## 2026-12-23 20:35:07.053Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:07.970Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798058107868&cv=11&fst=1798058107868&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411064~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=16&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 93
-
-## 2026-12-23 20:35:07.970Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:08.019Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=16&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1594176614.1798058107&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411064~125040403~125040411&tft=1798058107888&tfd=4023&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 130
-
-## 2026-12-23 20:35:08.019Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:08.371Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798058105260&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~120213116~120385423~124896445~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=4336
-- status: 0
-- durationMs: 169
-
-## 2026-12-23 20:35:08.371Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:35:13.273Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058105260&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938469~120213116~120385423~124896445~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=9&tfd=9337
-- status: 0
-- durationMs: 70
-
-## 2026-12-23 20:35:13.273Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:07.235Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:43:12.000Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798058586610&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385423~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=6664
-- status: 0
-- durationMs: 116
-
-## 2026-12-23 20:43:12.000Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:14.666Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 3351
-
-## 2026-12-23 20:43:14.666Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:14.716Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=108759137.1798058591&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~124411062~125040403~125040411&tft=1798058591314&tfd=6095&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 3402
-
-## 2026-12-23 20:43:14.717Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:14.717Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798058591297&cv=11&fst=1798058591297&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 3406
-
-## 2026-12-23 20:43:14.717Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:14.724Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798058591231&cv=11&fst=1798058591231&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 3434
-
-## 2026-12-23 20:43:14.725Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:43:16.960Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058586610&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385423~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=23&tfd=11666
-- status: 0
-- durationMs: 76
-
-## 2026-12-23 20:43:16.960Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:44:02.671Z click
-- element: {"tag":"header","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidasAtendimento1R$ 43,45"}
-
-## 2026-12-23 20:47:30.164Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 20:47:35.116Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798058849411&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=5763
-- status: 0
-- durationMs: 1429
-
-## 2026-12-23 20:47:35.116Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:47:36.105Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1856266743.1798058850&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411062~125040403~125040411&tft=1798058853180&tfd=5256&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 2925
-
-## 2026-12-23 20:47:36.105Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:47:36.110Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798058853154&cv=11&fst=1798058853154&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 2943
-
-## 2026-12-23 20:47:36.110Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:47:38.764Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058849411&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&sid=1798048797&sct=6&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=13&tfd=10768
-- status: 0
-- durationMs: 72
-
-## 2026-12-23 20:47:38.764Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:50:26.308Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Preto Escuro Morangos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:50:27.853Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Lilás Claro Corações","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:50:29.405Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Azul Marinho Margaridas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:51:07.743Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFFPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGa partir de R$ 74,25em até 6x de R$ 12,38 no cartãoVer peça"}
-
-## 2026-12-23 20:51:07.750Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/40bnrds09kg7dio
-- via: pushState
-
-## 2026-12-23 20:51:10.035Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058849411&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=400x512&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=3&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2F40bnrds09kg7dio&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798048797&sct=6&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=203253&tfd=220884
-- status: 0
-- durationMs: 1225
-
-## 2026-12-23 20:51:10.035Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:51:19.538Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:51:20.577Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:51:43.023Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"P (38-40)"}
-
-## 2026-12-23 20:51:44.468Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Guia de Medidas"}
-
-## 2026-12-23 20:51:53.159Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Fechar guia de medidas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:52:01.305Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tecido & Conforto"}
-
-## 2026-12-23 20:52:02.703Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Modelagem & Caimento"}
-
-## 2026-12-23 20:52:05.290Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Compra Segura"}
-
-## 2026-12-23 20:52:15.682Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"5 coresPijama Feminino Short Doll Suede Confortável Tecido Leve e Macio Fresquinhoa partir de R$ 21,60em até 6x no cartãoVer peça"}
-
-## 2026-12-23 20:52:15.687Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/yh5di7bkb7nc3tt
-- via: pushState
-
-## 2026-12-23 20:52:18.909Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058849411&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=400x512&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=4&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fyh5di7bkb7nc3tt&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2F40bnrds09kg7dio&sid=1798048797&sct=6&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=67891&tfd=288783
-- status: 0
-- durationMs: 2202
-
-## 2026-12-23 20:52:18.909Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:52:22.023Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique Íntima"}
-
-## 2026-12-23 20:52:22.041Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: pushState
-
-## 2026-12-23 20:52:28.164Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798058849411&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=400x512&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=5&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fyh5di7bkb7nc3tt&sid=1798048797&sct=6&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=6353&tfd=300156
-- status: 0
-- durationMs: 84
-
-## 2026-12-23 20:52:28.164Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 20:57:15.096Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Preta","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:57:16.702Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Cinza","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 20:57:18.085Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Vinho","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 21:01:29.052Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:30.255Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:32.291Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:33.770Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:34.623Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:36.139Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:37.554Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:40.987Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:41.129Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:41.825Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:42.045Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Tamanhos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tamanhos"}
-
-## 2026-12-23 21:01:43.406Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Guia de Medidas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Medidas"}
-
-## 2026-12-23 21:01:52.527Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Fechar guia de medidas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 21:05:59.152Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"A embalagem é discreta?"}
-
-## 2026-12-23 21:06:01.099Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"A embalagem é discreta?"}
-
-## 2026-12-23 21:15:42.157Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Pijama"}
-
-## 2026-12-23 21:24:37.428Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Todas"}
-
-## 2026-12-23 21:26:37.456Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 21:26:40.203Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 2580
-
-## 2026-12-23 21:26:40.205Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:40.243Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=907112772.1798061198&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404696~120385423~123322203~125040403~125040411&tft=1798061197621&tfd=3370&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 2621
-
-## 2026-12-23 21:26:40.243Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:40.245Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798061197558&cv=11&fst=1798061197558&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404696~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=6&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 2628
-
-## 2026-12-23 21:26:40.246Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:41.313Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798061201160&cv=11&fst=1798061201160&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404696~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=6&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 139
-
-## 2026-12-23 21:26:41.313Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:41.316Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=907112772.1798061198&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404696~120385423~123322203~125040403~125040411&tft=1798061201190&tfd=6939&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 123
-
-## 2026-12-23 21:26:41.316Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:41.755Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&sid=1798061195&sct=7&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=7398
-- status: 0
-- durationMs: 105
-
-## 2026-12-23 21:26:41.755Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:26:46.738Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&sid=1798061195&sct=7&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=22&tfd=12399
-- status: 0
-- durationMs: 87
-
-## 2026-12-23 21:26:46.738Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 21:33:14.178Z click
-- element: {"tag":"section","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Lingerie de alta costura selecionada com carinho.Peças delicadas, pensadas para realçar sua essência.23% OFFPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGa partir de R$ 74,25em até 6x de R$ 12,38 no cartãoVer peça23% OFF+3Cropped Regata Canelada Gola Altaa partir de R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça23% OFFPijama Feminino Short Doll Suede Confortável Tecido Leve e Macio Fresquinhoa partir de R$ 21,60em até 2x de R$ 10,80 no cartãoVer peça23% OFFConjunto Renda Luxo Demoa partir de R$ 99,00em até 6x de R$ 16,50 no cartãoVer peçaCompra tranquila & seguraPerguntas FrequentesReunimos as principais respostas para você escolher suas peças com total confiança.É seguro comprar nesta loja?Quais são as formas de pagamento aceitas?Como funciona o envio e o código de rastreio?A embalagem é discreta?Posso trocar ou devolver se não servir?Como escolher o tamanho ideal da minha peça?As fotos são reais das peças?Como acompanho meu pedido ou falo com a loja?Ainda ficou com alguma dúvida?Fale diretamente pelo WhatsApp — teremos prazer em ajudar na sua escolha.Tirar dúvida no WhatsApp"}
-
-## 2026-12-23 21:59:25.513Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Preto Escuro Morangos","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 21:59:27.123Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Azul Marinho Margaridas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 21:59:28.656Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Cinza Estrelas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 21:59:44.343Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Guia de Medidas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Medidas"}
-
-## 2026-12-23 21:59:49.473Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Calcinhas & Conjuntos"}
-
-## 2026-12-23 21:59:50.592Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Pijamas, Short Dolls & Camisolas"}
-
-## 2026-12-23 21:59:51.749Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Fechar guia de medidas","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:00:01.178Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Rosa Claro Cerejinha e Borboleta","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:00:02.279Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Amarelo Manteiga  Cerejinha e Flor","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:00:03.575Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Rosa Chiclete Lacinho e Coração","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:00:04.634Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Azul Serenity Arco-iris","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:02:01.728Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFF+3Cropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça"}
-
-## 2026-12-23 22:02:01.777Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/k53nt9vabcgojf8
-- via: pushState
-
-## 2026-12-23 22:02:04.232Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=3&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798063322&sct=8&seg=0&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ss=1&tfd=2128793
-- status: 0
-- durationMs: 1188
-
-## 2026-12-23 22:02:04.233Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:02:22.793Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Voltar à vitrine"}
-
-## 2026-12-23 22:02:22.804Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: pushState
-
-## 2026-12-23 22:02:28.900Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=4&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=20765&tfd=2154568
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 22:02:28.900Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:02:33.528Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFF+3Cropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça"}
-
-## 2026-12-23 22:02:33.537Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/k53nt9vabcgojf8
-- via: pushState
-
-## 2026-12-23 22:02:39.629Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=5&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=10726&tfd=2165300
-- status: 0
-- durationMs: 78
-
-## 2026-12-23 22:02:39.630Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:07:50.325Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:07:51.643Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:07:52.815Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:17:25.913Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidas1R$ 43,45 Voltar à vitrineCroppedCropped Regata Canelada Gola Altaa partir de R$ 43,45em até 4x de R$ 10,86 no cartão ou à vista no PIX✨ Eleve seu estilo diário com o Cropped Regata Canelada Gola Alta. Uma peça-chave que une a sofisticação da gola alta à modernidade do corte cropped, ideal para criar looks versáteis que vão do casual ao elegante com total facilidade.\r\n🌸 Sinta-se segura, confiante e extremamente bem-vestida em qualquer ocasião com este clássico indispensável no closet feminino.Ver descrição completa e detalhes da peça ↓1. Cor / Estampa: VinhoVinhoCinzaVerde-MilitarPretaMarromBrancaBegeAzul-Marinho2. TamanhoGuia de MedidasM (38-40)G (42-44)GG (44-46) Adicionar à sacola Compra segura Troca 7 dias Envio com rastreioDetalhes da PeçaDescrição do ProdutoCategoria: CroppedSobre a PeçaTecido & ConfortoModelagem & CaimentoDiferenciaisCuidados com a PeçaCompra SeguraSobre a Peça✨ Eleve seu estilo diário com o Cropped Regata Canelada Gola Alta. Uma peça-chave que une a sofisticação da gola alta à modernidade do corte cropped, ideal para criar looks versáteis que vão do casual ao elegante com total facilidade.\r\n🌸 Sinta-se segura, confiante e extremamente bem-vestida em qualquer ocasião com este clássico indispensável no closet feminino.Ana Boutique ÍntimaTeresópilis/RJLingerie de alta costura selecionada com carinho.Nossas redesAtendimentoInício da VitrineMinha Sacola1Finalizar Compra Falar no WhatsAppDúvidas sobre tamanhos, cores ou modelagem? Nossa equipe está pronta para ajudar você.Compra & GarantiaEnvio com RastreioEntrega para todo o Brasil com código de acompanhamento.Troca Garantida (7 dias)Direito de arrependimento assegurado pelo CDC.Pagamento FacilitadoPIX imediato ou Cartão de Crédito em até 6x.Privacidade (LGPD)Dados criptografados e protegidos do pedido à entrega.Segurança & SelosSafe BrowsingGoogleCertificado SSLCriptografia 256-bitCompra ProtegidaAmbiente Seguro© 2026 Ana Boutique Íntima. Todos os direitos rese..."}
-
-## 2026-12-23 22:18:56.781Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Voltar à vitrine"}
-
-## 2026-12-23 22:18:56.827Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: pushState
-
-## 2026-12-23 22:18:58.016Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=6&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=270177&tfd=3143612
-- status: 0
-- durationMs: 153
-
-## 2026-12-23 22:18:58.017Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:19:07.959Z click
-- element: {"tag":"section","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Lingerie de alta costura selecionada com carinho.Peças delicadas, pensadas para realçar sua essência.23% OFFPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGde R$ 96,53por R$ 74,25em até 6x de R$ 12,38 no cartãoVer peça23% OFF+3Cropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça23% OFFPijama Feminino Short Doll Suede Confortável Tecido Leve e Macio Fresquinhode R$ 28,08por R$ 21,60em até 2x de R$ 10,80 no cartãoVer peça23% OFFConjunto Renda Luxo Demode R$ 128,70por R$ 99,00em até 6x de R$ 16,50 no cartãoVer peçaCompra tranquila & seguraPerguntas FrequentesReunimos as principais respostas para você escolher suas peças com total confiança.É seguro comprar nesta loja?Quais são as formas de pagamento aceitas?Como funciona o envio e o código de rastreio?A embalagem é discreta?Posso trocar ou devolver se não servir?Como escolher o tamanho ideal da minha peça?As fotos são reais das peças?Como acompanho meu pedido ou falo com a loja?Ainda ficou com alguma dúvida?Fale diretamente pelo WhatsApp — teremos prazer em ajudar na sua escolha.Tirar dúvida no WhatsApp"}
-
-## 2026-12-23 22:19:47.557Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFF+3Cropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça"}
-
-## 2026-12-23 22:19:47.592Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/k53nt9vabcgojf8
-- via: pushState
-
-## 2026-12-23 22:19:53.770Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=7&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=15294&tfd=3199370
-- status: 0
-- durationMs: 149
-
-## 2026-12-23 22:19:53.770Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:23:15.184Z console.error
-- text: [vite] Failed to reload /src/pages/drop/ShowcaseProductView.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-
-## 2026-12-23 22:27:12.478Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidas1R$ 43,45 Voltar à vitrineCropped4,9· Alta aprovaçãoCropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartão ou à vista no PIX✨ Eleve seu estilo diário com o Cropped Regata Canelada Gola Alta. Uma peça-chave que une a sofisticação da gola alta à modernidade do corte cropped, ideal para criar looks versáteis que vão do casual ao elegante com total facilidade.\r\n🌸 Sinta-se segura, confiante e extremamente bem-vestida em qualquer ocasião com este clássico indispensável no closet feminino.Ver descrição completa e detalhes da peça ↓1. Cor / Estampa: VinhoVinhoCinzaVerde-MilitarPretaMarromBrancaBegeAzul-Marinho2. TamanhoGuia de MedidasM (38-40)G (42-44)GG (44-46) Adicionar à sacola Compra segura Troca 7 dias Envio com rastreioDetalhes da PeçaDescrição do ProdutoCategoria: CroppedSobre a PeçaTecido & ConfortoModelagem & CaimentoDiferenciaisCuidados com a PeçaCompra SeguraSobre a Peça✨ Eleve seu estilo diário com o Cropped Regata Canelada Gola Alta. Uma peça-chave que une a sofisticação da gola alta à modernidade do corte cropped, ideal para criar looks versáteis que vão do casual ao elegante com total facilidade.\r\n🌸 Sinta-se segura, confiante e extremamente bem-vestida em qualquer ocasião com este clássico indispensável no closet feminino.Ana Boutique ÍntimaTeresópilis/RJLingerie de alta costura selecionada com carinho.Nossas redesAtendimentoInício da VitrineMinha Sacola1Finalizar Compra Falar no WhatsAppDúvidas sobre tamanhos, cores ou modelagem? Nossa equipe está pronta para ajudar você.Compra & GarantiaEnvio com RastreioEntrega para todo o Brasil com código de acompanhamento.Troca Garantida (7 dias)Direito de arrependimento assegurado pelo CDC.Pagamento FacilitadoPIX imediato ou Cartão de Crédito em até 6x.Privacidade (LGPD)Dados criptografados e protegidos do pedido à entrega.Segurança & SelosSafe BrowsingGoogleCertificado SSLCriptografia 256-bitCompra ProtegidaAmbiente Seguro© 2026 Ana Boutique Íntima. ..."}
-
-## 2026-12-23 22:35:34.471Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Voltar à vitrine"}
-
-## 2026-12-23 22:35:34.556Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: pushState
-
-## 2026-12-23 22:35:38.941Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Pijama"}
-
-## 2026-12-23 22:35:41.914Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=8&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=268444&tfd=4141359
-- status: 0
-- durationMs: 6303
-
-## 2026-12-23 22:35:41.916Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:35:42.059Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFFPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGde R$ 96,53por R$ 74,25em até 6x de R$ 12,38 no cartãoVer peça"}
-
-## 2026-12-23 22:35:42.064Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/40bnrds09kg7dio
-- via: pushState
-
-## 2026-12-23 22:35:48.154Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=9&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2F40bnrds09kg7dio&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=7466&tfd=4153829
-- status: 0
-- durationMs: 73
-
-## 2026-12-23 22:35:48.154Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:36:01.407Z click
-- element: {"tag":"button","role":null,"ariaLabel":"Ver cor Azul Serenity Arco-iris","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
-
-## 2026-12-23 22:38:26.139Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Adicionar à sacola"}
-
-## 2026-12-23 22:38:27.712Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"M (42-44)"}
-
-## 2026-12-23 22:38:29.020Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Adicionar à sacola"}
-
-## 2026-12-23 22:38:29.038Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- via: pushState
-
-## 2026-12-23 22:38:35.050Z network.error
-- method: POST
-- url: https://v5-b75ccb2b73c54aa4a5098ab7f8533696.ecs.us-east-2.on.aws/events?cee=no
-- requestBody: {"event_name":"PageView","smart_setup":{"auto_web_details_data":"{\"page_title\":[{\"rid\":\"2583532749135080\",\"v\":[\"Avante Lingerie | Oficial\"]}]}","is_auto_web_details":"true"},"event_id":"ob3_plugin-set_b11748df6fa1a3b6deece559183361511fe1beab7221124650e50d1f0f1aa51a","fb.pixel_id":"981595838258999","website_context":{"location":"http://localhost:3000/v/ana-boutique-teste/sacola","referrer":"http://localhost:3000/v/ana-boutique-teste","isInIFrame":"false"},"fb.fbp":"fb.0.1797883957672.721494801697249299"}
-- message: signal is aborted without reason
-- durationMs: 6005
-
-## 2026-12-23 22:38:36.056Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=10&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2F40bnrds09kg7dio&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=166969&tfd=4315801
-- status: 0
-- durationMs: 6004
-
-## 2026-12-23 22:38:36.056Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:45:28.916Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Continuar comprando"}
-
-## 2026-12-23 22:45:29.078Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste
-- via: pushState
-
-## 2026-12-23 22:45:31.333Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=11&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=55126&tfd=4735880
-- status: 0
-- durationMs: 1201
-
-## 2026-12-23 22:45:31.334Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:45:33.296Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"23% OFF+3Cropped Regata Canelada Gola Altade R$ 56,49por R$ 43,45em até 4x de R$ 10,86 no cartãoVer peça"}
-
-## 2026-12-23 22:45:33.313Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/p/k53nt9vabcgojf8
-- via: pushState
-
-## 2026-12-23 22:45:39.474Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=12&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=4199&tfd=4745088
-- status: 0
-- durationMs: 135
-
-## 2026-12-23 22:45:39.474Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:45:39.766Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"G (42-44)"}
-
-## 2026-12-23 22:45:40.860Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Bege"}
-
-## 2026-12-23 22:45:42.476Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Adicionar à sacola"}
-
-## 2026-12-23 22:45:45.733Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"G (42-44)"}
-
-## 2026-12-23 22:45:46.776Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Adicionar à sacola"}
-
-## 2026-12-23 22:45:46.785Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- via: pushState
-
-## 2026-12-23 22:45:52.892Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798061195955&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=13&tag_exp=115938465~115938469~120213116~120385422~124896446~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fp%2Fk53nt9vabcgojf8&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=13463&tfd=4758553
-- status: 0
-- durationMs: 88
-
-## 2026-12-23 22:45:52.892Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:45:53.066Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Remover"}
-
-## 2026-12-23 22:52:03.772Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/notificacoes
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 426
-
-## 2026-12-23 22:52:03.862Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/notificacoes: 
-
-## 2026-12-23 22:52:53.896Z console.error
-- text: 
-    Warning: React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
-    
-       Previous render            Next render
-       ------------------------------------------------------
-    %s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    %s ShowcaseApp 1. useContext                 useContext
-    2. useState                   useState
-    3. useState                   useState
-    4. useState                   useState
-    5. useState                   useState
-    6. useEffect                  useState
-     
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798055864393:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798055864393:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-
-## 2026-12-23 22:52:53.911Z window.error
-- message: Uncaught Error: Should have a queue. This is likely a bug in React. Please file an issue.
-- source: http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779
-- line: 11778
-- col: 13
-- stack: 
-    Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at HTMLUnknownElement.callCallback2 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:3680:22)
-
-## 2026-12-23 22:52:53.954Z window.error
-- message: Uncaught Error: Should have a queue. This is likely a bug in React. Please file an issue.
-- source: http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779
-- line: 11778
-- col: 13
-- stack: 
-    Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at HTMLUnknownElement.callCallback2 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:3680:22)
-
-## 2026-12-23 22:52:53.966Z console.error
-- text: 
-    The above error occurred in the <ShowcaseApp> component:
-    
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798055864393:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798055864393:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-    
-    React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
-
-## 2026-12-23 22:52:53.969Z console.error
-- text: 
-    🔴 ErrorBoundary caught an error: Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at beginWork$1 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:19806:22)
-
-## 2026-12-23 22:52:53.969Z console.error
-- text: 🔴 Error details: {"componentStack":"\n    at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3453:31)\n    at Suspense\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)\n    at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)\n    at StoreLayout (http://localhost:3000/src/App.jsx?t=1798055864393:161:24)\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)\n    at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)\n    at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798055864393:213:20)\n    at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)\n    at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)\n    at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)\n    at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at App"}
-
-## 2026-12-23 22:52:53.969Z console.error
-- text: 
-    🔴 Component stack: 
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372132:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798055864393:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798055864393:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-
-## 2026-12-23 22:52:55.293Z console.error
-- text: 
-    Warning: React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
-    
-       Previous render            Next render
-       ------------------------------------------------------
-    %s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    %s ShowcaseApp 1. useContext                 useContext
-    2. useState                   useState
-    3. useState                   useState
-    4. useState                   useState
-    5. useState                   useState
-    6. useEffect                  useState
-     
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798061170886:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798061170886:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-
-## 2026-12-23 22:52:55.313Z window.error
-- message: Uncaught Error: Should have a queue. This is likely a bug in React. Please file an issue.
-- source: http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779
-- line: 11778
-- col: 13
-- stack: 
-    Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at HTMLUnknownElement.callCallback2 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:3680:22)
-
-## 2026-12-23 22:52:55.400Z window.error
-- message: Uncaught Error: Should have a queue. This is likely a bug in React. Please file an issue.
-- source: http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779
-- line: 11778
-- col: 13
-- stack: 
-    Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at HTMLUnknownElement.callCallback2 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:3680:22)
-
-## 2026-12-23 22:52:55.442Z console.error
-- text: 
-    The above error occurred in the <ShowcaseApp> component:
-    
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798061170886:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798061170886:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-    
-    React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
-
-## 2026-12-23 22:52:55.444Z console.error
-- text: 
-    🔴 ErrorBoundary caught an error: Error: Should have a queue. This is likely a bug in React. Please file an issue.
-        at updateReducer (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11778:19)
-        at updateState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12069:18)
-        at Object.useState (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:12801:24)
-        at useState (http://localhost:3000/node_modules/.vite/deps/chunk-R2AW2OXQ.js?v=5f05b779:1066:29)
-        at useDropCart (http://localhost:3000/src/hooks/useDropCart.js?t=1798066372206:63:39)
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3458:16)
-        at renderWithHooks (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:11596:26)
-        at updateFunctionComponent (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:14630:28)
-        at beginWork (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:15972:22)
-        at beginWork$1 (http://localhost:3000/node_modules/.vite/deps/chunk-POVVOG4E.js?v=5f05b779:19806:22)
-
-## 2026-12-23 22:52:55.446Z console.error
-- text: 🔴 Error details: {"componentStack":"\n    at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3453:31)\n    at Suspense\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)\n    at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)\n    at StoreLayout (http://localhost:3000/src/App.jsx?t=1798061170886:161:24)\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)\n    at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)\n    at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798061170886:213:20)\n    at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)\n    at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)\n    at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)\n    at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)\n    at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)\n    at App"}
-
-## 2026-12-23 22:52:55.447Z console.error
-- text: 
-    🔴 Component stack: 
-        at ShowcaseApp (http://localhost:3000/src/pages/drop/ShowcaseApp.jsx?t=1798066372206:3453:31)
-        at Suspense
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at StoreLayout (http://localhost:3000/src/App.jsx?t=1798061170886:161:24)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at RenderedRoute (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:6397:26)
-        at Routes (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7258:3)
-        at AppInterceptor (http://localhost:3000/src/App.jsx?t=1798061170886:213:20)
-        at AdminAuthProvider (http://localhost:3000/src/context/AdminAuthContext.jsx:8:37)
-        at AuthProvider (http://localhost:3000/src/context/AuthContext.jsx:7:32)
-        at Router (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:7188:13)
-        at BrowserRouter (http://localhost:3000/node_modules/.vite/deps/react-router-dom.js?v=5f05b779:10402:3)
-        at ErrorBoundary (http://localhost:3000/src/components/ErrorBoundary.jsx:7:5)
-        at App
-
-## 2026-12-23 22:53:36.565Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 2110
-
-## 2026-12-23 22:53:36.609Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste: 
-
-## 2026-12-23 22:53:36.802Z network.error
-- method: POST
-- url: http://localhost:3000/hcgi/api/drop/attribution
-- status: 500
-- statusText: Internal Server Error
-- requestBody: {"slug":"ana-boutique-teste","utm":{}}
-- durationMs: 575
-
-## 2026-12-23 22:53:36.810Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 568
-
-## 2026-12-23 22:53:36.863Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/attribution: 
-
-## 2026-12-23 22:53:36.876Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/catalog?slug=ana-boutique-teste: 
-
-## 2026-12-23 22:53:38.373Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 80
-
-## 2026-12-23 22:53:38.373Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/showcases/resolve?slug=ana-boutique-teste: 
-
-## 2026-12-23 22:56:13.853Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:56:14.472Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 180
-
-## 2026-12-23 22:56:14.473Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:14.498Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1288257534.1798066574&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798066574291&tfd=4623&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 206
-
-## 2026-12-23 22:56:14.498Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:14.502Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066574225&cv=11&fst=1798066574225&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 215
-
-## 2026-12-23 22:56:14.502Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:23.610Z load
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:56:23.659Z load
-- url: http://localhost:3000/admin/drop/dominios
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:56:24.121Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066584001&cv=11&fst=1798066584001&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 94
-
-## 2026-12-23 22:56:24.121Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:24.169Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1288257534.1798066574&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798066584052&tfd=14384&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 117
-
-## 2026-12-23 22:56:24.170Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:24.647Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798066573520&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=18&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385422~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=14898
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 22:56:24.647Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.616Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066583966&cv=11&fst=1798066583966&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385423~123322203~124896446~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=10&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1465
-
-## 2026-12-23 22:56:25.625Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.634Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=891502110.1798066584&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385423~123322203~124896446~125040403~125040411&tft=1798066584164&tfd=3844&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1465
-
-## 2026-12-23 22:56:25.634Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.930Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1751
-
-## 2026-12-23 22:56:25.930Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.617Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066583888&cv=11&fst=1798066583888&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1391
-
-## 2026-12-23 22:56:25.620Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.660Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=1819749459.1798066584&navt=r&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&tft=1798066584237&tfd=3926&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1423
-
-## 2026-12-23 22:56:25.661Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:25.831Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1590
-
-## 2026-12-23 22:56:25.831Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:29.668Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798066573520&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=18&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385422~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=19907
-- status: 0
-- durationMs: 91
-
-## 2026-12-23 22:56:29.669Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:30.841Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066590381&cv=11&fst=1798066590381&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385423~123322203~124896446~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=10&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 365
-
-## 2026-12-23 22:56:30.842Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:30.860Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=891502110.1798066584&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385423~123322203~124896446~125040403~125040411&tft=1798066590502&tfd=10183&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 357
-
-## 2026-12-23 22:56:30.860Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:30.002Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066589648&cv=11&fst=1798066589648&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 293
-
-## 2026-12-23 22:56:30.002Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:30.009Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=1819749459.1798066584&navt=r&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&tft=1798066589763&tfd=9452&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 246
-
-## 2026-12-23 22:56:30.009Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:31.429Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798066582387&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~119404697~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=10823
-- status: 0
-- durationMs: 294
-
-## 2026-12-23 22:56:31.429Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:36.283Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798066582387&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~119404697~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=15884
-- status: 0
-- durationMs: 89
-
-## 2026-12-23 22:56:36.284Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:56:36.288Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798066582387&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938468~120213116~120385422~124896445~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=15875
-- status: 0
-- durationMs: 91
-
-## 2026-12-23 22:56:36.288Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:36.404Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:59:40.932Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066780201&cv=11&fst=1798066780201&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120385422~123322203~124325909~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 719
-
-## 2026-12-23 22:59:40.933Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:40.939Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=1717384123.1798066776&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120385422~123322203~124325909~125040403~125040411&tft=1798066780222&tfd=8645&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 717
-
-## 2026-12-23 22:59:40.940Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:41.279Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798066775953&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=10&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124411063~124896446~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=9149
-- status: 0
-- durationMs: 554
-
-## 2026-12-23 22:59:41.280Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:47.271Z load
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:59:46.343Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798066775953&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=10&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938465~115938468~119404697~120213116~120385423~124411063~124896446~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=14650
-- status: 0
-- durationMs: 114
-
-## 2026-12-23 22:59:46.343Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:47.293Z load
-- url: http://localhost:3000/admin/drop/dominios
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 22:59:48.376Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=1800931814.1798066788&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798066787801&tfd=5313&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 575
-
-## 2026-12-23 22:59:48.379Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:48.385Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066787680&cv=11&fst=1798066787680&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=19&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 590
-
-## 2026-12-23 22:59:48.385Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:48.387Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 584
-
-## 2026-12-23 22:59:48.388Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:48.360Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=710170743.1798066788&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&tft=1798066787881&tfd=5393&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 477
-
-## 2026-12-23 22:59:48.362Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:48.367Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066787683&cv=11&fst=1798066787683&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 491
-
-## 2026-12-23 22:59:48.368Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:48.373Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 481
-
-## 2026-12-23 22:59:48.373Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:52.317Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066791968&cv=11&fst=1798066791968&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=19&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 287
-
-## 2026-12-23 22:59:52.317Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:52.319Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=1800931814.1798066788&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798066792068&tfd=9580&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 251
-
-## 2026-12-23 22:59:52.322Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:53.152Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798066785847&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=7&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=10417
-- status: 0
-- durationMs: 246
-
-## 2026-12-23 22:59:53.153Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:52.229Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798066791970&cv=11&fst=1798066791970&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=12&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 190
-
-## 2026-12-23 22:59:52.229Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:52.648Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=710170743.1798066788&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&tft=1798066792100&tfd=9612&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 546
-
-## 2026-12-23 22:59:52.648Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:53.285Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798066785846&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=10569
-- status: 0
-- durationMs: 227
-
-## 2026-12-23 22:59:53.286Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:58.264Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798066785846&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=15707
-- status: 0
-- durationMs: 70
-
-## 2026-12-23 22:59:58.264Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:58.271Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798066785847&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=7&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=15707
-- status: 0
-- durationMs: 77
-
-## 2026-12-23 22:59:58.272Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 22:59:59.204Z network.error
-- method: POST
-- url: https://v5-b75ccb2b73c54aa4a5098ab7f8533696.ecs.us-east-2.on.aws/events?cee=no
-- requestBody: {"event_name":"PageView","smart_setup":{"auto_web_details_data":"{\"page_title\":[{\"rid\":\"2583532749135080\",\"v\":[\"Avante Lingerie | Oficial\"]}]}","is_auto_web_details":"true"},"event_id":"ob3_plugin-set_cd57ecc1735e044875e09a27c008089d068d2e1e6aae35b0fea7f02e6f588fb4","fb.pixel_id":"981595838258999","website_context":{"location":"http://localhost:3000/admin/drop/dominios","referrer":"http://localhost:3000/admin/drop/dominios","isInIFrame":"false"},"fb.fbp":"fb.0.1797883957672.721494801697249299"}
-- message: signal is aborted without reason
-- durationMs: 6058
-
-## 2026-12-23 23:00:55.957Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidas2R$ 117,70"}
-
-## 2026-12-23 23:08:30.309Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−1+Remover"}
-
-## 2026-12-23 23:08:31.632Z load
-- url: http://localhost:3000/v/ana-boutique-teste/sacola
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:08:33.069Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=source_update&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=1564827994.1798067312&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~121284210~123322203~125040403~125040411&tft=1798067311884&tfd=1789&gap.sumav=2&gap.promptav=2&gap.embav=0&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1185
-
-## 2026-12-23 23:08:33.070Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:33.078Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1241
-
-## 2026-12-23 23:08:33.078Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:33.078Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=1564827994.1798067312&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~121284210~123322203~125040403~125040411&tft=1798067311835&tfd=1741&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1243
-
-## 2026-12-23 23:08:33.078Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:33.084Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798067311765&cv=11&fst=1798067311765&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~121284210~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1252
-
-## 2026-12-23 23:08:33.084Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:35.353Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798067315189&cv=11&fst=1798067315189&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~121284210~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 150
-
-## 2026-12-23 23:08:35.353Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:35.354Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&scrsrc=www.googletagmanager.com&rnd=1564827994.1798067312&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~121284210~123322203~125040403~125040411&tft=1798067315217&tfd=5123&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 136
-
-## 2026-12-23 23:08:35.354Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:35.714Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798067311234&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=15&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~119404696~120213116~120385423~124896444~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=5539
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 23:08:35.715Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:40.721Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798067311234&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=15&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~119404696~120213116~120385423~124896444~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fsacola&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=25&tfd=10542
-- status: 0
-- durationMs: 84
-
-## 2026-12-23 23:08:40.722Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:08:48.657Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:48.832Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:49.023Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:49.236Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:49.430Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:49.651Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"+"}
-
-## 2026-12-23 23:08:51.084Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:51.268Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:51.455Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:51.670Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:52.482Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:53.042Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"−"}
-
-## 2026-12-23 23:08:59.148Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"RESULTADO REALMétodo Cintura EsculpidaRotina de 21 Dias, Drenagem & Calculadora de Hidratação.De R$ 97,00GRÁTIS HOJE"}
-
-## 2026-12-23 23:09:03.109Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"MAIS ESCOLHIDOO Espelho SecretoQuiz VIP de Diagnóstico de Busto & Sutiã ABNT.De R$ 67,00GRÁTIS HOJE"}
-
-## 2026-12-23 23:09:04.860Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"RENDA EXTRAMáquina de Vendas ZapCalculadora de Preço & Scripts de Vendas no WhatsApp.De R$ 97,00GRÁTIS HOJE"}
-
-## 2026-12-23 23:09:09.084Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Quero os 3 Apps (+R$ 9,90)"}
-
-## 2026-12-23 23:09:15.086Z click
-- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Finalizar compra"}
-
-## 2026-12-23 23:09:15.119Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/checkout
-- via: pushState
-
-## 2026-12-23 23:09:21.300Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798067311234&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=15&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=3&tag_exp=115938466~115938468~119404696~120213116~120385423~124896444~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&sid=1798063322&sct=8&seg=1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_et=40495&tfd=51048
-- status: 0
-- durationMs: 157
-
-## 2026-12-23 23:09:21.300Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:12:02.576Z click
-- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ana Boutique ÍntimaTamanhosMedidas2R$ 127,60 Voltar à sacolaFinalizar compraCampos marcados com * são obrigatóriosDados pessoaisNome completo *E-mail *CPF *Entrega e freteCEP *Calcular freteRua / Logradouro *Número *Complemento Bairro *Cidade *UF *Forma de pagamentoPIX à vistaAprovação imediataCartão de CréditoEm até 6xAutorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *Resumo do pedidoPijama Feminino Longo Suede Light Conjunto Blusa Calça Macio Confortável Inverno Aveludado Confortável Dia a Dia M G GGPreto Mini Flores / M (42-44) · Qtd 1R$ 74,25Cropped Regata Canelada Gola AltaBege / G (42-44) · Qtd 1R$ 43,45ProdutosR$ 117,70Combo 3 Apps VIP+R$ 9,90FreteCalcule pelo CEPTotalR$ 127,60Confirmar pedidoPagamento processado com segurança via Mercado Pago.Ana Boutique ÍntimaTeresópilis/RJLingerie de alta costura selecionada com carinho.Nossas redesAtendimentoInício da VitrineMinha Sacola2Finalizar Compra Falar no WhatsAppDúvidas sobre tamanhos, cores ou modelagem? Nossa equipe está pronta para ajudar você.Compra & GarantiaEnvio com RastreioEntrega para todo o Brasil com código de acompanhamento.Troca Garantida (7 dias)Direito de arrependimento assegurado pelo CDC.Pagamento FacilitadoPIX imediato ou Cartão de Crédito em até 6x.Privacidade (LGPD)Dados criptografados e protegidos do pedido à entrega.Segurança & SelosSafe BrowsingGoogleCertificado SSLCriptografia 256-bitCompra ProtegidaAmbiente Seguro© 2026 Ana Boutique Íntima. Todos os direitos reservados.Pagamento processado com segurança via Mercado Pago · Logística e garantia operadas por parceiro oficial.Mercado Pago Infraestrutura CriptografadaVISAeloAMEXPIX"}
-
-## 2026-12-23 23:20:18.359Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"checkbox","id":null,"placeholder":null,"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","value":"on","valueLength":2,"text":""}
-
-## 2026-12-23 23:20:18.529Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"checkbox","id":null,"placeholder":null,"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","value":"on","valueLength":2,"text":""}
-
-## 2026-12-23 23:20:18.659Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"checkbox","id":null,"placeholder":null,"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","value":"on","valueLength":2,"text":""}
-
-## 2026-12-23 23:20:19.017Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798067311234&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=15&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=4&tag_exp=115938466~115938468~119404696~120213116~120385423~124896444~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fsacola&dt=Avante%20Lingerie%20%7C%20Oficial&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&epn.form_length=15&ep.first_field_id=&ep.first_field_type=checkbox&epn.first_field_position=11&_et=235280&tfd=708697
-- status: 0
-- durationMs: 225
-
-## 2026-12-23 23:20:19.019Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:20:22.191Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"checkbox","id":null,"placeholder":null,"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","value":"on","valueLength":2,"text":""}
-
-## 2026-12-23 23:20:22.214Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Seu nome completo","label":"Seu nome completo","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:22.515Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Seu nome completo","label":"Seu nome completo","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:29.061Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Seu nome completo","label":"Seu nome completo","value":"Luiz Taveira Machado","valueLength":20,"text":""}
-
-## 2026-12-23 23:20:29.081Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Seu nome completo","label":"Seu nome completo","value":"Luiz Taveira Machado","valueLength":20,"text":""}
-
-## 2026-12-23 23:20:29.093Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:29.279Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:40.875Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luiz machado@gmail.com","valueLength":32,"text":""}
-
-## 2026-12-23 23:20:40.883Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luiz machado@gmail.com","valueLength":32,"text":""}
-
-## 2026-12-23 23:20:40.930Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"000.000.000-00","label":"000.000.000-00","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:41.100Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"000.000.000-00","label":"000.000.000-00","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:47.485Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"000.000.000-00","label":"000.000.000-00","value":"010.656.487-07","valueLength":14,"text":""}
-
-## 2026-12-23 23:20:47.487Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"000.000.000-00","label":"000.000.000-00","value":"010.656.487-07","valueLength":14,"text":""}
-
-## 2026-12-23 23:20:47.494Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luiz machado@gmail.com","valueLength":32,"text":""}
-
-## 2026-12-23 23:20:47.700Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luiz machado@gmail.com","valueLength":32,"text":""}
-
-## 2026-12-23 23:20:50.657Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luizmachado@gmail.com","valueLength":31,"text":""}
-
-## 2026-12-23 23:20:50.658Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"email","id":null,"placeholder":"seuemail@exemplo.com","label":"seuemail@exemplo.com","value":"comercial.luizmachado@gmail.com","valueLength":31,"text":""}
-
-## 2026-12-23 23:20:50.663Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"00000-000","label":"00000-000","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:20:50.901Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"00000-000","label":"00000-000","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:21:27.724Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"00000-000","label":"00000-000","value":"21921-110","valueLength":9,"text":""}
-
-## 2026-12-23 23:21:27.740Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"00000-000","label":"00000-000","value":"21921-110","valueLength":9,"text":""}
-
-## 2026-12-23 23:21:27.745Z focus
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Nº","label":"Nº","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:21:27.945Z click
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Nº","label":"Nº","value":"","valueLength":0,"text":""}
-
-## 2026-12-23 23:21:33.171Z change
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Nº","label":"Nº","value":"100","valueLength":3,"text":""}
-
-## 2026-12-23 23:21:33.173Z blur
-- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"text","id":null,"placeholder":"Nº","label":"Nº","value":"100","valueLength":3,"text":""}
-
-## 2026-12-23 23:21:33.394Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Confirmar pedido"}
-
-## 2026-12-23 23:21:33.709Z submit
-- action: http://localhost:3000/v/ana-boutique-teste/checkout
-- fields: [{"label":"Seu nome completo","type":"text","value":"Luiz Taveira Machado","length":20,"redacted":false},{"label":"seuemail@exemplo.com","type":"email","value":"comercial.luizmachado@gmail.com","length":31,"redacted":false},{"label":"000.000.000-00","type":"text","value":"010.656.487-07","length":14,"redacted":false},{"label":"00000-000","type":"text","value":"21921-110","length":9,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"Rua, avenida, travessa...","type":"text","value":"Rua Bárbara de Castilho","length":23,"redacted":false},{"label":"Nº","type":"text","value":"100","length":3,"redacted":false},{"label":"Apto, bloco, ref. (opcional)","type":"text","value":"","length":0,"redacted":false},{"label":"Seu bairro","type":"text","value":"Jardim Carioca","length":14,"redacted":false},{"label":"Sua cidade","type":"text","value":"Rio de Janeiro","length":14,"redacted":false},{"label":"UF","type":"text","value":"RJ","length":2,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","type":"checkbox","value":"on","length":2,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
-
-## 2026-12-23 23:21:34.629Z network.error
-- method: POST
-- url: http://localhost:3000/hcgi/api/drop/checkout
-- status: 409
-- statusText: Conflict
-- requestBody: {"items":[{"variant_id":"wu4g1q8eftivdjw","quantity":"1","price_token":"[redacted:length=337]"},{"variant_id":"3ia4wc9rrogdp9j","quantity":"1","price_token":"[redacted:length=337]"}],"customer":{"nome":"Luiz Taveira Machado","email":"comercial.luizmachado@gmail.com","cpf":"01065648707"},"address":{"endereco":"Rua Bárbara de Castilho, 100 - Jardim Carioca","cidade":"Rio de Janeiro","estado":"RJ","cep":"21921110"},"shippingCents":"1775","shippingToken":"[redacted:length=316]","paymentMethod":"pix","consentAccepted":"true","mimoChoice":{"type":"combo"}}
-- response: {"error":"O preço deste item foi atualizado. Recarregue a sacola."}
-- durationMs: 918
-
-## 2026-12-23 23:21:34.630Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/drop/checkout: {"error":"O preço deste item foi atualizado. Recarregue a sacola."}
-
-## 2026-12-23 23:21:45.355Z click
-- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Confirmar pedido"}
-
-## 2026-12-23 23:21:45.425Z submit
-- action: http://localhost:3000/v/ana-boutique-teste/checkout
-- fields: [{"label":"Seu nome completo","type":"text","value":"Luiz Taveira Machado","length":20,"redacted":false},{"label":"seuemail@exemplo.com","type":"email","value":"comercial.luizmachado@gmail.com","length":31,"redacted":false},{"label":"000.000.000-00","type":"text","value":"010.656.487-07","length":14,"redacted":false},{"label":"00000-000","type":"text","value":"21921-110","length":9,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"shipping_opt","type":"radio","value":"on","length":2,"redacted":false},{"label":"Rua, avenida, travessa...","type":"text","value":"Rua Bárbara de Castilho","length":23,"redacted":false},{"label":"Nº","type":"text","value":"100","length":3,"redacted":false},{"label":"Apto, bloco, ref. (opcional)","type":"text","value":"","length":0,"redacted":false},{"label":"Seu bairro","type":"text","value":"Jardim Carioca","length":14,"redacted":false},{"label":"Sua cidade","type":"text","value":"Rio de Janeiro","length":14,"redacted":false},{"label":"UF","type":"text","value":"RJ","length":2,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"Autorizo o tratamento dos meus dados para processar, pagar e enviar este pedido conforme a LGPD, e li as condições de troca e devolução. *","type":"checkbox","value":"on","length":2,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
-
-## 2026-12-23 23:24:03.427Z network.error
-- method: GET
-- url: http://localhost:3000/hcgi/api/notificacoes
-- status: 500
-- statusText: Internal Server Error
-- durationMs: 197
-
-## 2026-12-23 23:24:03.487Z console.error
-- text: Fetch error from http://localhost:3000/hcgi/api/notificacoes: 
-
-## 2026-12-23 23:27:27.322Z load
-- url: http://localhost:3000/v/ana-boutique-teste
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:27:28.367Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 426
-
-## 2026-12-23 23:27:28.369Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:28.378Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=802617724.1798068448&navt=r&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124411063~125040403~125040411&tft=1798068447939&tfd=7160&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 438
-
-## 2026-12-23 23:27:28.379Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:28.409Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068447808&cv=11&fst=1798068447808&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 477
-
-## 2026-12-23 23:27:28.409Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:30.207Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068450082&cv=11&fst=1798068450082&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 111
-
-## 2026-12-23 23:27:30.207Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:30.271Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=802617724.1798068448&navt=r&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~124411063~125040403~125040411&tft=1798068450141&tfd=9361&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 130
-
-## 2026-12-23 23:27:30.271Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:30.918Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za208xf1&_p=1798068446749&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=10&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938469~120213116~120385423~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=9805
-- status: 0
-- durationMs: 333
-
-## 2026-12-23 23:27:30.918Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:35.223Z load
-- url: http://localhost:3000/admin/drop/dominios
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:27:35.225Z load
-- url: http://localhost:3000/v/ana-boutique-teste/checkout
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:27:37.665Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798068446749&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=10&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938469~120213116~120385423~125040403~125040411&sid=1798066572&sct=9&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=14858
-- status: 0
-- durationMs: 2026
-
-## 2026-12-23 23:27:37.668Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:40.799Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&scrsrc=www.googletagmanager.com&rnd=1510167474.1798068458&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385422~123322203~125040403~125040411&tft=1798068459797&tfd=8983&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1002
-
-## 2026-12-23 23:27:40.800Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:40.827Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&scrsrc=www.googletagmanager.com&rnd=1510167474.1798068458&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385422~123322203~125040403~125040411&tft=1798068458534&tfd=7719&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 2293
-
-## 2026-12-23 23:27:40.827Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:40.846Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068458409&cv=11&fst=1798068458409&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 2317
-
-## 2026-12-23 23:27:40.847Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:40.849Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068459657&cv=11&fst=1798068459657&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404696~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1175
-
-## 2026-12-23 23:27:40.849Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:41.005Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068454671&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&_et=1&tfd=10004
-- status: 0
-- durationMs: 186
-
-## 2026-12-23 23:27:41.006Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:41.126Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 2590
-
-## 2026-12-23 23:27:41.126Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:41.238Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068460954&cv=11&fst=1798068460954&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 156
-
-## 2026-12-23 23:27:41.240Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:41.258Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=1984844393.1798068461&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&tft=1798068461101&tfd=10288&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 154
-
-## 2026-12-23 23:27:41.258Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:44.190Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068463841&cv=11&fst=1798068463841&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&ref=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 274
-
-## 2026-12-23 23:27:44.191Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:44.192Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&scrsrc=www.googletagmanager.com&rnd=1984844393.1798068461&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~120385423~123322203~125040403~125040411&tft=1798068463937&tfd=13123&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 254
-
-## 2026-12-23 23:27:44.193Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:45.070Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068454353&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=13791
-- status: 0
-- durationMs: 464
-
-## 2026-12-23 23:27:45.070Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:46.594Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068454671&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fcheckout&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=30&tfd=15010
-- status: 0
-- durationMs: 769
-
-## 2026-12-23 23:27:46.595Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:50.170Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:27:50.508Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068470362&cv=11&fst=1798068470362&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 107
-
-## 2026-12-23 23:27:50.510Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:50.523Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=979647793.1798068470&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~125040403~125040411&tft=1798068470404&tfd=1422&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 118
-
-## 2026-12-23 23:27:50.523Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:51.051Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- via: replaceState
-
-## 2026-12-23 23:27:51.182Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068471088&cv=11&fst=1798068471088&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 82
-
-## 2026-12-23 23:27:51.182Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:51.193Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=979647793.1798068470&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~125040403~125040411&tft=1798068471108&tfd=2126&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 84
-
-## 2026-12-23 23:27:51.193Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:50.552Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068454353&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fadmin%2Fdrop%2Fdominios&dr=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fdrop%2Fdominios&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=19506
-- status: 0
-- durationMs: 232
-
-## 2026-12-23 23:27:50.555Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:51.840Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068469905&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616986~115938466~115938468~120213116~120385423~124896446~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2583
-- status: 0
-- durationMs: 275
-
-## 2026-12-23 23:27:51.841Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:27:56.648Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068469905&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616986~115938466~115938468~120213116~120385423~124896446~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=12&tfd=7590
-- status: 0
-- durationMs: 76
-
-## 2026-12-23 23:27:56.649Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:28:51.729Z load
-- url: http://localhost:3000/mimos/espelho-secreto
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:28:52.772Z navigate
-- url: http://localhost:3000/mimos/espelho-secreto
-- via: replaceState
-
-## 2026-12-23 23:28:58.189Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068537963&cv=11&fst=1798068537963&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fespelho-secreto&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 163
-
-## 2026-12-23 23:28:58.190Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:28:58.197Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fespelho-secreto&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=752536029.1798068538&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385422~123322203~125040403~125040411&tft=1798068538054&tfd=7264&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 143
-
-## 2026-12-23 23:28:58.197Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:28:58.199Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068538035&cv=11&fst=1798068538035&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fespelho-secreto&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 148
-
-## 2026-12-23 23:28:58.199Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:28:58.631Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068531570&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938468~119404697~120213116~120385423~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fmimos%2Fespelho-secreto&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=7661
-- status: 0
-- durationMs: 180
-
-## 2026-12-23 23:28:58.631Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:28:59.603Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1546
-
-## 2026-12-23 23:28:59.603Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:01.166Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":"radix-:r3:-trigger-medidas","placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Medidas"}
-
-## 2026-12-23 23:29:03.571Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068531570&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=11&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938465~115938468~119404697~120213116~120385423~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fmimos%2Fespelho-secreto&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=28&tfd=12702
-- status: 0
-- durationMs: 78
-
-## 2026-12-23 23:29:03.571Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:16.230Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":"radix-:r3:-trigger-guia","placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Guia PDF"}
-
-## 2026-12-23 23:29:22.330Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":"radix-:r3:-trigger-quiz","placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Quiz VIP"}
-
-## 2026-12-23 23:29:31.859Z load
-- url: http://localhost:3000/mimos/cintura-esculpida
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:29:33.433Z navigate
-- url: http://localhost:3000/mimos/cintura-esculpida
-- via: replaceState
-
-## 2026-12-23 23:29:35.210Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068571975&cv=11&fst=1798068571975&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~124411064~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fcintura-esculpida&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=5&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 3180
-
-## 2026-12-23 23:29:35.211Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:35.228Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fcintura-esculpida&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=421871973.1798068572&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~124411064~124896444~125040403~125040411&tft=1798068572033&tfd=976&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 3194
-
-## 2026-12-23 23:29:35.229Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:35.230Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068573482&cv=11&fst=1798068573482&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~124411064~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fcintura-esculpida&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=5&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1733
-
-## 2026-12-23 23:29:35.230Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:35.232Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fcintura-esculpida&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=421871973.1798068572&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~124411064~124896444~125040403~125040411&tft=1798068573511&tfd=2454&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1720
-
-## 2026-12-23 23:29:35.232Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:39.256Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068571574&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=10&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938468~120213116~120385422~124896446~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fmimos%2Fcintura-esculpida&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=8055
-- status: 0
-- durationMs: 143
-
-## 2026-12-23 23:29:39.256Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:41.846Z click
-- element: {"tag":"button","role":"tab","ariaLabel":null,"name":null,"type":"button","id":"radix-:r3:-trigger-hidratacao","placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Água & Detox"}
-
-## 2026-12-23 23:29:57.002Z load
-- url: http://localhost:3000/mimos/maquina-de-vendas
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:29:57.326Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fmaquina-de-vendas&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=665872730.1798068597&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798068597210&tfd=1162&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 116
-
-## 2026-12-23 23:29:57.327Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:57.331Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068597146&cv=11&fst=1798068597146&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fmaquina-de-vendas&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=1&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 124
-
-## 2026-12-23 23:29:57.332Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:57.935Z navigate
-- url: http://localhost:3000/mimos/maquina-de-vendas
-- via: replaceState
-
-## 2026-12-23 23:29:58.151Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068598009&cv=11&fst=1798068598009&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fmaquina-de-vendas&ref=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=1&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 134
-
-## 2026-12-23 23:29:58.151Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:58.162Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fmimos%2Fmaquina-de-vendas&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=665872730.1798068597&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798068598032&tfd=1984&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 130
-
-## 2026-12-23 23:29:58.163Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:58.564Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 530
-
-## 2026-12-23 23:29:58.564Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:29:58.914Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068596924&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938465~115938469~119404696~120213116~120385423~124896445~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fmimos%2Fmaquina-de-vendas&dr=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2745
-- status: 0
-- durationMs: 120
-
-## 2026-12-23 23:29:58.914Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:33:54.253Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:33:57.547Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 538
-
-## 2026-12-23 23:33:57.547Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:33:58.158Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=732288685.1798068837&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~125040403~125040411&tft=1798068837007&tfd=4994&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 1150
-
-## 2026-12-23 23:33:58.158Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:33:58.166Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068836997&cv=11&fst=1798068836997&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1161
-
-## 2026-12-23 23:33:58.167Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:33:58.244Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068836953&cv=11&fst=1798068836953&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 1255
-
-## 2026-12-23 23:33:58.244Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:02.421Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798068834130&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385422~124411064~124896445~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=10330
-- status: 0
-- durationMs: 76
-
-## 2026-12-23 23:34:02.421Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:05.439Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:34:05.818Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=605636390.1798068846&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~124325909~125040403~125040411&tft=1798068845714&tfd=772&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 103
-
-## 2026-12-23 23:34:05.819Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:05.822Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068845650&cv=11&fst=1798068845650&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~124325909~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 111
-
-## 2026-12-23 23:34:05.822Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:06.577Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- via: replaceState
-
-## 2026-12-23 23:34:06.764Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068846625&cv=11&fst=1798068846625&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~124325909~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 129
-
-## 2026-12-23 23:34:06.764Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:06.765Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=605636390.1798068846&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~124325909~125040403~125040411&tft=1798068846643&tfd=1701&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 121
-
-## 2026-12-23 23:34:06.765Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:07.098Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068845292&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=13&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616986~115938466~115938469~120213116~120385423~124896445~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2073
-- status: 0
-- durationMs: 82
-
-## 2026-12-23 23:34:07.098Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:12.094Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068845292&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=13&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616986~115938466~115938469~120213116~120385423~124896445~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=10&tfd=7075
-- status: 0
-- durationMs: 76
-
-## 2026-12-23 23:34:12.094Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:51.014Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:34:51.330Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=204444306.1798068891&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119793972~120385423~123322203~125040403~125040411&tft=1798068891162&tfd=1436&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 167
-
-## 2026-12-23 23:34:51.330Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:51.333Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068891122&cv=11&fst=1798068891122&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119793972~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 175
-
-## 2026-12-23 23:34:51.333Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:53.561Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798068893317&cv=11&fst=1798068893317&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119793972~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 229
-
-## 2026-12-23 23:34:53.561Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:53.563Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=204444306.1798068891&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119793972~120385423~123322203~125040403~125040411&tft=1798068893341&tfd=3615&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 222
-
-## 2026-12-23 23:34:53.563Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:53.751Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798068890790&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=12&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=3951
-- status: 0
-- durationMs: 74
-
-## 2026-12-23 23:34:53.751Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:34:58.781Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798068890790&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=12&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385422~124411063~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=15&tfd=8975
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 23:34:58.781Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:02.982Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:40:03.590Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=93730549.1798069203&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~124411064~125040403~125040411&tft=1798069203351&tfd=1987&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 238
-
-## 2026-12-23 23:40:03.591Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:03.597Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069203283&cv=11&fst=1798069203283&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~124411064~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 250
-
-## 2026-12-23 23:40:03.597Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:04.520Z navigate
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- via: replaceState
-
-## 2026-12-23 23:40:04.881Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 1528
-
-## 2026-12-23 23:40:04.881Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:04.954Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069204855&cv=11&fst=1798069204855&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~124411064~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 88
-
-## 2026-12-23 23:40:04.954Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:04.996Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=93730549.1798069203&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385422~123322203~124411064~125040403~125040411&tft=1798069204879&tfd=3515&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 107
-
-## 2026-12-23 23:40:04.996Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:07.763Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798069202822&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=12&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=3827
-- status: 0
-- durationMs: 2571
-
-## 2026-12-23 23:40:07.763Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:10.298Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798069202822&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=12&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=25&tfd=8860
-- status: 0
-- durationMs: 73
-
-## 2026-12-23 23:40:10.298Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:18.627Z load
-- url: http://localhost:3000/v/ana-boutique-teste/pedido-confirmado?preview=1
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:40:18.792Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=519062806.1798069219&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~124411063~125040403~125040411&tft=1798069218685&tfd=688&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 107
-
-## 2026-12-23 23:40:18.792Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:18.793Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069218678&cv=11&fst=1798069218678&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 108
-
-## 2026-12-23 23:40:18.793Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:20.787Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069220529&cv=11&fst=1798069220529&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&rcb=17&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 251
-
-## 2026-12-23 23:40:20.787Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:20.788Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&scrsrc=www.googletagmanager.com&rnd=519062806.1798069219&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~124411063~125040403~125040411&tft=1798069220543&tfd=2546&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 245
-
-## 2026-12-23 23:40:20.788Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:20.863Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798069218398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938468~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2785
-- status: 0
-- durationMs: 80
-
-## 2026-12-23 23:40:20.863Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:40:26.271Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798069218398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938468~120213116~120385422~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fpedido-confirmado%3Fpreview%3D1&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=154&tfd=8192
-- status: 0
-- durationMs: 81
-
-## 2026-12-23 23:40:26.271Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:37.469Z load
-- url: http://localhost:3000/v/ana-boutique-teste/checkout
-- title: Avante Lingerie | Oficial
-
-## 2026-12-23 23:48:38.132Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&scrsrc=www.googletagmanager.com&rnd=970683267.1798069718&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~124411062~125040403~125040411&tft=1798069717940&tfd=2161&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 191
-
-## 2026-12-23 23:48:38.133Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:38.232Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069717870&cv=11&fst=1798069717870&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 295
-
-## 2026-12-23 23:48:38.232Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:38.235Z network.error
-- method: POST
-- url: https://ad.doubleclick.net/ccm/s/collect?auid=412071657.1797883943&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
-- status: 0
-- durationMs: 293
-
-## 2026-12-23 23:48:38.235Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:40.076Z network.error
-- method: POST
-- url: https://www.google.com/rmkt/collect/18499593515/?random=1798069719777&cv=11&fst=1798069719777&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~124411062~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=412071657.1797883943&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
-- status: 0
-- durationMs: 276
-
-## 2026-12-23 23:48:40.076Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:40.077Z network.error
-- method: POST
-- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=412071657.1797883943&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste%2Fcheckout&scrsrc=www.googletagmanager.com&rnd=970683267.1798069718&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~124411062~125040403~125040411&tft=1798069719827&tfd=4047&tids=AW-18499593515&fmt=8
-- status: 0
-- durationMs: 250
-
-## 2026-12-23 23:48:40.078Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:40.500Z network.error
-- method: POST
-- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798069717069&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=894380816.1797883957&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=15&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938466~115938469~119404696~120213116~120385423~121284208~124896446~125040403~125040411&sid=1798063322&sct=8&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste%2Fcheckout&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=4575
-- status: 0
-- durationMs: 141
-
-## 2026-12-23 23:48:40.501Z console.error
-- text: Fetch error from : 
-
-## 2026-12-23 23:48:45.194Z network.error
-- method: POST
-- url: https://v5-b75ccb2b73c54aa4a5098ab7f8533696.ecs.us-east-2.on.aws/events?cee=no
-- requestBody: {"event_name":"PageView","smart_setup":{"is_auto_web_details":"true"},"event_id":"ob3_plugin-set_b6642bd2a3394e19af8ded8777f81c4ac65ec9a0ae526cecca2e49b4fb1219a3","fb.pixel_id":"981595838258999","website_context":{"location":"http://localhost:3000/v/ana-boutique-teste/checkout","referrer":"","isInIFrame":"false"},"fb.fbp":"fb.0.1797883957672.721494801697249299"}
-- message: Failed to fetch
-- durationMs: 4703
-
-## 2026-12-23 23:48:45.195Z console.error
-- text: 
-    TypeError: Failed to fetch
-        at window.fetch (http://localhost:3000/@id/virtual:session-journal-client:328:28)
-        at window.fetch (http://localhost:3000/v/ana-boutique-teste/checkout:505:23)
-        at https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:133:251
-        at new Promise (<anonymous>)
-        at e (https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:133:115)
-        at https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:135:9659
-        at Generator.<anonymous> (https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:97:3234)
+=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:97:3234)
         at Generator.next (https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:97:4065)
         at y (https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=________________________________8AAAQAAAHIAADAEAADgAAAAAAAPAAUAABBI:97:4245)
         at i (https://connect.facebook.net/signals/config/981595838258999?v=2.9.451&r=stable&domain=localhost&hme=2bce2dea3ba0746c8e86d56d719d9d40e07a31e69680ad8741fdaa160fc9a329&ex_mb=__________________...
@@ -4995,4 +1794,2043 @@ pt-pt&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385422~124411063~1
 
 ## 2026-12-24 13:56:46.445Z console.error
 - text: Fetch error from : 
+
+## 2026-12-26 16:30:58.912Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 16:30:59.236Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1820587447.1798302659&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~124896445~125040403~125040411&tft=1798302659078&tfd=2937&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 156
+
+## 2026-12-26 16:30:59.237Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:30:59.239Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798302659033&cv=11&fst=1798302659033&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~124896445~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=4&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 165
+
+## 2026-12-26 16:30:59.239Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:30:59.240Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=1150568043.1798115020&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 158
+
+## 2026-12-26 16:30:59.240Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:14.071Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 16:31:14.302Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798302674166&cv=11&fst=1798302674166&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~124896445~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=4&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 116
+
+## 2026-12-26 16:31:14.302Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:14.303Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1820587447.1798302659&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385423~123322203~124896445~125040403~125040411&tft=1798302674200&tfd=18059&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 102
+
+## 2026-12-26 16:31:14.303Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:14.826Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798302658628&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938465~115938469~119404697~120213116~120385423~124411063~124896445~125040403~125040411&sid=1798302674&sct=2&seg=0&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ss=1&_ee=1&tfd=18527
+- status: 0
+- durationMs: 157
+
+## 2026-12-26 16:31:14.826Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:15.130Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 16:31:16.792Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 16:31:16.973Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 16:31:19.783Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798302658628&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&tag_exp=115616985~115938465~115938469~119404697~120213116~120385423~124411063~124896445~125040403~125040411&sid=1798302674&sct=2&seg=0&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&_s=2&tfd=23556
+- status: 0
+- requestBody: 
+    en=scroll&epn.percent_scrolled=90&_et=18
+    en=page_view&_et=1455&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie
+- durationMs: 85
+
+## 2026-12-26 16:31:19.783Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:22.233Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 16:31:22.639Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 16:31:22.668Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 16:31:22.674Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 16:31:22.677Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 16:31:23.806Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 16:31:24.024Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 16:31:24.078Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 16:31:24.366Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 16:31:24.407Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 16:31:25.147Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Aceitar & Continuar"}
+
+## 2026-12-26 16:31:25.503Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798302658628&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=3&tag_exp=115616985~115938465~115938469~119404697~120213116~120385423~124411063~124896445~125040403~125040411&sid=1798302674&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=3192&tfd=29277
+- status: 0
+- durationMs: 84
+
+## 2026-12-26 16:31:25.503Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:31:30.496Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798302658628&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=4&tag_exp=115616985~115938465~115938469~119404697~120213116~120385423~124411063~124896445~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798302674&sct=2&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_et=2754&tfd=34286
+- status: 0
+- durationMs: 69
+
+## 2026-12-26 16:31:30.497Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:17.506Z click
+- element: {"tag":"a","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Abrir vitrine "}
+
+## 2026-12-26 16:32:19.219Z load
+- url: http://localhost:3000/v/ana-boutique-teste
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 16:32:19.811Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=1&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=300504845.1798302740&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798302739629&tfd=1688&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 181
+
+## 2026-12-26 16:32:19.812Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:19.815Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798302739551&cv=11&fst=1798302739551&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=11&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 188
+
+## 2026-12-26 16:32:19.815Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:19.819Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=1150568043.1798115020&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 188
+
+## 2026-12-26 16:32:19.819Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:20.202Z navigate
+- url: http://localhost:3000/v/ana-boutique-teste
+- via: replaceState
+
+## 2026-12-26 16:32:20.381Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798302740265&cv=11&fst=1798302740265&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=11&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 106
+
+## 2026-12-26 16:32:20.381Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:20.382Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=0&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=300504845.1798302740&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385423~123322203~125040403~125040411&tft=1798302740288&tfd=2346&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 94
+
+## 2026-12-26 16:32:20.382Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:20.782Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798302739062&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115938466~115938469~120213116~120385422~124411063~124896446~125040403~125040411&sid=1798302674&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2693
+- status: 0
+- durationMs: 147
+
+## 2026-12-26 16:32:20.782Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:32:26.138Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798302739062&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=2&tag_exp=115938466~115938469~120213116~120385422~124411063~124896446~125040403~125040411&sid=1798302674&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=32&tfd=8120
+- status: 0
+- durationMs: 72
+
+## 2026-12-26 16:32:26.138Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:33:03.505Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 16:33:03.748Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/drop/portal/banner-presets?slot_type=unico
+- status: 400
+- statusText: Bad Request
+- response: {"error":"Something went wrong while processing your request."}
+- durationMs: 198
+
+## 2026-12-26 16:33:03.748Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/drop/portal/banner-presets?slot_type=unico: {"error":"Something went wrong while processing your request."}
+
+## 2026-12-26 16:33:13.487Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar biblioteca","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 16:33:30.817Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 16:33:31.154Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/drop/portal/banner-presets?slot_type=unico
+- status: 400
+- statusText: Bad Request
+- response: {"error":"Something went wrong while processing your request."}
+- durationMs: 279
+
+## 2026-12-26 16:33:31.155Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/drop/portal/banner-presets?slot_type=unico: {"error":"Something went wrong while processing your request."}
+
+## 2026-12-26 16:39:51.868Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 16:39:52.169Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=2016422398.1798303192&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385423~123322203~124411063~124896444~125040403~125040411&tft=1798303192007&tfd=1453&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 161
+
+## 2026-12-26 16:39:52.170Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:39:52.176Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798303191953&cv=11&fst=1798303191953&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385423~123322203~124411063~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=10&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 171
+
+## 2026-12-26 16:39:52.176Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:39:52.179Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=1150568043.1798115020&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 169
+
+## 2026-12-26 16:39:52.179Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:39:53.855Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798303193674&cv=11&fst=1798303193674&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385423~123322203~124411063~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=10&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1150568043.1798115020&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 166
+
+## 2026-12-26 16:39:53.855Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:39:53.856Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=0&auid=1150568043.1798115020&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=2016422398.1798303192&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385423~123322203~124411063~124896444~125040403~125040411&tft=1798303193701&tfd=3147&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 155
+
+## 2026-12-26 16:39:53.856Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:39:59.242Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798303191466&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=479225384.1798115022&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-pt&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385422~124411063~125040403~125040411&sid=1798302674&sct=2&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=8607
+- status: 0
+- durationMs: 79
+
+## 2026-12-26 16:39:59.242Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 16:40:04.053Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 16:40:18.884Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Ano Todo"}
+
+## 2026-12-26 16:40:23.512Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Fevereiro · Carnaval"}
+
+## 2026-12-26 16:40:28.150Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Janeiro · Verão"}
+
+## 2026-12-26 16:40:36.279Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Fevereiro · Carnaval"}
+
+## 2026-12-26 16:40:54.245Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Janeiro · Verão"}
+
+## 2026-12-26 16:41:05.389Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Todas as campanhas"}
+
+## 2026-12-26 16:41:20.900Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar biblioteca","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 16:43:20.398Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Mosaico Editorial1 destaque grande + 2 laterais"}
+
+## 2026-12-26 16:43:27.567Z click
+- element: {"tag":"label","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Enviar imagem"}
+
+## 2026-12-26 16:43:27.574Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":null,"type":"file","id":null,"placeholder":null,"label":"Enviar imagem","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 16:43:33.466Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 16:43:37.380Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar biblioteca","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 16:43:39.410Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 16:43:42.992Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar biblioteca","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 16:43:56.299Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Banner Único1 imagem em largura total no topo"}
+
+## 2026-12-26 20:17:39.124Z load
+- url: http://localhost:3000/v/ana-boutique-teste
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 20:17:50.500Z navigate
+- url: http://localhost:3000/v/ana-boutique-teste
+- via: replaceState
+
+## 2026-12-26 20:17:50.753Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798316270635&cv=11&fst=1798316270635&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&rcb=2&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 105
+
+## 2026-12-26 20:17:50.754Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:17:50.772Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fv%2Fana-boutique-teste&scrsrc=www.googletagmanager.com&rnd=833870275.1798316259&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385423~123322203~125040403~125040411&tft=1798316270661&tfd=15294&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 111
+
+## 2026-12-26 20:17:50.772Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:17:51.256Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798316257893&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=13&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938468~120213116~120385423~125040403~125040411&sid=1798316271&sct=11&seg=0&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ss=1&_ee=1&tfd=15677
+- status: 0
+- durationMs: 212
+
+## 2026-12-26 20:17:51.256Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:17:56.163Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798316257893&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=13&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938468~120213116~120385423~125040403~125040411&sid=1798316271&sct=11&seg=0&dl=http%3A%2F%2Flocalhost%2Fv%2Fana-boutique-teste&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=20710
+- status: 0
+- durationMs: 85
+
+## 2026-12-26 20:17:56.163Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:39.207Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 20:19:40.985Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798316379695&cv=11&fst=1798316379695&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~120385423~123322203~124896445~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 1147
+
+## 2026-12-26 20:19:40.987Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:41.018Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=1354969551.1798316380&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~120385423~123322203~124896445~125040403~125040411&tft=1798316379846&tfd=4759&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 1171
+
+## 2026-12-26 20:19:41.018Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:41.109Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 1257
+
+## 2026-12-26 20:19:41.109Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:46.138Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 20:19:46.459Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798316386229&cv=11&fst=1798316386229&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~120385423~123322203~124896445~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 182
+
+## 2026-12-26 20:19:46.459Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:46.461Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=1354969551.1798316380&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~120385423~123322203~124896445~125040403~125040411&tft=1798316386298&tfd=11211&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 163
+
+## 2026-12-26 20:19:46.463Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:47.194Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798316378876&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=11959
+- status: 0
+- durationMs: 147
+
+## 2026-12-26 20:19:47.195Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:19:52.155Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798316378876&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=23&tfd=16973
+- status: 0
+- durationMs: 93
+
+## 2026-12-26 20:19:52.155Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:20:46.667Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 20:20:47.884Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 20:20:48.152Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 20:20:48.158Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 20:20:48.538Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798316378876&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=23116&tfd=73025
+- status: 0
+- durationMs: 425
+
+## 2026-12-26 20:20:48.539Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:21:40.511Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 20:21:40.619Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 20:21:40.682Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 20:21:42.205Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 20:21:42.403Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 20:21:47.194Z navigate
+- url: http://localhost:3000/
+- via: replaceState
+
+## 2026-12-26 20:21:47.490Z navigate
+- url: http://localhost:3000/
+- via: replaceState
+
+## 2026-12-26 20:21:49.713Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798316378876&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=4&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2F&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798316271&sct=11&seg=1&dt=Avante%20Lingerie%20%7C%20Sinta-se%20linda%2C%20confort%C3%A1vel%20e%20confiante&en=page_view&_et=61378&tfd=134412
+- status: 0
+- durationMs: 214
+
+## 2026-12-26 20:21:49.713Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:21:51.414Z console.warn
+- text: Please replace pb.files.getUrl() with pb.files.getURL()
+
+## 2026-12-26 20:21:51.460Z console.warn
+- text: Please replace pb.files.getUrl() with pb.files.getURL()
+
+## 2026-12-26 20:21:52.217Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=8&filter=status%20%3D%20true%20%26%26%20(is_fitness%20%3D%20true%20%7C%7C%20categoria_id.slug%20%3D%20%22fitness%22)&sort=-created&expand=categoria_id
+- status: 400
+- statusText: Bad Request
+- response: 
+    {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+- durationMs: 742
+
+## 2026-12-26 20:21:52.217Z console.error
+- text: 
+    Fetch error from http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=8&filter=status%20%3D%20true%20%26%26%20(is_fitness%20%3D%20true%20%7C%7C%20categoria_id.slug%20%3D%20%22fitness%22)&sort=-created&expand=categoria_id: {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+
+## 2026-12-26 20:21:52.564Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=8&filter=status%20%3D%20true%20%26%26%20(is_plus_size%20%3D%20true%20%7C%7C%20categoria_id.slug%20%3D%20%22plus-size%22)&sort=-created&expand=categoria_id
+- status: 400
+- statusText: Bad Request
+- response: 
+    {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+- durationMs: 1088
+
+## 2026-12-26 20:21:52.564Z console.error
+- text: 
+    Fetch error from http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=8&filter=status%20%3D%20true%20%26%26%20(is_plus_size%20%3D%20true%20%7C%7C%20categoria_id.slug%20%3D%20%22plus-size%22)&sort=-created&expand=categoria_id: {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+
+## 2026-12-26 20:21:52.797Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/platform/api/collections/testimonials/records?page=1&perPage=10&filter=status%20%3D%20true&sort=-created
+- status: 400
+- statusText: Bad Request
+- response: 
+    {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+- durationMs: 1324
+
+## 2026-12-26 20:21:52.797Z console.error
+- text: 
+    Fetch error from http://localhost:3000/hcgi/platform/api/collections/testimonials/records?page=1&perPage=10&filter=status%20%3D%20true&sort=-created: {"data":{},"message":"Something went wrong while processing your request.","status":400}
+    
+
+## 2026-12-26 20:22:32.206Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 20:22:32.595Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798316552329&cv=11&fst=1798316552329&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 214
+
+## 2026-12-26 20:22:32.596Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:32.602Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1839938541.1798316552&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798316552384&tfd=2973&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 216
+
+## 2026-12-26 20:22:32.602Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:32.605Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 219
+
+## 2026-12-26 20:22:32.605Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:33.879Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 20:22:34.044Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798316553934&cv=11&fst=1798316553934&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=13&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 94
+
+## 2026-12-26 20:22:34.044Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:34.061Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1839938541.1798316552&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798316553969&tfd=4558&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 92
+
+## 2026-12-26 20:22:34.063Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:35.056Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798316552055&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=5548
+- status: 0
+- durationMs: 96
+
+## 2026-12-26 20:22:35.056Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:22:35.413Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 20:22:40.306Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798316552055&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&tag_exp=115616985~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&_s=2&tfd=10785
+- status: 0
+- requestBody: 
+    en=scroll&epn.percent_scrolled=90&_et=21
+    en=page_view&_et=1754&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie
+- durationMs: 87
+
+## 2026-12-26 20:22:40.307Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:23:06.762Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 20:23:08.247Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 20:23:08.643Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 20:23:08.647Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 20:23:09.906Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798316552055&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115616985~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798316271&sct=11&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=16057&tfd=39197
+- status: 0
+- durationMs: 1298
+
+## 2026-12-26 20:23:09.908Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:23:31.051Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 20:23:31.451Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 20:23:31.704Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 20:23:44.433Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 20:23:44.746Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 20:23:49.034Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 20:23:49.466Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 20:23:55.696Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798316552055&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=1&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=4&tag_exp=115616985~115938465~115938468~120213116~120385422~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798316271&sct=11&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_et=41924&tfd=86154
+- status: 0
+- durationMs: 130
+
+## 2026-12-26 20:23:55.696Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 20:24:56.480Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Biblioteca Pronta"}
+
+## 2026-12-26 20:25:17.874Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar biblioteca","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 20:25:18.700Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Catálogo & Preços"}
+
+## 2026-12-26 20:25:50.080Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Catálogo & Preços"}
+
+## 2026-12-26 20:26:13.533Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Domínio Próprio"}
+
+## 2026-12-26 20:26:26.549Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Minhas Vendas"}
+
+## 2026-12-26 20:26:37.284Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Carteira & Saques"}
+
+## 2026-12-26 20:26:52.177Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Políticas & FAQ"}
+
+## 2026-12-26 21:55:26.622Z load
+- url: http://localhost:3000/portal-revendedora
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 21:55:27.150Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revendedora&scrsrc=www.googletagmanager.com&rnd=1308753069.1798322127&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~125040403~125040411&tft=1798322126975&tfd=2244&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 174
+
+## 2026-12-26 21:55:27.151Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:27.155Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322126898&cv=11&fst=1798322126898&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revendedora&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 185
+
+## 2026-12-26 21:55:27.156Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:27.158Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 182
+
+## 2026-12-26 21:55:27.159Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:32.982Z navigate
+- url: http://localhost:3000/portal-revendedora
+- via: replaceState
+
+## 2026-12-26 21:55:33.142Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322133032&cv=11&fst=1798322133032&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revendedora&rcb=9&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 101
+
+## 2026-12-26 21:55:33.142Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:33.148Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revendedora&scrsrc=www.googletagmanager.com&rnd=1308753069.1798322127&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385422~123322203~125040403~125040411&tft=1798322133053&tfd=8321&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 96
+
+## 2026-12-26 21:55:33.149Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:34.535Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798322126457&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938469~119793974~120213116~120385422~124411063~125040403~125040411&sid=1798322133&sct=12&seg=0&dl=http%3A%2F%2Flocalhost%2Fportal-revendedora&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ss=1&_ee=1&tfd=8638
+- status: 0
+- durationMs: 1166
+
+## 2026-12-26 21:55:34.535Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:38.841Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322126457&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938469~119793974~120213116~120385422~124411063~125040403~125040411&sid=1798322133&sct=12&seg=0&dl=http%3A%2F%2Flocalhost%2Fportal-revendedora&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=14032
+- status: 0
+- durationMs: 77
+
+## 2026-12-26 21:55:38.841Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:57.787Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 21:55:58.199Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=144642122.1798322158&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&tft=1798322158092&tfd=924&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 107
+
+## 2026-12-26 21:55:58.200Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:58.208Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322158071&cv=11&fst=1798322158071&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=3&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 118
+
+## 2026-12-26 21:55:58.208Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:58.668Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 21:55:58.845Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=144642122.1798322158&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&tft=1798322158724&tfd=1556&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 121
+
+## 2026-12-26 21:55:58.845Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:58.847Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322158710&cv=11&fst=1798322158710&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=3&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 125
+
+## 2026-12-26 21:55:58.847Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:55:59.147Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798322157725&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=16&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385422~124896446~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=1905
+- status: 0
+- durationMs: 74
+
+## 2026-12-26 21:55:59.147Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:56:04.157Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798322157725&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=16&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616986~115938465~115938469~120213116~120385422~124896446~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=9&tfd=6906
+- status: 0
+- durationMs: 82
+
+## 2026-12-26 21:56:04.157Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:56:16.314Z click
+- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Oi! Eu sou a Lia, sua consultora aqui na Avante. Posso te ajudar a encontrar a peça perfeita hoje? ✨"}
+
+## 2026-12-26 21:56:16.452Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 21:56:16.582Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:56:16.593Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:56:16.594Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 21:56:17.300Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:56:17.304Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:56:17.312Z click
+- element: {"tag":"div","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Oi! Eu sou a Lia, sua consultora aqui na Avante. Posso te ajudar a encontrar a peça perfeita hoje? ✨"}
+
+## 2026-12-26 21:56:21.869Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798322157725&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=16&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115616986~115938465~115938469~120213116~120385422~124896446~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=3612&tfd=24620
+- status: 0
+- durationMs: 81
+
+## 2026-12-26 21:56:21.869Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:56:43.149Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 21:56:43.548Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 21:56:43.602Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 21:56:44.401Z network.error
+- method: POST
+- url: http://localhost:3000/hcgi/platform/api/collections/users/auth-with-password
+- status: 400
+- statusText: Bad Request
+- requestBody: {"identity":"teste.drop@avante.local","password":"[redacted:length=13]"}
+- response: 
+    {"data":{},"message":"Failed to authenticate.","status":400}
+    
+- durationMs: 797
+
+## 2026-12-26 21:56:44.403Z console.error
+- text: 
+    ClientResponseError 400: ClientResponseError
+        at http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:948:13
+        at async RecordService.authWithPassword (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:532:14)
+        at async login (http://localhost:3000/src/context/AuthContext.jsx:79:24)
+        at async handleLoginSubmit (http://localhost:3000/src/pages/LoginPage.jsx:85:7)
+
+## 2026-12-26 21:57:15.567Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:57:15.580Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:57:16.198Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 21:57:16.710Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:57:16.711Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:57:16.720Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:57:17.241Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 21:57:17.781Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:57:17.787Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 21:57:17.798Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 21:57:17.974Z network.error
+- method: POST
+- url: http://localhost:3000/hcgi/platform/api/collections/users/auth-with-password
+- status: 400
+- statusText: Bad Request
+- requestBody: {"identity":"teste.drop@avante.local","password":"[redacted:length=13]"}
+- response: 
+    {"data":{},"message":"Failed to authenticate.","status":400}
+    
+- durationMs: 176
+
+## 2026-12-26 21:57:17.974Z console.error
+- text: 
+    ClientResponseError 400: ClientResponseError
+        at http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:948:13
+        at async RecordService.authWithPassword (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:532:14)
+        at async login (http://localhost:3000/src/context/AuthContext.jsx:79:24)
+        at async handleLoginSubmit (http://localhost:3000/src/pages/LoginPage.jsx:85:7)
+
+## 2026-12-26 21:57:45.335Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Ver senha","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 21:58:19.158Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 21:58:19.951Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 21:58:20.175Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322299977&cv=11&fst=1798322299977&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~124896445~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=0&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 189
+
+## 2026-12-26 21:58:20.176Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:58:20.178Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1924861986.1798322299&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120385422~123322203~124896445~125040403~125040411&tft=1798322299989&tfd=1745&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 189
+
+## 2026-12-26 21:58:20.178Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:58:20.312Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798322298998&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=1952
+- status: 0
+- durationMs: 117
+
+## 2026-12-26 21:58:20.312Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:58:20.344Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 21:58:25.293Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798322298998&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&tag_exp=115616986~115938465~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&_s=2&tfd=6957
+- status: 0
+- requestBody: 
+    en=scroll&epn.percent_scrolled=90&_et=44
+    en=page_view&_et=1166&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop
+- durationMs: 92
+
+## 2026-12-26 21:58:25.293Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:58:57.160Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 21:58:57.663Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Revendedora Cadastrada 👑"}
+
+## 2026-12-26 21:59:04.049Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Fazer Login como Revendedora"}
+
+## 2026-12-26 21:59:04.056Z navigate
+- url: http://localhost:3000/login
+- via: pushState
+
+## 2026-12-26 21:59:15.984Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 21:59:16.635Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322356510&cv=11&fst=1798322356510&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=0&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 120
+
+## 2026-12-26 21:59:16.637Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:59:16.639Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=1879965461.1798322356&navt=n&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798322356521&tfd=735&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 119
+
+## 2026-12-26 21:59:16.639Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:59:16.707Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798322355935&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938465~115938469~120213116~120385423~124411064~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=843
+- status: 0
+- durationMs: 78
+
+## 2026-12-26 21:59:16.707Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:59:17.263Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 21:59:17.274Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 21:59:18.075Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:59:18.086Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 21:59:18.087Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 21:59:18.093Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 21:59:18.160Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798322355935&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115938465~115938469~120213116~120385423~124411064~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=1451&tfd=2298
+- status: 0
+- durationMs: 76
+
+## 2026-12-26 21:59:18.160Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:59:18.162Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za200xf1&_p=1798322355935&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=9&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938465~115938469~120213116~120385423~124411064~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=10&tfd=2298
+- status: 0
+- durationMs: 78
+
+## 2026-12-26 21:59:18.162Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 21:59:18.600Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:59:18.602Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 21:59:18.608Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 21:59:18.637Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 21:59:18.782Z network.error
+- method: POST
+- url: http://localhost:3000/hcgi/platform/api/collections/users/auth-with-password
+- status: 400
+- statusText: Bad Request
+- requestBody: {"identity":"teste.drop@avante.local","password":"[redacted:length=13]"}
+- response: 
+    {"data":{},"message":"Failed to authenticate.","status":400}
+    
+- durationMs: 145
+
+## 2026-12-26 21:59:18.783Z console.error
+- text: 
+    ClientResponseError 400: ClientResponseError
+        at http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:948:13
+        at async RecordService.authWithPassword (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:532:14)
+        at async login (http://localhost:3000/src/context/AuthContext.jsx:79:24)
+        at async handleLoginSubmit (http://localhost:3000/src/pages/LoginPage.jsx:85:7)
+
+## 2026-12-26 22:01:29.092Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:01:29.673Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322489387&cv=11&fst=1798322489387&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 228
+
+## 2026-12-26 22:01:29.675Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:29.682Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=656006776.1798322489&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385422~123322203~125040403~125040411&tft=1798322489449&tfd=1307&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 232
+
+## 2026-12-26 22:01:29.682Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:29.702Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 251
+
+## 2026-12-26 22:01:29.702Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:30.265Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322490179&cv=11&fst=1798322490179&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=15&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 75
+
+## 2026-12-26 22:01:30.265Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:30.272Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=656006776.1798322489&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385422~123322203~125040403~125040411&tft=1798322490195&tfd=2053&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 77
+
+## 2026-12-26 22:01:30.272Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:30.622Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798322488971&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2402
+- status: 0
+- durationMs: 78
+
+## 2026-12-26 22:01:30.622Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:32.856Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:01:32.892Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:01:33.752Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:01:33.761Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:01:33.763Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:01:33.770Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:01:33.828Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322488971&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&_et=47&tfd=5617
+- status: 0
+- durationMs: 69
+
+## 2026-12-26 22:01:33.828Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:34.286Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:01:34.287Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:01:34.293Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:01:34.321Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:01:34.455Z network.error
+- method: POST
+- url: http://localhost:3000/hcgi/platform/api/collections/users/auth-with-password
+- status: 400
+- statusText: Bad Request
+- requestBody: {"identity":"teste.drop@avante.local","password":"[redacted:length=13]"}
+- response: 
+    {"data":{},"message":"Failed to authenticate.","status":400}
+    
+- durationMs: 134
+
+## 2026-12-26 22:01:34.456Z console.error
+- text: 
+    ClientResponseError 400: ClientResponseError
+        at http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:948:13
+        at async RecordService.authWithPassword (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:532:14)
+        at async login (http://localhost:3000/src/context/AuthContext.jsx:79:24)
+        at async handleLoginSubmit (http://localhost:3000/src/pages/LoginPage.jsx:85:7)
+
+## 2026-12-26 22:01:38.841Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322488971&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=5&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115616985~115938465~115938469~120213116~120385423~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=3213&tfd=10620
+- status: 0
+- durationMs: 78
+
+## 2026-12-26 22:01:38.841Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:01:43.311Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Ver senha","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 22:01:43.801Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:01:43.815Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:01:44.420Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:01:44.426Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:01:44.434Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"text","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ocultar senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:01:44.574Z network.error
+- method: POST
+- url: http://localhost:3000/hcgi/platform/api/collections/users/auth-with-password
+- status: 400
+- statusText: Bad Request
+- requestBody: {"identity":"teste.drop@avante.local","password":"[redacted:length=13]"}
+- response: 
+    {"data":{},"message":"Failed to authenticate.","status":400}
+    
+- durationMs: 140
+
+## 2026-12-26 22:01:44.574Z console.error
+- text: 
+    ClientResponseError 400: ClientResponseError
+        at http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:948:13
+        at async RecordService.authWithPassword (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:532:14)
+        at async login (http://localhost:3000/src/context/AuthContext.jsx:79:24)
+        at async handleLoginSubmit (http://localhost:3000/src/pages/LoginPage.jsx:85:7)
+
+## 2026-12-26 22:04:07.654Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:04:07.942Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 149
+
+## 2026-12-26 22:04:07.942Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:07.948Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322647760&cv=11&fst=1798322647760&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&ref=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 159
+
+## 2026-12-26 22:04:07.948Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:07.950Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=801704709.1798322648&navt=r&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124896444~125040403~125040411&tft=1798322647791&tfd=2884&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 159
+
+## 2026-12-26 22:04:07.950Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:14.320Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=801704709.1798322648&navt=r&npa=0&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124896444~125040403~125040411&tft=1798322654203&tfd=9297&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 117
+
+## 2026-12-26 22:04:14.321Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:14.324Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322654179&cv=11&fst=1798322654179&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1h1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~124896444~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&ref=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 129
+
+## 2026-12-26 22:04:14.324Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:19.900Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1h1v9259987036za208xf1&_p=1798322647459&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=19&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938469~120213116~120385423~124411062~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_ee=1&tfd=14916
+- status: 0
+- durationMs: 74
+
+## 2026-12-26 22:04:19.900Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:42.771Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:04:43.300Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=16&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=394409745.1798322683&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798322683164&tfd=1031&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 135
+
+## 2026-12-26 22:04:43.300Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:43.304Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322683119&cv=11&fst=1798322683119&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=16&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 142
+
+## 2026-12-26 22:04:43.304Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:43.675Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=16&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=394409745.1798322683&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~125040403~125040411&tft=1798322683590&tfd=1457&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 85
+
+## 2026-12-26 22:04:43.675Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:43.677Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322683572&cv=11&fst=1798322683572&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=16&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 94
+
+## 2026-12-26 22:04:43.677Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:44.431Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:04:44.443Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:04:45.117Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:04:45.128Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:04:45.129Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:04:45.135Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:04:45.203Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798322682737&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938468~120213116~120385423~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=2993
+- status: 0
+- durationMs: 76
+
+## 2026-12-26 22:04:45.203Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:50.216Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322682737&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938468~120213116~120385423~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=1139&tfd=8002
+- status: 0
+- durationMs: 81
+
+## 2026-12-26 22:04:50.217Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:04:58.482Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:04:58.484Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:04:58.495Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Ver senha","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 22:04:58.949Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:04:58.956Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:04:59.548Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:04:59.560Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:04:59.589Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"text","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ocultar senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:04:59.704Z navigate
+- url: http://localhost:3000/
+- via: replaceState
+
+## 2026-12-26 22:04:59.720Z navigate
+- url: http://localhost:3000/
+- via: replaceState
+
+## 2026-12-26 22:05:01.057Z console.warn
+- text: Please replace pb.files.getUrl() with pb.files.getURL()
+
+## 2026-12-26 22:05:01.195Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=1&filter=status%20%3D%20true%20%26%26%20categoria_id%20%3D%20%22km2hb4iq8cyaqut%22%20%26%26%20imagem_principal%20!%3D%20%22%22&skipTotal=1&sort=-created
+- message: Failed to fetch
+- durationMs: 837
+
+## 2026-12-26 22:05:01.195Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/platform/api/collections/products/records?page=1&perPage=1&filter=status%20%3D%20true%20%26%26%20categoria_id%20%3D%20%22z7i4vmn1n7io1np%22%20%26%26%20imagem_principal%20!%3D%20%22%22&skipTotal=1&sort=-created
+- message: Failed to fetch
+- durationMs: 837
+
+## 2026-12-26 22:05:01.196Z console.error
+- text: 
+    TypeError: Failed to fetch
+        at window.fetch (http://localhost:3000/@id/virtual:session-journal-client:328:28)
+        at window.fetch (http://localhost:3000/login:505:23)
+        at Client.send (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:939:31)
+        at RecordService.getList (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:435:128)
+        at RecordService.getList (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:499:18)
+        at RecordService.getFirstListItem (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:438:170)
+        at RecordService.getFirstListItem (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:502:18)
+        at http://localhost:3000/src/pages/HomePage.jsx:146:58
+        at Array.map (<anonymous>)
+        at fetchHomepageData (http://localhost:3000/src/pages/HomePage.jsx:144:67)
+
+## 2026-12-26 22:05:01.196Z console.error
+- text: 
+    TypeError: Failed to fetch
+        at window.fetch (http://localhost:3000/@id/virtual:session-journal-client:328:28)
+        at window.fetch (http://localhost:3000/login:505:23)
+        at Client.send (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:939:31)
+        at RecordService.getList (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:435:128)
+        at RecordService.getList (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:499:18)
+        at RecordService.getFirstListItem (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:438:170)
+        at RecordService.getFirstListItem (http://localhost:3000/node_modules/.vite/deps/pocketbase.js?v=5f05b779:502:18)
+        at http://localhost:3000/src/pages/HomePage.jsx:146:58
+        at Array.map (<anonymous>)
+        at fetchHomepageData (http://localhost:3000/src/pages/HomePage.jsx:144:67)
+
+## 2026-12-26 22:05:01.312Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:05:01.901Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=530488416.1798322702&navt=n&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411063~125040403~125040411&tft=1798322701800&tfd=876&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 100
+
+## 2026-12-26 22:05:01.901Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:01.904Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322701767&cv=11&fst=1798322701767&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 105
+
+## 2026-12-26 22:05:01.904Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:02.058Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:05:02.242Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322702091&cv=11&fst=1798322702091&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411063~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 133
+
+## 2026-12-26 22:05:02.242Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:02.244Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=530488416.1798322702&navt=n&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~120385422~123322203~124411063~125040403~125040411&tft=1798322702113&tfd=1189&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 131
+
+## 2026-12-26 22:05:02.244Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:02.510Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 22:05:08.776Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za208xf1&_p=1798322701270&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_ee=1&tfd=7650
+- status: 0
+- durationMs: 201
+
+## 2026-12-26 22:05:08.776Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:28.218Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:05:39.237Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:05:39.260Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:05:39.268Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":null,"id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 22:05:39.426Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798322701270&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=25379&tfd=38332
+- status: 0
+- durationMs: 171
+
+## 2026-12-26 22:05:39.426Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:39.795Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Ver senha","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 22:05:40.071Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:05:40.079Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:05:40.829Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:05:40.831Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:05:40.837Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:05:40.861Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"text","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ocultar senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:05:41.263Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:05:41.271Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:05:42.410Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/drop/portal/me
+- status: 401
+- statusText: Unauthorized
+- response: {"error":"Invalid or expired token"}
+- durationMs: 192
+
+## 2026-12-26 22:05:42.411Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/drop/portal/me: {"error":"Invalid or expired token"}
+
+## 2026-12-26 22:05:47.385Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798322701270&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=6&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798322133&sct=12&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_et=3035&tfd=46385
+- status: 0
+- durationMs: 76
+
+## 2026-12-26 22:05:47.385Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:05:53.859Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Tentar novamente"}
+
+## 2026-12-26 22:05:53.973Z network.error
+- method: GET
+- url: http://localhost:3000/hcgi/api/drop/portal/me
+- status: 401
+- statusText: Unauthorized
+- response: {"error":"Invalid or expired token"}
+- durationMs: 90
+
+## 2026-12-26 22:05:53.973Z console.error
+- text: Fetch error from http://localhost:3000/hcgi/api/drop/portal/me: {"error":"Invalid or expired token"}
+
+## 2026-12-26 22:06:03.200Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:06:04.269Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322763986&cv=11&fst=1798322763986&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385423~123322203~124896446~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=19&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 277
+
+## 2026-12-26 22:06:04.270Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:06:04.271Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1225890880.1798322763&navt=r&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~120385423~123322203~124896446~125040403~125040411&tft=1798322763998&tfd=1106&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 273
+
+## 2026-12-26 22:06:04.271Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:06:04.453Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za208xf1&_p=1798322763115&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115938466~115938468~120213116~120385422~124896446~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=1398
+- status: 0
+- durationMs: 163
+
+## 2026-12-26 22:06:04.454Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:06:04.458Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 22:06:09.389Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798322763115&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=2&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&tag_exp=115938466~115938468~120213116~120385422~124896446~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&_s=2&tfd=6412
+- status: 0
+- requestBody: 
+    en=scroll&epn.percent_scrolled=90&_et=151
+    en=page_view&_et=1178&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie
+- durationMs: 84
+
+## 2026-12-26 22:06:09.389Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:07:41.031Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:07:47.750Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322867587&cv=11&fst=1798322867587&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&ref=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=8&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 158
+
+## 2026-12-26 22:07:47.750Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:07:47.752Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=190526503.1798322861&navt=r&npa=0&gtm=45be6ch0h2z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~120385422~123322203~125040403~125040411&tft=1798322867599&tfd=7705&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 153
+
+## 2026-12-26 22:07:47.752Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:07:47.927Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za208xf1&_p=1798322860902&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=19&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=7851
+- status: 0
+- durationMs: 181
+
+## 2026-12-26 22:07:47.927Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:07:52.828Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6ch0h2v9259987036za200xf1&_p=1798322860902&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=19&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=scroll&epn.percent_scrolled=90&tfd=12863
+- status: 0
+- durationMs: 70
+
+## 2026-12-26 22:07:52.828Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:37.153Z load
+- url: http://localhost:3000/login
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:08:37.806Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=1973868110.1798322918&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~119404697~120385422~123322203~125040403~125040411&tft=1798322917624&tfd=1115&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 182
+
+## 2026-12-26 22:08:37.806Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:37.808Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322917595&cv=11&fst=1798322917595&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 186
+
+## 2026-12-26 22:08:37.808Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:37.996Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Flogin&scrsrc=www.googletagmanager.com&rnd=1973868110.1798322918&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~119404697~120385422~123322203~125040403~125040411&tft=1798322917905&tfd=1396&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 91
+
+## 2026-12-26 22:08:37.996Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:37.997Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798322917893&cv=11&fst=1798322917893&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938468~119404697~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Flogin&rcb=18&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 98
+
+## 2026-12-26 22:08:37.998Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:38.993Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:08:39.014Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:08:39.640Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:08:39.651Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:08:39.659Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Ver senha","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
+
+## 2026-12-26 22:08:39.750Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798322917086&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385422~124896445~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_ee=1&tfd=3140
+- status: 0
+- durationMs: 101
+
+## 2026-12-26 22:08:39.750Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:40.138Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:08:40.144Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:08:41.202Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:08:41.204Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"text","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:08:41.209Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:08:41.231Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"text","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ocultar senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:08:41.331Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:08:41.366Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:08:42.681Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322917086&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115616986~115938465~115938469~120213116~120385422~124896445~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798322133&sct=12&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_et=2951&tfd=6095
+- status: 0
+- durationMs: 77
+
+## 2026-12-26 22:08:42.681Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:42.684Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798322917086&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=17&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616986~115938465~115938469~120213116~120385422~124896445~125040403~125040411&sid=1798322133&sct=12&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=1353&tfd=6094
+- status: 0
+- durationMs: 80
+
+## 2026-12-26 22:08:42.684Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:08:55.088Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Carteira & Saques"}
+
+## 2026-12-26 22:09:37.000Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Políticas & FAQ"}
+
+## 2026-12-26 22:47:15.389Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:47:16.851Z network.error
+- method: POST
+- url: https://ad.doubleclick.net/ccm/s/collect?auid=832113078.1794957034&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&fmt=8
+- status: 0
+- durationMs: 163
+
+## 2026-12-26 22:47:16.852Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:16.857Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798325236654&cv=11&fst=1798325236654&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&ref=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=5&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 172
+
+## 2026-12-26 22:47:16.857Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:16.858Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1344963623.1798325237&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&tft=1798325236686&tfd=2685&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 172
+
+## 2026-12-26 22:47:16.858Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:20.730Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798325240610&cv=11&fst=1798325240610&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&ref=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=5&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 108
+
+## 2026-12-26 22:47:20.730Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:20.733Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=1344963623.1798325237&navt=r&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~120385422~123322203~125040403~125040411&tft=1798325240633&tfd=6632&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 100
+
+## 2026-12-26 22:47:20.733Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:20.941Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 22:47:26.093Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798325235290&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=3&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616985~115938466~115938469~119404697~120213116~120385422~124896446~125040403~125040411&sid=1798325235&sct=13&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dr=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=12016
+- status: 0
+- durationMs: 76
+
+## 2026-12-26 22:47:26.093Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:48.696Z load
+- url: http://localhost:3000/portal-revenda/drop
+- title: Avante Lingerie | Oficial
+
+## 2026-12-26 22:47:49.198Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798325268954&cv=11&fst=1798325268954&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 223
+
+## 2026-12-26 22:47:49.199Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:49.204Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=702011333.1798325269&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385423~123322203~125040403~125040411&tft=1798325268977&tfd=449&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 226
+
+## 2026-12-26 22:47:49.204Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:49.374Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:47:49.461Z network.error
+- method: POST
+- url: https://www.google.com/rmkt/collect/18499593515/?random=1798325269380&cv=11&fst=1798325269380&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385423~123322203~125040403~125040411&u_w=1366&u_h=768&url=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&rcb=7&frm=0&tiba=Avante%20Lingerie%20%7C%20Oficial&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=832113078.1794957034&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5
+- status: 0
+- durationMs: 77
+
+## 2026-12-26 22:47:49.461Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:49.476Z network.error
+- method: POST
+- url: https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=0&auid=832113078.1794957034&dt=Avante%20Lingerie%20%7C%20Oficial&tid=AW-18499593515&en=page_view&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&scrsrc=www.googletagmanager.com&rnd=702011333.1798325269&navt=n&npa=0&gtm=45be6cg1z8f_AW-18499593515za208xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~120385423~123322203~125040403~125040411&tft=1798325269387&tfd=859&tids=AW-18499593515&fmt=8
+- status: 0
+- durationMs: 89
+
+## 2026-12-26 22:47:49.476Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:47:49.578Z navigate
+- url: http://localhost:3000/login
+- via: replaceState
+
+## 2026-12-26 22:47:54.782Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za208xf1&_p=1798325268670&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACQC&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=1&tag_exp=115616986~115938466~115938469~120213116~120385423~125040403~125040411&sid=1798325235&sct=13&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Avante%20Lingerie%20%7C%20Oficial&en=page_view&_ee=1&tfd=6179
+- status: 0
+- durationMs: 75
+
+## 2026-12-26 22:47:54.782Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:48:02.568Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:48:02.580Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"","valueLength":0,"text":""}
+
+## 2026-12-26 22:48:02.956Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:48:02.966Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"email","type":"email","id":"login-email","placeholder":"seu@email.com","label":"email","value":"teste.drop@avante.local","valueLength":23,"text":""}
+
+## 2026-12-26 22:48:02.967Z focus
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:48:02.972Z click
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=0]","valueLength":0,"text":""}
+
+## 2026-12-26 22:48:03.469Z change
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:48:03.471Z blur
+- element: {"tag":"input","role":null,"ariaLabel":null,"name":"password","type":"password","id":"login-password","placeholder":"••••••••","label":"password","value":"[redacted:length=13]","valueLength":13,"text":""}
+
+## 2026-12-26 22:48:03.477Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"submit","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"ACESSAR MINHA CONTA "}
+
+## 2026-12-26 22:48:03.505Z submit
+- action: http://localhost:3000/login
+- fields: [{"label":"email","type":"email","value":"teste.drop@avante.local","length":23,"redacted":false},{"label":"[button]","type":"button","value":"","length":0,"redacted":false},{"label":"password","type":"password","value":"[redacted:length=13]","length":13,"redacted":true},{"label":"Ver senha","type":"button","value":"","length":0,"redacted":false},{"label":"[submit]","type":"submit","value":"","length":0,"redacted":false}]
+
+## 2026-12-26 22:48:03.596Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:48:03.609Z navigate
+- url: http://localhost:3000/portal-revenda/drop
+- via: replaceState
+
+## 2026-12-26 22:48:04.708Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798325268670&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=2&tag_exp=115616986~115938466~115938469~120213116~120385423~125040403~125040411&sid=1798325235&sct=13&seg=1&dl=http%3A%2F%2Flocalhost%2Flogin&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=form_start&ep.form_id=&ep.form_destination=http%3A%2F%2Flocalhost%3A3000%2Flogin&epn.form_length=5&ep.first_field_id=login-email&ep.first_field_name=email&ep.first_field_type=email&epn.first_field_position=1&_et=3872&tfd=16103
+- status: 0
+- durationMs: 77
+
+## 2026-12-26 22:48:04.709Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:48:10.069Z network.error
+- method: POST
+- url: https://analytics.google.com/g/collect?v=2&tid=G-E2FS36FRG1&gtm=45je6cg1v9259987036za200xf1&_p=1798325268670&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAACQC&ae=a&cid=371833693.1795023078&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=1366x768&uaa=x86&uab=64&uafvl=Not%253FA_Brand%3B24.0.0.0%7CChromium%3B152.0.7977.167&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&_s=3&tag_exp=115616986~115938466~115938469~120213116~120385423~125040403~125040411&dl=http%3A%2F%2Flocalhost%3A3000%2Fportal-revenda%2Fdrop&dr=http%3A%2F%2Flocalhost%3A3000%2Flogin&sid=1798325235&sct=13&seg=1&dt=Acesso%20%C3%A0%20Conta%20%7C%20Avante%20Lingerie&en=page_view&_et=1653&tfd=21118
+- status: 0
+- durationMs: 423
+
+## 2026-12-26 22:48:10.070Z console.error
+- text: Fetch error from : 
+
+## 2026-12-26 22:48:17.461Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":"Políticas & FAQ"}
+
+## 2026-12-26 22:48:32.678Z click
+- element: {"tag":"button","role":null,"ariaLabel":null,"name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":" Assistir Tour Completo"}
+
+## 2026-12-26 22:48:45.432Z click
+- element: {"tag":"button","role":null,"ariaLabel":"Fechar vídeo","name":null,"type":"button","id":null,"placeholder":null,"label":null,"value":null,"valueLength":0,"text":""}
 

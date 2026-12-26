@@ -107,7 +107,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Como funciona o recebimento dos meus lucros?',
-    a: 'Cada venda aprovada aparece imediatamente na sua Carteira Digital com transparência total: saldo pendente (enquanto o pedido é enviado), liberando (após entrega, durante a janela de garantia/CDC) e disponível para saque via Pix (a partir de R$ 50, em ciclo semanal no piloto).'
+    a: 'Cada venda aprovada aparece imediatamente na sua Carteira Digital com transparência total: saldo pendente (enquanto o pedido é enviado), liberando (após entrega, durante a janela de garantia/CDC) e disponível para saque via Pix (sem valor mínimo, em ciclo semanal no piloto).'
   },
   {
     q: 'Como funciona o registro das vendas feitas pela minha loja?',

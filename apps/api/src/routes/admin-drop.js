@@ -18,6 +18,9 @@ import { getAdminDropRanking } from '../services/drop/rankingService.js';
 import {
   listCustomDomainsAdmin, autoConfigureAndActivateDomain, decideCustomDomainAdmin,
 } from '../services/drop/customDomainService.js';
+import {
+  listBannerPresets, createBannerPreset, updateBannerPreset, deleteBannerPreset,
+} from '../services/drop/bannerLibraryService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -329,6 +332,46 @@ router.post('/domains/:id/decision', requireDropAdmin, wrap(async (req, res) => 
     { action: req.body?.action, reason: req.body?.reason },
     rid(req),
   ));
+}));
+
+// Biblioteca de Banners Prontos (Admin Drop)
+router.get('/banner-presets', requireDropAdmin, wrap(async (req, res) => {
+  const slotType = String(req.query.slot_type || '').trim();
+  const campaign = String(req.query.campaign || '').trim();
+  const items = await listBannerPresets(pb(req), { slotType, campaign, activeOnly: false });
+  res.json({ items });
+}));
+
+router.post('/banner-presets', requireDropAdmin, wrap(async (req, res) => {
+  const { title, slot_type, campaign, sort_order, active, mimeType, filename, dataBase64 } = req.body || {};
+  if (typeof dataBase64 !== 'string' || !dataBase64.trim()) {
+    throw new HttpError(422, 'Imagem (dataBase64) é obrigatória.');
+  }
+  const cleanB64 = dataBase64.includes(',') ? dataBase64.split(',').pop() : dataBase64;
+  if (cleanB64.length > 7 * 1024 * 1024) {
+    throw new HttpError(413, 'Arquivo de banner excede o limite de 5 MB.');
+  }
+  const buffer = Buffer.from(cleanB64, 'base64');
+  if (buffer.length > 5 * 1024 * 1024) {
+    throw new HttpError(413, 'Arquivo de banner excede o limite de 5 MB.');
+  }
+  const created = await createBannerPreset(
+    pb(req),
+    req.adminUser,
+    { title, slot_type, campaign, sort_order, active, buffer, filename, mimeType },
+    rid(req),
+  );
+  res.status(201).json(created);
+}));
+
+router.patch('/banner-presets/:id', requireDropAdmin, wrap(async (req, res) => {
+  const updated = await updateBannerPreset(pb(req), req.adminUser, req.params.id, req.body || {}, rid(req));
+  res.json(updated);
+}));
+
+router.delete('/banner-presets/:id', requireDropAdmin, wrap(async (req, res) => {
+  const out = await deleteBannerPreset(pb(req), req.adminUser, req.params.id, rid(req));
+  res.json(out);
 }));
 
 export default router;

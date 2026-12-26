@@ -18,6 +18,9 @@ import {
   getMyDomainStatus, requestCustomDomain, checkMyDomainDns,
   checkDomainAvailabilityForPortal, requestDomainPurchase,
 } from '../../services/drop/customDomainService.js';
+import {
+  listBannerPresets, applyBannerPresetToShowcase,
+} from '../../services/drop/bannerLibraryService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -221,6 +224,19 @@ router.post('/domain/request-purchase', requireDropUser, requireApprovedReseller
     { domain: req.body?.domain, notes: req.body?.notes },
     rid(req),
   ));
+}));
+
+router.get('/banner-presets', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const slotType = String(req.query.slot_type || '').trim();
+  const campaign = String(req.query.campaign || '').trim();
+  const items = await listBannerPresets(pb(req), { slotType, campaign, activeOnly: true });
+  res.json({ items });
+}));
+
+router.post('/showcase/apply-banner-preset', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const { presetId, field } = req.body || {};
+  const result = await applyBannerPresetToShowcase(pb(req), req.dropReseller, { presetId, field }, rid(req));
+  res.json(result);
 }));
 
 export default router;

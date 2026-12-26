@@ -322,7 +322,7 @@ describe('Etapa 4 — Financeiro (D3-rev2, D4-rev2, D5), Webhooks, Entregas e LG
     assert.equal(r1.data.pix_release_days_after_delivery, 9);
     assert.equal(r1.data.card_release_days_after_paid, 30);
     assert.equal(r1.data.card_release_days_after_delivery, 9);
-    assert.equal(r1.data.min_payout_cents, 5000);
+    assert.equal(r1.data.min_payout_cents, 0);
 
     const r2 = await api('PUT', '/admin/drop/settings', adminToken, { tracking_stale_days: 6 });
     assert.equal(r2.status, 200);
@@ -401,8 +401,8 @@ describe('Etapa 4 — Financeiro (D3-rev2, D4-rev2, D5), Webhooks, Entregas e LG
     assert.equal(pxRes.status, 200);
     assert.equal(pxRes.data.pix_key_last4, '.com');
 
-    // Agora já passou de 11/12/2026 (hoje é 15/12/2026), então 13740c estão disponíveis!
-    const tooLow = await api('POST', '/drop/portal/payouts', anaToken, { amountCents: 1000, idempotencyKey: 'low-1' });
+    // Agora já passou de 11/12/2026 (hoje é 15/12/2026), então 13740c estão disponíveis (D5-rev2: sem mínimo, rejeita <= 0)
+    const tooLow = await api('POST', '/drop/portal/payouts', anaToken, { amountCents: 0, idempotencyKey: 'low-1' });
     assert.equal(tooLow.status, 422);
 
     // Corrida de dois saques simultâneos de R$ 100,00 cada (saldo é R$ 137,40 -> só 1 pode passar!)

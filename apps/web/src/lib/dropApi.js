@@ -59,6 +59,8 @@ export const portal = {
   checkDomainDns: (t) => call(t, 'POST', '/drop/portal/domain/check-dns', {}),
   checkDomainAvailability: (t, query) => call(t, 'POST', '/drop/portal/domain/check-availability', { query }),
   requestDomainPurchase: (t, b) => call(t, 'POST', '/drop/portal/domain/request-purchase', b),
+  bannerPresets: (t, params = {}) => call(t, 'GET', `/drop/portal/banner-presets${qs(params)}`),
+  applyBannerPreset: (t, b) => call(t, 'POST', '/drop/portal/showcase/apply-banner-preset', b),
 };
 
 export const admin = {
@@ -85,6 +87,10 @@ export const admin = {
   domains: (t, status) => call(t, 'GET', `/admin/drop/domains${qs({ status })}`),
   autoConfigureDomain: (t, id, b = {}) => call(t, 'POST', `/admin/drop/domains/${id}/auto-configure`, b),
   decideDomain: (t, id, b) => call(t, 'POST', `/admin/drop/domains/${id}/decision`, b),
+  bannerPresets: (t, params = {}) => call(t, 'GET', `/admin/drop/banner-presets${qs(params)}`),
+  createBannerPreset: (t, b) => call(t, 'POST', '/admin/drop/banner-presets', b),
+  updateBannerPreset: (t, id, b) => call(t, 'PATCH', `/admin/drop/banner-presets/${id}`, b),
+  deleteBannerPreset: (t, id) => call(t, 'DELETE', `/admin/drop/banner-presets/${id}`),
 };
 
 export const fileToBase64 = (file) =>

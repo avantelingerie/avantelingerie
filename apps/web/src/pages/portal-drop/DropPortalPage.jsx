@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { ArrowLeft, BookOpen, Check, ChevronDown, ChevronUp, Copy, Crown, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Loader2, Lock, Package, Palette, Pencil, Search, Send, Share2, ShieldCheck, ShoppingBag, SlidersHorizontal, Sparkles, Store, Tag, Truck, Type, Upload, Wallet } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronDown, ChevronUp, Copy, Crown, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Loader2, Lock, Package, Palette, Pencil, PlayCircle, Search, Send, Share2, ShieldCheck, ShoppingBag, SlidersHorizontal, Sparkles, Store, Tag, Truck, Type, Upload, Wallet } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
 import { portal, fmtBRL, toCents, fileToBase64 } from '@/lib/dropApi.js';
 import { DROP_BG_PATTERNS } from '@/lib/dropBgPatterns.js';
@@ -9,6 +9,8 @@ import { DROP_FONTS, getDropFont } from '@/lib/dropFonts.js';
 import DropPoliciesFaqTab from './DropPoliciesFaqTab.jsx';
 import { WalletTab, OrdersTab } from './DropWalletAndOrdersTabs.jsx';
 import DropDomainCard from './DropDomainCard.jsx';
+import DropBannerLibraryModal from './DropBannerLibraryModal.jsx';
+import DropTourVideoModal from '@/components/drop/DropTourVideoModal.jsx';
 
 const IMG_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const MAX_IMG_BYTES = 5 * 1024 * 1024;
@@ -46,7 +48,7 @@ const BANNER_LAYOUT_OPTIONS = [
     title: 'Banner Único',
     subtitle: '1 imagem em largura total no topo',
     slots: [
-      { field: 'banner', label: 'Banner Principal', size: '1440 × 440 px', ratio: 'aspect-[1440/440]' },
+      { field: 'banner', slotType: 'unico', label: 'Banner Principal', size: '1440 × 440 px', ratio: 'aspect-[1440/440]' },
     ],
   },
   {
@@ -54,8 +56,8 @@ const BANNER_LAYOUT_OPTIONS = [
     title: 'Banner Duplo',
     subtitle: '2 imagens lado a lado no topo',
     slots: [
-      { field: 'banner', label: 'Banner Esquerdo', size: '720 × 440 px', ratio: 'aspect-[16/10]' },
-      { field: 'banner_2', label: 'Banner Direito', size: '720 × 440 px', ratio: 'aspect-[16/10]' },
+      { field: 'banner', slotType: 'duplo', label: 'Banner Esquerdo', size: '720 × 440 px', ratio: 'aspect-[16/10]' },
+      { field: 'banner_2', slotType: 'duplo', label: 'Banner Direito', size: '720 × 440 px', ratio: 'aspect-[16/10]' },
     ],
   },
   {
@@ -63,9 +65,9 @@ const BANNER_LAYOUT_OPTIONS = [
     title: 'Mosaico Editorial',
     subtitle: '1 destaque grande + 2 laterais',
     slots: [
-      { field: 'banner', label: 'Banner Principal (Esquerda)', size: '960 × 520 px', ratio: 'aspect-[16/9]' },
-      { field: 'banner_2', label: 'Banner Lateral Superior', size: '480 × 250 px', ratio: 'aspect-[16/9]' },
-      { field: 'banner_3', label: 'Banner Lateral Inferior', size: '480 × 250 px', ratio: 'aspect-[16/9]' },
+      { field: 'banner', slotType: 'mosaico_principal', label: 'Banner Principal (Esquerda)', size: '960 × 520 px', ratio: 'aspect-[16/9]' },
+      { field: 'banner_2', slotType: 'mosaico_lateral', label: 'Banner Lateral Superior', size: '480 × 250 px', ratio: 'aspect-[16/9]' },
+      { field: 'banner_3', slotType: 'mosaico_lateral', label: 'Banner Lateral Inferior', size: '480 × 250 px', ratio: 'aspect-[16/9]' },
     ],
   },
 ];
@@ -460,6 +462,7 @@ const fmtOriginCep = (v) => {
 function ShowcaseTab({ token }) {
   const [form, setForm] = useState(DEFAULT_SHOWCASE);
   const [media, setMedia] = useState({ id: '', logo: '', banner: '', banner_2: '', banner_3: '' });
+  const [librarySlot, setLibrarySlot] = useState(null);
   const [shippingOrigin, setShippingOrigin] = useState(null);
   const [status, setStatus] = useState('draft');
   const [loading, setLoading] = useState(true);
@@ -1048,23 +1051,47 @@ function ShowcaseTab({ token }) {
                           </div>
                         )}
                       </div>
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 transition hover:border-[#c59b5f] hover:bg-[#FAF6F0]">
-                        {busy === slot.field ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-[#a98048]" />}
-                        <span>{imgUrl ? 'Trocar imagem' : 'Enviar imagem'} (até 5 MB)</span>
-                        <input
-                          type="file"
-                          accept={IMG_TYPES.join(',')}
-                          className="hidden"
-                          onChange={(e) => {
-                            upload(slot.field, e.target.files?.[0]);
-                            e.target.value = '';
-                          }}
-                        />
-                      </label>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 transition hover:border-[#c59b5f] hover:bg-[#FAF6F0]">
+                          {busy === slot.field ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5 text-[#a98048]" />}
+                          <span>{imgUrl ? 'Trocar' : 'Enviar'} imagem</span>
+                          <input
+                            type="file"
+                            accept={IMG_TYPES.join(',')}
+                            className="hidden"
+                            onChange={(e) => {
+                              upload(slot.field, e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => setLibrarySlot(slot)}
+                          className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#c59b5f] bg-[#FAF6F0] px-3 py-2 text-xs font-semibold text-[#8a6328] transition hover:bg-[#f2e7d5]"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>Biblioteca Pronta</span>
+                        </button>
+                      </div>
                     </div>
                   );
                 })}
               </div>
+              <DropBannerLibraryModal
+                open={Boolean(librarySlot)}
+                onClose={() => setLibrarySlot(null)}
+                token={token}
+                slotType={librarySlot?.slotType}
+                slotLabel={librarySlot?.label}
+                slotSize={librarySlot?.size}
+                field={librarySlot?.field}
+                onApplied={(res) => {
+                  if (librarySlot?.field && res?.[librarySlot.field]) {
+                    setMedia((m) => ({ ...m, id: res.id || m.id, [librarySlot.field]: res[librarySlot.field] }));
+                  }
+                }}
+              />
               {currentLayout.id !== 'single' && missing.length > 0 && (
                 <p className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-900" role="status">
                   Para exibir o formato <strong>{currentLayout.title}</strong> na vitrine, envie também:{' '}
@@ -1944,6 +1971,7 @@ export default function DropPortalPage() {
   const token = pb.authStore.token;
   const [state, setState] = useState({ loading: true, applied: false, reseller: null, error: '' });
   const [tab, setTab] = useState('vitrine');
+  const [tourOpen, setTourOpen] = useState(false);
 
   const loadMe = useCallback(async () => {
     setState((s) => ({ ...s, loading: true, error: '' }));
@@ -2059,12 +2087,21 @@ export default function DropPortalPage() {
               Personalize sua vitrine com a sua identidade, defina suas margens e acompanhe seus ganhos com total transparência.
             </p>
           </div>
-          <Link
-            to="/portal-revenda"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#c59b5f]/45 bg-white/5 px-4 py-2.5 text-xs font-semibold tracking-wide text-[#f0d8a8] backdrop-blur-xs transition hover:border-[#c59b5f] hover:bg-white/10"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao Atacado
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setTourOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#e5c998]/70 bg-gradient-to-r from-[#c59b5f] to-[#e0bd82] px-4 py-2.5 text-xs font-bold tracking-wide text-[#121212] shadow-[0_6px_22px_rgba(197,155,95,0.35)] transition hover:brightness-105"
+            >
+              <PlayCircle className="h-4 w-4" /> Tour do Painel (4 min)
+            </button>
+            <Link
+              to="/portal-revenda"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#c59b5f]/45 bg-white/5 px-4 py-2.5 text-xs font-semibold tracking-wide text-[#f0d8a8] backdrop-blur-xs transition hover:border-[#c59b5f] hover:bg-white/10"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao Atacado
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -2106,9 +2143,11 @@ export default function DropPortalPage() {
           {tab === 'catalogo' && <CatalogAndPricingTab token={token} />}
           {tab === 'vendas' && <OrdersTab token={token} />}
           {tab === 'carteira' && <WalletTab token={token} />}
-          {tab === 'politicas' && <DropPoliciesFaqTab />}
+          {tab === 'politicas' && <DropPoliciesFaqTab onOpenTour={() => setTourOpen(true)} />}
         </div>
       </div>
+
+      <DropTourVideoModal open={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   );
 }

@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   pix_release_days_after_delivery: 9,
   card_release_days_after_paid: 30,
   card_release_days_after_delivery: 9,
-  min_payout_cents: 5000,
+  min_payout_cents: 0,
   payout_cycle_days: 7,
   tracking_stale_days: 5,
   origin_cep: '28623620',

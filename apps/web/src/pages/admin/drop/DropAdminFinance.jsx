@@ -573,7 +573,7 @@ export function SettingsTab({ token: tokenProp }) {
           pix_release_days_after_delivery: String(d.pix_release_days_after_delivery ?? 9),
           card_release_days_after_paid: String(d.card_release_days_after_paid ?? 30),
           card_release_days_after_delivery: String(d.card_release_days_after_delivery ?? 9),
-          min_payout_reais: centsToReaisStr(d.min_payout_cents ?? 5000),
+          min_payout_reais: centsToReaisStr(d.min_payout_cents ?? 0),
           payout_cycle_days: String(d.payout_cycle_days ?? 7),
           tracking_stale_days: String(d.tracking_stale_days ?? 5),
           origin_cep: maskOriginCep(d.origin_cep ?? '28623620'),
@@ -665,7 +665,7 @@ export function SettingsTab({ token: tokenProp }) {
         <Field label="Liberação Cartão (dias pós-entrega)" hint="7 CDC + 2 segurança = 9">
           <input type="number" className={INPUT_CLS} value={form.card_release_days_after_delivery} onChange={set('card_release_days_after_delivery')} />
         </Field>
-        <Field label="Saque Mínimo (R$)" hint="Padrão D5: 50,00">
+        <Field label="Saque Mínimo (R$)" hint="Padrão D5-rev2: 0,00 (sem mínimo)">
           <input className={INPUT_CLS} value={form.min_payout_reais} onChange={set('min_payout_reais')} />
         </Field>
         <Field label="Ciclo de Saques (dias)" hint="Padrão D5: 7 (semanal)">
