@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import requireDropEnabled from '../middleware/requireDropEnabled.js';
 import { requireDropAdmin } from '../middleware/requireDropAuth.js';
 import pocketbaseClient from '../utils/pocketbaseClient.js';
@@ -151,6 +151,77 @@ router.get('/resellers', requireDropAdmin, wrap(async (req, res) => {
   const items = await attachStoreHistory(client, result.items);
   res.set('Cache-Control', 'no-store');
   res.json({ ...result, items });
+}));
+
+async function ensurePendingResellerFromUser(client, adminUser, userRecord, extra = {}, requestId = '') {
+  if (!userRecord?.id) return { created: false, skipped: true };
+  const existing = await client
+    .collection('drop_resellers')
+    .getFirstListItem(client.filter('user = {:u}', { u: userRecord.id }))
+    .catch(() => null);
+  if (existing) return { created: false, reseller: existing };
+
+  const rawDoc = String(extra.document || userRecord.cpf_cnpj || userRecord.cpf || userRecord.cnpj || '').replace(/\D/g, '');
+  const personType = rawDoc.length === 14 ? 'PJ' : 'PF';
+  const fullName = String(extra.fullName || userRecord.name || userRecord.nome || userRecord.email || 'Revendedora B2B')
+    .replace(/<[^>]*>/g, '')
+    .trim()
+    .slice(0, 150);
+
+  const created = await client.collection('drop_resellers').create({
+    user: userRecord.id,
+    person_type: personType,
+    full_name: fullName,
+    legal_name: personType === 'PJ' ? fullName : '',
+    document_hash: rawDoc ? createHash('sha256').update(rawDoc).digest('hex') : '',
+    document_last4: rawDoc ? rawDoc.slice(-4) : '',
+    status: 'pending',
+    drop_enabled: false,
+  });
+
+  await writeAuditLog(client, {
+    actor: adminUser.id,
+    actorType: 'admin',
+    tenant: created.id,
+    action: 'reseller.enqueued_from_b2b',
+    entityType: 'drop_resellers',
+    entityId: created.id,
+    before: null,
+    after: { status: 'pending', drop_enabled: false, source: 'b2b_wholesale' },
+    requestId,
+  });
+
+  return { created: true, reseller: created };
+}
+
+router.post('/resellers/enqueue-b2b', requireDropAdmin, wrap(async (req, res) => {
+  const client = pb(req);
+  const { userId, fullName, document } = req.body || {};
+  if (!userId) throw new HttpError(422, 'userId é obrigatório');
+  const userRecord = await client.collection('users').getOne(String(userId)).catch(() => null);
+  if (!userRecord) throw new HttpError(404, 'Usuário não encontrado');
+  const out = await ensurePendingResellerFromUser(client, req.adminUser, userRecord, { fullName, document }, rid(req));
+  res.status(out.created ? 201 : 200).json({ ok: true, ...out });
+}));
+
+router.post('/resellers/sync-b2b', requireDropAdmin, wrap(async (req, res) => {
+  const client = pb(req);
+  const wholesaleUsers = await client
+    .collection('users')
+    .getFullList({
+      filter: 'tipo_cliente = "revendedor" || commercial_profile = "reseller"',
+      $autoCancel: false,
+    })
+    .catch(() => []);
+
+  let created = 0;
+  let alreadyExists = 0;
+  for (const u of wholesaleUsers) {
+    const out = await ensurePendingResellerFromUser(client, req.adminUser, u, {}, rid(req)).catch(() => null);
+    if (out?.created) created += 1;
+    else alreadyExists += 1;
+  }
+  res.json({ ok: true, totalWholesale: wholesaleUsers.length, created, alreadyExists });
 }));
 
 router.post('/resellers/:id/decision', requireDropAdmin, wrap(async (req, res) => {

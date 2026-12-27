@@ -78,7 +78,28 @@ function StoreHistoryBadge({ hasPaidOrder, count }) {
 
 function Resellers() {
   const [status, setStatus] = useState('');
+  const [buyerFilter, setBuyerFilter] = useState('');
+  const [syncingB2b, setSyncingB2b] = useState(false);
   const { rows, loading, reload } = useList((t) => admin.resellers(t, status), [status]);
+
+  const filteredRows = rows.filter((r) => {
+    if (buyerFilter === 'paid') return !!r.has_paid_order;
+    if (buyerFilter === 'unpaid') return !r.has_paid_order;
+    return true;
+  });
+
+  const handleSyncB2b = async () => {
+    setSyncingB2b(true);
+    try {
+      const r = await admin.syncB2b(adminToken());
+      toast.success(`Sincronizado: ${r.created} atacadista(s) adicionada(s) à fila (${r.alreadyExists} já estavam na lista).`);
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setSyncingB2b(false);
+    }
+  };
 
   const decide = async (r, decision) => {
     const reason = askReason(decision);
@@ -94,15 +115,32 @@ function Resellers() {
 
   return (
     <div className={card}>
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 className="font-semibold">Revendedoras</h2>
-        <select className={`${input} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">Todas</option>
-          <option value="pending">Pendentes</option>
-          <option value="approved">Aprovadas</option>
-          <option value="rejected">Rejeitadas</option>
-          <option value="suspended">Suspensas</option>
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={syncingB2b}
+            onClick={handleSyncB2b}
+            className={btnGhost}
+            title="Importa todas as clientes já aprovadas no Atacado B2B para a fila de pendentes do Drop"
+          >
+            {syncingB2b ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+            Importar Atacadistas B2B
+          </button>
+          <select className={`${input} !w-auto`} value={buyerFilter} onChange={(e) => setBuyerFilter(e.target.value)}>
+            <option value="">Histórico: Todos</option>
+            <option value="paid">Somente quem já comprou na Avante</option>
+            <option value="unpaid">Somente sem compra anterior</option>
+          </select>
+          <select className={`${input} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">Status: Todas</option>
+            <option value="pending">Pendentes</option>
+            <option value="approved">Aprovadas</option>
+            <option value="rejected">Rejeitadas</option>
+            <option value="suspended">Suspensas</option>
+          </select>
+        </div>
       </div>
       {loading ? <Loader2 className="w-5 h-5 animate-spin text-[#c59b5f]" /> : (
         <div className="overflow-x-auto">
@@ -118,8 +156,8 @@ function Resellers() {
               </tr>
             </thead>
             <tbody>
-              {rows.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma revendedora.</td></tr>}
-              {rows.map((r) => (
+              {filteredRows.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma revendedora.</td></tr>}
+              {filteredRows.map((r) => (
                 <tr key={r.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                   <td className={td}>{r.full_name || r.legal_name}</td>
                   <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>

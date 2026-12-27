@@ -231,6 +231,20 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
     setApprovingId(id);
     try {
       const res = await clientesService.aprovarRevendedor(id, userId);
+
+      // Ponte B2B -> Fila de Pendentes do Admin Drop (best-effort; tree-shaken quando VITE_DROP_ENABLED != 'true')
+      if (import.meta.env.VITE_DROP_ENABLED === 'true') {
+        const resolvedUid = res?.user?.id || (typeof userId === 'string' ? userId : userId?.id);
+        if (resolvedUid) {
+          import('@/lib/dropApi.js')
+            .then(({ admin }) => admin.enqueueB2b(pb.authStore.token, {
+              userId: resolvedUid,
+              fullName: res?.targetName || '',
+              document: res?.solicitacao?.cpf_cnpj || res?.user?.cpf_cnpj || '',
+            }))
+            .catch(() => null);
+        }
+      }
       const notif = res?.notification;
       const targetName = res?.targetName || 'Revendedora';
       const targetEmail = res?.targetEmail || '';

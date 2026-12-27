@@ -65,6 +65,8 @@ export const portal = {
 
 export const admin = {
   resellers: (t, status) => call(t, 'GET', `/admin/drop/resellers${qs({ status })}`),
+  enqueueB2b: (t, b) => call(t, 'POST', '/admin/drop/resellers/enqueue-b2b', b),
+  syncB2b: (t) => call(t, 'POST', '/admin/drop/resellers/sync-b2b', {}),
   decide: (t, id, b) => call(t, 'POST', `/admin/drop/resellers/${id}/decision`, b),
   showcases: (t, status) => call(t, 'GET', `/admin/drop/showcases${qs({ status })}`),
   moderate: (t, id, b) => call(t, 'POST', `/admin/drop/showcases/${id}/moderate`, b),
