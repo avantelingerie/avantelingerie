@@ -43,6 +43,10 @@ process.on('SIGTERM', async () => {
 		const { drop2027CampaignService } = await import('./services/drop2027CampaignService.js');
 		drop2027CampaignService.stop();
 	} catch { /* ignore */ }
+	try {
+		const { mpReconciliationService } = await import('./services/mpReconciliationService.js');
+		mpReconciliationService.stop();
+	} catch { /* ignore */ }
 	await new Promise(resolve => setTimeout(resolve, 3000));
 	logger.info('Exiting');
 	process.exit();
@@ -74,12 +78,14 @@ app.use((req, res) => {
 
 import { recoveryService } from './services/recoveryService.js';
 import { drop2027CampaignService } from './services/drop2027CampaignService.js';
+import { mpReconciliationService } from './services/mpReconciliationService.js';
 
 const port = process.env.PORT || 3001;
 app.listen(port, () => {
 	logger.info(`🚀 API Server running on http://localhost:${port}`);
 	recoveryService.start();
 	drop2027CampaignService.start();
+	mpReconciliationService.start();
 });
 
 export default app;

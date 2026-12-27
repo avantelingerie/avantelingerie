@@ -9,6 +9,7 @@ import { blingService } from '../services/blingService.js';
 import { notificationService } from '../services/notificationService.js';
 import { getBlingToken } from '../utils/blingTokenManager.js';
 import { mercadoPagoService } from '../services/mercadoPagoService.js';
+import { confirmOrderFromMercadoPago } from '../services/orderPaymentConfirmationService.js';
 import { normalizeGatewayEvent } from '../services/drop/gateways/index.js';
 import { handleDropPaymentEvent } from '../services/drop/dropWebhookService.js';
 import { withLock } from '../services/drop/locks.js';
@@ -554,19 +555,22 @@ router.post('/mercadopago', async (req, res) => {
       return res.status(200).json({ status: 'ignored', reason: 'no_id' });
     }
 
-    // 1. Validação estrita de Assinatura HMAC SHA-256 (bloqueia assinatura inválida; IPN legado sem x-signature só via query.topic=payment)
-    let isSignatureValid = false;
+    // 1. Validação de Assinatura HMAC SHA-256 (rejeita 401 apenas em hash_mismatch criptográfico; desvio temporal/retry é aceito e confirmado via API oficial)
     const creds = await mercadoPagoService.getCredentials();
     if (creds.webhookSecret) {
       const hasSignatureHeader = Boolean(req.headers['x-signature']);
       const isLegacyIpn = !hasSignatureHeader && query.topic === 'payment';
       if (!isLegacyIpn) {
-        isSignatureValid = mercadoPagoService.verifyWebhookSignature(req.headers, dataId, creds.webhookSecret);
-        if (!isSignatureValid) {
-          logger.warn(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC inválida rejeitada para id=${dataId}.`);
+        const sigCheck = mercadoPagoService.verifyWebhookSignature(req.headers, dataId, creds.webhookSecret);
+        if (!sigCheck.valid && sigCheck.reason === 'hash_mismatch') {
+          logger.warn(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC inválida (hash_mismatch) rejeitada para id=${dataId}.`);
           return res.status(401).json({ status: 'invalid_signature' });
         }
-        logger.info(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC verificada com sucesso.`);
+        if (!sigCheck.valid) {
+          logger.warn(`[MercadoPagoWebhook][${correlationId}] Assinatura ausente/incompleta (${sigCheck.reason}) para id=${dataId} — validando estritamente via API Oficial.`);
+        } else {
+          logger.info(`[MercadoPagoWebhook][${correlationId}] Assinatura HMAC verificada com sucesso.`);
+        }
       } else {
         logger.info(`[MercadoPagoWebhook][${correlationId}] IPN legado (topic=payment) sem x-signature — validando estritamente via API Oficial.`);
       }
@@ -647,144 +651,42 @@ router.post('/mercadopago', async (req, res) => {
       }
     }
 
-    // 6. Idempotência Atômica Blindada com Lock por Pedido (impede baixa dupla em webhooks simultâneos)
+    // 6. Processamento de Status Aprovado via serviço idempotente compartilhado (mesmo lock do reconciliador)
+    if (payment.status === 'approved') {
+      const outcome = await confirmOrderFromMercadoPago(orderId, payment, correlationId);
+      if (outcome.status === 'already_confirmed') {
+        return res.status(200).json({ status: 'already_confirmed' });
+      }
+      if (outcome.status === 'order_not_found') {
+        return res.status(200).json({ status: 'order_not_found' });
+      }
+      return res.status(200).json({ status: 'approved_processed', orderId });
+    }
+
+    // 7. Pagamento Rejeitado / Cancelado (com lock por pedido)
     return await withLock(`order:${orderId}`, async () => {
       const freshPedido = await pb.collection(collectionName).getOne(orderId, { $autoCancel: false }).catch(() => pedido);
-      if (freshPedido.status === 'confirmado' && freshPedido.mercadopago_payment_id === String(payment.id)) {
-        logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${orderId} já confirmado para o pagamento ${payment.id}. Idempotência garantida.`);
+      if (freshPedido.status === 'confirmado') {
         return res.status(200).json({ status: 'already_confirmed' });
       }
       pedido = freshPedido;
 
-      // 7. Processamento de Status Aprovado
-      if (payment.status === 'approved') {
-        if (pedido.status === 'confirmado') {
-          logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${orderId} já estava confirmado. Ignorando reprocessamento.`);
-          return res.status(200).json({ status: 'already_confirmed' });
-        }
+      if (payment.status === 'rejected' || payment.status === 'cancelled') {
         const historico = pedido.historico_status || [];
-      if (!historico.some(h => h.status === 'confirmado')) {
         historico.push({
-          status: 'confirmado',
+          status: 'cancelado',
           timestamp: new Date().toISOString(),
-          detalhes: `Pagamento aprovado via Mercado Pago (${payment.payment_method_id || 'cartão/pix'}) - ID ${payment.id}`,
+          detalhes: `Pagamento ${payment.status} no Mercado Pago (Motivo: ${payment.status_detail || 'não especificado'})`,
         });
+
+        await pb.collection(collectionName).update(orderId, {
+          status: 'cancelado',
+          historico_status: historico,
+        }, { $autoCancel: false });
+
+        logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${pedido.numero_pedido || orderId} cancelado devido ao status ${payment.status}.`);
+        return res.status(200).json({ status: 'cancellation_processed' });
       }
-
-      await pb.collection(collectionName).update(orderId, {
-        status: 'confirmado',
-        mercadopago_payment_id: String(payment.id),
-        historico_status: historico,
-      }, { $autoCancel: false });
-
-      logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${pedido.numero_pedido || orderId} atualizado para 'confirmado' com sucesso.`);
-
-      // 8. Desacoplamento de Efeitos Colaterais (Estoque, Bling, Lia)
-      (async () => {
-        // Baixa de estoque
-        try {
-          if (pedido.itens && pedido.itens.length > 0) {
-            for (const item of pedido.itens) {
-              const varId = item.variacao_id || item.id;
-              if (varId) {
-                try {
-                  const variacao = await pb.collection('variacoes').getOne(varId, { $autoCancel: false });
-                  const novoEstoque = Math.max(0, (parseInt(variacao.estoque, 10) || 0) - (parseInt(item.quantidade, 10) || 1));
-                  await pb.collection('variacoes').update(varId, { estoque: novoEstoque }, { $autoCancel: false });
-                  logger.info(`[MercadoPagoWebhook][${correlationId}] Estoque da variação ${varId} baixado: ${variacao.estoque} -> ${novoEstoque}`);
-                } catch (errVar) {
-                  logger.warn(`[MercadoPagoWebhook][${correlationId}] Falha ao baixar variação ${varId}: ${errVar.message}`);
-                }
-              }
-            }
-          }
-        } catch (errEstoque) {
-          logger.error(`[MercadoPagoWebhook][${correlationId}] Erro geral ao baixar estoque: ${errEstoque.message}`);
-        }
-
-        // Notificação de confirmação (Lia / WhatsApp)
-        try {
-          await notificationService.sendOrderStatusNotification(pedido, 'confirmado');
-        } catch (errNotif) {
-          logger.warn(`[MercadoPagoWebhook][${correlationId}] Erro ao enviar notificação: ${errNotif.message}`);
-        }
-
-        // Envio para o Bling ERP
-        try {
-          await blingService.sincronizarPedido(pedido);
-          logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido sincronizado com Bling ERP com sucesso.`);
-        } catch (errBling) {
-          logger.warn(`[MercadoPagoWebhook][${correlationId}] Falha não-bloqueante no Bling ERP: ${errBling.message}`);
-        }
-
-        // Promoção automática B2B (Revendedora VIP - Tag Laranja) se for pedido de atacado ou >= R$ 69,90
-        try {
-          const isAtacadoOrder = (pedido.observacoes && pedido.observacoes.includes('ATACADO')) ||
-            (pedido.itens && pedido.itens.some(i => i.is_atacado || (Number(i.preco_atacado) > 0 && Number(pedido.valor_total) >= 69.90)));
-          
-          if (isAtacadoOrder && pedido.cliente_id) {
-            await pb.collection('users').update(pedido.cliente_id, {
-              tipo_cliente: 'revendedor',
-              commercial_profile: 'reseller',
-              account_level: 'verified'
-            }, { $autoCancel: false });
-            logger.info(`[MercadoPagoWebhook][${correlationId}] Cliente ${pedido.cliente_id} promovido automaticamente a Revendedora VIP (Tag Laranja Aprovado B2B).`);
-
-            // Se houver solicitacao de revenda pendente, marca como aprovado
-            try {
-              const sols = await pb.collection('solicitacoes_revendedor').getFullList({
-                filter: pb.filter('user_id = {:uid} || cpf_cnpj = {:cpf}', {
-                  uid: String(pedido.cliente_id || ''),
-                  cpf: String(pedido.cpf || ''),
-                }),
-                $autoCancel: false,
-              });
-              for (const s of sols) {
-                if (s.status !== 'aprovado') {
-                  await pb.collection('solicitacoes_revendedor').update(s.id, { status: 'aprovado' }, { $autoCancel: false });
-                }
-              }
-            } catch (errSol) {
-              logger.warn(`[MercadoPagoWebhook][${correlationId}] Erro ao atualizar solicitacoes_revendedor: ${errSol.message}`);
-            }
-
-            // Dispara notificação VIP de boas-vindas com dados da revendedora
-            try {
-              await notificationService.sendResellerWelcomeNotification({
-                name: pedido.cliente_nome,
-                email: pedido.cliente_email,
-                phone: pedido.cliente_telefone
-              });
-              logger.info(`[MercadoPagoWebhook][${correlationId}] Notificação VIP de Revendedora despachada para ${pedido.cliente_email}.`);
-            } catch (errNotifVip) {
-              logger.warn(`[MercadoPagoWebhook][${correlationId}] Erro ao enviar notificação VIP de boas-vindas: ${errNotifVip.message}`);
-            }
-          }
-        } catch (errPromo) {
-          logger.warn(`[MercadoPagoWebhook][${correlationId}] Erro ao promover revendedora VIP: ${errPromo.message}`);
-        }
-      })().catch(errSide => logger.error(`[MercadoPagoWebhook][${correlationId}] Erro em side-effects: ${errSide.message}`));
-
-      return res.status(200).json({ status: 'approved_processed', orderId });
-    }
-
-    // 9. Pagamento Rejeitado / Cancelado
-    if (payment.status === 'rejected' || payment.status === 'cancelled') {
-      const historico = pedido.historico_status || [];
-      historico.push({
-        status: 'cancelado',
-        timestamp: new Date().toISOString(),
-        detalhes: `Pagamento ${payment.status} no Mercado Pago (Motivo: ${payment.status_detail || 'não especificado'})`,
-      });
-
-      await pb.collection(collectionName).update(orderId, {
-        status: 'cancelado',
-        historico_status: historico,
-      }, { $autoCancel: false });
-
-      logger.info(`[MercadoPagoWebhook][${correlationId}] Pedido ${pedido.numero_pedido || orderId} cancelado devido ao status ${payment.status}.`);
-      return res.status(200).json({ status: 'cancellation_processed' });
-    }
 
       return res.status(200).json({ status: 'unhandled_status', mpStatus: payment.status });
     });

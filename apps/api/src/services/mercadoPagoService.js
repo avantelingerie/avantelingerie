@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import crypto, { timingSafeEqual } from 'crypto';
 import axios from 'axios';
 import pb from '../utils/pocketbaseClient.js';
 import logger from '../utils/logger.js';
@@ -584,58 +584,100 @@ class MercadoPagoService {
   }
 
   /**
-   * Valida a assinatura HMAC SHA-256 do webhook do Mercado Pago (Segurança P0).
-   * Headers: x-signature (ts=...,v1=...), x-request-id
+   * Valida a assinatura HMAC SHA-256 do webhook do Mercado Pago.
+   * Retorna { valid, reason, skewSeconds }.
+   * O desvio temporal NÃO invalida retries legítimos após restart do container;
+   * a autenticidade do pagamento é sempre confirmada via getPayment() na API oficial.
    */
   verifyWebhookSignature(headers, dataId, secret) {
     if (!secret) {
-      logger.warn('[MercadoPagoWebhook] mp_webhook_secret não configurado. Verificação de assinatura em modo permissivo com alerta.');
-      return true;
+      logger.warn('[MercadoPagoWebhook] mp_webhook_secret não configurado. Verificação de assinatura em modo permissivo.');
+      return { valid: true, reason: 'no_secret', skewSeconds: null };
     }
 
     const xSignature = headers['x-signature'] || headers['X-Signature'];
     const xRequestId = headers['x-request-id'] || headers['X-Request-Id'];
 
-    if (!xSignature || !xRequestId) {
-      logger.error('[MercadoPagoWebhook] Headers de assinatura ausentes (x-signature ou x-request-id).');
-      return false;
+    if (!xSignature) {
+      return { valid: false, reason: 'missing_headers', skewSeconds: null };
     }
 
-    // Extrai 'ts' e 'v1' do header x-signature (suporta vírgula ou ponto-e-vírgula)
-    const parts = xSignature.split(/[,;]/);
     let ts = null;
     let v1 = null;
-
-    for (const part of parts) {
-      const [key, value] = part.trim().split('=');
+    for (const part of String(xSignature).split(/[,;]/)) {
+      const idx = part.indexOf('=');
+      if (idx === -1) continue;
+      const key = part.slice(0, idx).trim();
+      const value = part.slice(idx + 1).trim();
       if (key === 'ts') ts = value;
       if (key === 'v1') v1 = value;
     }
 
     if (!ts || !v1) {
-      logger.error('[MercadoPagoWebhook] Formato inválido no header x-signature.');
-      return false;
+      return { valid: false, reason: 'missing_headers', skewSeconds: null };
     }
 
-    // Valida desvio temporal (tolerância de até 5 minutos contra replay attacks)
-    const timestampMs = parseInt(ts, 10) * 1000;
-    const nowMs = Date.now();
-    if (Math.abs(nowMs - timestampMs) > 5 * 60 * 1000) {
-      logger.error(`[MercadoPagoWebhook] Desvio temporal do webhook excedeu 5 minutos (ts: ${ts}, now: ${Math.floor(nowMs / 1000)})`);
-      return false;
+    // Desvio temporal apenas informativo (suporta ts em segundos ou milissegundos)
+    let skewSeconds = null;
+    const tsNum = Number(ts);
+    if (Number.isFinite(tsNum)) {
+      const tsMs = ts.length >= 13 ? tsNum : tsNum * 1000;
+      skewSeconds = Math.round((Date.now() - tsMs) / 1000);
     }
 
-    // Constrói a mensagem canônica exigida pelo Mercado Pago
-    // Manifest: "id:{data.id};request-id:{x-request-id};ts:{ts};"
-    const manifest = `id:${dataId};request-id:${xRequestId};ts:${ts};`;
+    // data.id alfanumérico deve ir em minúsculas (doc oficial MP); x-request-id é opcional no manifest
+    const normalizedId = String(dataId || '').toLowerCase();
+    let manifest = `id:${normalizedId};`;
+    if (xRequestId) manifest += `request-id:${xRequestId};`;
+    manifest += `ts:${ts};`;
+
     const computedHash = crypto.createHmac('sha256', secret).update(manifest).digest('hex');
 
-    const isValid = computedHash === v1;
-    if (!isValid) {
-      logger.error(`[MercadoPagoWebhook] Falha de assinatura HMAC. Esperado: ${v1}, Calculado: ${computedHash}`);
+    let valid = false;
+    try {
+      const a = Buffer.from(computedHash, 'utf8');
+      const b = Buffer.from(String(v1), 'utf8');
+      valid = a.length === b.length && timingSafeEqual(a, b);
+    } catch {
+      valid = false;
     }
 
-    return isValid;
+    if (!valid) {
+      logger.error(`[MercadoPagoWebhook] Falha de assinatura HMAC (skew=${skewSeconds}s).`);
+      return { valid: false, reason: 'hash_mismatch', skewSeconds };
+    }
+
+    if (skewSeconds !== null && Math.abs(skewSeconds) > 300) {
+      logger.warn(`[MercadoPagoWebhook] Assinatura válida com desvio temporal de ${skewSeconds}s (retry atrasado). Aceita.`);
+    }
+
+    return { valid: true, reason: 'ok', skewSeconds };
+  }
+
+  /**
+   * Busca pagamentos na API oficial do Mercado Pago por external_reference (usado pelo reconciliador).
+   */
+  async searchPaymentsByExternalReference(externalReference) {
+    const creds = await this.getCredentials();
+    if (!creds.accessToken) {
+      throw new Error('Access Token do Mercado Pago não configurado.');
+    }
+
+    const response = await axios.get('https://api.mercadopago.com/v1/payments/search', {
+      headers: {
+        Authorization: `Bearer ${creds.accessToken}`,
+        Accept: 'application/json',
+      },
+      params: {
+        external_reference: String(externalReference),
+        sort: 'date_created',
+        criteria: 'desc',
+        limit: 10,
+      },
+      timeout: 10000,
+    });
+
+    return Array.isArray(response.data?.results) ? response.data.results : [];
   }
 }
 
