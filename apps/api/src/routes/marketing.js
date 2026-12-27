@@ -1,8 +1,33 @@
 import { Router } from 'express';
 import crypto from 'crypto';
 import axios from 'axios';
+import Pocketbase from 'pocketbase';
 import pb from '../utils/pocketbaseClient.js';
-import { requireDropAdmin } from '../middleware/requireDropAuth.js';
+
+const pbAdminHost = () =>
+  process.env.POCKETBASE_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'http://pocketbase:8090'
+    : 'http://127.0.0.1:8090');
+
+async function requireMarketingAdmin(req, res, next) {
+  const h = req.headers.authorization || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7).trim() : null;
+  if (!token) return res.status(401).json({ error: 'Authentication required' });
+  for (const col of ['usuarios', '_superusers']) {
+    try {
+      const tmp = new Pocketbase(pbAdminHost());
+      tmp.autoCancellation(false);
+      tmp.authStore.save(token, null);
+      const { record } = await tmp.collection(col).authRefresh();
+      req.adminUser = record;
+      return next();
+    } catch {
+      /* tenta próxima coleção */
+    }
+  }
+  return res.status(401).json({ error: 'Invalid or expired token' });
+}
 
 const router = Router();
 
@@ -706,7 +731,7 @@ async function collectSegmentedDropContacts() {
   };
 }
 
-router.get('/campanha-drop-2027/preview', requireDropAdmin, async (_req, res) => {
+router.get('/campanha-drop-2027/preview', requireMarketingAdmin, async (_req, res) => {
   try {
     const { compraram, naoCompraram } = await collectSegmentedDropContacts();
     res.json({
@@ -730,7 +755,7 @@ router.get('/campanha-drop-2027/preview', requireDropAdmin, async (_req, res) =>
   }
 });
 
-router.post('/campanha-drop-2027/teste', requireDropAdmin, async (req, res) => {
+router.post('/campanha-drop-2027/teste', requireMarketingAdmin, async (req, res) => {
   try {
     const phone = normalizeBrPhone(req.body?.phone);
     const nome = String(req.body?.nome || 'Dooner').trim();
@@ -758,7 +783,7 @@ router.post('/campanha-drop-2027/teste', requireDropAdmin, async (req, res) => {
   }
 });
 
-router.post('/campanha-drop-2027/disparar', requireDropAdmin, async (req, res) => {
+router.post('/campanha-drop-2027/disparar', requireMarketingAdmin, async (req, res) => {
   try {
     if (req.body?.confirm !== 'DISPARAR_DROP_2027') {
       return res.status(400).json({ success: false, error: 'Confirmação explícita (confirm: "DISPARAR_DROP_2027") obrigatória.' });
