@@ -142,6 +142,11 @@ const StoreLayout = ({ children }) => {
   if (import.meta.env.VITE_DROP_ENABLED === 'true' && location.pathname.startsWith('/v/')) {
     return <>{children}</>;
   }
+
+  // Landing Page dedicada Drop da Avante 2027 (zero vazamento de navegação / sem Header/Footer/Lia da loja varejo)
+  if (location.pathname === '/drop-avante') {
+    return <>{children}</>;
+  }
   
   const isFullBleed = location.pathname === '/' || 
                       location.pathname === '/cart' || 
