@@ -233,13 +233,17 @@ async function loadPricingContext(pb, variantId) {
   return { variant, product };
 }
 
-export function baseCostCents(variant) {
-  const c = toCents(variant.preco_drop);
-  return c > 0 ? c : 0;
+export function baseCostCents(variant, product = null) {
+  const dropCents = toCents(variant?.preco_drop);
+  if (dropCents > 0) return dropCents;
+  const wholesaleVar = toCents(variant?.preco_atacado);
+  if (wholesaleVar > 0) return wholesaleVar;
+  const wholesaleProd = toCents(product?.price_wholesale);
+  return wholesaleProd > 0 ? wholesaleProd : 0;
 }
 
 export function priceVariant({ variant, product, showcaseId, rules, now }) {
-  const base = baseCostCents(variant);
+  const base = baseCostCents(variant, product);
   if (!(base > 0)) return null;
   const nowMs = typeof now === 'number' ? now : new Date(now).getTime();
   const { platformFloorCents, platformCeilingCents } = extractPlatformGuardrails(rules, nowMs);
@@ -308,7 +312,12 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
   }
   const now = Date.now();
   const items = eligible.map((prod) => {
-    const pub = pubMap.get(prod.id) || null;
+    const pub = pubMap.get(prod.id) || {
+      product: prod.id,
+      status: 'active',
+      sort_order: 0,
+      default_active: true,
+    };
     const { imagem_principal, imagens } = resolveProductImages(prod);
     const prodVars = (variantsByProduct.get(prod.id) || []).map((v) => ({
       id: v.id,
@@ -316,7 +325,7 @@ export async function listMyCatalog(pb = defaultPb, reseller) {
       cor: v.cor,
       tamanho: v.tamanho,
       estoque: v.estoque || 0,
-      preco_drop: v.preco_drop || 0,
+      preco_drop: Number(v.preco_drop) > 0 ? Number(v.preco_drop) : (Number(v.preco_atacado) > 0 ? Number(v.preco_atacado) : Number(prod.price_wholesale) || 0),
       imagem_url: resolveVariantImage(prod, v),
       pricing: priceVariant({ variant: v, product: prod, showcaseId: showcase.id, rules, now }),
     }));
@@ -468,21 +477,18 @@ function sanitizeWhiteLabelText(raw) {
 export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() } = {}) {
   const resolved = await resolvePublicShowcase(pb, slug);
   const showcaseId = resolved.showcase.id;
-  const [pubs, rules] = await Promise.all([
+  const [pubs, rules, products, variants, categories] = await Promise.all([
     pb.collection('drop_catalog_publications').getFullList({
-      filter: pb.filter("showcase = {:s} && status = 'active'", { s: showcaseId }),
+      filter: pb.filter('showcase = {:s}', { s: showcaseId }),
       sort: 'sort_order,-created',
     }),
     loadActiveRulesForShowcase(pb, showcaseId),
-  ]);
-  if (!pubs.length) return { showcase: resolved.showcase, items: [] };
-
-  const [products, variants, categories] = await Promise.all([
-    pb.collection('products').getFullList(),
+    pb.collection('products').getFullList({ sort: '-created' }),
     pb.collection('variacoes').getFullList(),
     pb.collection('categorias').getFullList().catch(() => []),
   ]);
-  const productMap = new Map(products.map((p) => [p.id, p]));
+
+  const pubByProduct = new Map(pubs.map((p) => [p.product, p]));
   const categoryMap = new Map(categories.map((c) => [c.id, c.nome || c.name || '']));
   const variantsByProduct = new Map();
   for (const v of variants) {
@@ -491,10 +497,22 @@ export async function getPublicCatalog(pb = defaultPb, slug, { now = Date.now() 
     variantsByProduct.get(v.produto_id).push(v);
   }
 
+  // Todos os produtos elegíveis entram ativos por padrão; revendedora apenas oculta ('hidden') o que não quiser.
+  const eligibleProducts = products.filter((prod) => {
+    if (!isEligibleForDrop(prod)) return false;
+    const pub = pubByProduct.get(prod.id);
+    return !pub || pub.status !== 'hidden';
+  });
+
+  eligibleProducts.sort((a, b) => {
+    const sa = pubByProduct.get(a.id)?.sort_order || 0;
+    const sb = pubByProduct.get(b.id)?.sort_order || 0;
+    return sa - sb;
+  });
+
   const items = [];
-  for (const pub of pubs) {
-    const product = productMap.get(pub.product);
-    if (!isEligibleForDrop(product)) continue;
+  for (const product of eligibleProducts) {
+    const pub = pubByProduct.get(product.id) || {};
     const images = resolveProductImages(product);
     const pricedVariants = [];
     for (const v of variantsByProduct.get(product.id) || []) {

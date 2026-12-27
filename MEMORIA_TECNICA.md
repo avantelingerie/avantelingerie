@@ -3310,3 +3310,32 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
 - Todos os servidores locais (`Vite :3000`, `API :3001`, `PocketBase :8090`) encerrados e cache `.vite` limpo.
 - `apps/web/vite.config.js` restaurado para produção (`https://avantelingerie.com.br`, `git diff` vazio).
 - **Amanhã:** (1) conferir os 7 novos fundos (incluindo os 2 de Jesus) e aprovar a conta `Teste` em `/admin/drop` se quiser testar o ciclo completo → (2) decisão sobre **`D9-rev2`** (estender os 3 Apps VIP para o Drop) → (3) `npm run test:drop` + build final `VITE_DROP_ENABLED=false` + `git commit`/`push` (Dark Launch) → (4) validação contábil/jurídica (**D6**) → (5) replicar Modo Claro nítido no restante do Admin.
+
+
+---
+
+## Sessão 26/12/2026 — Biblioteca de Banners, Remoção Saque Mínimo (D5-rev2), Vídeo Remotion Oficial, Tour na Central & Campanha WhatsApp Drop 2027
+
+### Conquistas & Entregas Validadas
+1. **Biblioteca de Banners Prontos White-Label (34 banners WebP):**
+   - Criada coleção `drop_banner_presets` (`1788000090_drop_banner_presets.js`), `bannerLibraryService.js`, `DropAdminBannersTab.jsx`, `DropBannerLibraryModal.jsx` e `tools/import_drop_banners.mjs`.
+   - 34 banners prontos importados no PocketBase local e validados no navegador.
+2. **Remoção do Saque Mínimo de R$ 50,00 (Decisão D5-rev2):**
+   - `financialSettingsService.js` (`min_payout_cents: 0`), `ledgerService.js` (guarda `available_cents > 0`), `payoutService.js`, migration idempotente `1788000095_drop_min_payout_zero.js`, `DropWalletAndOrdersTabs.jsx`, `DropPoliciesFaqTab.jsx`, `DropAvantePage.jsx`, `DropAdminFinance.jsx`, `DROP_AVANTE_DECISOES.md` e `tools/test_drop_stage4.mjs`.
+   - Validado: `44/44` `test:drop`, `67/67` `test:shield`, `vite build` (`true`/`false`) e navegador real.
+3. **Vídeo Oficial da Central das Revendedoras (Remotion 4 + Capa Drop Avante 2027 no Frame 0):**
+   - Arquitetado com Claude API (`msg_011CiQxnuKzcHKYXoNdsV4YK`), 8 áudios normalizados (-16 LUFS), 6 clipes Google Flow em 30fps CFR, 9 capturas reais HD da plataforma e capa oficial Drop Avante (`03 de Janeiro de 2027`) nos primeiros `1,2s` (Frame 0 verificado sem tela escura).
+   - Entregues em `C:\Users\comer\Downloads\video_central_revendedoras\FINAL\`: `Drop_Avante_Central_Revendedoras_1080p.mp4` (`148,3 MB`), `Drop_Avante_Central_Revendedoras_WhatsApp.mp4` (`22,82 MB`) e `tour-central-revendedoras.mp4` (`22,82 MB`, já enviado via WinSCP para `/root/avantelingerie/public_media/video/` na VPS e confirmado `200 OK` / `23.925.209 bytes`).
+4. **Tour em Vídeo 100% Marca Própria dentro da Central (`/portal-revenda/drop`):**
+   - Criado `DropTourVideoModal.jsx` (`preload="none"`, `poster="/drop-tour-poster.webp"` atualizado com a capa oficial Drop Avante 2027), botão `Tour do Painel (4 min)` no cabeçalho (`DropPortalPage.jsx`) e Card Editorial na aba `Políticas & FAQ` (`DropPoliciesFaqTab.jsx`).
+5. **Deploy blindado (`deploy.yml`) + Campanha WhatsApp Drop 2027 (Deploys `#213`, `#214`, `#215`):**
+   - `.github/workflows/deploy.yml` blindado com `set -e` + `git fetch origin main && git reset --hard origin/main`.
+   - `apps/whatsapp-bot/index.js`: suporte a vídeo com legenda (`mediaPath` validado em `/var/www/public_media` com cache por `mtime`).
+   - `apps/api/src/routes/marketing.js`: rotas administrativas `GET /marketing/campanha-drop-2027/preview`, `POST /teste` e `POST /disparar` (cadência 25s–45s + anti-duplicidade).
+   - **Teste real aprovado:** as 2 mensagens + vídeo com capa oficial foram entregues (`HTTP 200 OK`) no WhatsApp do sócio **Dooner (`22 99761-8591`)**.
+
+### Ponto de Parada (Próxima Sessão)
+- **Aguardando OK do Dooner / Usuário** para disparar a Campanha Drop 2027 para os **121 contatos únicos** (`20` que já compraram + `101` que ainda não fizeram a primeira compra) via `POST /hcgi/api/marketing/campanha-drop-2027/disparar` (script pronto em scratch).
+- Pendente enviar no próximo commit: `apps/web/public/drop-tour-poster.webp` (capa atualizada) + `MEMORIA_TECNICA.md`.
+- Próximos projetos alinhados: conexão OAuth da YouTube Data API v3 (`@AvanteLingerie`) + validação de publicação no Instagram + Landing Page de captação de novas revendedoras.
+- **Blueprint da Landing Page de Captação salvo:** `docs/BLUEPRINT_LANDING_PAGE_DROP_AVANTE_2027.md` (CRO, 9 seções, animações GPU sem perder performance, Core Web Vitals, Google Ads Quality Score, banco de palavras-chave + negativas, JSON-LD e plano de implementação para amanhã).

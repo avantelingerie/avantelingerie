@@ -35,7 +35,11 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).catch((er
 
 router.post('/apply', requireDropUser, wrap(async (req, res) => {
   const record = await applyAsReseller(pb(req), req.authUser, req.body, rid(req));
-  res.status(201).json({ id: record.id, status: record.status });
+  res.status(201).json({
+    id: record.id,
+    status: record.status,
+    auto_approved: record.status === 'approved',
+  });
 }));
 
 router.get('/me', requireDropUser, wrap(async (req, res) => {

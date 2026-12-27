@@ -254,8 +254,12 @@ function ApplyForm({ token, onDone }) {
     }
     setBusy(true);
     try {
-      await portal.apply(token, { ...form, document: digits });
-      toast.success('Candidatura enviada com sucesso! Nossa equipe já recebeu sua solicitação.');
+      const res = await portal.apply(token, { ...form, document: digits });
+      if (res?.auto_approved || res?.status === 'approved') {
+        toast.success('Parabéns! Por já ser cliente da Avante, sua entrada no Drop foi liberada no automático!');
+      } else {
+        toast.success('Candidatura enviada com sucesso! Nossa equipe já recebeu sua solicitação.');
+      }
       onDone();
     } catch (err) {
       toast.error(err.message);

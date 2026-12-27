@@ -57,6 +57,25 @@ const askReason = (label) => {
   return r && r.trim() ? r.trim() : null;
 };
 
+function StoreHistoryBadge({ hasPaidOrder, count }) {
+  if (hasPaidOrder) {
+    return (
+      <span
+        className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+        title="Possui compras pagas na loja Avante"
+      >
+        <span aria-hidden="true">✓</span>
+        Já comprou na Avante ({count} pedido{count === 1 ? '' : 's'})
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-xs font-medium text-stone-600 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-400">
+      Sem compra anterior
+    </span>
+  );
+}
+
 function Resellers() {
   const [status, setStatus] = useState('');
   const { rows, loading, reload } = useList((t) => admin.resellers(t, status), [status]);
@@ -93,17 +112,19 @@ function Resellers() {
                 <th className={th}>Nome</th>
                 <th className={th}>Doc (final)</th>
                 <th className={th}>Tipo</th>
+                <th className={th}>Histórico na Loja</th>
                 <th className={th}>Status</th>
                 <th className={th}>Ações</th>
               </tr>
             </thead>
             <tbody>
-              {rows.length === 0 && <tr><td className={td} colSpan={5}>Nenhuma revendedora.</td></tr>}
+              {rows.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma revendedora.</td></tr>}
               {rows.map((r) => (
                 <tr key={r.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                   <td className={td}>{r.full_name || r.legal_name}</td>
                   <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>
                   <td className={td}>{r.person_type}</td>
+                  <td className={td}><StoreHistoryBadge hasPaidOrder={!!r.has_paid_order} count={r.paid_orders_count || 0} /></td>
                   <td className={td}><StatusBadge value={r.status} /></td>
                   <td className={`${td} flex gap-1.5 flex-wrap`}>
                     <button className={btnGold} onClick={() => decide(r, 'approve')}><Check className="w-3 h-3" />Aprovar</button>

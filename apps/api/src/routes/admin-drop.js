@@ -43,17 +43,114 @@ router.get('/health', (req, res) => {
 const RESELLER_STATUSES = ['pending', 'approved', 'suspended', 'rejected'];
 const SHOWCASE_STATUSES = ['draft', 'in_review', 'published', 'paused', 'suspended'];
 
+const PAID_ORDER_KEYWORDS = [
+  'pago', 'aprovado', 'confirmado', 'enviado', 'despachado',
+  'entregue', 'concluido', 'concluído', 'paid', 'approved',
+];
+const PAID_FILTER_CHUNK = 40;
+
+const chunkArr = (arr, size) => {
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+};
+
+async function attachStoreHistory(client, items) {
+  const empty = { has_paid_order: false, paid_orders_count: 0, last_paid_at: null };
+  if (!items.length) return items;
+
+  const userIds = new Set();
+  const emails = new Set();
+  for (const r of items) {
+    if (r.user) userIds.add(r.user);
+    const email = String(r.expand?.user?.email || '').trim().toLowerCase();
+    if (email) emails.add(email);
+  }
+
+  const byUser = new Map();
+  const byEmail = new Map();
+  const addOrder = (map, key, order) => {
+    if (!key) return;
+    let bucket = map.get(key);
+    if (!bucket) {
+      bucket = { ids: new Set(), last: null };
+      map.set(key, bucket);
+    }
+    bucket.ids.add(order.id);
+    if (order.created && (!bucket.last || order.created > bucket.last)) {
+      bucket.last = order.created;
+    }
+  };
+
+  try {
+    const idChunks = chunkArr([...userIds], PAID_FILTER_CHUNK);
+    const emailChunks = chunkArr([...emails], PAID_FILTER_CHUNK);
+    const batches = Math.max(idChunks.length, emailChunks.length, 1);
+
+    for (let i = 0; i < batches; i += 1) {
+      const params = {};
+      const parts = [];
+      (idChunks[i] || []).forEach((id, idx) => {
+        params[`u${idx}`] = id;
+        parts.push(`user_id = {:u${idx}}`);
+      });
+      (emailChunks[i] || []).forEach((em, idx) => {
+        params[`e${idx}`] = em;
+        parts.push(`cliente_email = {:e${idx}}`);
+      });
+      if (!parts.length) continue;
+
+      const filter = client.filter(parts.join(' || '), params);
+      const orders = await client.collection('pedidos').getFullList({
+        filter,
+        fields: 'id,user_id,cliente_email,status,created',
+        $autoCancel: false,
+      });
+
+      for (const o of orders) {
+        const st = String(o.status || '').toLowerCase();
+        if (!PAID_ORDER_KEYWORDS.some((kw) => st.includes(kw))) continue;
+        addOrder(byUser, o.user_id, o);
+        addOrder(byEmail, String(o.cliente_email || '').trim().toLowerCase(), o);
+      }
+    }
+  } catch (err) {
+    console.warn('[admin-drop] attachStoreHistory falhou, degradando:', err?.message);
+    return items.map((r) => {
+      const { expand: _e, ...clean } = r;
+      return { ...clean, ...empty };
+    });
+  }
+
+  return items.map((r) => {
+    const email = String(r.expand?.user?.email || '').trim().toLowerCase();
+    const u = byUser.get(r.user);
+    const e = byEmail.get(email);
+    const mergedIds = new Set([...(u?.ids || []), ...(e?.ids || [])]);
+    const last = [u?.last, e?.last].filter(Boolean).sort().pop() || null;
+    const { expand: _e, ...clean } = r;
+    return {
+      ...clean,
+      has_paid_order: mergedIds.size > 0,
+      paid_orders_count: mergedIds.size,
+      last_paid_at: last,
+    };
+  });
+}
+
 router.get('/resellers', requireDropAdmin, wrap(async (req, res) => {
   const client = pb(req);
   const status = String(req.query.status || '').trim();
-  const options = { sort: '-created' };
+  const options = { sort: '-created', expand: 'user', $autoCancel: false };
   if (status && RESELLER_STATUSES.includes(status)) {
     options.filter = client.filter('status = {:s}', { s: status });
   }
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
   const result = await client.collection('drop_resellers').getList(page, perPage, options);
-  res.json(result);
+  const items = await attachStoreHistory(client, result.items);
+  res.set('Cache-Control', 'no-store');
+  res.json({ ...result, items });
 }));
 
 router.post('/resellers/:id/decision', requireDropAdmin, wrap(async (req, res) => {

@@ -18,6 +18,69 @@ const MEDIA_LIMITS = {
   banner_3: 5 * 1024 * 1024,
 };
 
+// Aprovação automática para clientes que já fizeram compra paga na Avante (início: 03/01/2027 00:01 BRT)
+export const DROP_AUTO_APPROVE_FROM_DEFAULT = '2027-01-03T00:01:00-03:00';
+const PAID_ORDER_KEYWORDS = [
+  'pago', 'aprovado', 'confirmado', 'enviado', 'despachado',
+  'entregue', 'concluido', 'concluído', 'paid', 'approved',
+];
+
+export function isAutoApproveWindowOpen(nowMs = Date.now()) {
+  const raw = process.env.DROP_AUTO_APPROVE_FROM || DROP_AUTO_APPROVE_FROM_DEFAULT;
+  const targetMs = Date.parse(raw);
+  if (Number.isNaN(targetMs)) return false;
+  return nowMs >= targetMs;
+}
+
+export async function userHasPaidOrderInStore(pb = defaultPb, user) {
+  if (!user) return false;
+  const uid = String(user.id || '').trim();
+  const email = String(user.email || '').trim().toLowerCase();
+  const clauses = [];
+  const params = {};
+  if (uid) {
+    clauses.push('user_id = {:uid}');
+    params.uid = uid;
+  }
+  if (email) {
+    clauses.push('cliente_email = {:email}');
+    params.email = email;
+  }
+  if (clauses.length === 0) return false;
+
+  const orders = await pb
+    .collection('pedidos')
+    .getFullList({
+      filter: pb.filter(clauses.join(' || '), params),
+      fields: 'id,status',
+      $autoCancel: false,
+    })
+    .catch(() => []);
+
+  return orders.some((o) => {
+    const st = String(o.status || '').toLowerCase();
+    return PAID_ORDER_KEYWORDS.some((kw) => st.includes(kw));
+  });
+}
+
+async function ensureActiveWallet(pb, resellerId) {
+  const wallet = await pb
+    .collection('drop_wallets')
+    .getFirstListItem(pb.filter('reseller = {:r}', { r: resellerId }))
+    .catch(() => null);
+  if (!wallet) {
+    try {
+      await pb.collection('drop_wallets').create({ reseller: resellerId, currency: 'BRL', status: 'active' });
+    } catch (err) {
+      const existingWallet = await pb
+        .collection('drop_wallets')
+        .getFirstListItem(pb.filter('reseller = {:r}', { r: resellerId }))
+        .catch(() => null);
+      if (!existingWallet) throw err;
+    }
+  }
+}
+
 const stripTags = (v, max = 500) =>
   String(v ?? '').replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim().slice(0, max);
 
@@ -70,6 +133,7 @@ export async function applyAsReseller(pb = defaultPb, user, payload = {}, reques
     .catch(() => null);
   if (existing) throw new HttpError(409, 'Candidatura já existente', { status: existing.status });
 
+  // Aprovação 100% manual no /admin/drop (com selo visual de quem já comprou na Avante)
   const record = await pb.collection('drop_resellers').create({
     user: user.id,
     person_type: personType,
@@ -82,11 +146,63 @@ export async function applyAsReseller(pb = defaultPb, user, payload = {}, reques
   });
 
   await writeAuditLog(pb, {
-    actor: user.id, actorType: 'reseller', tenant: record.id,
-    action: 'reseller.apply', entityType: 'drop_resellers', entityId: record.id,
-    before: null, after: { status: 'pending', person_type: personType }, requestId,
+    actor: user.id,
+    actorType: 'reseller',
+    tenant: record.id,
+    action: 'reseller.apply',
+    entityType: 'drop_resellers',
+    entityId: record.id,
+    before: null,
+    after: { status: 'pending', person_type: personType },
+    requestId,
   });
   return record;
+}
+
+export async function promotePendingPaidBuyers(pb = defaultPb, { nowMs = Date.now(), requestId = 'auto-approve-03jan2027' } = {}) {
+  if (!isAutoApproveWindowOpen(nowMs)) {
+    return { skipped: true, reason: 'before_launch_window', approved: 0 };
+  }
+
+  const pending = await pb
+    .collection('drop_resellers')
+    .getFullList({
+      filter: 'status = "pending"',
+      expand: 'user',
+      $autoCancel: false,
+    })
+    .catch(() => []);
+
+  let approved = 0;
+  for (const r of pending) {
+    const userObj = r.expand?.user || (r.user ? await pb.collection('users').getOne(r.user).catch(() => ({ id: r.user })) : null);
+    if (!userObj) continue;
+    const hasPaid = await userHasPaidOrderInStore(pb, userObj);
+    if (!hasPaid) continue;
+
+    await pb.collection('drop_resellers').update(r.id, {
+      status: 'approved',
+      drop_enabled: true,
+      approved_by: 'auto_buyer_2027',
+      approved_at: new Date(nowMs).toISOString(),
+      rejection_reason: '',
+    });
+    await ensureActiveWallet(pb, r.id);
+    await writeAuditLog(pb, {
+      actor: 'auto_buyer_2027',
+      actorType: 'system',
+      tenant: r.id,
+      action: 'reseller.auto_approved_buyer',
+      entityType: 'drop_resellers',
+      entityId: r.id,
+      before: { status: 'pending', drop_enabled: false },
+      after: { status: 'approved', drop_enabled: true, reason: 'Compra paga verificada (Lançamento 03/01/2027 00:01)' },
+      requestId,
+    });
+    approved += 1;
+  }
+
+  return { skipped: false, checked: pending.length, approved };
 }
 
 export async function decideReseller(pb = defaultPb, adminUser, resellerId, body = {}, requestId) {
