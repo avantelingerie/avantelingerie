@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge.jsx';
 import { Skeleton } from '@/components/ui/skeleton.jsx';
 import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
+import { displayDocument } from '@/lib/documentUtils.js';
 
 export default function SolicitacoesRevendedorTable({ solicitacoes, isLoading, onAprovar, onRejeitar, approvingId }) {
   if (isLoading) {
@@ -77,7 +78,7 @@ export default function SolicitacoesRevendedorTable({ solicitacoes, isLoading, o
               <TableCell className="text-muted-foreground">
                 {solicitacao.whatsapp || (solicitacao.expand?.user_id?.whatsapp || '-')}
               </TableCell>
-              <TableCell>{solicitacao.cpf_cnpj || '-'}</TableCell>
+              <TableCell className="font-mono text-xs">{displayDocument(solicitacao.cpf_cnpj)}</TableCell>
               <TableCell>{solicitacao.cidade_estado || '-'}</TableCell>
               <TableCell className="text-center">
                 <Badge variant={solicitacao.ja_revende === 'sim' || solicitacao.ja_revende === 'Sim' ? 'default' : 'secondary'}>

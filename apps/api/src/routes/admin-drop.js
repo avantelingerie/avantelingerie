@@ -43,10 +43,11 @@ router.get('/health', (req, res) => {
 const RESELLER_STATUSES = ['pending', 'approved', 'suspended', 'rejected'];
 const SHOWCASE_STATUSES = ['draft', 'in_review', 'published', 'paused', 'suspended'];
 
-const PAID_ORDER_KEYWORDS = [
-  'pago', 'aprovado', 'confirmado', 'enviado', 'despachado',
-  'entregue', 'concluido', 'concluído', 'paid', 'approved',
-];
+const PAID_ORDER_STATUSES = new Set([
+  'confirmado', 'enviado', 'despachado', 'entregue', 'concluido', 'concluído',
+  'pago', 'aprovado', 'paid', 'approved',
+]);
+const isPaidStatus = (s) => PAID_ORDER_STATUSES.has(String(s || '').trim().toLowerCase());
 const PAID_FILTER_CHUNK = 40;
 
 const chunkArr = (arr, size) => {
@@ -56,15 +57,18 @@ const chunkArr = (arr, size) => {
 };
 
 async function attachStoreHistory(client, items) {
-  const empty = { has_paid_order: false, paid_orders_count: 0, last_paid_at: null };
   if (!items.length) return items;
 
   const userIds = new Set();
   const emails = new Set();
   for (const r of items) {
     if (r.user) userIds.add(r.user);
-    const email = String(r.expand?.user?.email || '').trim().toLowerCase();
-    if (email) emails.add(email);
+    const rawEmail = String(r.expand?.user?.email || '').trim();
+    if (rawEmail) {
+      emails.add(rawEmail.toLowerCase());
+      emails.add(rawEmail);
+      emails.add(rawEmail.toUpperCase());
+    }
   }
 
   const byUser = new Map();
@@ -92,7 +96,7 @@ async function attachStoreHistory(client, items) {
       const parts = [];
       (idChunks[i] || []).forEach((id, idx) => {
         params[`u${idx}`] = id;
-        parts.push(`user_id = {:u${idx}}`);
+        parts.push(`cliente_id = {:u${idx}}`);
       });
       (emailChunks[i] || []).forEach((em, idx) => {
         params[`e${idx}`] = em;
@@ -103,22 +107,27 @@ async function attachStoreHistory(client, items) {
       const filter = client.filter(parts.join(' || '), params);
       const orders = await client.collection('pedidos').getFullList({
         filter,
-        fields: 'id,user_id,cliente_email,status,created',
+        fields: 'id,cliente_id,cliente_email,status,created',
         $autoCancel: false,
       });
 
       for (const o of orders) {
-        const st = String(o.status || '').toLowerCase();
-        if (!PAID_ORDER_KEYWORDS.some((kw) => st.includes(kw))) continue;
-        addOrder(byUser, o.user_id, o);
+        if (!isPaidStatus(o.status)) continue;
+        addOrder(byUser, o.cliente_id, o);
         addOrder(byEmail, String(o.cliente_email || '').trim().toLowerCase(), o);
       }
     }
   } catch (err) {
-    console.warn('[admin-drop] attachStoreHistory falhou, degradando:', err?.message);
+    console.error('[admin-drop] attachStoreHistory falhou:', err?.message);
     return items.map((r) => {
       const { expand: _e, ...clean } = r;
-      return { ...clean, ...empty };
+      return {
+        ...clean,
+        has_paid_order: null,
+        paid_orders_count: 0,
+        last_paid_at: null,
+        store_history_available: false,
+      };
     });
   }
 
@@ -134,6 +143,7 @@ async function attachStoreHistory(client, items) {
       has_paid_order: mergedIds.size > 0,
       paid_orders_count: mergedIds.size,
       last_paid_at: last,
+      store_history_available: true,
     };
   });
 }
@@ -141,16 +151,55 @@ async function attachStoreHistory(client, items) {
 router.get('/resellers', requireDropAdmin, wrap(async (req, res) => {
   const client = pb(req);
   const status = String(req.query.status || '').trim();
-  const options = { sort: '-created', expand: 'user', $autoCancel: false };
-  if (status && RESELLER_STATUSES.includes(status)) {
-    options.filter = client.filter('status = {:s}', { s: status });
+  if (status && !RESELLER_STATUSES.includes(status)) {
+    throw new HttpError(422, 'status inválido');
   }
+  const buyer = String(req.query.buyer || '').trim();
+  if (buyer && !['paid', 'unpaid'].includes(buyer)) {
+    throw new HttpError(422, 'buyer inválido');
+  }
+  const q = String(req.query.q || '').trim().slice(0, 80);
+
+  const filters = [];
+  const params = {};
+  if (status) {
+    filters.push('status = {:s}');
+    params.s = status;
+  }
+  if (q) {
+    filters.push('(full_name ~ {:q} || legal_name ~ {:q} || document_last4 = {:q})');
+    params.q = q;
+  }
+
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
-  const result = await client.collection('drop_resellers').getList(page, perPage, options);
-  const items = await attachStoreHistory(client, result.items);
+  const perPage = Math.min(500, Math.max(1, parseInt(req.query.perPage, 10) || 200));
+  const options = { sort: '-created', expand: 'user', $autoCancel: false };
+  if (filters.length) options.filter = client.filter(filters.join(' && '), params);
+
+  const all = await client.collection('drop_resellers').getFullList(options);
+  const enriched = await attachStoreHistory(client, all);
+
+  const summary = {
+    total: enriched.length,
+    paid: enriched.filter((r) => r.has_paid_order === true).length,
+    unpaid: enriched.filter((r) => r.has_paid_order === false).length,
+    unavailable: enriched.filter((r) => r.has_paid_order === null).length,
+  };
+
+  const filtered = buyer
+    ? enriched.filter((r) => (buyer === 'paid' ? r.has_paid_order === true : r.has_paid_order === false))
+    : enriched;
+
+  const start = (page - 1) * perPage;
   res.set('Cache-Control', 'no-store');
-  res.json({ ...result, items });
+  res.json({
+    page,
+    perPage,
+    totalItems: filtered.length,
+    totalPages: Math.max(1, Math.ceil(filtered.length / perPage)),
+    summary,
+    items: filtered.slice(start, start + perPage),
+  });
 }));
 
 async function ensurePendingResellerFromUser(client, adminUser, userRecord, extra = {}, requestId = '') {
@@ -209,19 +258,36 @@ router.post('/resellers/sync-b2b', requireDropAdmin, wrap(async (req, res) => {
   const wholesaleUsers = await client
     .collection('users')
     .getFullList({
-      filter: 'tipo_cliente = "revendedor" || commercial_profile = "reseller"',
+      filter: client.filter('tipo_cliente = {:t} || commercial_profile = {:p}', { t: 'revendedor', p: 'reseller' }),
       $autoCancel: false,
-    })
-    .catch(() => []);
+    });
+
+  const existing = await client
+    .collection('drop_resellers')
+    .getFullList({ fields: 'user', $autoCancel: false });
+  const existingUsers = new Set(existing.map((r) => r.user));
 
   let created = 0;
   let alreadyExists = 0;
+  const failed = [];
   for (const u of wholesaleUsers) {
-    const out = await ensurePendingResellerFromUser(client, req.adminUser, u, {}, rid(req)).catch(() => null);
-    if (out?.created) created += 1;
-    else alreadyExists += 1;
+    if (existingUsers.has(u.id)) {
+      alreadyExists += 1;
+      continue;
+    }
+    try {
+      const out = await ensurePendingResellerFromUser(client, req.adminUser, u, {}, rid(req));
+      if (out?.created) {
+        created += 1;
+        existingUsers.add(u.id);
+      } else {
+        alreadyExists += 1;
+      }
+    } catch (err) {
+      failed.push({ userId: u.id, error: String(err?.message || err).slice(0, 120) });
+    }
   }
-  res.json({ ok: true, totalWholesale: wholesaleUsers.length, created, alreadyExists });
+  res.json({ ok: failed.length === 0, totalWholesale: wholesaleUsers.length, created, alreadyExists, failed });
 }));
 
 router.post('/resellers/:id/decision', requireDropAdmin, wrap(async (req, res) => {
@@ -232,12 +298,12 @@ router.post('/resellers/:id/decision', requireDropAdmin, wrap(async (req, res) =
 router.get('/showcases', requireDropAdmin, wrap(async (req, res) => {
   const client = pb(req);
   const status = String(req.query.status || '').trim();
-  const options = { sort: '-created', expand: 'reseller' };
+  const options = { sort: '-created', expand: 'reseller', $autoCancel: false };
   if (status && SHOWCASE_STATUSES.includes(status)) {
     options.filter = client.filter('status = {:s}', { s: status });
   }
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  const perPage = Math.min(500, Math.max(1, parseInt(req.query.perPage, 10) || 200));
   const result = await client.collection('drop_showcases').getList(page, perPage, options);
   res.json(result);
 }));
@@ -430,7 +496,7 @@ router.put('/settings', requireDropAdmin, wrap(async (req, res) => {
 
 router.get('/payouts', requireDropAdmin, wrap(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  const perPage = Math.min(500, Math.max(1, parseInt(req.query.perPage, 10) || 200));
   const status = String(req.query.status || '').trim() || undefined;
   res.json(await listPayouts(pb(req), { status, page, perPage }));
 }));
@@ -459,7 +525,7 @@ router.post('/wallets/:resellerId/compensate', requireDropAdmin, wrap(async (req
 
 router.get('/orders', requireDropAdmin, wrap(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const perPage = Math.min(100, Math.max(1, parseInt(req.query.perPage, 10) || 30));
+  const perPage = Math.min(500, Math.max(1, parseInt(req.query.perPage, 10) || 200));
   const status = String(req.query.status || '').trim() || undefined;
   const staleOnly = req.query.staleOnly === 'true' || req.query.staleOnly === '1';
   res.json(await listDropOrdersForAdmin(pb(req), { status, staleOnly, page, perPage }));

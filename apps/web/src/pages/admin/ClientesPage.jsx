@@ -12,6 +12,8 @@ import ClientesTable from '@/components/admin/ClientesTable.jsx';
 import SolicitacoesRevendedorTable from '@/components/admin/SolicitacoesRevendedorTable.jsx';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert.jsx';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog.jsx';
+import { adminPb } from '@/context/AdminAuthContext.jsx';
+import { onlyDigits } from '@/lib/documentUtils.js';
 
 
 export default function ClientesPage() {
@@ -235,14 +237,15 @@ Qualquer dúvida, é só me responder aqui no WhatsApp! 💬👠👑`;
       // Ponte B2B -> Fila de Pendentes do Admin Drop (best-effort; tree-shaken quando VITE_DROP_ENABLED != 'true')
       if (import.meta.env.VITE_DROP_ENABLED === 'true') {
         const resolvedUid = res?.user?.id || (typeof userId === 'string' ? userId : userId?.id);
+        const documentDigits = onlyDigits(res?.solicitacao?.cpf_cnpj || res?.user?.cpf || '');
         if (resolvedUid) {
           import('@/lib/dropApi.js')
-            .then(({ admin }) => admin.enqueueB2b(pb.authStore.token, {
+            .then(({ admin }) => admin.enqueueB2b(adminPb.authStore.token, {
               userId: resolvedUid,
               fullName: res?.targetName || '',
-              document: res?.solicitacao?.cpf_cnpj || res?.user?.cpf_cnpj || '',
+              document: documentDigits,
             }))
-            .catch(() => null);
+            .catch((err) => console.warn('[ClientesPage] enqueueB2b falhou (best-effort):', err));
         }
       }
       const notif = res?.notification;

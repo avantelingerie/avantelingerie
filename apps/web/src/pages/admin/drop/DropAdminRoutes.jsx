@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Loader2, Users, Store, Percent, Check, X, Pause, Play, Wallet, Truck, Sliders, Shield, Trophy, Globe, Image as ImageIcon } from 'lucide-react';
@@ -21,22 +21,40 @@ const adminToken = () => adminPb.authStore.token;
 
 function useList(loader, deps) {
   const [rows, setRows] = useState([]);
+  const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
+  const seq = useRef(0);
   const reload = useCallback(async () => {
+    const my = ++seq.current;
     setLoading(true);
     try {
       const d = await loader(adminToken());
+      if (my !== seq.current) return;
       setRows(d?.items || d?.resellers || d?.showcases || d?.rules || (Array.isArray(d) ? d : []));
+      setMeta(d && !Array.isArray(d) ? d : null);
     } catch (e) {
-      toast.error(e.message);
+      if (my === seq.current) toast.error(e.message);
     } finally {
-      setLoading(false);
+      if (my === seq.current) setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   useEffect(() => { reload(); }, [reload]);
-  return { rows, loading, reload };
+  return { rows, meta, loading, reload };
 }
+
+const STATUS_LABEL = {
+  pending: 'Pendente',
+  approved: 'Aprovada',
+  rejected: 'Rejeitada',
+  suspended: 'Suspensa',
+  published: 'Publicada',
+  in_review: 'Em revisão',
+  paused: 'Pausada',
+  active: 'Ativa',
+  cancelled: 'Cancelada',
+  draft: 'Rascunho',
+};
 
 const StatusBadge = ({ value }) => {
   const tone = {
@@ -49,7 +67,7 @@ const StatusBadge = ({ value }) => {
     suspended: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
     cancelled: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
   }[value] || 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
-  return <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${tone}`}>{value || '—'}</span>;
+  return <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${tone}`}>{STATUS_LABEL[value] || value || '—'}</span>;
 };
 
 const askReason = (label) => {
@@ -58,6 +76,16 @@ const askReason = (label) => {
 };
 
 function StoreHistoryBadge({ hasPaidOrder, count }) {
+  if (hasPaidOrder === null) {
+    return (
+      <span
+        className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
+        title="Não foi possível consultar o histórico de pedidos"
+      >
+        Histórico indisponível
+      </span>
+    );
+  }
   if (hasPaidOrder) {
     return (
       <span
@@ -79,20 +107,38 @@ function StoreHistoryBadge({ hasPaidOrder, count }) {
 function Resellers() {
   const [status, setStatus] = useState('');
   const [buyerFilter, setBuyerFilter] = useState('');
+  const [search, setSearch] = useState('');
   const [syncingB2b, setSyncingB2b] = useState(false);
-  const { rows, loading, reload } = useList((t) => admin.resellers(t, status), [status]);
+  const { rows, meta, loading, reload } = useList(
+    (t) => admin.resellers(t, status, { buyer: buyerFilter, perPage: 500 }),
+    [status, buyerFilter],
+  );
 
-  const filteredRows = rows.filter((r) => {
-    if (buyerFilter === 'paid') return !!r.has_paid_order;
-    if (buyerFilter === 'unpaid') return !r.has_paid_order;
-    return true;
-  });
+  const summary = meta?.summary || {
+    total: rows.length,
+    paid: rows.filter((r) => r.has_paid_order === true).length,
+    unpaid: rows.filter((r) => r.has_paid_order === false).length,
+    unavailable: rows.filter((r) => r.has_paid_order === null).length,
+  };
+
+  const q = search.trim().toLowerCase();
+  const filteredRows = rows
+    .filter((r) => {
+      if (!q) return true;
+      const hay = `${r.full_name || ''} ${r.legal_name || ''} ${r.document_last4 || ''}`.toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a, b) => Number(b.has_paid_order === true) - Number(a.has_paid_order === true) || (b.paid_orders_count || 0) - (a.paid_orders_count || 0));
+
+  const hasActiveFilter = !!(status || buyerFilter || q);
+  const clearFilters = () => { setStatus(''); setBuyerFilter(''); setSearch(''); };
 
   const handleSyncB2b = async () => {
     setSyncingB2b(true);
     try {
       const r = await admin.syncB2b(adminToken());
-      toast.success(`Sincronizado: ${r.created} atacadista(s) adicionada(s) à fila (${r.alreadyExists} já estavam na lista).`);
+      const failNote = r.failed?.length ? ` (${r.failed.length} com erro)` : '';
+      toast.success(`Sincronizado: ${r.created} atacadista(s) adicionada(s) à fila (${r.alreadyExists} já estavam na lista)${failNote}.`);
       reload();
     } catch (e) {
       toast.error(e.message);
@@ -116,8 +162,28 @@ function Resellers() {
   return (
     <div className={card}>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 className="font-semibold">Revendedoras</h2>
         <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-semibold">Revendedoras ({summary.total})</h2>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            ✓ {summary.paid} já compraram
+          </span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border border-zinc-500/25">
+            {summary.unpaid} sem compra
+          </span>
+          {summary.unavailable > 0 && (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              {summary.unavailable} histórico indisponível
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            className={`${input} !w-56`}
+            placeholder="Buscar nome ou final do documento..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
           <button
             type="button"
             disabled={syncingB2b}
@@ -129,12 +195,12 @@ function Resellers() {
             Importar Atacadistas B2B
           </button>
           <select className={`${input} !w-auto`} value={buyerFilter} onChange={(e) => setBuyerFilter(e.target.value)}>
-            <option value="">Histórico: Todos</option>
-            <option value="paid">Somente quem já comprou na Avante</option>
-            <option value="unpaid">Somente sem compra anterior</option>
+            <option value="">Histórico: Todos ({summary.total})</option>
+            <option value="paid">Somente quem já comprou na Avante ({summary.paid})</option>
+            <option value="unpaid">Somente sem compra anterior ({summary.unpaid})</option>
           </select>
           <select className={`${input} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">Status: Todas</option>
+            <option value="">Status: Todos</option>
             <option value="pending">Pendentes</option>
             <option value="approved">Aprovadas</option>
             <option value="rejected">Rejeitadas</option>
@@ -150,19 +216,34 @@ function Resellers() {
                 <th className={th}>Nome</th>
                 <th className={th}>Doc (final)</th>
                 <th className={th}>Tipo</th>
-                <th className={th}>Histórico na Loja</th>
+                <th className={th}>Histórico na Loja (compradoras primeiro)</th>
                 <th className={th}>Status</th>
                 <th className={th}>Ações</th>
               </tr>
             </thead>
             <tbody>
-              {filteredRows.length === 0 && <tr><td className={td} colSpan={6}>Nenhuma revendedora.</td></tr>}
+              {filteredRows.length === 0 && (
+                <tr>
+                  <td className={td} colSpan={6}>
+                    {hasActiveFilter ? (
+                      <span>
+                        Nenhuma revendedora encontrada para esses filtros.{' '}
+                        <button type="button" className="underline font-medium text-[#c59b5f] hover:opacity-80" onClick={clearFilters}>
+                          Limpar filtros
+                        </button>
+                      </span>
+                    ) : (
+                      'Nenhuma revendedora cadastrada.'
+                    )}
+                  </td>
+                </tr>
+              )}
               {filteredRows.map((r) => (
                 <tr key={r.id} className="group hover:bg-[#FCF9F5] dark:hover:bg-transparent">
                   <td className={td}>{r.full_name || r.legal_name}</td>
                   <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>
                   <td className={td}>{r.person_type}</td>
-                  <td className={td}><StoreHistoryBadge hasPaidOrder={!!r.has_paid_order} count={r.paid_orders_count || 0} /></td>
+                  <td className={td}><StoreHistoryBadge hasPaidOrder={r.has_paid_order} count={r.paid_orders_count || 0} /></td>
                   <td className={td}><StatusBadge value={r.status} /></td>
                   <td className={`${td} flex gap-1.5 flex-wrap`}>
                     <button className={btnGold} onClick={() => decide(r, 'approve')}><Check className="w-3 h-3" />Aprovar</button>

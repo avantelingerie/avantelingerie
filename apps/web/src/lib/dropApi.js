@@ -64,7 +64,10 @@ export const portal = {
 };
 
 export const admin = {
-  resellers: (t, status) => call(t, 'GET', `/admin/drop/resellers${qs({ status })}`),
+  resellers: (t, status, opts = {}) => {
+    const params = typeof opts === 'number' ? { status, perPage: opts } : { status, perPage: 500, ...opts };
+    return call(t, 'GET', `/admin/drop/resellers${qs(params)}`);
+  },
   enqueueB2b: (t, b) => call(t, 'POST', '/admin/drop/resellers/enqueue-b2b', b),
   syncB2b: (t) => call(t, 'POST', '/admin/drop/resellers/sync-b2b', {}),
   decide: (t, id, b) => call(t, 'POST', `/admin/drop/resellers/${id}/decision`, b),

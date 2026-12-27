@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge.jsx';
 import { Skeleton } from '@/components/ui/skeleton.jsx';
 import { Eye, Ban } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
+import { displayDocument } from '@/lib/documentUtils.js';
 
 export default function ClientesTable({ clientes, isLoading }) {
   const navigate = useNavigate();
@@ -98,7 +99,7 @@ export default function ClientesTable({ clientes, isLoading }) {
                   </Badge>
                 )}
               </TableCell>
-              <TableCell>{cliente.cpf || '-'}</TableCell>
+              <TableCell className="font-mono text-xs">{displayDocument(cliente.cpf)}</TableCell>
               <TableCell>{cliente.whatsapp || cliente.telefone || '-'}</TableCell>
               <TableCell>
                 {cliente.created || cliente.criado_em ? new Date(cliente.created || cliente.criado_em).toLocaleDateString('pt-BR') : '-'}

@@ -1,5 +1,6 @@
 import pb from '@/lib/pocketbaseClient.js';
 import apiServerClient from '@/lib/apiServerClient.js';
+import { onlyDigits, isValidDocument } from '@/lib/documentUtils.js';
 
 export const clientesService = {
   async getClientes(page = 1, limit = 20, filters = {}, sort = '-criado_em') {
@@ -343,15 +344,26 @@ export const clientesService = {
         ? userId.trim() 
         : (userId?.id || solicitacao.user_id || solicitacao.expand?.user_id?.id || null);
 
+      const solicitacaoDoc = onlyDigits(solicitacao.cpf_cnpj);
+      const hasValidDoc = isValidDocument(solicitacaoDoc);
+      const buildUserPatch = (existingUser) => {
+        const patch = {
+          tipo_cliente: 'revendedor',
+          commercial_profile: 'reseller',
+          cadastro_completo: true,
+          account_level: 'verified'
+        };
+        if (hasValidDoc && !onlyDigits(existingUser?.cpf)) {
+          patch.cpf = solicitacaoDoc;
+        }
+        return patch;
+      };
+
       let user = null;
       if (targetUserId) {
         try {
-          user = await pb.collection('users').update(targetUserId, {
-            tipo_cliente: 'revendedor',
-            commercial_profile: 'reseller',
-            cadastro_completo: true,
-            account_level: 'verified'
-          }, { $autoCancel: false });
+          const existing = await pb.collection('users').getOne(targetUserId, { $autoCancel: false });
+          user = await pb.collection('users').update(targetUserId, buildUserPatch(existing), { $autoCancel: false });
         } catch (errUser) {
           console.warn('[clientesService] Falha ao atualizar user por targetUserId:', errUser);
         }
@@ -383,12 +395,7 @@ export const clientesService = {
             if (foundUsers.items.length > 0) {
               const matchedUser = foundUsers.items[0];
               targetUserId = matchedUser.id;
-              user = await pb.collection('users').update(matchedUser.id, {
-                tipo_cliente: 'revendedor',
-                commercial_profile: 'reseller',
-                cadastro_completo: true,
-                account_level: 'verified'
-              }, { $autoCancel: false });
+              user = await pb.collection('users').update(matchedUser.id, buildUserPatch(matchedUser), { $autoCancel: false });
 
               // Vincula o user_id à solicitação se estava desvinculado
               if (!solicitacao.user_id) {
@@ -433,6 +440,7 @@ export const clientesService = {
       return {
         success: true,
         user,
+        solicitacao,
         notification,
         targetName,
         targetPhone,

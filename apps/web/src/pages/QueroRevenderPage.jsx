@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext.jsx';
 import { descontosService } from '@/services/descontosService.js';
 import { trackResellerUpgrade } from '@/lib/marketingPixels.js';
+import { onlyDigits, isValidDocument, formatDocument } from '@/lib/documentUtils.js';
 
 export default function QueroRevenderPage() {
   const navigate = useNavigate();
@@ -67,7 +68,8 @@ export default function QueroRevenderPage() {
   const [formData, setFormData] = useState({
     nome: '',
     whatsapp: '',
-    email: ''
+    email: '',
+    documento: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -85,6 +87,20 @@ export default function QueroRevenderPage() {
       msg.includes('unique') ||
       msg.includes('já está em uso')
     );
+  };
+
+  // Grava o documento em users.cpf apenas se o usuário ainda não tiver um (nunca sobrescreve)
+  const ensureUserDocument = async (userRecord, docDigits) => {
+    if (!userRecord?.id || !docDigits) return userRecord;
+    if (onlyDigits(userRecord.cpf)) return userRecord;
+    try {
+      const patched = await pb.collection('users').update(userRecord.id, { cpf: docDigits }, { $autoCancel: false });
+      updateUser(patched);
+      return patched;
+    } catch (err) {
+      console.warn('[QueroRevenderPage] Não foi possível gravar CPF em users:', err);
+      return userRecord;
+    }
   };
 
   // Load & Sync Registration Draft (or prefill from logged-in user)
@@ -110,7 +126,8 @@ export default function QueroRevenderPage() {
       setFormData(prev => ({
         nome: prev.nome || currentUser.name || '',
         whatsapp: prev.whatsapp || currentUser.whatsapp || '',
-        email: prev.email || currentUser.email || ''
+        email: prev.email || currentUser.email || '',
+        documento: prev.documento || (currentUser.cpf ? formatDocument(currentUser.cpf) : '')
       }));
     }
   }, [isAuthenticated, currentUser]);
@@ -183,15 +200,29 @@ export default function QueroRevenderPage() {
       errors.email = 'E-mail inválido. Confira se digitou algo como nome@gmail.com.';
     }
 
+    const docDigits = onlyDigits(data.documento);
+    if (!docDigits) {
+      errors.documento = 'Informe seu CPF (ou CNPJ, se tiver empresa). É obrigatório para liberar o atacado.';
+    } else if (docDigits.length !== 11 && docDigits.length !== 14) {
+      errors.documento = 'Documento incompleto. CPF tem 11 dígitos e CNPJ tem 14.';
+    } else if (!isValidDocument(docDigits)) {
+      errors.documento = docDigits.length === 11
+        ? 'CPF inválido. Confira os números digitados.'
+        : 'CNPJ inválido. Confira os números digitados.';
+    }
+
     return errors;
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    const nextValue = name === 'documento' ? formatDocument(value) : value;
     setFormErrors(prev => (prev[name] ? { ...prev, [name]: undefined } : prev));
     setFormData(prev => {
-      const updated = { ...prev, [name]: value };
-      localStorage.setItem('avante_reseller_draft', JSON.stringify(updated));
+      const updated = { ...prev, [name]: nextValue };
+      // LGPD: o documento nunca é persistido no localStorage
+      const { documento, ...draft } = updated;
+      localStorage.setItem('avante_reseller_draft', JSON.stringify(draft));
       return updated;
     });
   };
@@ -255,13 +286,20 @@ export default function QueroRevenderPage() {
         const alreadyReseller = u.commercial_profile === 'reseller' || u.tipo_cliente === 'revendedor';
 
         if (!alreadyReseller) {
-          const updated = await pb.collection('users').update(u.id, {
+          const pendingDoc = pendingResellerUpgrade.documento || '';
+          const existingDoc = onlyDigits(u.cpf);
+          const docToStore = existingDoc || pendingDoc;
+
+          const updatePayload = {
             name: pendingResellerUpgrade.nome || u.name,
             whatsapp: pendingResellerUpgrade.whatsapp || u.whatsapp,
             commercial_profile: 'reseller',
             account_level: 'basic',
             tipo_cliente: 'revendedor'
-          }, { $autoCancel: false });
+          };
+          if (!existingDoc && pendingDoc) updatePayload.cpf = pendingDoc;
+
+          const updated = await pb.collection('users').update(u.id, updatePayload, { $autoCancel: false });
           updateUser(updated);
 
           try {
@@ -269,8 +307,8 @@ export default function QueroRevenderPage() {
               user_id: updated.id,
               nome: pendingResellerUpgrade.nome || updated.name,
               whatsapp: pendingResellerUpgrade.whatsapp || updated.whatsapp || '',
-              cpf_cnpj: updated.cpf || 'Apenas Cadastro Inicial',
-              cidade_estado: 'Apenas Cadastro Inicial',
+              cpf_cnpj: docToStore,
+              cidade_estado: 'Upgrade via /quero-revender',
               ja_revende: 'sim',
               status: 'pendente'
             }, { $autoCancel: false });
@@ -293,6 +331,9 @@ export default function QueroRevenderPage() {
             } catch (patchErr) {
               console.warn('[QueroRevenderPage] Falha ao completar WhatsApp da conta existente:', patchErr);
             }
+          }
+          if (pendingResellerUpgrade.documento) {
+            await ensureUserDocument(u, pendingResellerUpgrade.documento);
           }
           toast.success('Login realizado! Sua conta já está ativa como revendedora.');
         }
@@ -349,12 +390,13 @@ export default function QueroRevenderPage() {
     setIsSubmitting(true);
     try {
       const numericWhatsapp = formData.whatsapp.replace(/\D/g, '');
-
+      const numericDoc = onlyDigits(formData.documento);
       const cleanEmail = formData.email.trim().toLowerCase();
       const cleanName = formData.nome.trim();
 
-      // Caso 1: Cliente já está logada como revendedora
+      // Caso 1: Cliente já está logada como revendedora -> completa CPF silenciosamente se faltar
       if (isAuthenticated && currentUser && isReseller) {
+        await ensureUserDocument(currentUser, numericDoc);
         toast.info('Sua conta já possui perfil de revendedora!');
         if (isApproved) {
           navigate('/portal-revenda');
@@ -364,13 +406,17 @@ export default function QueroRevenderPage() {
         return;
       }
 
-      // Caso 2: Cliente já está logada como VAREJO -> NÃO promove automaticamente; registra solicitação e orienta falar com Luiz Machado no WhatsApp
+      // Caso 2: Cliente já está logada como VAREJO -> NÃO promove automaticamente; registra solicitação com CPF/CNPJ real
       if (isAuthenticated && currentUser && !isReseller) {
+        const existingDoc = onlyDigits(currentUser.cpf);
+        const docToStore = existingDoc || numericDoc;
+        await ensureUserDocument(currentUser, numericDoc);
+
         await pb.collection('solicitacoes_revendedor').create({
           user_id: currentUser.id,
           nome: cleanName,
           whatsapp: numericWhatsapp,
-          cpf_cnpj: currentUser.cpf || 'Solicitação Varejo para Revenda',
+          cpf_cnpj: docToStore,
           cidade_estado: 'Solicitação via /quero-revender',
           ja_revende: 'sim',
           status: 'pendente'
@@ -382,13 +428,13 @@ export default function QueroRevenderPage() {
         return;
       }
 
-      // Caso 3: Visitante não logada -> cria conta nova de revendedora
+      // Caso 3: Visitante não logada -> cria conta nova de revendedora já com CPF
       const authData = await signup(cleanEmail, numericWhatsapp, cleanName, 'revendedor');
 
-      // 2. Complete name and whatsapp details
       const updated = await pb.collection('users').update(authData.record.id, {
         name: cleanName,
         whatsapp: numericWhatsapp,
+        cpf: numericDoc,
         commercial_profile: 'reseller',
         account_level: 'basic',
         tipo_cliente: 'revendedor'
@@ -402,11 +448,11 @@ export default function QueroRevenderPage() {
           user_id: updated.id,
           nome: cleanName,
           whatsapp: numericWhatsapp,
-          cpf_cnpj: 'Apenas Cadastro Inicial',
-          cidade_estado: 'Apenas Cadastro Inicial',
+          cpf_cnpj: numericDoc,
+          cidade_estado: 'Cadastro via /quero-revender',
           ja_revende: 'sim',
           status: 'pendente'
-        });
+        }, { $autoCancel: false });
       } catch (pbError) {
         console.warn('[QueroRevenderPage] solicitacoes_revendedor fallback:', pbError);
       }
@@ -431,7 +477,8 @@ export default function QueroRevenderPage() {
         setPendingResellerUpgrade({
           nome: formData.nome.trim(),
           whatsapp: numericWhatsapp,
-          email: cleanEmail
+          email: cleanEmail,
+          documento: onlyDigits(formData.documento)
         });
         setIsLoginMode(true);
         setShowVarejoModal(true);
@@ -1128,6 +1175,23 @@ export default function QueroRevenderPage() {
                     className={`w-full px-4 py-3.5 border ${formErrors.whatsapp ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
                   />
                   {formErrors.whatsapp && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.whatsapp}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-white/60">CPF ou CNPJ *</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    name="documento"
+                    value={formData.documento}
+                    onChange={handleInputChange}
+                    placeholder="000.000.000-00"
+                    maxLength={18}
+                    autoComplete="off"
+                    aria-invalid={!!formErrors.documento}
+                    className={`w-full px-4 py-3.5 border ${formErrors.documento ? 'border-red-500' : 'border-white/10'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
+                  />
+                  {formErrors.documento && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.documento}</p>}
                 </div>
 
                 <div className="space-y-2">
