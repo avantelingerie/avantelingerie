@@ -30,6 +30,8 @@ export default function CookieBanner() {
     return null;
   }
 
+  const isDropLp = location.pathname === '/drop-avante';
+
   return (
     <AnimatePresence>
       {isVisible && (
@@ -38,7 +40,7 @@ export default function CookieBanner() {
           animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
           exit={{ opacity: 0, x: -30, y: 30, scale: 0.95 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 left-6 z-[99999] w-[calc(100%-3rem)] max-w-[380px]"
+          className={`fixed ${isDropLp ? 'bottom-24 md:bottom-6' : 'bottom-6'} left-6 z-[99999] w-[calc(100%-3rem)] max-w-[380px]`}
         >
           {/* Card Retangular Premium no Canto Inferior Esquerdo */}
           <div className="relative overflow-hidden bg-[#121212]/95 backdrop-blur-xl border border-[#c59b5f]/30 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_30px_rgba(197,155,95,0.08)] p-6 flex flex-col gap-5">

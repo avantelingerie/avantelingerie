@@ -310,7 +310,7 @@ export default function DropAvantePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090807] text-[#FAF6F0] font-sans selection:bg-[#C59B5F] selection:text-[#090807]">
+    <div className="min-h-screen overflow-x-clip bg-[#090807] text-[#FAF6F0] font-sans selection:bg-[#C59B5F] selection:text-[#090807]">
       <Helmet>
         <html lang="pt-BR" />
         <title>Drop da Avante | Vitrine Parceira de Lingerie Sem Estoque</title>
@@ -346,7 +346,7 @@ export default function DropAvantePage() {
       />
 
       {/* Minimal Dedicated Glass Header (Zero Retail Navigation Leakage) */}
-      <header className="sticky top-0 z-40 bg-[#090807]/85 backdrop-blur-md border-b border-[#C59B5F]/15">
+      <header className="drop-lp-header sticky top-0 z-40 bg-[#090807]/95 backdrop-blur-md border-b border-[#C59B5F]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
           <a href="#topo" className="flex items-center gap-3 shrink-0" aria-label="Avante Lingerie — Drop 2027">
             <img

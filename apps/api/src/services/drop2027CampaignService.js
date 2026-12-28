@@ -77,26 +77,31 @@ export function buildDrop2027Message(group, rawName) {
   if (group === 'compraram') {
     return `${greeting} ✨
 
-Passando para te dar um recado importante em primeira mão: *a nossa grande virada de 2027 já tem data marcada — começa no dia 03 de Janeiro!* 🚀👑
+Passando para te dar um recado importante em primeira mão: *o Programa de Parceiras Digitais — Drop da Avante 2027 começa no dia 03 de Janeiro!* 🚀👑
 
-Por você já ter feito sua compra na *Avante Lingerie*, *sua vaga no Drop da Avante já está garantida no automático!*
+Por você já ser cliente da *Avante Lingerie*, seu cadastro já está com *prioridade na fila de análise* para liberar a *Vitrine Digital Parceira disponibilizada gratuitamente pela fábrica* (mediante aprovação e aceite dos Termos de Parceria na Central).
 
-A partir de *03/01/2027*, você vai poder montar a *sua própria loja virtual de moda íntima* — com o seu nome, suas cores, banners prontos em 1 clique, *zero estoque parado*, entrega direto da nossa fábrica em Nova Friburgo e *saque PIX sem valor mínimo*.
+Com essa ferramenta oficial da fábrica em Nova Friburgo/RJ você divulga e lucra com *zero estoque parado*, banners prontos em 1 clique, Nota Fiscal e entrega 100% pela Avante e *saque PIX sem valor mínimo*!
 
-Já dá o play nesse vídeo que preparei mostrando a sua Central por dentro 👆
-*Fica atenta por aqui e já vai se preparando*, porque 2027 vai ser o ano da sua virada com a gente! 💖`;
+👆 Dá o play no vídeo acima mostrando a Central por dentro e confira todos os detalhes:
+🔗 Página oficial: https://avantelingerie.com.br/drop-avante
+📘 Guia da Revendedora 2027: https://avantelingerie.com.br/guia-revendedora-avante-2027.pdf
+
+Qualquer dúvida, é só me responder por aqui! 💖`;
   }
 
   return `${greeting} 🌸
 
-*Atenção — ainda dá tempo de entrar na nossa grande virada de 2027!* ✨
+*Atenção — vem aí o Programa de Parceiras Digitais Drop da Avante 2027!* ✨
 
-No dia *03 de Janeiro de 2027*, vamos abrir oficialmente o *Drop da Avante*: um projeto exclusivo onde você tem a *sua própria loja virtual de moda íntima direto de fábrica*, com a sua marca, banners prontos, *zero estoque parado*, envio 100% por nossa conta e *saque PIX sem valor mínimo*.
+A partir de *03 de Janeiro de 2027*, a *Avante Lingerie* vai disponibilizar gratuitamente para parceiras aprovadas uma *Vitrine Digital Parceira* direto da nossa fábrica em Nova Friburgo/RJ — para você empreender em moda íntima com *zero estoque parado*, banners prontos em 1 clique, Nota Fiscal e entrega 100% pela fábrica e *saque PIX sem valor mínimo*.
 
-Dá uma olhada nesse vídeo do que espera por você lá dentro 👆
-Quem faz a *primeira compra na loja* já garante automaticamente a entrada para começar com a gente logo no dia *03/01*!
+👆 Dá o play no vídeo acima mostrando como a Central funciona por dentro e veja como participar:
+🔗 Página oficial: https://avantelingerie.com.br/drop-avante
+📘 Guia da Revendedora 2027: https://avantelingerie.com.br/guia-revendedora-avante-2027.pdf
 
-*Corre que ainda dá tempo antes da virada* — me responde aqui se quiser o link para garantir sua primeira compra e não ficar de fora! 💛`;
+*(A liberação da Vitrine Parceira é gratuita e sujeita a análise cadastral e aceite dos Termos de Parceria.)*
+Me responde aqui se quiser tirar alguma dúvida! 💛`;
 }
 
 export async function isWhatsAppConnected() {
@@ -273,7 +278,7 @@ function isBusinessHoursBRT(now = new Date()) {
 }
 
 export async function runAutoCampaignCycle() {
-  if (process.env.DROP_2027_AUTO_CAMPAIGN === 'false') return { skipped: true, reason: 'disabled' };
+  if (process.env.DROP_2027_AUTO_CAMPAIGN !== 'true') return { skipped: true, reason: 'disabled' };
   if (drop2027DispatchState.running || drop2027DispatchState.autoRunning) {
     return { skipped: true, reason: 'already_running' };
   }
@@ -314,6 +319,10 @@ export async function runAutoCampaignCycle() {
     logger.info(`[Drop2027Auto] Iniciando ciclo automático para ${batch.length} novo(s) contato(s) (fila total: ${queue.length}).`);
 
     for (let i = 0; i < batch.length; i++) {
+      if (process.env.DROP_2027_AUTO_CAMPAIGN !== 'true' || !drop2027DispatchState.schedulerActive) {
+        logger.info('[Drop2027Auto] Disparo interrompido imediatamente.');
+        break;
+      }
       if (i > 0 && !(await isWhatsAppConnected())) {
         logger.warn('[Drop2027Auto] WhatsApp desconectou no meio do ciclo. Pausando.');
         break;
@@ -346,8 +355,8 @@ export async function runAutoCampaignCycle() {
 export const drop2027CampaignService = {
   start() {
     if (schedulerTimer || process.env.NODE_ENV === 'test') return;
-    if (process.env.DROP_2027_AUTO_CAMPAIGN === 'false') {
-      logger.info('[Drop2027Auto] Agendador desativado via DROP_2027_AUTO_CAMPAIGN=false.');
+    if (process.env.DROP_2027_AUTO_CAMPAIGN !== 'true') {
+      logger.info('[Drop2027Auto] Agendador automático pausado (exige DROP_2027_AUTO_CAMPAIGN=true para ativar).');
       return;
     }
     drop2027DispatchState.schedulerActive = true;

@@ -137,6 +137,39 @@ header.scrolled, .navbar.scrolled, .site-header.scrolled, nav.scrolled, [class*=
   box-shadow: 0 2px 16px rgba(0,0,0,0.35) !important;
 }
 
+/* Dedicated opaque obsidian glass header for Drop Avante LP (overrides global transparent header rule) */
+header.drop-lp-header {
+  background: rgba(9, 8, 7, 0.94) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Pure GPU Marquee for Drop LP Authority Strip (zero main-thread jank, exact 50% loop seam) */
+@keyframes drop-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.drop-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: drop-marquee 34s linear infinite;
+}
+
+.drop-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-marquee-track {
+    animation: none;
+  }
+}
+
 /* Admin Sidebar Transitions */
 .admin-panel-container aside,
 .admin-panel-container .sidebar {

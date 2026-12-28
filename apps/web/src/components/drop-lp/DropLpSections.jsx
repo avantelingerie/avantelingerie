@@ -71,10 +71,10 @@ const fadeUp = (reduce, delay = 0) =>
   reduce
     ? {}
     : {
-        initial: { opacity: 0, y: 26, scale: 0.985 },
-        whileInView: { opacity: 1, y: 0, scale: 1 },
-        viewport: { once: true, amount: 0.18 },
-        transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+        initial: { opacity: 0, y: 16 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 'some', margin: '0px 0px -40px 0px' },
+        transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
       };
 
 const SectionTitle = ({ eyebrow, title, subtitle, light = false }) => {
@@ -110,25 +110,27 @@ const AUTHORITY_ITEMS = [
 ];
 
 export const AuthorityStrip = () => {
-  const reduce = useReducedMotion();
-  const items = [...AUTHORITY_ITEMS, ...AUTHORITY_ITEMS];
   return (
-    <div className="border-y border-[#C59B5F]/20 bg-[#0F0D0B] overflow-hidden py-4" aria-label="Diferenciais oficiais Avante Lingerie">
-      <motion.div
-        className="flex gap-10 whitespace-nowrap w-max"
-        animate={reduce ? undefined : { x: ['0%', '-50%'] }}
-        transition={reduce ? undefined : { duration: 34, ease: 'linear', repeat: Infinity }}
-      >
-        {items.map((text, idx) => (
-          <span
-            key={idx}
-            className="text-[11px] md:text-xs font-semibold tracking-[0.2em] uppercase text-[#E6C78F]/90 flex items-center gap-10"
-          >
-            {text}
-            <span className="text-[#C59B5F]" aria-hidden="true">◆</span>
-          </span>
+    <div
+      className="border-y border-[#C59B5F]/20 bg-[#0F0D0B] overflow-hidden py-4"
+      style={{ contain: 'layout paint' }}
+      aria-label="Diferenciais oficiais Avante Lingerie"
+    >
+      <div className="drop-marquee-track whitespace-nowrap">
+        {[0, 1].map((trackIdx) => (
+          <div key={trackIdx} className="flex items-center shrink-0" aria-hidden={trackIdx === 1}>
+            {AUTHORITY_ITEMS.map((text, idx) => (
+              <span
+                key={`${trackIdx}-${idx}`}
+                className="text-[11px] md:text-xs font-semibold tracking-[0.2em] uppercase text-[#E6C78F]/90 inline-flex items-center pr-10"
+              >
+                <span>{text}</span>
+                <span className="text-[#C59B5F] pl-10" aria-hidden="true">◆</span>
+              </span>
+            ))}
+          </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };
@@ -196,10 +198,8 @@ export const BentoGrid = () => {
           return (
             <motion.div
               key={b.title}
-              {...fadeUp(reduce, i * 0.06)}
-              whileHover={reduce ? undefined : { y: -4 }}
-              transition={{ duration: 0.25 }}
-              className={`${b.span} relative overflow-hidden rounded-3xl p-6 md:p-8 border flex flex-col justify-between ${
+              {...fadeUp(reduce, i * 0.05)}
+              className={`${b.span} relative overflow-hidden rounded-3xl p-6 md:p-8 border flex flex-col justify-between md:hover:-translate-y-1 transition-transform duration-200 ${
                 b.dark
                   ? 'bg-gradient-to-br from-[#090807] via-[#15110C] to-[#1D160F] border-[#C59B5F]/40 text-[#FAF6F0] shadow-2xl'
                   : 'bg-white border-[#C59B5F]/20 text-[#090807] shadow-sm hover:border-[#C59B5F]/50'
