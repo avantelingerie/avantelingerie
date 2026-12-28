@@ -555,6 +555,138 @@ const fetchMelhorRastreioLive = async (code, orderRecord = null) => {
   }
 };
 
+// Fallback oficial autenticado na API do Melhor Envio (/api/v2/me/shipment/tracking)
+// Garante status real (postado/entregue/cancelado) mesmo quando api.melhorrastreio.com.br/graphql retorna 503
+const formatMeDateTime = (raw) => {
+  if (!raw) return null;
+  const iso = String(raw).includes('T') ? String(raw) : String(raw).replace(' ', 'T') + '-03:00';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(raw);
+  return `${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' })} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })}`;
+};
+
+const fetchMelhorEnvioOfficialTracking = async (orderRecord) => {
+  const meOrderId = String(orderRecord?.melhor_envio_id || '').trim();
+  if (!meOrderId) return null;
+
+  try {
+    const token = await getMelhorEnvioToken();
+    if (!token) return null;
+
+    const res = await axios.post(
+      'https://melhorenvio.com.br/api/v2/me/shipment/tracking',
+      { orders: [meOrderId] },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'User-Agent': 'AvanteLingerie (contato@avantelingerie.com.br)',
+        },
+        timeout: 8000,
+      },
+    );
+
+    const info = res.data?.[meOrderId];
+    if (!info || typeof info !== 'object') return null;
+
+    const st = String(info.status || '').toLowerCase().trim();
+    const carrierName = resolveCarrierName({
+      trackingCode: info.tracking || orderRecord.rastreamento,
+      orderRecord,
+    });
+    const destiny = orderRecord.cidade && orderRecord.estado
+      ? `${orderRecord.cidade}/${orderRecord.estado}`
+      : (orderRecord.endereco_entrega || 'Destinatária');
+
+    const events = [];
+    if (info.delivered_at || st === 'delivered') {
+      events.push({
+        time: formatMeDateTime(info.delivered_at) || new Date().toLocaleDateString('pt-BR'),
+        title: 'Pedido entregue ao destinatário',
+        description: 'Entrega confirmada oficialmente pela transportadora.',
+        desc: 'Pedido entregue ao destinatário — Entrega confirmada oficialmente pela transportadora.',
+        location: destiny,
+        isLatest: false,
+      });
+    }
+    if (st === 'undelivered') {
+      events.push({
+        time: formatMeDateTime(info.updated_at || info.posted_at) || new Date().toLocaleDateString('pt-BR'),
+        title: 'Tentativa de entrega não concluída',
+        description: 'A transportadora registrou uma ocorrência na entrega. Acompanhe os detalhes ou fale com nosso suporte.',
+        desc: 'Tentativa de entrega não concluída — A transportadora registrou uma ocorrência na entrega.',
+        location: destiny,
+        isLatest: false,
+      });
+    }
+    if (info.posted_at || st === 'posted' || st === 'delivered') {
+      events.push({
+        time: formatMeDateTime(info.posted_at || info.generated_at) || '',
+        title: 'Pacote postado e em trânsito',
+        description: `Objeto coletado pela transportadora ${carrierName} e em rota de entrega.`,
+        desc: `Pacote postado e em trânsito — Objeto coletado pela transportadora ${carrierName}.`,
+        location: carrierName,
+        isLatest: false,
+      });
+    }
+    if (info.generated_at || info.created_at) {
+      events.push({
+        time: formatMeDateTime(info.generated_at || info.created_at) || '',
+        title: 'Etiqueta oficial emitida',
+        description: 'Pacote embalado com carinho na fábrica e liberado para coleta da transportadora.',
+        desc: 'Etiqueta oficial emitida — Pacote embalado na fábrica Avante Lingerie.',
+        location: 'Fábrica Avante Lingerie (Nova Friburgo/RJ)',
+        isLatest: false,
+      });
+    }
+
+    if (events.length === 0) return null;
+    events[0].isLatest = true;
+
+    let statusConfig;
+    let etaDate = 'Em trânsito';
+    if (st === 'delivered' || info.delivered_at) {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP.DELIVERED;
+      etaDate = 'Entregue';
+    } else if (st === 'undelivered') {
+      statusConfig = { statusText: 'Ocorrência na Entrega', activeStep: 4, completedSteps: [1, 2, 3], progressPercent: 80 };
+      etaDate = 'Em atualização';
+    } else if (st === 'posted' || info.posted_at) {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP.POSTED;
+      etaDate = 'Em trânsito';
+    } else if (st === 'canceled') {
+      statusConfig = { statusText: 'Envio Cancelado', activeStep: 1, completedSteps: [], progressPercent: 10 };
+      etaDate = 'Cancelado';
+    } else {
+      statusConfig = MELHOR_RASTREIO_STATUS_MAP.PENDING;
+      etaDate = 'Aguardando coleta';
+    }
+
+    // Sincroniza status 'entregue' automaticamente no PocketBase (não bloqueante)
+    if ((st === 'delivered' || info.delivered_at) && orderRecord.id && orderRecord.status !== 'entregue') {
+      pb.collection('pedidos').update(orderRecord.id, { status: 'entregue' }, { $autoCancel: false }).catch((syncErr) => {
+        logger.warn(`[ShippingAPI] Aviso ao sincronizar status entregue no pedido ${orderRecord.id}: ${syncErr.message}`);
+      });
+    }
+
+    return {
+      carrierName,
+      status: statusConfig.statusText,
+      etaDate,
+      lastUpdated: events[0]?.time || null,
+      progressPercent: statusConfig.progressPercent,
+      stepsConfig: { activeStep: statusConfig.activeStep, completedSteps: statusConfig.completedSteps },
+      history: events,
+      trackingCode: info.tracking || orderRecord.rastreamento || '',
+      source: 'melhor_envio_official',
+    };
+  } catch (err) {
+    logger.warn('[ShippingAPI] Falha ao consultar API oficial Melhor Envio Tracking:', err.message);
+    return null;
+  }
+};
+
 // POST /shipping/track
 router.post('/track', async (req, res, next) => {
   try {
@@ -652,11 +784,18 @@ router.post('/track', async (req, res, next) => {
       }
     }
 
-    // 3. Se temos código de rastreamento físico, consultar em tempo real o Melhor Rastreio oficial
-    if (trackingCode) {
-      const liveData = await fetchMelhorRastreioLive(trackingCode, orderRecord);
+    // 3. Se temos código de rastreamento físico, consultar em tempo real:
+    //    (a) Melhor Rastreio GraphQL (detalhado por parada)
+    //    (b) Fallback oficial autenticado Melhor Envio (/api/v2/me/shipment/tracking) quando GraphQL retorna 503/vazio
+    if (trackingCode || orderRecord?.melhor_envio_id) {
+      let liveData = trackingCode ? await fetchMelhorRastreioLive(trackingCode, orderRecord) : null;
+      if (!liveData && orderRecord?.melhor_envio_id) {
+        liveData = await fetchMelhorEnvioOfficialTracking(orderRecord);
+      }
+
       if (liveData && liveData.history && liveData.history.length > 0) {
-        const orderNumber = orderRecord ? `Pedido #${orderRecord.numero_pedido || orderRecord.id.slice(-6)}` : `Código: ${trackingCode}`;
+        const resolvedTracking = (liveData.trackingCode || trackingCode || '').toUpperCase();
+        const orderNumber = orderRecord ? `Pedido #${orderRecord.numero_pedido || orderRecord.id.slice(-6)}` : `Código: ${resolvedTracking}`;
         const destiny = orderRecord ? (orderRecord.cidade && orderRecord.estado ? `${orderRecord.cidade} - ${orderRecord.estado}` : orderRecord.endereco_entrega || '') : 'Destinatária';
         const shipmentMethod = orderRecord?.forma_envio || `${liveData.carrierName} Standard`;
 
@@ -664,7 +803,8 @@ router.post('/track', async (req, res, next) => {
           sucesso: true,
           data: {
             orderNumber,
-            trackingCode: trackingCode.toUpperCase(),
+            trackingCode: resolvedTracking,
+            externalTrackingUrl: resolvedTracking ? `https://melhorrastreio.com.br/rastreio/${encodeURIComponent(resolvedTracking)}` : null,
             status: liveData.status,
             etaDate: liveData.etaDate,
             lastUpdated: liveData.lastUpdated,
@@ -682,9 +822,14 @@ router.post('/track', async (req, res, next) => {
 
     // 4. Return internal timeline if pocketbase record was found but no API tracking is available
     if (internalTimeline) {
+      const resolvedTracking = (trackingCode || '').toUpperCase();
       return res.json({
         sucesso: true,
-        data: internalTimeline
+        data: {
+          ...internalTimeline,
+          trackingCode: resolvedTracking || undefined,
+          externalTrackingUrl: resolvedTracking ? `https://melhorrastreio.com.br/rastreio/${encodeURIComponent(resolvedTracking)}` : null,
+        }
       });
     }
 

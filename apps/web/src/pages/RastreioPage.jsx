@@ -15,7 +15,8 @@ import {
   Mail,
   ChevronRight,
   RefreshCw,
-  MapPin
+  MapPin,
+  ExternalLink
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -479,6 +480,17 @@ export default function RastreioPage() {
                       <li className="flex flex-col text-sm">
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Código de Rastreamento</span>
                         <strong className="text-gray-900 font-semibold mt-0.5 tracking-wider">{(orderData.trackingCode || trackingCode).toUpperCase()}</strong>
+                        {(orderData.trackingCode || trackingCode) && (
+                          <a
+                            href={orderData.externalTrackingUrl || `https://melhorrastreio.com.br/rastreio/${encodeURIComponent((orderData.trackingCode || trackingCode).trim().toUpperCase())}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold text-[#9a743e] hover:text-black transition-colors"
+                          >
+                            <ExternalLink size={13} />
+                            Ver trajeto detalhado na transportadora
+                          </a>
+                        )}
                       </li>
                     </ul>
 

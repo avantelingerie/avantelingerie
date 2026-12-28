@@ -52,10 +52,93 @@ async function sendWhatsAppDirect(phone, message) {
     return false;
 }
 
+const formatBRL = (val) => Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const escapeHtml = (str) => String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+function buildOrderSummaryEmailHtml({ firstName, numPedido, badgeText, introHtml, order }) {
+    const rawItens = Array.isArray(order?.itens)
+        ? order.itens
+        : (typeof order?.itens === 'string' ? (() => { try { return JSON.parse(order.itens); } catch { return []; } })() : []);
+
+    const rowsHtml = rawItens.map((it) => {
+        const isMimo = Boolean(it.is_mimo || it.is_digital);
+        const qty = Number(it.quantidade) || 1;
+        const unit = isMimo ? 0 : Number(it.preco_unitario ?? it.preco ?? 0);
+        const meta = [it.cor, it.tamanho].filter(Boolean).join(' • ');
+        return `
+          <tr>
+            <td style="padding:10px 8px;border-bottom:1px solid #efe9e0;font-size:13px;color:#1f1a17;">
+              <strong>${escapeHtml(it.nome || 'Peça Avante Lingerie')}</strong>
+              ${meta ? `<div style="font-size:11px;color:#78716c;margin-top:2px;">${escapeHtml(meta)}</div>` : ''}
+            </td>
+            <td style="padding:10px 8px;border-bottom:1px solid #efe9e0;font-size:13px;color:#1f1a17;text-align:center;">${qty}</td>
+            <td style="padding:10px 8px;border-bottom:1px solid #efe9e0;font-size:13px;color:#1f1a17;text-align:right;white-space:nowrap;">
+              ${isMimo ? '<strong style="color:#047857;">Brinde VIP</strong>' : escapeHtml(formatBRL(unit * qty))}
+            </td>
+          </tr>`;
+    }).join('');
+
+    const frete = Number(order?.valor_frete || 0);
+    const desconto = Number(order?.valor_desconto || 0);
+    const total = Number(order?.valor_total || 0);
+    const destino = order?.endereco_entrega || [order?.cidade, order?.estado].filter(Boolean).join(' - ');
+
+    return `<!DOCTYPE html>
+<html lang="pt-BR">
+<body style="margin:0;padding:24px;background:#faf6f0;font-family:Arial,Helvetica,sans-serif;color:#1f1a17;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e6d8c3;">
+    <div style="background:#0f0d0b;padding:24px 28px;text-align:center;border-bottom:2px solid #c59b5f;">
+      <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e6c78f;font-weight:bold;">AVANTE LINGERIE · NOVA FRIBURGO/RJ</div>
+      <h1 style="margin:8px 0 0;font-size:22px;color:#faf6f0;">Pedido #${escapeHtml(numPedido)}</h1>
+      <div style="display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#c59b5f;color:#090807;font-size:11px;font-weight:bold;text-transform:uppercase;">${escapeHtml(badgeText)}</div>
+    </div>
+    <div style="padding:28px;">
+      <p style="margin:0 0 12px;font-size:15px;">Olá, <strong>${escapeHtml(firstName)}</strong>! 💖</p>
+      <div style="font-size:14px;line-height:1.6;color:#44403c;">${introHtml}</div>
+
+      ${rawItens.length > 0 ? `
+      <h2 style="margin:24px 0 10px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#9a743e;">Relação dos Itens do Pedido</h2>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#faf6f0;">
+            <th style="padding:8px;text-align:left;font-size:11px;color:#78716c;text-transform:uppercase;">Produto</th>
+            <th style="padding:8px;text-align:center;font-size:11px;color:#78716c;text-transform:uppercase;">Qtd</th>
+            <th style="padding:8px;text-align:right;font-size:11px;color:#78716c;text-transform:uppercase;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>` : ''}
+
+      <div style="margin-top:18px;padding:14px 16px;background:#faf6f0;border-radius:12px;font-size:13px;">
+        ${desconto > 0 ? `<div style="display:flex;justify-content:space-between;margin-bottom:4px;color:#047857;"><span>Desconto:</span><strong>- ${escapeHtml(formatBRL(desconto))}</strong></div>` : ''}
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;color:#57534e;"><span>Frete:</span><strong>${frete > 0 ? escapeHtml(formatBRL(frete)) : 'Grátis'}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;color:#090807;border-top:1px solid #e6d8c3;padding-top:8px;"><span>Total do Pedido:</span><strong>${escapeHtml(formatBRL(total))}</strong></div>
+      </div>
+
+      ${destino ? `<p style="margin:16px 0 0;font-size:12px;color:#57534e;"><strong>Entrega:</strong> ${escapeHtml(destino)}</p>` : ''}
+
+      <div style="text-align:center;margin-top:24px;">
+        <a href="https://avantelingerie.com.br/account" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#090807;color:#e6c78f;text-decoration:none;font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;">Acompanhar em Minha Conta</a>
+      </div>
+    </div>
+    <div style="background:#f5efe6;padding:16px 24px;text-align:center;font-size:11px;color:#78716c;">
+      AVANTE LINGERIE LTDA - ME · CNPJ 54.615.037/0001-53 · Nova Friburgo/RJ<br/>
+      Dúvidas? WhatsApp (22) 98122-5010 · avantelingerie.com.br
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
 class NotificationService {
     async sendOrderStatusNotification(order, novoStatus, rastreio = null) {
-        if (!order || !order.cliente_telefone) {
-            logger.warn('[NotificationService] Pedido sem telefone cadastrado, disparo ignorado.');
+        if (!order || (!order.cliente_telefone && !order.cliente_email)) {
+            logger.warn('[NotificationService] Pedido sem telefone e sem e-mail cadastrados, disparo ignorado.');
             return;
         }
 
@@ -71,17 +154,35 @@ class NotificationService {
         if (novoStatus === 'pendente' || novoStatus === 'criado') {
             messageWa = `Olá, ${firstName}! 💖\n\nRecebemos o seu pedido *#${numPedido}* aqui na Avante Lingerie!\n\nEle está aguardando a confirmação do pagamento para podermos separar tudo com muito carinho para você. Assim que aprovar, eu te aviso!\n\nQualquer dúvida, é só me chamar!\n\n*Lia, Consultora Avante*`;
             subjectEmail = `[Avante Lingerie] Recebemos seu pedido #${numPedido}`;
-            htmlEmail = `<h2>Olá, ${firstName}! 💖</h2><p>Recebemos o seu pedido <strong>#${numPedido}</strong> com sucesso!</p><p>Ele está aguardando a confirmação do pagamento. Assim que for aprovado, te avisaremos e iniciaremos a separação.</p>`;
+            htmlEmail = buildOrderSummaryEmailHtml({
+                firstName,
+                numPedido,
+                badgeText: 'Pedido Recebido',
+                introHtml: `<p>Recebemos o seu pedido <strong>#${escapeHtml(numPedido)}</strong> com sucesso! Ele está aguardando a confirmação do pagamento para iniciarmos a separação na nossa fábrica em Nova Friburgo/RJ.</p>`,
+                order,
+            });
         }
-        else if (novoStatus === 'pago') {
+        else if (novoStatus === 'pago' || novoStatus === 'confirmado') {
             if (isEncomendaOrder) {
                 messageWa = `Olá, ${firstName}! 💖\n\nBoas notícias! O pagamento do seu pedido *#${numPedido}* foi aprovado com sucesso! 🎉\n\n🧵 *Sua peça sob encomenda já entrou para a nossa esteira de corte e confecção* aqui em Nova Friburgo/RJ! O prazo de produção é de até 5 dias úteis. Assim que ela estiver pronta, embalada e sair para entrega, eu te aviso por aqui com o código de rastreamento! 🥰\n\n*Lia, Consultora Avante*`;
                 subjectEmail = `[Avante Lingerie] Pagamento Aprovado! Peça em Confecção (#${numPedido})`;
-                htmlEmail = `<h2>Olá, ${firstName}! 💖</h2><p>O pagamento do seu pedido <strong>#${numPedido}</strong> foi aprovado com sucesso!</p><p>🧵 <strong>Sua peça sob encomenda já entrou para a nossa esteira de confecção em Nova Friburgo/RJ!</strong></p><p>O prazo de produção é de até 5 dias úteis. Assim que a peça for finalizada e despachada, você receberá a confirmação com o código de rastreio.</p>`;
+                htmlEmail = buildOrderSummaryEmailHtml({
+                    firstName,
+                    numPedido,
+                    badgeText: 'Pagamento Aprovado · Em Confecção',
+                    introHtml: `<p>O pagamento do seu pedido <strong>#${escapeHtml(numPedido)}</strong> foi aprovado com sucesso!</p><p>🧵 <strong>Sua peça sob encomenda já entrou para a nossa esteira de confecção em Nova Friburgo/RJ!</strong> O prazo de produção é de até 5 dias úteis e enviaremos o código de rastreio assim que despachar.</p>`,
+                    order,
+                });
             } else {
                 messageWa = `Olá, ${firstName}! 💖\n\nBoas notícias! O pagamento do seu pedido *#${numPedido}* foi aprovado com sucesso! 🎉\n\nEm breve ele será embalado com muito carinho e despachado. Assim que ele sair daqui, eu te aviso! 🥰\n\n*Lia, Consultora Avante*`;
                 subjectEmail = `[Avante Lingerie] Pagamento Aprovado! Pedido #${numPedido}`;
-                htmlEmail = `<h2>Olá, ${firstName}! 💖</h2><p>O pagamento do seu pedido <strong>#${numPedido}</strong> foi aprovado com sucesso!</p><p>Em breve ele será embalado e despachado.</p>`;
+                htmlEmail = buildOrderSummaryEmailHtml({
+                    firstName,
+                    numPedido,
+                    badgeText: 'Pagamento Aprovado',
+                    introHtml: `<p>O pagamento do seu pedido <strong>#${escapeHtml(numPedido)}</strong> foi aprovado com sucesso! Confira abaixo a relação completa das suas peças — em breve embalaremos tudo com carinho e enviaremos seu código de rastreamento.</p>`,
+                    order,
+                });
             }
         } 
         else if (novoStatus === 'despachado' || (rastreio && !order.rastreio_enviado)) {
@@ -142,7 +243,7 @@ class NotificationService {
 
         // 3. Cópia oficial persuasiva da Lia para WhatsApp (com gênero dinâmico e credenciais claras)
         const cleanDigitsPhone = cleanPhone.replace(/^55/, '');
-        const messageWa = `Olá, ${firstName}! Tudo bem? Aqui é a Lia, consultora de revenda da *Avante Lingerie*, direto da nossa confecção em Nova Friburgo/RJ! 🌸✨\n\nPassando para te dar as *boas-vindas oficiais ao nosso ${genderTerms.clubeRevendedores}!* 👑\n\nSeu cadastro foi ativado com sucesso e agora você tem acesso direto de fábrica com preços de atacado!\n\n🔐 *Como destravar seus Preços de Atacado no site:*\nComo nossa loja também atende consumidor final, quem entra sem login vê os preços normais de varejo. Para o sistema te reconhecer e liberar a tabela de atacado, basta fazer seu login rápido:\n\n👉 Acesse: https://avantelingerie.com.br/login\n✉️ *Seu E-mail:* ${email || 'Seu e-mail cadastrado'}\n🔑 *Sua Senha:* O seu número de WhatsApp com DDD (apenas números, ex: ${cleanDigitsPhone || 'Seu WhatsApp'})\n_(Se quiser alterar depois, basta clicar em "Esqueceu a senha?")_\n\n🚨 *Vantagens Especiais de Fábrica:*\n• *Pedido Mínimo de apenas R$ 69,90:* Sem travas de R$ 500 ou R$ 1.000 para começar a lucrar.\n• *Margem de 100% a 150% de lucro líquido* no seu bolso.\n• *+5% OFF no PIX à vista* ou até 6x no cartão.\n\n🧵 *Catálogo em Expansão & Produção Sob Demanda:*\nNosso catálogo está em constante crescimento, recebendo novidades toda semana em conjuntos, camisolas, calcinhas e nossa linha *Fitness*.\nE o nosso grande diferencial: *como somos fabricantes próprios*, se você precisar de uma grade específica, modelo ou quantidade que não encontrou na vitrine, fale comigo! Nós podemos avaliar e fazer a *produção sob demanda* para a sua necessidade!\n\nAcesse agora e veja seus custos de fábrica liberados:\n👉 https://avantelingerie.com.br/login\n\nQualquer dúvida com tecidos ou tamanhos, é só me responder aqui! Conte comigo para abastecer sua revenda! 💖🧵\n\n🏢 *AVANTE LINGERIE LTDA - ME* • CNPJ: 54.615.037/0001-53\n📍 Rua Odenir Pinheiro, 20 - 3º Andar, Loteamento Nosso Sonho - Nova Friburgo/RJ • CEP 28623-620\n🌐 avantelingerie.com.br`;
+        const messageWa = `Olá, ${firstName}! Tudo bem? Aqui é a Lia, consultora de revenda da *Avante Lingerie*, direto da nossa confecção em Nova Friburgo/RJ! 🌸✨\n\nPassando para te dar as *boas-vindas oficiais ao nosso ${genderTerms.clubeRevendedores}!* 👑\n\nSeu cadastro foi ativado com sucesso e agora você tem acesso direto de fábrica com preços de atacado!\n\n🔐 *Como destravar seus Preços de Atacado no site:*\nComo nossa loja também atende consumidor final, quem entra sem login vê os preços normais de varejo. Para o sistema te reconhecer e liberar a tabela de atacado, basta fazer seu login rápido:\n\n👉 Acesse: https://avantelingerie.com.br/login\n✉️ *Seu E-mail:* ${email || 'Seu e-mail cadastrado'}\n🔑 *Sua Senha:* O seu número de WhatsApp com DDD (apenas números, ex: ${cleanDigitsPhone || 'Seu WhatsApp'})\n_(Se quiser alterar depois, basta clicar em "Esqueceu a senha?")_\n\n🚨 *Vantagens Especiais de Fábrica:*\n• *Pedido Mínimo de apenas R$ 69,90:* Sem travas de R$ 500 ou R$ 1.000 para começar a lucrar.\n• *Margem de 100% a 150% de lucro líquido* no seu bolso.\n• *+5% OFF no PIX à vista* ou até 6x no cartão.\n\n📘 *Guia Oficial da Parceira 2027 (PDF):*\n👉 https://avantelingerie.com.br/guia-revendedora-avante-2027.pdf\n\n🚀 *Conheça também o Drop da Avante 2027 (Vitrine Parceira sem estoque):*\n👉 https://avantelingerie.com.br/drop-avante\n\nAcesse agora e veja seus custos de fábrica liberados:\n👉 https://avantelingerie.com.br/login\n\nQualquer dúvida com tecidos ou tamanhos, é só me responder aqui! Conte comigo para abastecer sua revenda! 💖🧵\n\n🏢 *AVANTE LINGERIE LTDA - ME* • CNPJ: 54.615.037/0001-53\n📍 Rua Odenir Pinheiro, 20 - 3º Andar, Loteamento Nosso Sonho - Nova Friburgo/RJ • CEP 28623-620\n🌐 avantelingerie.com.br`;
 
         const waLink = cleanPhone.length >= 12 
             ? `https://web.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(messageWa)}`
@@ -162,7 +263,7 @@ class NotificationService {
         // 5. Template Editorial de E-mail VIP (Resend)
         const resendClient = getResendClient();
         if (resendClient && email && email.includes('@')) {
-            const subjectEmail = '👑 Seu acesso de fábrica foi liberado! (Mínimo de R$ 69,90 na Black Friday Avante)';
+            const subjectEmail = '👑 Seu acesso de fábrica foi liberado! (Atacado R$ 69,90 + Guia Oficial 2027)';
             const htmlEmail = `
             <!DOCTYPE html>
             <html lang="pt-BR">
@@ -199,15 +300,17 @@ class NotificationService {
                             É um grande privilégio ter você como ${genderTerms.nossoRevendedor}. A partir de agora, você tem um canal direto com a nossa fábrica aqui na <strong>Capital da Moda Íntima</strong> para abastecer seu negócio com máxima lucratividade.
                           </p>
 
-                          <!-- Box Destaque Black Friday -->
+                          <!-- Box Destaque Parceria 2027 -->
                           <div style="background: linear-gradient(135deg, #18181b 0%, #27272a 100%); border: 1px solid #c59b5f; border-radius: 12px; padding: 22px; text-align: center; margin: 25px 0;">
                             <span style="display: inline-block; background-color: #c59b5f; color: #121212; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">
-                              Especial Black Friday & Fim de Ano
+                              Parceria Oficial de Fábrica 2027
                             </span>
                             <h3 style="margin: 5px 0 8px; color: #ffffff; font-size: 18px; font-weight: 700;">
                               Pedido Mínimo de Atacado: <span style="color: #c59b5f;">Apenas R$ 69,90</span>
                             </h3>
-                            <p style="margin: 0; color: #d4d4d8; font-size: 13px; line-height: 1.5;">
+                            <p style="margin: 0 0 12px; color: #d4d4d8; font-size: 13px; line-height: 1.5;">
+                              Baixe o <a href="https://avantelingerie.com.br/guia-revendedora-avante-2027.pdf" style="color:#e6c78f; font-weight:700;">Guia Oficial da Parceira 2027 (PDF)</a> e conheça também o <a href="https://avantelingerie.com.br/drop-avante" style="color:#e6c78f; font-weight:700;">Drop da Avante (Vitrine Parceira sem estoque)</a>.
+                            </p>
                               Chega de travas de R$ 500 ou R$ 1.000 para começar. Com apenas R$ 69,90 no carrinho, toda a nossa tabela de atacado destrava automaticamente para você!
                             </p>
                           </div>

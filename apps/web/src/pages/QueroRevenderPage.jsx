@@ -1007,8 +1007,8 @@ export default function QueroRevenderPage() {
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-[#2C1E1A]">Sua Franquia Digital</h4>
-                  <p className="text-xs text-[#5C4D4A] mt-1">Gere o catálogo oficial em PDF contendo seus próprios dados e telefone no cabeçalho em 5 segundos.</p>
+                  <h4 className="font-bold text-sm text-[#2C1E1A]">Programa de Parceiras Digitais</h4>
+                  <p className="text-xs text-[#5C4D4A] mt-1">Gere o catálogo oficial em PDF com seus dados de contato no cabeçalho em 5 segundos.</p>
                 </div>
               </div>
             </div>

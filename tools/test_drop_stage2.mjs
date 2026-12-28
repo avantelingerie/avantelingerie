@@ -304,6 +304,10 @@ describe('Etapa 2A — PocketBase real (catálogo, paridade simulador == catálo
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({ decision: 'approve', reason: 'Ok' }),
     });
+    await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+    });
 
     const rSc = await fetch(`${apiBase}/drop/portal/showcase`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },

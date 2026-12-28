@@ -200,6 +200,10 @@ describe('Etapa 5 — Gateway MP Drop, Assinatura de Frete e Pós-Venda (Bling +
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({ decision: 'approve', reason: 'Piloto S5' }),
     });
+    await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+    });
     const rSc = await fetch(`${apiBase}/drop/portal/showcase`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
       body: JSON.stringify({ slug: 'ana-s5', display_name: 'Ana S5 Boutique', theme_json: VALID_THEME }),

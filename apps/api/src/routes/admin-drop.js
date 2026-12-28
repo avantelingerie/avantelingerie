@@ -21,6 +21,7 @@ import {
 import {
   listBannerPresets, createBannerPreset, updateBannerPreset, deleteBannerPreset,
 } from '../services/drop/bannerLibraryService.js';
+import { unlockResellerTerms } from '../services/drop/termsService.js';
 
 const router = Router();
 const pb = (req) => req.pb || pocketbaseClient;
@@ -293,6 +294,11 @@ router.post('/resellers/sync-b2b', requireDropAdmin, wrap(async (req, res) => {
 router.post('/resellers/:id/decision', requireDropAdmin, wrap(async (req, res) => {
   const updated = await decideReseller(pb(req), req.adminUser, req.params.id, req.body, rid(req));
   res.json(updated);
+}));
+
+router.post('/resellers/:id/unlock-terms', requireDropAdmin, wrap(async (req, res) => {
+  const out = await unlockResellerTerms(pb(req), req.adminUser, req.params.id, req.body, rid(req));
+  res.json(out);
 }));
 
 router.get('/showcases', requireDropAdmin, wrap(async (req, res) => {

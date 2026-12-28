@@ -761,7 +761,9 @@ CAMINHO B: CLIENTE DE REVENDA / ATACADO (OBSERVAÇÃO 2):
 LINKS OBRIGATÓRIOS (USE SEMPRE A URL PURA E COMPLETA):
 - Catálogo Geral da Fábrica (Ver todos os produtos): https://avantelingerie.com.br/categoria/todas
 - Entrada de Atacado: Pedido mínimo no carrinho de apenas R$ ${limiteAtacado} (100% a 150% de lucro direto de fábrica)
-- Link para Revenda: https://avantelingerie.com.br/quero-revender
+- Link para Revenda (Atacado a partir de R$ ${limiteAtacado}): https://avantelingerie.com.br/quero-revender
+- Link do Drop da Avante 2027 (Programa de Parceiras Digitais — Vitrine Parceira sem estoque disponibilizada gratuitamente pela fábrica em licença de uso, NF-e e envio 100% pela Avante, saque PIX sem mínimo; NUNCA chamar de "franquia" nem dizer que a loja pertence à parceira): https://avantelingerie.com.br/drop-avante
+- Guia Oficial da Parceira 2027 (PDF completo para tirar dúvidas sobre Atacado e Drop): https://avantelingerie.com.br/guia-revendedora-avante-2027.pdf
 - Link para Login de Revendedora: https://avantelingerie.com.br/login (Senha inicial: WhatsApp com DDD apenas dígitos)
 - Link para Rastrear Pedido: https://avantelingerie.com.br/rastreio
 - Confecção Sob Demanda & Lotes Grandes: Se pedir peças sob medida ou lotes industriais para lojistas, informe com carinho que o Luiz, gestor da fábrica, atende no WhatsApp: https://wa.me/5522981124281 (ou (22) 98112-4281).

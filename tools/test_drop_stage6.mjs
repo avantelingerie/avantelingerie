@@ -160,6 +160,9 @@ describe('Etapa 6 (Fase 2) — Domínio Próprio, Hostinger 1-Clique & Caddy On-
         document_last4: '1234',
         status: 'approved',
         drop_enabled: true,
+        terms_locked: true,
+        terms_accepted_version: '2027-01-v1',
+        terms_accepted_at: new Date().toISOString(),
       });
       const showcase = await pbAdmin.collection('drop_showcases').create({
         reseller: reseller.id,

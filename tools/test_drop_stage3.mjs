@@ -173,6 +173,10 @@ describe('Etapa 3A — Atribuição HttpOnly, Checkout Isolado e Concorrência d
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({ decision: 'approve', reason: 'Piloto S3' }),
     });
+    await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+    });
     const rSc = await fetch(`${apiBase}/drop/portal/showcase`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
       body: JSON.stringify({ slug: 'ana-s3', display_name: 'Ana S3 Boutique', theme_json: VALID_THEME }),

@@ -13,17 +13,19 @@ export function isVersionActiveAt(v, nowMs = Date.now()) {
   return true;
 }
 
-function currentVersion(rule, nowMs) {
+const VALID_CALCULATION_TYPES = new Set(['markup', 'margin', 'fixed_price', 'campaign']);
+
+function currentVersion(rule, nowMs, versionPred = null) {
   return (rule.versions || [])
-    .filter((v) => isVersionActiveAt(v, nowMs))
+    .filter((v) => isVersionActiveAt(v, nowMs) && (!versionPred || versionPred(v)))
     .sort((a, b) => (b.version || 0) - (a.version || 0))[0] || null;
 }
 
-function candidates(rules, nowMs, pred) {
+function candidates(rules, nowMs, pred, versionPred = null) {
   const out = [];
   for (const rule of rules || []) {
     if (!pred(rule)) continue;
-    const version = currentVersion(rule, nowMs);
+    const version = currentVersion(rule, nowMs, versionPred);
     if (version) out.push({ rule, version });
   }
   out.sort(
@@ -37,17 +39,15 @@ function candidates(rules, nowMs, pred) {
 function selectRule({ rules, productId, variantId, categoryId, showcaseId, nowMs }) {
   const mine = (r) => r.showcase === showcaseId;
   const steps = [
-    (r) => r.scope_type === 'platform' && r.versions?.some((v) => v.calculation_type === 'campaign'),
-    (r) => mine(r) && r.scope_type === 'variant' && r.scope_ref === variantId,
-    (r) => mine(r) && r.scope_type === 'product' && r.scope_ref === productId,
-    (r) => mine(r) && r.scope_type === 'category' && r.scope_ref === categoryId,
-    (r) => mine(r) && r.scope_type === 'showcase',
-    (r) => r.scope_type === 'platform' && !r.versions?.some((v) => v.calculation_type === 'campaign'),
+    { rulePred: (r) => r.scope_type === 'platform', verPred: (v) => v.calculation_type === 'campaign' },
+    { rulePred: (r) => mine(r) && r.scope_type === 'variant' && r.scope_ref === variantId, verPred: null },
+    { rulePred: (r) => mine(r) && r.scope_type === 'product' && r.scope_ref === productId, verPred: null },
+    { rulePred: (r) => mine(r) && r.scope_type === 'category' && r.scope_ref === categoryId, verPred: null },
+    { rulePred: (r) => mine(r) && r.scope_type === 'showcase', verPred: null },
+    { rulePred: (r) => r.scope_type === 'platform', verPred: (v) => v.calculation_type !== 'campaign' },
   ];
-  for (let i = 0; i < steps.length; i++) {
-    let hit = candidates(rules, nowMs, steps[i]);
-    if (i === 0 && hit && hit.version.calculation_type !== 'campaign') hit = null;
-    if (i === 5 && hit && hit.version.calculation_type === 'campaign') hit = null;
+  for (const step of steps) {
+    const hit = candidates(rules, nowMs, step.rulePred, step.verPred);
     if (hit) return hit;
   }
   return null;
@@ -64,6 +64,9 @@ export function resolvePrice({
   protectedCostCents = 0,
   platformFloorCents = 0,
   platformCeilingCents = 0,
+  gatewayRate = 0,
+  taxRate = 0,
+  minAvanteMarginCents = 0,
   now = Date.now(),
 }) {
   const nowMs = typeof now === 'number' ? now : new Date(now).getTime();
@@ -76,16 +79,34 @@ export function resolvePrice({
   const type = ver?.calculation_type || null;
   const v = ver ? Number(ver.value) : 0;
 
+  if (ver && !VALID_CALCULATION_TYPES.has(type)) {
+    throw new Error('INVALID_CALCULATION_TYPE');
+  }
+  if (type === 'markup' && (!Number.isFinite(v) || v < 0 || v > 10)) {
+    throw new Error('INVALID_MARKUP_SCALE');
+  }
+  if (type === 'margin' && (!Number.isFinite(v) || v < 0 || v > 0.95)) {
+    throw new Error('INVALID_MARGIN_SCALE');
+  }
+
   let raw;
   if (!ver) raw = base;
   else if (type === 'markup') raw = halfUp(base * (1 + Math.max(0, v)));
   else if (type === 'margin') raw = halfUp(base / (1 - Math.min(Math.max(0, v), 0.95)));
   else raw = halfUp(v); // fixed_price | campaign (centavos)
 
+  const gw = Math.max(0, Number(gatewayRate) || 0);
+  const tx = Math.max(0, Number(taxRate) || 0);
+  const denom = 1 - gw - tx;
+  if (denom <= 0.05) throw new Error('INVALID_FEE_CONFIG');
+  const netFloor = gw > 0 || tx > 0 || minAvanteMarginCents > 0
+    ? Math.ceil((base + halfUp(protectedCostCents) + halfUp(minAvanteMarginCents)) / denom)
+    : base + halfUp(protectedCostCents);
+
   const floor = Math.max(
     halfUp(platformFloorCents),
     halfUp(ver?.min_price || 0),
-    base + halfUp(protectedCostCents),
+    netFloor,
     base,
   );
   const ceilings = [platformCeilingCents, ver?.max_price].map((x) => halfUp(x || 0)).filter((x) => x > 0);

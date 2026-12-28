@@ -10,6 +10,7 @@ import DropPoliciesFaqTab from './DropPoliciesFaqTab.jsx';
 import { WalletTab, OrdersTab } from './DropWalletAndOrdersTabs.jsx';
 import DropDomainCard from './DropDomainCard.jsx';
 import DropBannerLibraryModal from './DropBannerLibraryModal.jsx';
+import DropTermsCard from './DropTermsCard.jsx';
 import DropTourVideoModal from '@/components/drop/DropTourVideoModal.jsx';
 
 const IMG_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -2071,6 +2072,38 @@ export default function DropPortalPage() {
     );
   }
 
+  // Trava Obrigatória: sem ler até o final e aceitar os Termos de Parceria vigentes, nada pode ser feito na Central.
+  if (!state.reseller?.terms_accepted) {
+    return (
+      <div className="min-h-screen bg-[#FAF6F0]">
+        <div className="bg-[#121212] pt-24 pb-8 text-white border-b border-[#c59b5f]/30">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c59b5f]">
+                Drop da Avante · Etapa Obrigatória
+              </p>
+              <h1 className="mt-1 font-serif text-2xl font-semibold text-white md:text-3xl">
+                Leia e Aceite os Termos de Parceria
+              </h1>
+              <p className="mt-1 text-xs text-neutral-300">
+                Antes de configurar sua Vitrine Parceira ou solicitar saques, leia o documento até o final e confirme seu aceite.
+              </p>
+            </div>
+            <Link
+              to="/portal-revenda"
+              className="inline-flex items-center gap-2 rounded-md border border-[#c59b5f]/50 bg-white/5 px-4 py-2 text-sm font-medium text-[#e5c998] hover:bg-white/10"
+            >
+              <ArrowLeft className="h-4 w-4" /> Voltar ao Atacado
+            </Link>
+          </div>
+        </div>
+        <div className="mx-auto max-w-4xl px-4 py-10">
+          <DropTermsCard token={token} onAccepted={loadMe} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF6F0]">
       {/* Hero Editorial da Área Exclusiva da Parceira */}
@@ -2147,7 +2180,12 @@ export default function DropPortalPage() {
           {tab === 'catalogo' && <CatalogAndPricingTab token={token} />}
           {tab === 'vendas' && <OrdersTab token={token} />}
           {tab === 'carteira' && <WalletTab token={token} />}
-          {tab === 'politicas' && <DropPoliciesFaqTab onOpenTour={() => setTourOpen(true)} />}
+          {tab === 'politicas' && (
+            <div className="space-y-6">
+              <DropTermsCard token={token} onAccepted={loadMe} />
+              <DropPoliciesFaqTab onOpenTour={() => setTourOpen(true)} />
+            </div>
+          )}
         </div>
       </div>
 

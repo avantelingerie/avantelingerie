@@ -74,6 +74,40 @@ router.post('/attribution', attrLimiter, wrap(async (req, res) => {
   res.json({ ok: true, showcase_id: showcase.id, slug: showcase.slug, expires_at: expiresAt });
 }));
 
+const leadsLimiter = rateLimit({
+  windowMs: 60_000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas tentativas. Aguarde um instante e tente novamente.' },
+});
+
+router.post('/leads', leadsLimiter, wrap(async (req, res) => {
+  const { nome, whatsapp, experiencia, utm, consentAccepted, consentVersion, hp } = req.body || {};
+  // Honeypot antispam silencioso
+  if (String(hp || '').trim()) {
+    return res.status(201).json({ ok: true, id: 'ok' });
+  }
+  const cleanName = String(nome || '').replace(/<[^>]*>/g, '').trim().slice(0, 150);
+  const digits = String(whatsapp || '').replace(/\D/g, '');
+  if (cleanName.length < 3) throw new HttpError(422, 'Informe seu nome completo.');
+  if (digits.length < 10 || digits.length > 13) throw new HttpError(422, 'Informe um WhatsApp válido com DDD.');
+  if (consentAccepted !== true) throw new HttpError(422, 'Confirme o consentimento de privacidade (LGPD) para continuar.');
+
+  const exp = ['ja_revendo', 'comecar_zero'].includes(experiencia) ? experiencia : 'comecar_zero';
+  const rec = await pb(req).collection('drop_leads').create({
+    nome: cleanName,
+    whatsapp: digits,
+    experiencia: exp,
+    utm_json: utm && typeof utm === 'object' ? utm : {},
+    consent_version: String(consentVersion || 'privacidade-2027-01').slice(0, 40),
+    consent_at: new Date().toISOString(),
+    source: 'lp_drop_avante_2027',
+  }, { $autoCancel: false });
+
+  return res.status(201).json({ ok: true, id: rec.id });
+}));
+
 const FALLBACK_ORIGIN_CEP = '28623620';
 
 async function getMelhorEnvioToken(client) {

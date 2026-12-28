@@ -159,6 +159,18 @@ function Resellers() {
     }
   };
 
+  const unlockTerms = async (r) => {
+    const reason = askReason('Desbloquear Termos');
+    if (!reason) return;
+    try {
+      await admin.unlockTerms(adminToken(), r.id, { reason });
+      toast.success('Termos desbloqueados! A parceira precisará ler e aceitar novamente.');
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+  };
+
   return (
     <div className={card}>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -217,6 +229,7 @@ function Resellers() {
                 <th className={th}>Doc (final)</th>
                 <th className={th}>Tipo</th>
                 <th className={th}>Histórico na Loja (compradoras primeiro)</th>
+                <th className={th}>Termos</th>
                 <th className={th}>Status</th>
                 <th className={th}>Ações</th>
               </tr>
@@ -224,7 +237,7 @@ function Resellers() {
             <tbody>
               {filteredRows.length === 0 && (
                 <tr>
-                  <td className={td} colSpan={6}>
+                  <td className={td} colSpan={7}>
                     {hasActiveFilter ? (
                       <span>
                         Nenhuma revendedora encontrada para esses filtros.{' '}
@@ -244,11 +257,30 @@ function Resellers() {
                   <td className={td}>{r.document_last4 ? `••••${r.document_last4}` : '—'}</td>
                   <td className={td}>{r.person_type}</td>
                   <td className={td}><StoreHistoryBadge hasPaidOrder={r.has_paid_order} count={r.paid_orders_count || 0} /></td>
+                  <td className={td}>
+                    {r.terms_locked && r.terms_accepted_version ? (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        title={r.terms_accepted_at ? `Aceito em ${new Date(r.terms_accepted_at).toLocaleString('pt-BR')}` : 'Termos aceitos'}
+                      >
+                        ✓ Aceito ({r.terms_accepted_version})
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
+                        Pendente
+                      </span>
+                    )}
+                  </td>
                   <td className={td}><StatusBadge value={r.status} /></td>
                   <td className={`${td} flex gap-1.5 flex-wrap`}>
                     <button className={btnGold} onClick={() => decide(r, 'approve')}><Check className="w-3 h-3" />Aprovar</button>
                     <button className={btnGhost} onClick={() => decide(r, 'reject')}><X className="w-3 h-3" />Rejeitar</button>
                     <button className={btnGhost} onClick={() => decide(r, 'suspend')}><Pause className="w-3 h-3" />Suspender</button>
+                    {r.terms_locked && (
+                      <button className={btnGhost} onClick={() => unlockTerms(r)} title="Desbloqueia os Termos para exigir novo aceite">
+                        Desbloquear Termos
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

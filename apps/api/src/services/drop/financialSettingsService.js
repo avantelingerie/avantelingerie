@@ -23,6 +23,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   domain_sale_enabled: false,
   domain_sale_price_cents: 12990,
   domain_sale_tlds: 'com.br,com',
+  tax_reserve_bps: 0,
+  pf_annual_cap_cents: 0,
 });
 
 // Limites razoáveis: [min, max] inclusivos.
@@ -37,6 +39,8 @@ const LIMITS = {
   tracking_stale_days: [1, 60],
   custom_domain_min_orders: [0, 10_000],
   domain_sale_price_cents: [0, 1_000_000],
+  tax_reserve_bps: [0, 3000],
+  pf_annual_cap_cents: [0, 100_000_000],
 };
 
 const STRING_KEYS = [

@@ -38,24 +38,24 @@ export const FAQ_ITEMS = [
     a: 'Não! No Drop da Avante você trabalha com zero estoque: sua cliente compra na sua loja virtual e a fábrica em Nova Friburgo/RJ separa, embala e envia direto para o endereço dela com rastreio oficial.',
   },
   {
-    q: 'Quanto custa para ter minha loja virtual pronta?',
-    a: 'Você começa com seu link exclusivo gratuito (avantelingerie.com.br/v/sualoja), catálogo completo da fábrica e 34 banners profissionais em 1 clique. Se quiser, pode conectar também um domínio próprio.',
+    q: 'Quanto custa para usar a Vitrine Digital Parceira?',
+    a: 'A Avante disponibiliza gratuitamente sua Vitrine Digital Parceira (licença gratuita de uso) no link avantelingerie.com.br/v/sualoja, com catálogo completo da fábrica e 34 banners profissionais em 1 clique.',
   },
   {
     q: 'Existe valor mínimo para sacar meu lucro no PIX?',
-    a: 'Não! O saque via PIX não tem valor mínimo (R$ 0,00). Assim que o lucro fica disponível na sua Carteira Digital, você solicita o saque direto para sua chave PIX.',
+    a: 'Não! O saque via PIX não tem valor mínimo (R$ 0,00). Assim que a comissão fica disponível na sua Carteira Digital, você solicita o saque direto para sua chave PIX, sujeito às regras fiscais vigentes.',
   },
   {
     q: 'Quais são as taxas sobre as vendas?',
-    a: 'Total transparência: apenas 1% nas vendas via PIX ou 5% nas vendas no Cartão de Crédito sobre o valor total pago pelo cliente. Sem mensalidades escondidas nem letras miúdas.',
+    a: 'Total transparência: apenas 1% nas vendas via PIX ou 5% nas vendas no Cartão de Crédito sobre o valor total pago pelo cliente. Sem mensalidade escondida nem taxa de adesão.',
   },
   {
-    q: 'Em quanto tempo meu lucro fica disponível para saque?',
-    a: 'Após a entrega confirmada ao cliente: 9 dias corridos nas vendas em PIX e 30 dias nas vendas no Cartão de Crédito, respeitando a janela legal de garantia (CDC).',
+    q: 'Em quanto tempo minha comissão fica disponível para saque?',
+    a: 'Após a entrega confirmada ao cliente: 9 dias corridos nas vendas em PIX; no Cartão de Crédito, 30 dias após o pagamento E 9 dias após a entrega confirmada (o que ocorrer por último), respeitando o Código de Defesa do Consumidor.',
   },
   {
     q: 'Posso começar com CPF ou preciso ter CNPJ?',
-    a: 'Você pode começar tanto com CPF quanto com CNPJ/MEI. Sua vitrine exibe seus dados comerciais de forma profissional e segura.',
+    a: 'Você pode iniciar com CPF ou com CNPJ/MEI (com possibilidade de teto anual para CPF e exigência de documentação fiscal conforme legislação vigente).',
   },
   {
     q: 'Quem cuida da embalagem, Nota Fiscal, entrega e trocas?',
@@ -174,9 +174,9 @@ const BENTO_TILES = [
   },
   {
     icon: Globe,
-    eyebrow: 'Sua Marca',
-    title: 'Link Grátis ou Domínio Próprio',
-    desc: 'Comece com avantelingerie.com.br/v/sualoja ou conecte o seu próprio domínio .com.br.',
+    eyebrow: 'Identidade de Parceira',
+    title: 'Vitrine Parceira com Link Exclusivo',
+    desc: 'A Avante disponibiliza gratuitamente sua Vitrine Parceira (avantelingerie.com.br/v/sualoja), operada e faturada pela fábrica.',
     span: '',
   },
 ];
@@ -400,12 +400,12 @@ export const ProfitSimulator = ({ onInteract, onCta }) => {
           <div className="space-y-5" aria-live="polite">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#090807]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
               <Percent className="w-3.5 h-3.5" />
-              Projeção líquida estimada
+              Exemplo ilustrativo de comissão
             </div>
             {[
               { label: 'Por semana', value: weekly },
               { label: 'Por mês', value: monthly, highlight: true },
-              { label: 'Em 12 meses', value: yearly },
+              { label: 'Referência anual', value: yearly },
             ].map((row) => (
               <div key={row.label} className="flex items-baseline justify-between border-b border-[#090807]/15 pb-3.5">
                 <span className="text-xs font-bold uppercase tracking-wider opacity-80">{row.label}</span>
@@ -422,11 +422,11 @@ export const ProfitSimulator = ({ onInteract, onCta }) => {
               onClick={onCta}
               className="w-full bg-[#090807] text-[#E6C78F] font-bold py-4 px-5 rounded-full uppercase tracking-wider text-xs hover:bg-black transition-colors flex items-center justify-center gap-2 min-h-[52px]"
             >
-              Garantir Minha Vaga para 03/01
+              Quero Ser Parceira Avante
               <ArrowRight className="w-4 h-4" />
             </button>
             <p className="text-[11px] mt-3 opacity-75 leading-snug">
-              Estimativa ilustrativa (custo médio de referência R$ 35/peça + margem escolhida, descontando {pay === 'pix' ? '1%' : '5%'} sobre o total). O resultado real depende do seu volume de vendas.
+              Exemplo meramente ilustrativo (comissão bruta estimada antes de eventuais tributos do seu enquadramento; não constitui promessa de ganho).
             </p>
           </div>
         </div>
@@ -463,7 +463,7 @@ const CENTRAL_TABS = [
     icon: Globe,
     headline: 'Comece grátis ou conecte seu domínio .com.br',
     desc: 'Quer usar sua própria marca com endereço exclusivo (ex: sualoja.com.br)? Nossa Central traz buscador e ativação assistida com certificado SSL automático.',
-    highlights: ['Link gratuito vitalício incluso desde o primeiro dia', 'Opção de domínio próprio com HTTPS automático', '100% white-label: sua cliente vê a sua marca'],
+    highlights: ['Link exclusivo gratuito disponibilizado pela Avante', 'Opção de domínio próprio (Fase 2) sob licença de uso da vitrine', 'Vitrine com sua identidade de parceira, operada e faturada pela Avante'],
     metricLabel: 'SSL & Hospedagem',
     metricValue: '100% incluso',
   },
@@ -746,11 +746,11 @@ export const TestimonialsAndFactory = () => {
         >
           <div className="md:col-span-5 h-64 md:h-full relative overflow-hidden">
             <img
-              src="/sobre_avante_banner.png"
-              alt="Bastidores e acabamento de alta costura da fábrica Avante Lingerie em Nova Friburgo/RJ"
+              src="/banner-avante-institucional.jpg"
+              alt="Coleções de alta costura da fábrica Avante Lingerie em Nova Friburgo/RJ"
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#090807]/70 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#090807]/70" />
           </div>
@@ -879,8 +879,8 @@ export const LegalModal = ({ type, onClose }) => {
           </div>
         ) : (
           <div className="text-sm text-[#FAF6F0]/75 space-y-3 leading-relaxed">
-            <p>O programa Drop da Avante permite revender peças fabricadas pela Avante Lingerie sem estoque próprio, com expedição, Nota Fiscal e pós-venda operados pela fábrica em Nova Friburgo/RJ.</p>
-            <p>Taxas transparentes: 1% sobre vendas em PIX e 5% sobre vendas no Cartão de Crédito. Liberação do lucro após entrega confirmada: 9 dias (PIX) ou 30 dias (Cartão). Saque via PIX sem valor mínimo (R$ 0,00).</p>
+            <p>O Programa de Parceiras Digitais — Drop da Avante concede licença gratuita, não exclusiva, intransferível e revogável de uso da Vitrine Digital Parceira. A plataforma, o catálogo, as fotos, os 34 banners e a base de dados de clientes (LGPD) pertencem exclusivamente à Avante Lingerie LTDA - ME (CNPJ 54.615.037/0001-53). Não configura franquia (Lei nº 13.966/2019) nem vínculo empregatício.</p>
+            <p>A Avante Lingerie realiza a venda, emite a NF-e, embala, envia e cuida de trocas/devoluções. Taxas transparentes: 1% (PIX) e 5% (Cartão) sobre o total pago. Liberação: 9 dias pós-entrega (PIX) ou 30 dias pós-pagamento E 9 dias pós-entrega (Cartão). Saque PIX sem valor mínimo, sujeito ao aceite integral dos Termos na Central da Revendedora.</p>
           </div>
         )}
       </div>

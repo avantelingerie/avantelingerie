@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, ShoppingBag, Download, Crown, Award, Shield,
   Settings, Phone, ArrowLeft, LogOut, Heart, Sparkles,
-  MapPin, CheckCircle2, ChevronRight, Lock, Play, Image, FileText, Send, HelpCircle,
-  AlertCircle
+  MapPin, CheckCircle2, ChevronRight, ChevronDown, Lock, Play, Image, FileText, Send, HelpCircle,
+  AlertCircle, Truck, ExternalLink, Gift
 } from 'lucide-react';
 import { toast } from 'sonner';
 import pb from '@/lib/pocketbaseClient.js';
@@ -22,6 +22,7 @@ export default function MinhaContaPage() {
   const { currentUser, logout, updateUser } = useAuth();
   const [activeTab, setActiveTab] = useState('painel');
   const [pedidos, setPedidos] = useState([]);
+  const [expandedOrderId, setExpandedOrderId] = useState(null);
   const [loadingPedidos, setLoadingPedidos] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -511,36 +512,186 @@ export default function MinhaContaPage() {
                         const orderNum = p.numero_pedido || p.id;
                         const orderDate = p.created || p.data_pedido;
                         const orderTotal = p.valor_total ?? p.total ?? 0;
-                        const itemCount = Array.isArray(p.itens)
-                          ? p.itens.reduce((acc, it) => acc + (Number(it.quantidade) || 1), 0)
-                          : (p.items_count || (p.itens ? 1 : 0));
+                        const rawItens = Array.isArray(p.itens)
+                          ? p.itens
+                          : (typeof p.itens === 'string' ? (() => { try { return JSON.parse(p.itens); } catch { return []; } })() : []);
+                        const itemCount = rawItens.length > 0
+                          ? rawItens.reduce((acc, it) => acc + (Number(it.quantidade) || 1), 0)
+                          : (p.items_count || 0);
                         const paymentMethodStr = p.metodo_pagamento
                           ? (p.metodo_pagamento === 'credito' ? 'Cartão de Crédito' : (p.metodo_pagamento === 'pix' ? 'PIX' : p.metodo_pagamento))
                           : 'Online';
+                        const trackCode = (p.codigo_rastreio || p.rastreamento || '').trim();
+                        const isExpanded = expandedOrderId === p.id;
+                        const subtotalItens = rawItens.reduce((sum, it) => {
+                          if (it.is_mimo || it.is_digital) return sum;
+                          const unit = Number(it.preco_unitario ?? it.preco ?? 0);
+                          return sum + unit * (Number(it.quantidade) || 1);
+                        }, 0);
 
                         return (
-                          <div key={p.id} className="border border-gray-100 rounded-2xl p-5 hover:border-[#c59b5f]/30 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div className="space-y-1.5">
-                              <div className="flex items-center gap-3">
-                                <span className="text-xs font-bold text-white bg-[#121212] px-2.5 py-1 rounded-md tracking-wider">{orderNum}</span>
-                                {orderDate && (
-                                  <span className="text-[10px] text-gray-400 font-semibold uppercase">{new Date(orderDate).toLocaleDateString('pt-BR')}</span>
+                          <div key={p.id} className="border border-gray-200/90 rounded-2xl overflow-hidden hover:border-[#c59b5f]/50 transition-all duration-300 bg-white">
+                            <button
+                              type="button"
+                              onClick={() => setExpandedOrderId(isExpanded ? null : p.id)}
+                              aria-expanded={isExpanded}
+                              className="w-full text-left p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FFFBF8]/70 transition-colors"
+                            >
+                              <div className="space-y-1.5">
+                                <div className="flex items-center gap-3 flex-wrap">
+                                  <span className="text-xs font-bold text-white bg-[#121212] px-2.5 py-1 rounded-md tracking-wider">{orderNum}</span>
+                                  {orderDate && (
+                                    <span className="text-[10px] text-gray-400 font-semibold uppercase">{new Date(orderDate).toLocaleDateString('pt-BR')}</span>
+                                  )}
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a743e]">
+                                    {isExpanded ? 'Ocultar relação' : 'Ver itens do pedido'}
+                                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                                  </span>
+                                </div>
+                                <p className="text-xs text-gray-500 font-light">
+                                  Pagamento via: <strong>{paymentMethodStr}</strong> {itemCount > 0 && <>| Quantidade de itens: <strong>{itemCount} pçs</strong></>}
+                                </p>
+                                {p.observacoes && (
+                                  <p className="text-[11px] text-[#c59b5f] font-medium">{p.observacoes}</p>
                                 )}
                               </div>
-                              <p className="text-xs text-gray-500 font-light">
-                                Pagamento via: <strong>{paymentMethodStr}</strong> {itemCount > 0 && <>| Quantidade de itens: <strong>{itemCount} pçs</strong></>}
-                              </p>
-                              {p.observacoes && (
-                                <p className="text-[11px] text-[#c59b5f] font-medium">{p.observacoes}</p>
-                              )}
-                            </div>
 
-                            <div className="flex md:flex-col items-start md:items-end justify-between gap-2 border-t md:border-none border-gray-50 pt-2.5 md:pt-0">
-                              <span className="text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider capitalize">
-                                {p.status || 'Pendente'}
-                              </span>
-                              <span className="text-base font-bold text-gray-900 mt-1">{formatCurrency(orderTotal)}</span>
-                            </div>
+                              <div className="flex md:flex-col items-start md:items-end justify-between gap-2 border-t md:border-none border-gray-100 pt-2.5 md:pt-0 shrink-0">
+                                <span className="text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider capitalize">
+                                  {p.status || 'Pendente'}
+                                </span>
+                                <span className="text-base font-bold text-gray-900 mt-1">{formatCurrency(orderTotal)}</span>
+                              </div>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {isExpanded && (
+                                <motion.div
+                                  initial={{ opacity: 0, height: 0 }}
+                                  animate={{ opacity: 1, height: 'auto' }}
+                                  exit={{ opacity: 0, height: 0 }}
+                                  transition={{ duration: 0.22 }}
+                                  className="overflow-hidden border-t border-gray-100 bg-[#FFFBF8]/60"
+                                >
+                                  <div className="p-5 space-y-4">
+                                    <div className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                                      Relação de Itens do Pedido
+                                    </div>
+
+                                    {rawItens.length > 0 ? (
+                                      <ul className="divide-y divide-gray-100 bg-white rounded-xl border border-gray-100 px-4">
+                                        {rawItens.map((it, idx) => {
+                                          const isMimo = Boolean(it.is_mimo || it.is_digital);
+                                          const qty = Number(it.quantidade) || 1;
+                                          const unitPrice = isMimo ? 0 : Number(it.preco_unitario ?? it.preco ?? 0);
+                                          const imgSrc = it.image || it.imagem || '';
+                                          return (
+                                            <li key={`${it.variacao_id || it.sku || idx}`} className="py-3 flex items-center justify-between gap-3">
+                                              <div className="flex items-center gap-3 min-w-0">
+                                                {imgSrc && (
+                                                  <img
+                                                    src={imgSrc}
+                                                    alt={it.nome || 'Produto'}
+                                                    loading="lazy"
+                                                    className={`w-12 h-12 rounded-lg shrink-0 ${isMimo ? 'object-contain bg-transparent' : 'object-cover border border-gray-100'}`}
+                                                  />
+                                                )}
+                                                <div className="min-w-0">
+                                                  <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate">
+                                                    {it.nome || 'Peça Avante Lingerie'}
+                                                  </p>
+                                                  <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-gray-500">
+                                                    <span>Qtd: <strong>{qty}</strong></span>
+                                                    {it.cor && <span>• Cor: <strong>{it.cor}</strong></span>}
+                                                    {it.tamanho && <span>• Tam: <strong>{it.tamanho}</strong></span>}
+                                                    {isMimo && (
+                                                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-[10px] font-bold">
+                                                        <Gift className="w-3 h-3" /> Brinde VIP
+                                                      </span>
+                                                    )}
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div className="text-right shrink-0">
+                                                {isMimo ? (
+                                                  <span className="text-xs font-bold text-emerald-700">Grátis</span>
+                                                ) : (
+                                                  <>
+                                                    <p className="text-xs sm:text-sm font-bold text-gray-900">{formatCurrency(unitPrice * qty)}</p>
+                                                    {qty > 1 && <p className="text-[10px] text-gray-400">{formatCurrency(unitPrice)} un.</p>}
+                                                  </>
+                                                )}
+                                              </div>
+                                            </li>
+                                          );
+                                        })}
+                                      </ul>
+                                    ) : (
+                                      <p className="text-xs text-gray-500">Detalhes dos itens não disponíveis para este pedido.</p>
+                                    )}
+
+                                    <div className="grid sm:grid-cols-2 gap-4 text-xs">
+                                      <div className="bg-white rounded-xl border border-gray-100 p-3.5 space-y-1">
+                                        <p className="font-bold text-gray-700 uppercase tracking-wider text-[10px]">Entrega</p>
+                                        <p className="text-gray-600">
+                                          {p.endereco_entrega || [p.cidade, p.estado].filter(Boolean).join(' - ') || 'Endereço cadastrado no pedido'}
+                                        </p>
+                                        {trackCode && (
+                                          <p className="text-gray-500 pt-1">
+                                            Rastreio: <strong className="font-mono text-gray-900">{trackCode}</strong>
+                                          </p>
+                                        )}
+                                      </div>
+
+                                      <div className="bg-white rounded-xl border border-gray-100 p-3.5 space-y-1">
+                                        <p className="font-bold text-gray-700 uppercase tracking-wider text-[10px]">Resumo Financeiro</p>
+                                        {subtotalItens > 0 && (
+                                          <div className="flex justify-between text-gray-600">
+                                            <span>Subtotal peças</span>
+                                            <span>{formatCurrency(subtotalItens)}</span>
+                                          </div>
+                                        )}
+                                        {Number(p.valor_desconto) > 0 && (
+                                          <div className="flex justify-between text-emerald-700">
+                                            <span>Desconto</span>
+                                            <span>- {formatCurrency(Number(p.valor_desconto))}</span>
+                                          </div>
+                                        )}
+                                        <div className="flex justify-between text-gray-600">
+                                          <span>Frete</span>
+                                          <span>{Number(p.valor_frete) > 0 ? formatCurrency(Number(p.valor_frete)) : 'Grátis'}</span>
+                                        </div>
+                                        <div className="flex justify-between font-bold text-gray-900 border-t border-gray-100 pt-1 mt-1">
+                                          <span>Total</span>
+                                          <span>{formatCurrency(orderTotal)}</span>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    {trackCode && (
+                                      <div className="flex flex-wrap gap-2 pt-1">
+                                        <Link
+                                          to={`/rastreio?codigo=${encodeURIComponent(trackCode)}`}
+                                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#121212] hover:bg-[#c59b5f] text-[#f3dfb8] hover:text-black text-xs font-bold transition-colors"
+                                        >
+                                          <Truck className="w-3.5 h-3.5" />
+                                          Rastrear na Loja
+                                        </Link>
+                                        <a
+                                          href={`https://melhorrastreio.com.br/rastreio/${encodeURIComponent(trackCode)}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-gray-300 hover:border-[#c59b5f] text-gray-800 text-xs font-semibold transition-colors bg-white"
+                                        >
+                                          <ExternalLink className="w-3.5 h-3.5" />
+                                          Ver na Transportadora
+                                        </a>
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
                           </div>
                         );
                       })}

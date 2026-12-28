@@ -574,6 +574,8 @@ export function SettingsTab({ token: tokenProp }) {
           card_release_days_after_paid: String(d.card_release_days_after_paid ?? 30),
           card_release_days_after_delivery: String(d.card_release_days_after_delivery ?? 9),
           min_payout_reais: centsToReaisStr(d.min_payout_cents ?? 0),
+          tax_reserve_pct: bpsToPercentStr(d.tax_reserve_bps ?? 0),
+          pf_annual_cap_reais: centsToReaisStr(d.pf_annual_cap_cents ?? 0),
           payout_cycle_days: String(d.payout_cycle_days ?? 7),
           tracking_stale_days: String(d.tracking_stale_days ?? 5),
           origin_cep: maskOriginCep(d.origin_cep ?? '28623620'),
@@ -624,6 +626,8 @@ export function SettingsTab({ token: tokenProp }) {
         card_release_days_after_paid: intOrZero(form.card_release_days_after_paid),
         card_release_days_after_delivery: intOrZero(form.card_release_days_after_delivery),
         min_payout_cents: toCents(form.min_payout_reais),
+        tax_reserve_bps: percentStrToBps(form.tax_reserve_pct),
+        pf_annual_cap_cents: toCents(form.pf_annual_cap_reais),
         payout_cycle_days: intOrZero(form.payout_cycle_days),
         tracking_stale_days: intOrZero(form.tracking_stale_days),
         origin_cep: String(form.origin_cep || '').replace(/\D/g, ''),
@@ -652,6 +656,12 @@ export function SettingsTab({ token: tokenProp }) {
         </div>
         <Field label="Taxa Gateway PIX (%)" hint="Padrão D3-rev2: 1.00%">
           <input className={INPUT_CLS} value={form.pix_fee_pct} onChange={set('pix_fee_pct')} />
+        </Field>
+        <Field label="Reserva Tributária NF-e (%)" hint="Alíquota definida com contador (0 = desativado)">
+          <input className={INPUT_CLS} value={form.tax_reserve_pct} onChange={set('tax_reserve_pct')} />
+        </Field>
+        <Field label="Teto Anual Saque PF/CPF (R$)" hint="D7: 0 = sem limite até contador definir">
+          <input className={INPUT_CLS} value={form.pf_annual_cap_reais} onChange={set('pf_annual_cap_reais')} />
         </Field>
         <Field label="Taxa Gateway Cartão (%)" hint="Padrão D3-rev2: 5.00%">
           <input className={INPUT_CLS} value={form.card_fee_pct} onChange={set('card_fee_pct')} />

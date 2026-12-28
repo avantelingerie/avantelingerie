@@ -61,6 +61,8 @@ export const portal = {
   requestDomainPurchase: (t, b) => call(t, 'POST', '/drop/portal/domain/request-purchase', b),
   bannerPresets: (t, params = {}) => call(t, 'GET', `/drop/portal/banner-presets${qs(params)}`),
   applyBannerPreset: (t, b) => call(t, 'POST', '/drop/portal/showcase/apply-banner-preset', b),
+  terms: (t) => call(t, 'GET', '/drop/portal/terms'),
+  acceptTerms: (t, b) => call(t, 'POST', '/drop/portal/terms/accept', b),
 };
 
 export const admin = {
@@ -71,6 +73,7 @@ export const admin = {
   enqueueB2b: (t, b) => call(t, 'POST', '/admin/drop/resellers/enqueue-b2b', b),
   syncB2b: (t) => call(t, 'POST', '/admin/drop/resellers/sync-b2b', {}),
   decide: (t, id, b) => call(t, 'POST', `/admin/drop/resellers/${id}/decision`, b),
+  unlockTerms: (t, id, b) => call(t, 'POST', `/admin/drop/resellers/${id}/unlock-terms`, b),
   showcases: (t, status) => call(t, 'GET', `/admin/drop/showcases${qs({ status })}`),
   moderate: (t, id, b) => call(t, 'POST', `/admin/drop/showcases/${id}/moderate`, b),
   ranking: (t, params = {}) => call(t, 'GET', `/admin/drop/ranking${qs(params)}`),

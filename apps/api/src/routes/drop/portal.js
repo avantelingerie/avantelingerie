@@ -2,7 +2,8 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import rateLimit from 'express-rate-limit';
 import pocketbaseClient from '../../utils/pocketbaseClient.js';
-import { requireDropUser, requireApprovedReseller } from '../../middleware/requireDropAuth.js';
+import { requireDropUser, requireApprovedReseller, requireTermsAccepted } from '../../middleware/requireDropAuth.js';
+import { getTermsStatus, acceptPartnerTerms, hasAcceptedCurrentTerms, TERMS_VERSION } from '../../services/drop/termsService.js';
 import {
   applyAsReseller, getMyShowcase, upsertMyShowcase, updateShowcaseMedia, HttpError,
 } from '../../services/drop/showcaseService.js';
@@ -62,8 +63,34 @@ router.get('/me', requireDropUser, wrap(async (req, res) => {
       status: reseller.status,
       drop_enabled: reseller.drop_enabled,
       rejection_reason: reseller.rejection_reason || '',
+      terms_accepted: hasAcceptedCurrentTerms(reseller),
+      terms_locked: Boolean(reseller.terms_locked),
+      terms_accepted_version: reseller.terms_accepted_version || '',
+      terms_accepted_at: reseller.terms_accepted_at || null,
+      current_terms_version: TERMS_VERSION,
     },
   });
+}));
+
+router.get('/terms', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  res.json(getTermsStatus(req.dropReseller));
+}));
+
+router.post('/terms/accept', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+  const status = await acceptPartnerTerms(
+    pb(req),
+    req.dropReseller,
+    {
+      version: req.body?.version,
+      scrolledToEnd: req.body?.scrolledToEnd === true,
+    },
+    {
+      ip: req.ip || req.headers['x-forwarded-for'] || '',
+      userAgent: req.headers['user-agent'] || '',
+      requestId: rid(req),
+    },
+  );
+  res.status(201).json(status);
 }));
 
 router.get('/showcase', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
@@ -75,12 +102,12 @@ router.get('/showcase', requireDropUser, requireApprovedReseller, wrap(async (re
   res.json({ ...result, shipping_origin });
 }));
 
-router.put('/showcase', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.put('/showcase', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const result = await upsertMyShowcase(pb(req), req.dropReseller, req.body, rid(req));
   res.json(result);
 }));
 
-router.put('/showcase/media', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.put('/showcase/media', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const { field, mimeType, filename, dataBase64 } = req.body || {};
   if (typeof dataBase64 !== 'string' || !dataBase64.trim()) {
     throw new HttpError(422, 'dataBase64 é obrigatório');
@@ -102,7 +129,7 @@ router.put('/showcase/media', requireDropUser, requireApprovedReseller, wrap(asy
   res.json({ id: updated.id, [field]: updated[field] });
 }));
 
-router.post('/showcase/submit', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/showcase/submit', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const updated = await submitShowcaseForReview(pb(req), req.dropReseller, rid(req));
   res.json(updated);
 }));
@@ -112,7 +139,7 @@ router.get('/catalog', requireDropUser, requireApprovedReseller, wrap(async (req
   res.json(result);
 }));
 
-router.put('/catalog', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.put('/catalog', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const rec = await upsertCatalogPublication(pb(req), req.dropReseller, req.body || {}, rid(req));
   res.json(rec);
 }));
@@ -124,7 +151,7 @@ router.get('/pricing', requireDropUser, requireApprovedReseller, wrap(async (req
   return res.json({ rules });
 }));
 
-router.post('/pricing', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/pricing', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const { showcase } = await getMyShowcase(pb(req), req.dropReseller);
   if (!showcase) throw new HttpError(404, 'Crie a vitrine antes de configurar preços');
   const created = await upsertPriceRule(
@@ -140,7 +167,7 @@ router.post('/pricing', requireDropUser, requireApprovedReseller, wrap(async (re
   res.status(201).json(created);
 }));
 
-router.post('/pricing/:versionId/status', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/pricing/:versionId/status', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const { showcase } = await getMyShowcase(pb(req), req.dropReseller);
   if (!showcase) throw new HttpError(404, 'Vitrine não encontrada');
   const updated = await activateRuleVersion(
@@ -173,7 +200,7 @@ router.get('/wallet', requireDropUser, requireApprovedReseller, wrap(async (req,
   res.json(await getWalletSummary(pb(req), req.dropReseller.id));
 }));
 
-router.put('/wallet/pix-key', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.put('/wallet/pix-key', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const pixKey = req.body?.pix_key ?? req.body?.pixKey;
   res.json(await saveResellerPixKey(pb(req), req.dropReseller, { pixKey }, rid(req)));
 }));
@@ -184,7 +211,7 @@ router.get('/payouts', requireDropUser, requireApprovedReseller, wrap(async (req
   res.json(await listPayouts(pb(req), { resellerId: req.dropReseller.id, page, perPage }));
 }));
 
-router.post('/payouts', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/payouts', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const amountCents = req.body?.amountCents ?? req.body?.amount_cents;
   const idempotencyKey = req.headers['idempotency-key'] || req.body?.idempotencyKey || req.body?.idempotency_key || '';
   const payout = await requestPayout(pb(req), req.dropReseller, { amountCents, idempotencyKey }, rid(req));
@@ -201,7 +228,7 @@ router.get('/domain', requireDropUser, requireApprovedReseller, wrap(async (req,
   res.json(await getMyDomainStatus(pb(req), req.dropReseller));
 }));
 
-router.post('/domain', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/domain', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   res.status(201).json(await requestCustomDomain(pb(req), req.dropReseller, req.body || {}, rid(req)));
 }));
 
@@ -221,7 +248,7 @@ router.post('/domain/check-availability', requireDropUser, requireApprovedResell
   res.json(await checkDomainAvailabilityForPortal(pb(req), req.dropReseller, { query: req.body?.query }));
 }));
 
-router.post('/domain/request-purchase', requireDropUser, requireApprovedReseller, domainCheckLimiter, wrap(async (req, res) => {
+router.post('/domain/request-purchase', requireDropUser, requireApprovedReseller, requireTermsAccepted, domainCheckLimiter, wrap(async (req, res) => {
   res.status(201).json(await requestDomainPurchase(
     pb(req),
     req.dropReseller,
@@ -237,7 +264,7 @@ router.get('/banner-presets', requireDropUser, requireApprovedReseller, wrap(asy
   res.json({ items });
 }));
 
-router.post('/showcase/apply-banner-preset', requireDropUser, requireApprovedReseller, wrap(async (req, res) => {
+router.post('/showcase/apply-banner-preset', requireDropUser, requireApprovedReseller, requireTermsAccepted, wrap(async (req, res) => {
   const { presetId, field } = req.body || {};
   const result = await applyBannerPresetToShowcase(pb(req), req.dropReseller, { presetId, field }, rid(req));
   res.json(result);

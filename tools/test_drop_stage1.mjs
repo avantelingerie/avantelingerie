@@ -278,6 +278,56 @@ describe('Etapa 1 — PocketBase real (imutabilidade, identidade, vitrine, anti-
     );
     assert.equal(wallet.currency, 'BRL');
     assert.equal(wallet.status, 'active');
+
+    // Bloqueio obrigatório de Termos de Parceria antes de qualquer ação na Central
+    const rNoTerms = await fetch(`${apiBase}/drop/portal/showcase`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ slug: 'ana-blocked', display_name: 'Ana', theme_json: VALID_THEME }),
+    });
+    assert.equal(rNoTerms.status, 403);
+    assert.equal((await rNoTerms.json()).code, 'TERMS_NOT_ACCEPTED');
+
+    // Tentativa de aceitar sem rolar até o final é rejeitada (422)
+    const rNotScrolled = await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: false }),
+    });
+    assert.equal(rNotScrolled.status, 422);
+
+    // Ana e Bia leem até o final e aceitam os Termos (imutável + bloqueado)
+    for (const tok of [anaToken, biaToken]) {
+      const rAcc = await fetch(`${apiBase}/drop/portal/terms/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+      });
+      assert.equal(rAcc.status, 201);
+      const accBody = await rAcc.json();
+      assert.equal(accBody.accepted, true);
+      assert.equal(accBody.locked, true);
+    }
+
+    // Admin desbloqueia os Termos da Ana -> volta a bloquear até novo aceite -> Ana reaceita
+    const rUnlock = await fetch(`${apiBase}/admin/drop/resellers/${anaResellerId}/unlock-terms`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ reason: 'Teste de desbloqueio pelo Admin' }),
+    });
+    assert.equal(rUnlock.status, 200);
+    const rBlockedAgain = await fetch(`${apiBase}/drop/portal/showcase`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ slug: 'ana-blocked-2', display_name: 'Ana', theme_json: VALID_THEME }),
+    });
+    assert.equal(rBlockedAgain.status, 403);
+    const rReAccept = await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anaToken}` },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+    });
+    assert.equal(rReAccept.status, 201);
   });
 
   test('Vitrine (nome, slug, cores WCAG AA, logo, banner), validações e proteção anti-IDOR', async () => {

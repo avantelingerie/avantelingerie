@@ -3,27 +3,27 @@
 // ATENÇÃO GOJA: cada handler roda em VM isolada — NUNCA referenciar variáveis de closure externo!
 
 // ---------------------------------------------------------------
-// 1. Coleções append-only: snapshots, ledger, audit
+// 1. Coleções append-only: snapshots, ledger, audit, terms_acceptances
 // ---------------------------------------------------------------
 onRecordUpdateRequest((e) => {
   const col = e.record.collection().name;
   throw new ForbiddenError("Collection '" + col + "' is immutable: updates are not allowed.");
-}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs");
+}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs", "drop_terms_acceptances");
 
 onRecordDeleteRequest((e) => {
   const col = e.record.collection().name;
   throw new ForbiddenError("Collection '" + col + "' is immutable: deletes are not allowed.");
-}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs");
+}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs", "drop_terms_acceptances");
 
 onRecordUpdate((e) => {
   const col = e.record.collection().name;
   throw new ForbiddenError("Collection '" + col + "' is immutable: updates are not allowed.");
-}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs");
+}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs", "drop_terms_acceptances");
 
 onRecordDelete((e) => {
   const col = e.record.collection().name;
   throw new ForbiddenError("Collection '" + col + "' is immutable: deletes are not allowed.");
-}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs");
+}, "drop_price_snapshots", "drop_ledger_entries", "drop_audit_logs", "drop_terms_acceptances");
 
 // ---------------------------------------------------------------
 // 2. drop_price_rule_versions (imutabilidade pós-draft + sobreposição)

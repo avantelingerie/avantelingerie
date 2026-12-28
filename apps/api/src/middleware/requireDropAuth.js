@@ -1,5 +1,6 @@
 import Pocketbase from 'pocketbase';
 import pocketbaseClient from '../utils/pocketbaseClient.js';
+import { hasAcceptedCurrentTerms, TERMS_VERSION } from '../services/drop/termsService.js';
 
 const pbHost = () =>
   process.env.POCKETBASE_URL ||
@@ -53,4 +54,15 @@ export async function requireApprovedReseller(req, res, next) {
   } catch (err) {
     return next(err);
   }
+}
+
+export function requireTermsAccepted(req, res, next) {
+  if (!hasAcceptedCurrentTerms(req.dropReseller)) {
+    return res.status(403).json({
+      error: 'Leia até o final e aceite os Termos de Parceria vigentes para liberar sua Central.',
+      code: 'TERMS_NOT_ACCEPTED',
+      required_version: TERMS_VERSION,
+    });
+  }
+  return next();
 }

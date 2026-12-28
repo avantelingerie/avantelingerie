@@ -100,6 +100,8 @@ export default function DropAvantePage() {
   const [nome, setNome] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [experiencia, setExperiencia] = useState('ja_revendo');
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [legalModal, setLegalModal] = useState(null);
@@ -175,36 +177,71 @@ export default function DropAvantePage() {
       toast.error('Informe um WhatsApp válido com DDD (ex: 22 99999-9999).');
       return;
     }
+    if (!consentAccepted) {
+      toast.error('Marque a autorização de privacidade (LGPD) para enviar seu interesse.');
+      return;
+    }
 
     setSubmitting(true);
     const eventId = `drop_lead_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
     try {
-      // Persistência resiliente em solicitacoes_revendedor (nunca bloqueia a conversão)
+      const sp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const utmObj = {};
+      if (sp) {
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid'].forEach((k) => {
+          if (sp.get(k)) utmObj[k] = sp.get(k);
+        });
+      }
+
+      let persisted = false;
       try {
+        const res = await fetch('/hcgi/api/drop/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nome: cleanName,
+            whatsapp: digits,
+            experiencia,
+            utm: utmObj,
+            consentAccepted: true,
+            consentVersion: 'privacidade-2027-01',
+            hp: honeypot,
+          }),
+        });
+        persisted = res.ok;
+      } catch {
+        persisted = false;
+      }
+
+      if (!persisted) {
         await pb.collection('solicitacoes_revendedor').create({
           nome: cleanName,
           whatsapp: digits,
-          cpf_cnpj: 'Pré-inscrição LP Drop 2027',
+          cpf_cnpj: '',
           cidade_estado: getUtmSummary(),
           ja_revende: experiencia === 'ja_revendo' ? 'sim' : 'nao',
           status: 'pendente',
         }, { $autoCancel: false });
-      } catch (pbErr) {
-        console.warn('[DropAvantePage] fallback de gravação lead:', pbErr?.message);
+        persisted = true;
       }
 
-      // Deduplicação Meta Pixel + Meta CAPI + Google Ads
+      if (!persisted) {
+        toast.error('Não foi possível registrar seu interesse agora. Tente novamente ou chame no WhatsApp.');
+        return;
+      }
+
+      // Dispara pixels somente após persistência confirmada (zero conversões falsas)
       try {
         if (window.fbq) {
           window.fbq('track', 'Lead', {
-            content_name: 'Pre-Inscricao Drop da Avante 2027',
+            content_name: 'Lista Parceiras Drop da Avante 2027',
             content_category: experiencia,
           }, { eventID: eventId });
         }
         sendCapiEvent(
           'Lead',
-          { content_name: 'Pre-Inscricao Drop da Avante 2027', content_category: experiencia },
+          { content_name: 'Lista Parceiras Drop da Avante 2027', content_category: experiencia },
           { phone: `55${digits}`, first_name: cleanName.split(' ')[0] },
           eventId,
         );
@@ -217,7 +254,9 @@ export default function DropAvantePage() {
       }
 
       setSubmitted(true);
-      toast.success('Pré-inscrição confirmada! Fale agora com nossa equipe no WhatsApp.');
+      toast.success('Interesse registrado! Fale agora com nossa equipe no WhatsApp.');
+    } catch {
+      toast.error('Não foi possível enviar agora. Tente novamente ou fale direto no WhatsApp.');
     } finally {
       setSubmitting(false);
     }
@@ -274,17 +313,17 @@ export default function DropAvantePage() {
     <div className="min-h-screen bg-[#090807] text-[#FAF6F0] font-sans selection:bg-[#C59B5F] selection:text-[#090807]">
       <Helmet>
         <html lang="pt-BR" />
-        <title>Drop da Avante | Sua Loja Virtual de Lingerie Sem Estoque</title>
+        <title>Drop da Avante | Vitrine Parceira de Lingerie Sem Estoque</title>
         <meta
           name="description"
-          content="Tenha sua própria loja virtual de moda íntima direto da fábrica em Nova Friburgo. Zero estoque, entrega por nossa conta e saque PIX sem valor mínimo."
+          content="Divulgue sua Vitrine Parceira de moda íntima disponibilizada pela fábrica em Nova Friburgo. Zero estoque, entrega pela Avante e saque PIX sem mínimo."
         />
         <meta name="keywords" content={SEO_KEYWORDS} />
         <link rel="canonical" href={CANONICAL_URL} />
-        <link rel="preload" as="image" href={POSTER_PATH} fetchpriority="high" />
+        <link rel="preload" as="image" href={POSTER_PATH} fetchPriority="high" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={CANONICAL_URL} />
-        <meta property="og:title" content="Drop da Avante 2027 | Sua Loja Virtual de Lingerie Sem Estoque" />
+        <meta property="og:title" content="Drop da Avante 2027 | Vitrine Parceira de Lingerie Sem Estoque" />
         <meta
           property="og:description"
           content="Zero estoque, fábrica própria em Nova Friburgo/RJ, 34 banners prontos e saque PIX sem valor mínimo. Abertura em 03 de Janeiro de 2027."
@@ -335,7 +374,7 @@ export default function DropAvantePage() {
             onClick={scrollToForm}
             className="bg-gradient-to-r from-[#C59B5F] to-[#E6C78F] hover:brightness-110 text-[#090807] font-extrabold text-[11px] sm:text-xs uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-lg transition-transform active:scale-95"
           >
-            Quero Minha Loja
+            Quero Ser Parceira
           </button>
         </div>
       </header>
@@ -361,15 +400,15 @@ export default function DropAvantePage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.06] tracking-tight text-[#FAF6F0]">
-              Sua Loja Virtual de Lingerie{' '}
+              Sua{' '}
               <span className="bg-gradient-to-r from-[#C59B5F] via-[#F2DCB1] to-[#C59B5F] bg-clip-text text-transparent">
-                Sem Estoque
+                Vitrine Parceira
               </span>{' '}
-              — Direto da Fábrica.
+              de Lingerie Sem Estoque — Direto da Fábrica.
             </h1>
 
             <p className="text-base sm:text-lg font-light text-[#FAF6F0]/75 leading-relaxed max-w-xl">
-              Venda peças de alta costura da <strong className="text-white font-semibold">Avante Lingerie</strong> na sua própria vitrine online. Você divulga e lucra — nossa fábrica em Nova Friburgo embala, emite Nota Fiscal, envia e cuida das trocas.
+              A <strong className="text-white font-semibold">Avante Lingerie</strong> disponibiliza gratuitamente a vitrine, o catálogo e os banners para você divulgar e receber comissão sem investir em estoque — nossa fábrica em Nova Friburgo cuida do pagamento, da Nota Fiscal, da embalagem, do envio e das trocas.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
@@ -378,7 +417,7 @@ export default function DropAvantePage() {
                 onClick={scrollToForm}
                 className="w-full sm:w-auto px-8 py-4 min-h-[54px] rounded-full bg-gradient-to-r from-[#C59B5F] to-[#E6C78F] hover:brightness-110 text-[#090807] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[0_12px_40px_rgba(197,155,95,0.3)] flex items-center justify-center gap-2.5 transition-transform active:scale-95"
               >
-                Quero Minha Loja Gratuita
+                Quero Ser Parceira Avante
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
@@ -585,6 +624,33 @@ export default function DropAvantePage() {
                   </div>
                 </div>
 
+                {/* Honeypot antispam invisível */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                <label className="flex items-start gap-2.5 text-xs text-[#FAF6F0]/70 cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={consentAccepted}
+                    onChange={(e) => setConsentAccepted(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[#C59B5F]"
+                  />
+                  <span>
+                    Autorizo a Avante Lingerie a entrar em contato pelo WhatsApp sobre o Programa de Parceiras Digitais, conforme a{' '}
+                    <button type="button" onClick={() => setLegalModal('privacy')} className="underline text-[#E6C78F]">
+                      Política de Privacidade (LGPD)
+                    </button>
+                    . Liberação sujeita a análise e aceite dos Termos na Central.
+                  </span>
+                </label>
+
                 <button
                   type="submit"
                   disabled={submitting}
@@ -593,11 +659,11 @@ export default function DropAvantePage() {
                   {submitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Registrando sua vaga...
+                      Registrando interesse...
                     </>
                   ) : (
                     <>
-                      Garantir Minha Vaga Gratuita
+                      Entrar na Lista de Parceiras
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -639,7 +705,7 @@ export default function DropAvantePage() {
             onClick={scrollToForm}
             className="w-full py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-[#C59B5F] to-[#E6C78F] text-[#090807] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
           >
-            Quero Minha Loja Gratuita
+            Quero Ser Parceira Avante
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

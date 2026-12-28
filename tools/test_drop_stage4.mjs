@@ -173,6 +173,11 @@ describe('Etapa 4 — Financeiro (D3-rev2, D4-rev2, D5), Webhooks, Entregas e LG
       headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ decision: 'approve', reason: 'Aprovada piloto', drop_enabled: true }),
     });
+    await fetch(`${apiBase}/drop/portal/terms/accept`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${anaToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ version: '2027-01-v1', scrolledToEnd: true }),
+    });
 
     const scRes = await fetch(`${apiBase}/drop/portal/showcase`, {
       method: 'PUT',

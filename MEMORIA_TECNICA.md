@@ -3339,3 +3339,49 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
 - Pendente enviar no próximo commit: `apps/web/public/drop-tour-poster.webp` (capa atualizada) + `MEMORIA_TECNICA.md`.
 - Próximos projetos alinhados: conexão OAuth da YouTube Data API v3 (`@AvanteLingerie`) + validação de publicação no Instagram + Landing Page de captação de novas revendedoras.
 - **Blueprint da Landing Page de Captação salvo:** `docs/BLUEPRINT_LANDING_PAGE_DROP_AVANTE_2027.md` (CRO, 9 seções, animações GPU sem perder performance, Core Web Vitals, Google Ads Quality Score, banco de palavras-chave + negativas, JSON-LD e plano de implementação para amanhã).
+
+
+---
+
+## Sessão 27/12/2026 — Drop da Avante 2027 no Ar, Ponte B2B, CPF Obrigatório, Reconciliador MP/Bling e Landing Page `/drop-avante`
+
+### Conquistas Validadas e em Produção (Deploys #216–#219)
+1. **Drop da Avante 100% no ar na VPS (`DROP_ENABLED=true`, `VITE_DROP_ENABLED=true`):**
+   - 34 banners prontos (Desktop/Mobile/Quadrado) e 488/488 variações com `preco_drop = preco_atacado`, catálogo ativo por padrão (`opt-out`), saque PIX sem mínimo (`min_payout_cents = 0`) e vídeo oficial `tour-central-revendedoras.mp4` + capa `drop-tour-poster.webp` publicados.
+2. **Ponte B2B → Admin Drop + Correção de Histórico de Compras (`admin-drop.js`, `dropApi.js`, `DropAdminRoutes.jsx`, `ClientesPage.jsx`):**
+   - Aprovar cliente em *Solicitações B2B* envia automaticamente para **Drop → Revendedoras** como `Pendente` (`drop_enabled: false`) para aprovação manual.
+   - Botão **Importar Atacadistas B2B** importou todas as **127 atacadistas**.
+   - Auditoria Claude API (`msg_011CiSXwnrAFWFqmo3somGCi`): corrigido campo `cliente_id` em `attachStoreHistory` (antes filtrava `user_id` e mascarava erro como `Sem compra anterior`), lista exata `PAID_ORDER_STATUSES`, e-mail case-insensitive, estado explícito `Histórico indisponível`, filtros backend (`buyer`, `status`, `q`) + contadores reais (`127` total · `17` já compraram · `110` sem compra) + anti-race no `useList`.
+3. **CPF/CNPJ Obrigatório em `/quero-revender` (`documentUtils.js`, `QueroRevenderPage.jsx`, `clientesService.js`, `ClientesPage.jsx`, `ClientesTable.jsx`, `SolicitacoesRevendedorTable.jsx`):**
+   - Desenhado pelo Claude API (`msg_011CiSZHRTDSNeYnigazMfp9`): validação matemática real de CPF/CNPJ, gravação em `users.cpf` e `solicitacoes_revendedor.cpf_cnpj` em todos os 4 fluxos (sem salvar CPF no `localStorage` por LGPD), sincronização automática no `aprovarRevendedor` e correção do token `adminPb.authStore.token` na ponte `enqueueB2b`.
+4. **Correção Definitiva Mercado Pago Webhook + Reconciliador Automático MP/Bling (`mercadoPagoService.js`, `orderPaymentConfirmationService.js`, `mpReconciliationService.js`, `webhooks.js`, `main.js`):**
+   - Desenhado pelo Claude API (`msg_011CiSbQB8BG7KLrBgYxh1pZ`): corrigida validação `verifyWebhookSignature` (suporte a `ts` em s/ms, `timingSafeEqual`, aceitação de retries atrasados após deploy com confirmação via API oficial) e criado `mpReconciliationService` rodando a cada 3 min (Fase A: pedidos `pendente` pagos no MP; Fase B: pedidos `confirmado` sem `bling_pedido_id`).
+   - **Validado ao vivo em produção:** 45s após o Deploy #219, o reconciliador confirmou automaticamente o **`PED-025` (Angela Bassani)** e sincronizou com o Bling ERP (`bling_pedido_id: 27824211464`).
+
+### Pronto Localmente (Aguardando Deploy)
+- **Landing Page de Captação Drop da Avante 2027 (`/drop-avante`):** `DropAvantePage.jsx`, `components/drop-lp/DropLpSections.jsx` e `App.jsx` (layout dedicado sem Header/Footer/Lia/WelcomeModal/SocialProofToast), desenhada pelo Claude API (`msg_011CiSgXg9TpC6qWA5ZRWN9c`), com vídeo VSL oficial, Bento Grid, Simulador de Lucro 2027, Tour das 6 Abas, FAQ + JSON-LD (`Organization`, `VideoObject`, `FAQPage`), formulário 3 campos com UTMs/Meta CAPI/Google Ads e Sticky Mobile CTA. Validada: `67/67` `test:shield`, builds `true`/`false` OK e `44/44` `test:drop`.
+
+### Pendências para Próxima Sessão
+1. Subir deploy da Landing Page `/drop-avante` e validar visualmente em produção (desktop + mobile).
+2. Reconectar o QR Code do WhatsApp em `/admin/lia` quando der o descanso do chip para a fila diária automática dos 138 leads da Lia retomar.
+3. Adicionar botão visível de acesso ao Drop dentro do `/portal-revenda` (se desejado antes de 03/01/2027).
+4. Criar **Guia Oficial da Revendedora Avante 2027 (PDF editorial para WhatsApp)** + limpar assunto antigo `"Black Friday Avante"` em `apps/api/src/services/notificationService.js:165` (incluindo link `/drop-avante` + Guia) + orientar a **Lia** a enviar o Guia e a LP `/drop-avante` para interessadas em revenda.
+5. Fazer **Análise Jurídica e Tributária atualizada (Regras 2027)** para a modalidade **Drop da Avante** (transição da Reforma Tributária 2026–2027 IBS/CBS, emissão de NF-e no dropshipping nacional, estruturação jurídica do repasse/comissão para revendedoras PF vs PJ/MEI, CDC, LGPD e Termos de Adesão do Drop), preparando um dossiê objetivo para validação final com contador/advogado.
+
+
+---
+
+## Sessão 28/12/2026 — Blindagem Jurídica & Fiscal Drop 2027 (Blocos B + C), Termos Imutáveis, Guia Oficial PDF e Capa Atemporal
+
+### Conquistas Validadas Localmente (Prontas para Deploy)
+1. **Dossiê Jurídico & Fiscal 2027 + Termo de Adesão v2027-01-v1 (Ada + Claude API `msg_011CiULNv6nRNBsWFCnDM4AS` / `msg_011CiUNbQ18hJti7ZzFx1oZc`):**
+   - `docs/ANALISE_JURIDICA_FISCAL_DROP_AVANTE_2027.md` salvo com o plano unificado (Blocos A–D).
+   - **Aceite Eletrônico Imutável (`termsService.js`, `1788000110_drop_terms_and_hardening.js`, `drop-immutability.pb.js`, `DropTermsCard.jsx`, `DropPortalPage.jsx`, `DropAdminRoutes.jsx`):** rolagem obrigatória até o fim, bloqueio total (`403 TERMS_NOT_ACCEPTED`) sem aceite, estado somente leitura em cinza claro pós-aceite, coluna `Termos` e botão `Desbloquear Termos` (auditado) exclusivos no Admin Drop.
+2. **Hardening Financeiro, Fiscal e Leads (`pricingEngine.js`, `payoutService.js`, `financialSettingsService.js`, `DropAdminFinance.jsx`, `routes/drop/public.js`):**
+   - Piso líquido de margem, `idempotency_key` por carteira, `tax_reserve_bps` e `pf_annual_cap_cents` configuráveis no Admin Drop, `POST /drop/leads` com rate limit, honeypot e LGPD.
+3. **Bloco C + Nova Capa Atemporal Blindada (`Programa Oficial de Parceiras 2027`):**
+   - Atualizado `apps/web/public/drop-tour-poster.webp` com a nova arte jurídica blindada (`Vitrine Digital Parceira`, `Vitrine Parceira`, `Logística da Fábrica`, `Programa Oficial de Parceiras 2027`).
+   - Gerado e validado visualmente `apps/web/public/guia-revendedora-avante-2027.pdf` (4 páginas, nova capa atemporal + foto real `/banner-avante-institucional.jpg`).
+   - Limpo assunto legado `"Black Friday Avante"` em `notificationService.js` e atualizado Cérebro da Lia (`lia.js`) com links oficiais e posicionamento jurídico blindado.
+4. **Mensagens de Extensão de Prazo Gravadas (`docs/MENSAGENS_EXTENSAO_PRAZO_DROP_2027.md`):**
+   - **Gatilho registrado:** Quando o fundador falar *"Lia, queria estender o prazo da inauguração da Vitrine Drop Avante"*, usar as 2 mensagens oficiais (Grupo Prioritário que já comprou + Lista de Interessadas) salvas em `docs/MENSAGENS_EXTENSAO_PRAZO_DROP_2027.md`.

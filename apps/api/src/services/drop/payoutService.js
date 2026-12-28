@@ -50,10 +50,11 @@ export async function requestPayout(pb = defaultPb, reseller, { amountCents, ide
   const settings = await getFinancialSettings(pb);
 
   return withLock(`wallet:${wallet.id}`, async () => {
-    if (idem) {
+    const scopedIdem = idem ? `${wallet.id}:${idem}` : '';
+    if (scopedIdem) {
       const existingReq = await pb
         .collection('drop_payout_requests')
-        .getFirstListItem(pb.filter('idempotency_key = {:k}', { k: idem }))
+        .getFirstListItem(pb.filter('idempotency_key = {:k}', { k: scopedIdem }))
         .catch(() => null);
       if (existingReq) return existingReq;
     }
@@ -72,6 +73,26 @@ export async function requestPayout(pb = defaultPb, reseller, { amountCents, ide
       throw new HttpError(422, 'Saldo disponível insuficiente');
     }
 
+    // D7: teto anual configurável para Pessoa Física (CPF) conforme orientação contábil
+    if (freshReseller.person_type === 'PF' && settings.pf_annual_cap_cents > 0) {
+      const yearStart = `${new Date(nowMs).getUTCFullYear()}-01-01 00:00:00.000Z`;
+      const yearReqs = await pb.collection('drop_payout_requests').getFullList({
+        filter: pb.filter(
+          "wallet = {:w} && (status = 'requested' || status = 'approved' || status = 'paid') && created >= {:s}",
+          { w: freshWallet.id, s: yearStart },
+        ),
+        fields: 'amount',
+        $autoCancel: false,
+      }).catch(() => []);
+      const usedThisYear = yearReqs.reduce((acc, r) => acc + toInt(r.amount), 0);
+      if (usedThisYear + amount > settings.pf_annual_cap_cents) {
+        throw new HttpError(
+          409,
+          'Limite anual de saques para Pessoa Física (CPF) atingido. Regularize como PJ (CNPJ) para continuar sacando.',
+        );
+      }
+    }
+
     let last4 = '';
     try {
       last4 = maskPixKeyLast4(decryptPixKey(freshReseller.pix_key_enc));
@@ -83,7 +104,7 @@ export async function requestPayout(pb = defaultPb, reseller, { amountCents, ide
       wallet: freshWallet.id,
       amount,
       status: 'requested',
-      idempotency_key: idem,
+      idempotency_key: scopedIdem,
       pix_key_snapshot_last4: last4,
       reason: '',
     });
@@ -238,7 +259,7 @@ export async function revealPayoutPixKey(pb = defaultPb, adminUser, payoutId, re
     before: null,
     after: { pix_key_last4: maskPixKeyLast4(pixKey) },
     requestId,
-  }).catch(() => null);
+  });
 
   return { payout_id: payout.id, reseller_name: reseller.full_name || reseller.legal_name, pix_key: pixKey };
 }
