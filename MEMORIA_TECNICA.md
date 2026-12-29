@@ -3390,3 +3390,17 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
    - Capa oficial `Programa Oficial de Parceiras 2027` estampada no Frame 0 + `-movflags +faststart` em `C:\Users\comer\Downloads\video_drop_claude\video_pronto_e_imagens\tour-central-revendedoras.mp4` (1080p, 48.62 MB) e `tour-central-revendedoras-whatsapp.mp4` (720p, 24.18 MB).
    - Referências atualizadas com cache-bust (`?v=202701`) e duração `3m36s` (`PT3M37S`) na LP `/drop-avante`, Central da Revendedora (`DropPortalPage.jsx`, `DropTourVideoModal.jsx`, `DropPoliciesFaqTab.jsx`) e e-mail/WhatsApp de boas-vindas (`notificationService.js`).
    - Gravado o método oficial de produção de vídeos (**Python + Pillow + NumPy + FFmpeg + FFprobe**, sem Remotion para demonstrações de telas) em `.agents/rules/10-regra-de-ouro-videos.md`.
+
+
+---
+
+## Sessão 29/12/2026 — Melhorias UX na Aba Minha Vitrine + Vídeo Final com Screen Replacement no Notebook
+
+### Conquistas Validadas Localmente (Prontas para Deploy Único)
+1. **Aba Minha Vitrine (`DropPortalPage.jsx`):**
+   - **Auto-slug em tempo real:** digitar `Nome da Sua Vitrine` preenche automaticamente `Link (Slug)` 100% compatível com `validateSlug` (sem acentos, sem `--`, sem hífen nas pontas, máx 30 chars, proteção contra slugs reservados).
+   - **Preservação ao trocar de aba:** `<ShowcaseTab />` permanece montado (`hidden` em outras abas) + rascunho não salvo em `sessionStorage` por `resellerId`, limpo automaticamente ao salvar/enviar para revisão, com aviso visual âmbar de alterações pendentes.
+2. **Vídeo Oficial com Screen Replacement no Notebook (`drop-avante-tour-notebook.mp4` → `tour-central-revendedoras.mp4`):**
+   - Capa `Programa Oficial de Parceiras 2027` estampada no Frame 0 + `-movflags +faststart` em `C:\Users\comer\Downloads\files (1)\tour-central-revendedoras.mp4` (1080p) e `tour-central-revendedoras-whatsapp.mp4` (720p).
+   - Cache-bust atualizado para `?v=202702` na LP `/drop-avante` e Central da Revendedora (`DropTourVideoModal.jsx`).
+   - Método **Screen Replacement** (4 etapas: *Motion Tracking*, *Corner Pin*, *Rotoscopia/Máscara* e *Color Match*, pasta `C:\Users\comer\Downloads\metodo-video-drop-avante (1)`) gravado permanentemente em `.agents/rules/10-regra-de-ouro-videos.md`.

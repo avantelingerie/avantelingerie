@@ -57,3 +57,17 @@ Para vídeos com capturas de tela, zoom dinâmico, destaques em campos e narraç
 3. **Amostra Curta (~45s):** gerar amostra inicial para aprovação de ritmo, voz e visual antes de renderizar o vídeo inteiro.
 4. **Prévias de Cena:** gerar stills/prévias de todas as cenas-chave e corrigir qualquer repetição ou corte de enquadramento.
 5. **Render em Partes + Conferência Final:** renderizar em blocos, unir com FFmpeg, **estampar a capa oficial no Frame 0** (`-movflags +faststart`), conferir quadros do MP4 final e gerar versão 1080p (Site/VPS) + 720p leve (WhatsApp).
+
+
+---
+
+## 5. Composição VFX Obrigatória: Substituição de Tela (*Screen Replacement*)
+
+> **Adicionado em 29/12/2026** — Técnica cinematográfica usada para inserir telas reais da loja/vitrine em notebooks, celulares e monitores dentro de clipes gravados (ex.: clipes do Google Flow), mantendo realismo total de luz, perspectiva e elementos à frente da tela.
+> **Pasta de referência local do método:** `C:\Users\comer\Downloads\metodo-video-drop-avante (1)`
+
+Sempre executar em **4 etapas obrigatórias**:
+1. **Rastreamento de movimento (*Motion Tracking*):** acompanhar com precisão as 4 bordas da tela do dispositivo enquanto a câmera se move quadro a quadro.
+2. **Ajuste de perspectiva (*Corner Pin*):** projetar e encaixar a captura real da loja/vitrine exatamente nos 4 cantos da tela em perspectiva.
+3. **Recorte (*Rotoscopia e Máscara*):** separar objetos em primeiro plano (ex.: tulipas, mãos, moldura) para que a imagem inserida na tela fique naturalmente **atrás** deles.
+4. **Integração (*Color Match*):** igualar temperatura de cor, brilho, reflexo e foco/desfoque de profundidade da tela inserida à cena original.

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Film, Play, X } from 'lucide-react';
 
-export const DROP_TOUR_VIDEO_SRC = '/video/tour-central-revendedoras.mp4?v=202701';
-export const DROP_TOUR_POSTER_SRC = '/drop-tour-poster.webp?v=202701';
+export const DROP_TOUR_VIDEO_SRC = '/video/tour-central-revendedoras.mp4?v=202702';
+export const DROP_TOUR_POSTER_SRC = '/drop-tour-poster.webp?v=202702';
 
 export default function DropTourVideoModal({ open, onClose }) {
   const videoRef = useRef(null);

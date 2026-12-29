@@ -35,8 +35,8 @@ import {
 } from '@/components/drop-lp/DropLpSections.jsx';
 
 const CANONICAL_URL = 'https://avantelingerie.com.br/drop-avante';
-const POSTER_PATH = '/drop-tour-poster.webp?v=202701';
-const VIDEO_PATH = '/video/tour-central-revendedoras.mp4?v=202701';
+const POSTER_PATH = '/drop-tour-poster.webp?v=202702';
+const VIDEO_PATH = '/video/tour-central-revendedoras.mp4?v=202702';
 const ADS_SEND_TO = 'AW-18499593515/I3OOCNz7z6QdEKvKpfVE';
 
 const SEO_KEYWORDS = [

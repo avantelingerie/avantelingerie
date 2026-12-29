@@ -459,12 +459,45 @@ function StatusCard({ reseller }) {
   );
 }
 
+const RESERVED_SLUGS_SET = new Set([
+  'admin', 'api', 'loja', 'www', 'drop', 'checkout', 'carrinho', 'portal-revenda',
+  'mimos', 'v', 'auth', 'login', 'cadastro', 'avante', 'suporte', 'ajuda',
+  'contato', 'politica', 'privacidade', 'termos',
+]);
+
+function slugifyShowcaseName(raw) {
+  let s = String(raw ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 30)
+    .replace(/-+$/g, '');
+  if (RESERVED_SLUGS_SET.has(s)) {
+    s = `${s.slice(0, 22).replace(/-+$/g, '')}-vitrine`;
+  }
+  return s;
+}
+
+function sanitizeSlugTyping(raw) {
+  return String(raw ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+/, '')
+    .slice(0, 30);
+}
+
 const fmtOriginCep = (v) => {
   const d = String(v ?? '').replace(/\D/g, '');
   return d.length === 8 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
 };
 
-function ShowcaseTab({ token }) {
+function ShowcaseTab({ token, resellerId = '' }) {
+  const draftKey = resellerId ? `drop_showcase_draft_${resellerId}` : '';
   const [form, setForm] = useState(DEFAULT_SHOWCASE);
   const [media, setMedia] = useState({ id: '', logo: '', banner: '', banner_2: '', banner_3: '' });
   const [librarySlot, setLibrarySlot] = useState(null);
@@ -472,6 +505,8 @@ function ShowcaseTab({ token }) {
   const [status, setStatus] = useState('draft');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState('');
+  const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
+  const [savedSnapshot, setSavedSnapshot] = useState(() => JSON.stringify(DEFAULT_SHOWCASE));
 
   useEffect(() => {
     let alive = true;
@@ -480,48 +515,120 @@ function ShowcaseTab({ token }) {
       .then((d) => {
         if (!alive) return;
         if (d?.shipping_origin) setShippingOrigin(d.shipping_origin);
-        if (!d?.showcase) return;
-        const sc = d.showcase;
-        const st = d.settings || {};
-        const tj = st.theme_json || {};
-        const cj = st.contact_json || {};
-        setStatus(sc.status || 'draft');
-        setMedia({
-          id: st.id || '',
-          logo: st.logo || '',
-          banner: st.banner || '',
-          banner_2: st.banner_2 || '',
-          banner_3: st.banner_3 || '',
-        });
-        setForm({
-          display_name: st.display_name || '',
-          slug: sc.slug || '',
-          description: st.description || '',
-          colors: {
-            primary: tj.primary || DEFAULT_SHOWCASE.colors.primary,
-            accent: tj.accent || DEFAULT_SHOWCASE.colors.accent,
-            background: tj.background || DEFAULT_SHOWCASE.colors.background,
-            text: tj.text || DEFAULT_SHOWCASE.colors.text,
-          },
-          footer_bg: tj.footer_bg || DEFAULT_SHOWCASE.footer_bg,
-          layout: tj.layout || DEFAULT_SHOWCASE.layout,
-          font: tj.font || DEFAULT_SHOWCASE.font,
-          radius: tj.radius || DEFAULT_SHOWCASE.radius,
-          bg_pattern: tj.bg_pattern || DEFAULT_SHOWCASE.bg_pattern,
-          banner_layout: tj.banner_layout || DEFAULT_SHOWCASE.banner_layout,
-          whatsapp: cj.whatsapp || '',
-          instagram: cj.instagram || '',
-          facebook: cj.facebook || '',
-          city: cj.city || '',
-          state: cj.state || '',
-        });
+        let loadedForm = DEFAULT_SHOWCASE;
+        if (d?.showcase) {
+          const sc = d.showcase;
+          const st = d.settings || {};
+          const tj = st.theme_json || {};
+          const cj = st.contact_json || {};
+          setStatus(sc.status || 'draft');
+          setMedia({
+            id: st.id || '',
+            logo: st.logo || '',
+            banner: st.banner || '',
+            banner_2: st.banner_2 || '',
+            banner_3: st.banner_3 || '',
+          });
+          loadedForm = {
+            display_name: st.display_name || '',
+            slug: sc.slug || '',
+            description: st.description || '',
+            colors: {
+              primary: tj.primary || DEFAULT_SHOWCASE.colors.primary,
+              accent: tj.accent || DEFAULT_SHOWCASE.colors.accent,
+              background: tj.background || DEFAULT_SHOWCASE.colors.background,
+              text: tj.text || DEFAULT_SHOWCASE.colors.text,
+            },
+            footer_bg: tj.footer_bg || DEFAULT_SHOWCASE.footer_bg,
+            layout: tj.layout || DEFAULT_SHOWCASE.layout,
+            font: tj.font || DEFAULT_SHOWCASE.font,
+            radius: tj.radius || DEFAULT_SHOWCASE.radius,
+            bg_pattern: tj.bg_pattern || DEFAULT_SHOWCASE.bg_pattern,
+            banner_layout: tj.banner_layout || DEFAULT_SHOWCASE.banner_layout,
+            whatsapp: cj.whatsapp || '',
+            instagram: cj.instagram || '',
+            facebook: cj.facebook || '',
+            city: cj.city || '',
+            state: cj.state || '',
+          };
+        }
+        const snap = JSON.stringify(loadedForm);
+        setSavedSnapshot(snap);
+
+        // Restaura rascunho local não salvo se existir nesta sessão
+        let restored = null;
+        if (draftKey) {
+          try {
+            const rawDraft = sessionStorage.getItem(draftKey);
+            if (rawDraft) {
+              const parsed = JSON.parse(rawDraft);
+              if (parsed && typeof parsed === 'object' && parsed.colors) {
+                restored = {
+                  ...loadedForm,
+                  ...parsed,
+                  colors: { ...loadedForm.colors, ...(parsed.colors || {}) },
+                };
+              }
+            }
+          } catch {
+            /* ignore corrupted draft */
+          }
+        }
+        const initialForm = restored || loadedForm;
+        setForm(initialForm);
+        const autoFromName = slugifyShowcaseName(initialForm.display_name);
+        setSlugManuallyEdited(Boolean(initialForm.slug && initialForm.slug !== autoFromName));
       })
       .catch((e) => toast.error(e.message))
       .finally(() => alive && setLoading(false));
     return () => { alive = false; };
-  }, [token]);
+  }, [token, draftKey]);
+
+  const isDirty = !loading && JSON.stringify(form) !== savedSnapshot;
+
+  useEffect(() => {
+    if (loading || !draftKey) return;
+    try {
+      if (isDirty) {
+        sessionStorage.setItem(draftKey, JSON.stringify(form));
+      } else {
+        sessionStorage.removeItem(draftKey);
+      }
+    } catch {
+      /* ignore storage quota */
+    }
+  }, [form, isDirty, loading, draftKey]);
+
+  const clearDraft = (nextForm) => {
+    setSavedSnapshot(JSON.stringify(nextForm));
+    if (draftKey) {
+      try { sessionStorage.removeItem(draftKey); } catch { /* ignore */ }
+    }
+  };
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const onDisplayNameChange = (e) => {
+    const value = e.target.value;
+    setForm((f) => ({
+      ...f,
+      display_name: value,
+      ...(slugManuallyEdited ? {} : { slug: slugifyShowcaseName(value) }),
+    }));
+  };
+  const onSlugChange = (e) => {
+    const cleaned = sanitizeSlugTyping(e.target.value);
+    setSlugManuallyEdited(cleaned.length > 0);
+    setForm((f) => ({
+      ...f,
+      slug: cleaned.length > 0 ? cleaned : slugifyShowcaseName(f.display_name),
+    }));
+  };
+  const onSlugBlur = () => {
+    setForm((f) => {
+      const normalized = slugifyShowcaseName(f.slug || f.display_name);
+      return normalized === f.slug ? f : { ...f, slug: normalized };
+    });
+  };
   const setColor = (k) => (e) => setForm((f) => ({ ...f, colors: { ...f.colors, [k]: e.target.value } }));
   const selectedFont = useMemo(() => getDropFont(form.font), [form.font]);
 
@@ -543,8 +650,8 @@ function ShowcaseTab({ token }) {
     [form.colors],
   );
 
-  const buildPayload = () => ({
-    slug: form.slug,
+  const buildPayload = (slugOverride) => ({
+    slug: slugOverride ?? slugifyShowcaseName(form.slug || form.display_name),
     display_name: form.display_name,
     description: form.description,
     theme_json: {
@@ -569,10 +676,17 @@ function ShowcaseTab({ token }) {
   });
 
   const save = async () => {
+    const cleanSlug = slugifyShowcaseName(form.slug || form.display_name);
+    if (cleanSlug.length < 3) {
+      return toast.error('Informe um nome ou link (slug) com pelo menos 3 letras ou números.');
+    }
+    const nextForm = cleanSlug === form.slug ? form : { ...form, slug: cleanSlug };
+    if (cleanSlug !== form.slug) setForm(nextForm);
     setBusy('save');
     try {
-      const res = await portal.saveShowcase(token, buildPayload());
+      const res = await portal.saveShowcase(token, buildPayload(cleanSlug));
       setStatus(res?.showcase?.status || status);
+      clearDraft(nextForm);
       toast.success('Vitrine salva com sucesso.');
     } catch (e) {
       toast.error(e.details?.join(' · ') || e.message);
@@ -582,11 +696,18 @@ function ShowcaseTab({ token }) {
   };
 
   const submit = async () => {
+    const cleanSlug = slugifyShowcaseName(form.slug || form.display_name);
+    if (cleanSlug.length < 3) {
+      return toast.error('Informe um nome ou link (slug) com pelo menos 3 letras ou números.');
+    }
+    const nextForm = cleanSlug === form.slug ? form : { ...form, slug: cleanSlug };
+    if (cleanSlug !== form.slug) setForm(nextForm);
     setBusy('submit');
     try {
-      await portal.saveShowcase(token, buildPayload());
+      await portal.saveShowcase(token, buildPayload(cleanSlug));
       const res = await portal.submit(token);
       setStatus(res?.status || 'in_review');
+      clearDraft(nextForm);
       toast.success('Vitrine enviada para revisão da Avante!');
     } catch (e) {
       toast.error(e.details?.join(' · ') || e.message);
@@ -687,15 +808,19 @@ function ShowcaseTab({ token }) {
         subtitle="Estes dados aparecem no cabeçalho, no link compartilhável e na apresentação da sua vitrine."
       >
         <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Nome da Sua Loja">
-            <input className={inputCls} value={form.display_name} onChange={set('display_name')} placeholder="Ex.: Ana Boutique Íntima" />
+          <Field label="Nome da Sua Vitrine">
+            <input className={inputCls} value={form.display_name} onChange={onDisplayNameChange} placeholder="Ex.: Ana Boutique Íntima" />
           </Field>
-          <Field label="Link (Slug)" hint={`Endereço da sua vitrine: /v/${form.slug || 'sua-loja'}`}>
+          <Field
+            label="Link (Slug)"
+            hint={`Gerado automaticamente pelo nome · Endereço: /v/${form.slug || 'sua-vitrine'}`}
+          >
             <input
               className={inputCls}
               value={form.slug}
-              onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') }))}
-              placeholder="ana-boutique"
+              onChange={onSlugChange}
+              onBlur={onSlugBlur}
+              placeholder="ana-boutique-intima"
             />
           </Field>
         </div>
@@ -1112,9 +1237,17 @@ function ShowcaseTab({ token }) {
       </SectionCard>
 
       {/* Barra de Ações */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cbbba3] bg-[#F7F1E7] px-5 py-4 shadow-xs">
-        <p className="text-xs font-medium text-neutral-800">
-          Salve suas alterações sempre que atualizar cores, fundo, tipografia ou banners.
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-4 shadow-xs ${
+          isDirty
+            ? 'border-amber-400 bg-amber-50/90'
+            : 'border-[#cbbba3] bg-[#F7F1E7]'
+        }`}
+      >
+        <p className={`text-xs font-medium ${isDirty ? 'text-amber-950' : 'text-neutral-800'}`}>
+          {isDirty
+            ? 'Você tem alterações não salvas — seus dados ficam preservados ao trocar de aba, mas só vão para a vitrine ao clicar em Salvar alterações.'
+            : 'Salve suas alterações sempre que atualizar cores, fundo, tipografia ou banners.'}
         </p>
         <div className="flex flex-wrap gap-3">
           <button type="button" className={btnGhostCls} onClick={save} disabled={!!busy}>
@@ -2175,7 +2308,9 @@ export default function DropPortalPage() {
         </div>
 
         <div>
-          {tab === 'vitrine' && <ShowcaseTab token={token} />}
+          <div className={tab === 'vitrine' ? '' : 'hidden'}>
+            <ShowcaseTab token={token} resellerId={state.reseller?.id} />
+          </div>
           {tab === 'dominio' && <DropDomainCard token={token} standalone />}
           {tab === 'catalogo' && <CatalogAndPricingTab token={token} />}
           {tab === 'vendas' && <OrdersTab token={token} />}
