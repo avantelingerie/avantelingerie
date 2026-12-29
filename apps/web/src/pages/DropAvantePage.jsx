@@ -35,8 +35,8 @@ import {
 } from '@/components/drop-lp/DropLpSections.jsx';
 
 const CANONICAL_URL = 'https://avantelingerie.com.br/drop-avante';
-const POSTER_PATH = '/drop-tour-poster.webp';
-const VIDEO_PATH = '/video/tour-central-revendedoras.mp4';
+const POSTER_PATH = '/drop-tour-poster.webp?v=202701';
+const VIDEO_PATH = '/video/tour-central-revendedoras.mp4?v=202701';
 const ADS_SEND_TO = 'AW-18499593515/I3OOCNz7z6QdEKvKpfVE';
 
 const SEO_KEYWORDS = [
@@ -295,7 +295,7 @@ export default function DropAvantePage() {
     description: 'Veja por dentro como montar sua loja virtual de lingerie sem estoque direto da fábrica em Nova Friburgo, escolher entre 34 banners prontos e sacar no PIX sem valor mínimo.',
     thumbnailUrl: `https://avantelingerie.com.br${POSTER_PATH}`,
     uploadDate: '2026-12-27T00:00:00-03:00',
-    duration: 'PT4M33S',
+    duration: 'PT3M37S',
     contentUrl: `https://avantelingerie.com.br${VIDEO_PATH}`,
   };
 
@@ -426,7 +426,7 @@ export default function DropAvantePage() {
                 className="w-full sm:w-auto px-6 py-4 min-h-[54px] rounded-full border border-[#C59B5F]/40 hover:border-[#E6C78F] bg-white/5 hover:bg-white/10 text-[#FAF6F0] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
                 <Play className="w-4 h-4 text-[#E6C78F] fill-[#E6C78F]" />
-                Assistir Tour (4 min)
+                Assistir Tour (3m36s)
               </button>
             </div>
 

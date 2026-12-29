@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Film, Play, X } from 'lucide-react';
 
-export const DROP_TOUR_VIDEO_SRC = '/video/tour-central-revendedoras.mp4';
-export const DROP_TOUR_POSTER_SRC = '/drop-tour-poster.webp';
+export const DROP_TOUR_VIDEO_SRC = '/video/tour-central-revendedoras.mp4?v=202701';
+export const DROP_TOUR_POSTER_SRC = '/drop-tour-poster.webp?v=202701';
 
 export default function DropTourVideoModal({ open, onClose }) {
   const videoRef = useRef(null);
@@ -52,7 +52,7 @@ export default function DropTourVideoModal({ open, onClose }) {
               <Film className="h-3.5 w-3.5 text-[#c59b5f]" /> Tour Oficial · Central das Revendedoras
             </p>
             <h2 id="drop-tour-video-title" className="mt-0.5 truncate font-serif text-lg font-semibold text-white sm:text-xl">
-              Conheça sua Central em 4 minutos
+              Conheça sua Central em 3m36s
             </h2>
           </div>
           <button

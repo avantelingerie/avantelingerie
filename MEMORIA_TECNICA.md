@@ -3385,3 +3385,8 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
    - Limpo assunto legado `"Black Friday Avante"` em `notificationService.js` e atualizado Cérebro da Lia (`lia.js`) com links oficiais e posicionamento jurídico blindado.
 4. **Mensagens de Extensão de Prazo Gravadas (`docs/MENSAGENS_EXTENSAO_PRAZO_DROP_2027.md`):**
    - **Gatilho registrado:** Quando o fundador falar *"Lia, queria estender o prazo da inauguração da Vitrine Drop Avante"*, usar as 2 mensagens oficiais (Grupo Prioritário que já comprou + Lista de Interessadas) salvas em `docs/MENSAGENS_EXTENSAO_PRAZO_DROP_2027.md`.
+
+5. **Vídeo Oficial Final (`drop-avante-tour.mp4` → `tour-central-revendedoras.mp4`, 3m36s) + Regra de Ouro de Vídeos (`.agents/rules/10-regra-de-ouro-videos.md`):**
+   - Capa oficial `Programa Oficial de Parceiras 2027` estampada no Frame 0 + `-movflags +faststart` em `C:\Users\comer\Downloads\video_drop_claude\video_pronto_e_imagens\tour-central-revendedoras.mp4` (1080p, 48.62 MB) e `tour-central-revendedoras-whatsapp.mp4` (720p, 24.18 MB).
+   - Referências atualizadas com cache-bust (`?v=202701`) e duração `3m36s` (`PT3M37S`) na LP `/drop-avante`, Central da Revendedora (`DropPortalPage.jsx`, `DropTourVideoModal.jsx`, `DropPoliciesFaqTab.jsx`) e e-mail/WhatsApp de boas-vindas (`notificationService.js`).
+   - Gravado o método oficial de produção de vídeos (**Python + Pillow + NumPy + FFmpeg + FFprobe**, sem Remotion para demonstrações de telas) em `.agents/rules/10-regra-de-ouro-videos.md`.

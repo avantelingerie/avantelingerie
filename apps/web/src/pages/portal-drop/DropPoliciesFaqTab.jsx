@@ -314,7 +314,7 @@ export default function DropPoliciesFaqTab({ onOpenTour }) {
           <div className="grid items-center gap-6 md:grid-cols-12">
             <div className="space-y-3 md:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c59b5f]/45 bg-[#c59b5f]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#f0d8a8]">
-                <Play className="h-3 w-3 fill-current" /> Tour Oficial em Vídeo · 4 min
+                <Play className="h-3 w-3 fill-current" /> Tour Oficial em Vídeo · 3m36s
               </span>
               <h3 className="font-serif text-xl font-semibold text-white sm:text-2xl">
                 Prefere ver na prática? Conheça cada aba da sua Central

@@ -2130,7 +2130,7 @@ export default function DropPortalPage() {
               onClick={() => setTourOpen(true)}
               className="inline-flex items-center gap-2 rounded-xl border border-[#e5c998]/70 bg-gradient-to-r from-[#c59b5f] to-[#e0bd82] px-4 py-2.5 text-xs font-bold tracking-wide text-[#121212] shadow-[0_6px_22px_rgba(197,155,95,0.35)] transition hover:brightness-105"
             >
-              <PlayCircle className="h-4 w-4" /> Tour do Painel (4 min)
+              <PlayCircle className="h-4 w-4" /> Tour do Painel (3m36s)
             </button>
             <Link
               to="/portal-revenda"
