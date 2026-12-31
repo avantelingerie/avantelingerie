@@ -5,6 +5,13 @@ import logger from '../utils/logger.js';
 import { notificationService } from '../services/notificationService.js';
 import { getBlingToken } from '../utils/blingTokenManager.js';
 import {
+  buildMelhorEnvioRecipientDocument,
+  classifyDocument,
+  extractMelhorEnvioError,
+  formatDocument,
+  onlyDigits
+} from '../utils/documentUtils.js';
+import {
   AVANTE_LOGO_BASE64,
   LOGGI_LOGO_BASE64,
   MELHOR_ENVIO_LOGO_BASE64,
@@ -1513,12 +1520,16 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
     // 4. Mapeia Transportadora e ID de Serviço do Melhor Envio
     // Loggi Express = 31, Loggi Ponto = 34, J&T Standard = 33, Jadlog Package = 3, Jadlog Com = 4, Correios PAC = 1, SEDEX = 2, Azul = 16, Total Express = 35
     const originalCarrier = String(pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || '').toLowerCase();
-    const requestedCarrier = String(transportadora || '').toLowerCase();
-    const adminChangedCarrier = requestedCarrier && (!originalCarrier || (!originalCarrier.includes(requestedCarrier) && !requestedCarrier.includes(originalCarrier)));
+    const requestedCarrier = String(transportadora || '').trim().toLowerCase();
+    const isGenericCarrierRequest = !requestedCarrier || /^outra/i.test(requestedCarrier);
+    const adminChangedCarrier = !isGenericCarrierRequest && (!originalCarrier || (!originalCarrier.includes(requestedCarrier) && !requestedCarrier.includes(originalCarrier)));
 
     let chosenServiceId = Number(serviceId) || (!adminChangedCarrier ? Number(pedido.servico_frete_id) : 0);
     if (!chosenServiceId) {
-      chosenServiceId = mapCarrierToServiceId(transportadora || pedido.transportadora || pedido.forma_envio || pedido.metodo_envio || 'Loggi Express');
+      const effectiveCarrierName = !isGenericCarrierRequest
+        ? transportadora
+        : (pedido.forma_envio || pedido.metodo_envio || pedido.transportadora || 'Loggi Express');
+      chosenServiceId = mapCarrierToServiceId(effectiveCarrierName);
     }
 
     if (!ALLOWED_MELHOR_ENVIO_SERVICE_IDS.has(Number(chosenServiceId))) {
@@ -1575,9 +1586,34 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
       });
     }
 
-    // 6. Dados do Destinatário
+    // 6. Dados do Destinatário (resolução hierárquica de CPF/CNPJ + validação estrita antes do Melhor Envio)
     const rawDestPhone = cleanCepStr(pedido.cliente_telefone || pedido.telefone || '22999999999');
-    const rawDestDoc = cleanCepStr(pedido.cliente_cpf || pedido.cpf || '00000000000');
+    let rawDestDoc = onlyDigits(pedido.cliente_cpf || pedido.cpf || pedido.cliente_cnpj || pedido.cnpj || '');
+    let destDocFields = buildMelhorEnvioRecipientDocument(rawDestDoc, pedido.inscricao_estadual || 'ISENTO');
+
+    if (!destDocFields && pedido.cliente_id) {
+      try {
+        const userRecord = await pb.collection('users').getOne(pedido.cliente_id, { $autoCancel: false });
+        const userDocCandidate = onlyDigits(userRecord?.cpf || userRecord?.cnpj || userRecord?.cpf_cnpj || '');
+        const userDocFields = buildMelhorEnvioRecipientDocument(userDocCandidate, userRecord?.inscricao_estadual || 'ISENTO');
+        if (userDocFields) {
+          rawDestDoc = userDocCandidate;
+          destDocFields = userDocFields;
+        }
+      } catch (userLookupErr) {
+        logger.warn(`[ShippingAPI] Aviso ao consultar CPF/CNPJ do cliente ${pedido.cliente_id}:`, userLookupErr.message);
+      }
+    }
+
+    if (!destDocFields) {
+      const docDisplay = rawDestDoc || 'não informado';
+      logger.warn(`[ShippingAPI] Pedido ${pedido.numero_pedido || pedido.id} bloqueado antes do Melhor Envio: CPF/CNPJ inválido ou ausente (${docDisplay}).`);
+      return res.status(422).json({
+        sucesso: false,
+        erro: `CPF/CNPJ do destinatário inválido ou ausente neste pedido (${docDisplay}). Verifique o documento do cliente (CPF 11 dígitos ou CNPJ 14 dígitos válidos) antes de gerar a etiqueta no Melhor Envio.`
+      });
+    }
+
     const rawDestCep = cleanCepStr(pedido.cep || pedido.endereco_cep || '32110000');
 
     let street = 'Rua';
@@ -1619,7 +1655,7 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
         name: (pedido.cliente_nome || 'Cliente Consumidor').substring(0, 80),
         phone: rawDestPhone.length >= 10 ? rawDestPhone : '22992869051',
         email: pedido.cliente_email || 'contato@avantelingerie.com.br',
-        document: rawDestDoc.length === 11 || rawDestDoc.length === 14 ? rawDestDoc : '00000000000',
+        ...destDocFields,
         address: street.substring(0, 100),
         number: number.substring(0, 20),
         complement: complement.substring(0, 50),
@@ -1743,14 +1779,16 @@ router.post('/gerar-etiqueta-unificada', async (req, res) => {
         }
       }
     } catch (apiErr) {
-      const errDetail = apiErr.response?.data?.message || apiErr.response?.data?.error || apiErr.message;
+      const { status: meStatus, message: errDetail } = extractMelhorEnvioError(apiErr);
       logger.error('[ShippingAPI] Erro ao comunicar com API do Melhor Envio:', errDetail);
       
       // Fallback gracioso: Se o pedido já tiver rastreio prévio ou se o lojista estiver reimprimindo
       if (!trackingCode) {
-        return res.status(502).json({
+        const isValidationError = meStatus === 422 || meStatus === 400;
+        const suffix = isValidationError ? '' : '. Verifique se o saldo na carteira é suficiente.';
+        return res.status(isValidationError ? 422 : 502).json({
           sucesso: false,
-          erro: `Melhor Envio: ${errDetail}. Verifique se o saldo na carteira é suficiente.`
+          erro: `Melhor Envio: ${errDetail}${suffix}`
         });
       }
     }
@@ -1887,7 +1925,10 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
 
     // 3. Endereço do Destinatário
     const destName = (pedido.cliente_nome || '').toUpperCase();
-    const destDoc = (pedido.cliente_cpf || pedido.cpf || '');
+    const rawDestDocLabel = (pedido.cliente_cpf || pedido.cpf || pedido.cliente_cnpj || pedido.cnpj || '');
+    const classifiedDestDoc = classifyDocument(rawDestDocLabel);
+    const destDocLabel = classifiedDestDoc.type === 'CNPJ' || onlyDigits(rawDestDocLabel).length === 14 ? 'CNPJ' : 'CPF';
+    const destDoc = formatDocument(rawDestDocLabel);
     const destCity = (pedido.cidade || '').toUpperCase();
     const destState = (pedido.estado || '').toUpperCase();
     const destCep = (pedido.cep || '');
@@ -2529,7 +2570,7 @@ router.get('/etiqueta-unificada/:pedidoId', async (req, res) => {
         </div>
 
         <div class="dest-box-danfe">
-          <strong>DESTINATÁRIO:</strong> ${destName} - <strong>CPF:</strong> ${destDoc} - <strong>IE:</strong> ISENTO<br>
+          <strong>DESTINATÁRIO:</strong> ${destName} - <strong>${destDocLabel}:</strong> ${destDoc} - <strong>IE:</strong> ISENTO<br>
           <strong>ENDEREÇO:</strong> ${destStreet}, ${destNumber}${destComp ? ' - ' + destComp : ''} - ${destDistrict} - ${destCity}/${destState} - <strong>CEP:</strong> ${destCep}
         </div>
 

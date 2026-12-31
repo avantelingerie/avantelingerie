@@ -3404,3 +3404,18 @@ pm run test:shield 17/17 aprovados e build do Vite finalizado com sucesso em 35.
    - Capa `Programa Oficial de Parceiras 2027` estampada no Frame 0 + `-movflags +faststart` em `C:\Users\comer\Downloads\files (1)\tour-central-revendedoras.mp4` (1080p) e `tour-central-revendedoras-whatsapp.mp4` (720p).
    - Cache-bust atualizado para `?v=202702` na LP `/drop-avante` e Central da Revendedora (`DropTourVideoModal.jsx`).
    - Método **Screen Replacement** (4 etapas: *Motion Tracking*, *Corner Pin*, *Rotoscopia/Máscara* e *Color Match*, pasta `C:\Users\comer\Downloads\metodo-video-drop-avante (1)`) gravado permanentemente em `.agents/rules/10-regra-de-ouro-videos.md`.
+
+
+---
+
+## Sessão 30/12/2026 — Planejamento: Fábrica Invisível (*Blind Shipping*), Domínio Neutro no Resend e Fase 2 *Private Label*
+
+### Decisão Estratégica Registrada
+- Salvo plano completo por ordem de prioridade em `docs/PLANO_FABRICA_INVISIVEL_BLIND_SHIPPING_DROP.md`:
+  - **P1:** Aquisição de domínio neutro (~R$ 40/ano) + verificação no Resend (`DROP_RESEND_FROM`) mantendo `RESEND_FROM` (`@avantelingerie.com.br`) intocado para Varejo & Atacado (`PED-...`).
+  - **P2:** Isolamento total `PED-` vs. `DRP-` em `dropNotificationService.js` (e-mail white-label com nome/cores/WhatsApp da revendedora + rodapé fiscal discreto de 1 linha) e trava anti-vazamento em rastreio/WhatsApp para pedidos `DRP-`.
+  - **P3:** Expedição em embalagem neutra (*blind shipping*) para pedidos `DRP-` + opcional pago de cartão personalizado da revendedora.
+  - **P4 (Fase 2):** Monetização com **Etiqueta Própria (*Private Label*)** sob demanda na fábrica + futuro fluxo fiscal de Venda à Ordem para parceiras PJ de alto volume.
+
+### Ponto de Parada (Próxima Retomada)
+- Aguardando alinhamento com o sócio (Dooner) e escolha/registro do domínio neutro para executar P1 + P2 no código.

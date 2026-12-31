@@ -54,7 +54,7 @@ export default function PedidoDetalhePage() {
     if (lower.includes('imile')) return 'iMile';
     if (lower.includes('buslog')) return 'Buslog';
     if (lower.includes('sedex')) return 'Correios SEDEX';
-    if (lower.includes('pac')) return 'Correios PAC';
+    if (lower.includes('pac') || lower.includes('correios')) return 'Correios PAC';
     if (lower.includes('jadlog') || lower.includes('azul') || lower.includes('total') || lower.includes('latam')) {
       return 'J&T Express';
     }
@@ -68,13 +68,13 @@ export default function PedidoDetalhePage() {
       if (data) {
         const track = data.codigo_rastreio || data.rastreamento || '';
         setCodigoRastreioInput(track);
+        const fromForma = normalizeCarrierOption(data.forma_envio || data.metodo_envio);
         let transp = data.transportadora;
-        if (!transp || /^outra/i.test(String(transp))) {
+        if (!transp || /^outra/i.test(String(transp)) || normalizeCarrierOption(transp) === 'Outra' || /^correios$/i.test(String(transp).trim())) {
           if (/^LGI-/i.test(String(track))) {
             transp = 'Loggi';
-          } else {
-            const fromForma = normalizeCarrierOption(data.forma_envio || data.metodo_envio);
-            if (fromForma && fromForma !== 'Outra') transp = fromForma;
+          } else if (fromForma && fromForma !== 'Outra') {
+            transp = fromForma;
           }
         }
         setTransportadoraInput(normalizeCarrierOption(transp));
