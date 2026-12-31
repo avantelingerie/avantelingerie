@@ -73,3 +73,37 @@ export function displayDocument(value) {
   const raw = String(value ?? '').trim();
   return raw || '-';
 }
+
+/** Normaliza Inscrição Estadual (IE): aceita 'ISENTO' ou somente dígitos (até 14) */
+export function normalizeInscricaoEstadual(value) {
+  const raw = String(value ?? '').trim().toUpperCase();
+  if (!raw) return '';
+  if (raw === 'ISENTO' || raw === 'ISENTA') return 'ISENTO';
+  return raw.replace(/\D/g, '').slice(0, 14);
+}
+
+export function isValidInscricaoEstadual(value) {
+  const norm = normalizeInscricaoEstadual(value);
+  if (!norm) return false;
+  if (norm === 'ISENTO') return true;
+  return /^\d{8,14}$/.test(norm);
+}
+
+const PAID_ORDER_STATUSES = new Set([
+  'pago',
+  'confirmado',
+  'processando',
+  'em_separacao',
+  'separacao',
+  'enviado',
+  'entregue',
+  'concluido',
+  'concluído',
+  'aprovado'
+]);
+
+/** Verifica se um pedido representa uma compra efetivamente paga/confirmada */
+export function isPaidOrderStatus(status) {
+  const norm = String(status ?? '').trim().toLowerCase();
+  return PAID_ORDER_STATUSES.has(norm);
+}

@@ -263,6 +263,7 @@ router.post('/create-order', async (req, res) => {
       cliente_telefone: personalInfo.whatsapp || '',
       cliente_cpf: personalInfo.cpf || '',
       cpf: personalInfo.cpf || '',
+      inscricao_estadual: personalInfo.inscricao_estadual || '',
       data_pedido: new Date().toISOString().replace('T', ' ').substring(0, 19),
       status: 'pendente',
       valor_total: Number(verifiedTotal) || 0,

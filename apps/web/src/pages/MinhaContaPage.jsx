@@ -7,7 +7,7 @@ import {
   User, ShoppingBag, Download, Crown, Award, Shield,
   Settings, Phone, ArrowLeft, LogOut, Heart, Sparkles,
   MapPin, CheckCircle2, ChevronRight, ChevronDown, Lock, Play, Image, FileText, Send, HelpCircle,
-  AlertCircle, Truck, ExternalLink, Gift
+  AlertCircle, Truck, ExternalLink, Gift, Search, Loader2
 } from 'lucide-react';
 import { toast } from 'sonner';
 import pb from '@/lib/pocketbaseClient.js';
@@ -16,6 +16,13 @@ import { Button } from '@/components/ui/button.jsx';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs.jsx';
 import { Skeleton } from '@/components/ui/skeleton.jsx';
 import { getGenderTerms } from '@/utils/genderHelper.js';
+import {
+  onlyDigits,
+  formatDocument,
+  normalizeInscricaoEstadual,
+  isValidInscricaoEstadual,
+  isPaidOrderStatus
+} from '@/lib/documentUtils.js';
 
 export default function MinhaContaPage() {
   const navigate = useNavigate();
@@ -38,6 +45,7 @@ export default function MinhaContaPage() {
     name: currentUser?.name || currentUser?.nome_completo || '',
     whatsapp: currentUser?.whatsapp || currentUser?.telefone || '',
     cpf: currentUser?.cpf || '',
+    inscricao_estadual: currentUser?.inscricao_estadual || '',
     email: currentUser?.email || ''
   });
 
@@ -48,6 +56,7 @@ export default function MinhaContaPage() {
         name: currentUser.name || currentUser.nome_completo || '',
         whatsapp: currentUser.whatsapp || currentUser.telefone || '',
         cpf: currentUser.cpf || '',
+        inscricao_estadual: currentUser.inscricao_estadual || '',
         email: currentUser.email || ''
       });
     }
@@ -55,6 +64,18 @@ export default function MinhaContaPage() {
 
   const isReseller = currentUser?.commercial_profile === 'reseller' || currentUser?.tipo_cliente === 'revendedor';
   const genderTerms = getGenderTerms(currentUser?.name || currentUser?.nome_completo || formData.name);
+
+  // Real product media catalog state (unlocked only for resellers with at least 1 paid/confirmed purchase)
+  const [mediaProducts, setMediaProducts] = useState([]);
+  const [loadingMedia, setLoadingMedia] = useState(false);
+  const [mediaSearch, setMediaSearch] = useState('');
+  const [mediaScope, setMediaScope] = useState('todos'); // 'todos' | 'comprados'
+  const [downloadingMediaId, setDownloadingMediaId] = useState(null);
+
+  const paidOrders = pedidos.filter((p) => isPaidOrderStatus(p.status));
+  const hasCompletedFirstPurchase = paidOrders.length > 0;
+  const isAdminPreview = currentUser?.email === 'admin@avantelingerie.com.br';
+  const canDownloadMedia = isReseller && (hasCompletedFirstPurchase || isAdminPreview);
 
   // Calculate dynamic accountLevel
   let accountLevel = 'basic';
@@ -68,7 +89,7 @@ export default function MinhaContaPage() {
     }
   }
 
-  // Fetch orders from Pocketbase (Query by cliente_id and cliente_email)
+  // Fetch orders from Pocketbase (Query by cliente_id, cliente_email and CPF/CNPJ)
   useEffect(() => {
     if (!currentUser?.id && !currentUser?.email) return;
     setLoadingPedidos(true);
@@ -78,6 +99,11 @@ export default function MinhaContaPage() {
         const filterParts = [];
         if (currentUser.id) filterParts.push(`cliente_id = "${currentUser.id}"`);
         if (currentUser.email) filterParts.push(`cliente_email = "${currentUser.email}"`);
+        const userDocDigits = onlyDigits(currentUser.cpf || currentUser.cnpj || '');
+        if (userDocDigits.length === 11 || userDocDigits.length === 14) {
+          filterParts.push(`cpf ~ "${userDocDigits}"`);
+          filterParts.push(`cliente_cpf ~ "${userDocDigits}"`);
+        }
         const filterStr = filterParts.join(' || ');
 
         const res = await pb.collection('pedidos').getList(1, 50, {
@@ -107,6 +133,116 @@ export default function MinhaContaPage() {
     fetchOrders();
   }, [currentUser]);
 
+  // Helper: extrai URLs reais de fotos de um registro da coleção products
+  const getProductPhotoUrls = (prod) => {
+    if (!prod) return [];
+    const getUrlFn = pb.files?.getURL ? pb.files.getURL.bind(pb.files) : pb.files?.getUrl?.bind(pb.files);
+    const resolve = (file) => {
+      if (!file || typeof file !== 'string') return null;
+      if (file.startsWith('http://') || file.startsWith('https://') || file.startsWith('/')) return file;
+      return getUrlFn ? getUrlFn(prod, file) : null;
+    };
+    const seen = new Set();
+    const urls = [];
+    const pushUrl = (f) => {
+      const u = resolve(f);
+      if (u && !seen.has(u)) {
+        seen.add(u);
+        urls.push(u);
+      }
+    };
+    pushUrl(prod.imagem_principal);
+    if (Array.isArray(prod.gallery)) {
+      prod.gallery.forEach(pushUrl);
+    }
+    pushUrl(prod.image);
+    pushUrl(prod.imagem_produto);
+    return urls;
+  };
+
+  // Carrega fotos reais dos produtos quando a aba de divulgação está liberada
+  useEffect(() => {
+    if (activeTab !== 'downloads' || !canDownloadMedia) return;
+    if (mediaProducts.length > 0) return;
+
+    let cancelled = false;
+    setLoadingMedia(true);
+    pb.collection('products')
+      .getFullList({
+        filter: 'status = true',
+        sort: '-created',
+        $autoCancel: false
+      })
+      .then((items) => {
+        if (cancelled) return;
+        const withPhotos = (items || [])
+          .map((prod) => ({
+            ...prod,
+            _photoUrls: getProductPhotoUrls(prod)
+          }))
+          .filter((prod) => prod._photoUrls.length > 0);
+        setMediaProducts(withPhotos);
+      })
+      .catch((err) => {
+        console.warn('[MinhaConta] Erro ao carregar mídias de produtos:', err);
+        if (!cancelled) toast.error('Não foi possível carregar as fotos dos produtos agora.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingMedia(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, canDownloadMedia, mediaProducts.length]);
+
+  // Download real de arquivo de imagem (Blob -> <a download> com fallback de nova aba)
+  const triggerRealImageDownload = async (url, filename) => {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const blob = await response.blob();
+      const extMatch = (blob.type || '').match(/image\/(jpeg|jpg|png|webp)/i);
+      const ext = extMatch ? (extMatch[1].toLowerCase() === 'jpeg' ? 'jpg' : extMatch[1].toLowerCase()) : 'jpg';
+      const safeName = `${filename.replace(/[^a-zA-Z0-9_-]+/g, '_')}.${ext}`;
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = safeName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 2500);
+      return true;
+    } catch (err) {
+      console.warn('[MinhaConta] Fallback de abertura direta para imagem:', err);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+  };
+
+  const handleDownloadProductPhotos = async (prod, onlyMain = false) => {
+    const urls = onlyMain ? prod._photoUrls.slice(0, 1) : prod._photoUrls;
+    if (!urls.length) return;
+    setDownloadingMediaId(prod.id);
+    try {
+      const baseSlug = (prod.reference || prod.name || 'avante-lingerie').slice(0, 45);
+      for (let i = 0; i < urls.length; i += 1) {
+        await triggerRealImageDownload(urls[i], urls.length === 1 ? baseSlug : `${baseSlug}_foto_${i + 1}`);
+        if (i < urls.length - 1) {
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      }
+      toast.success(
+        urls.length === 1
+          ? `Foto de "${prod.name}" baixada com sucesso!`
+          : `${urls.length} fotos de "${prod.name}" baixadas com sucesso!`
+      );
+    } finally {
+      setDownloadingMediaId(null);
+    }
+  };
+
   const handleLogout = () => {
     logout();
     toast.success('Logout realizado com sucesso.');
@@ -115,11 +251,19 @@ export default function MinhaContaPage() {
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
+
+    const docDigits = onlyDigits(formData.cpf);
+    const cleanIe = docDigits.length === 14 ? normalizeInscricaoEstadual(formData.inscricao_estadual) : normalizeInscricaoEstadual(formData.inscricao_estadual);
+    if (docDigits.length === 14 && cleanIe && !isValidInscricaoEstadual(cleanIe)) {
+      toast.error('Inscrição Estadual inválida. Informe somente números (8 a 14 dígitos) ou clique em "Sou Isenta de IE".');
+      return;
+    }
+
     setIsUpdating(true);
 
     try {
-      const isReseller = currentUser?.commercial_profile === 'reseller' || currentUser?.tipo_cliente === 'revendedor';
-      const shouldComplete = isReseller && formData.cpf && formData.cpf.trim() !== '';
+      const isResellerProfile = currentUser?.commercial_profile === 'reseller' || currentUser?.tipo_cliente === 'revendedor';
+      const shouldComplete = isResellerProfile && formData.cpf && formData.cpf.trim() !== '';
 
       // Attempt 1: Update using standard fields (name, whatsapp)
       try {
@@ -127,6 +271,7 @@ export default function MinhaContaPage() {
           name: formData.name,
           whatsapp: formData.whatsapp,
           cpf: formData.cpf,
+          inscricao_estadual: cleanIe,
           emailVisibility: true
         };
 
@@ -139,6 +284,7 @@ export default function MinhaContaPage() {
               nome: formData.name,
               whatsapp: formData.whatsapp,
               cpf_cnpj: formData.cpf,
+              inscricao_estadual: cleanIe,
               cidade_estado: 'Atualizado em Minha Conta',
               ja_revende: 'sim',
               status: 'pendente'
@@ -160,6 +306,7 @@ export default function MinhaContaPage() {
           nome_completo: formData.name,
           telefone: formData.whatsapp,
           cpf: formData.cpf,
+          inscricao_estadual: cleanIe,
           emailVisibility: true
         };
 
@@ -172,6 +319,7 @@ export default function MinhaContaPage() {
               nome: formData.name,
               whatsapp: formData.whatsapp,
               cpf_cnpj: formData.cpf,
+              inscricao_estadual: cleanIe,
               cidade_estado: 'Atualizado em Minha Conta',
               ja_revende: 'sim',
               status: 'pendente'
@@ -203,31 +351,6 @@ export default function MinhaContaPage() {
     : (Number(currentUser?.faturamento_acumulado) || Number(currentUser?.total_gasto) || 0);
   const nextLevelProgress = totalPurchases >= 3000 ? 100 : Math.min(100, (totalPurchases / 3000) * 100);
   const remainingForGold = Math.max(0, 3000 - totalPurchases);
-
-  // Marketing materials download assets
-  const marketingAssets = [
-    {
-      title: 'Fotos de Estúdio Profissional - Coleção Ateliê',
-      description: 'Criativos profissionais das lingeries com modelos no estúdio, sem marca d\'água para posts.',
-      type: 'Imagens (JPG)',
-      size: '42.8 MB',
-      link: '#'
-    },
-    {
-      title: 'Vídeos de Alta Conversão para Instagram Reels & Shorts',
-      description: 'Modelos desfilando e mostrando detalhes dos tecidos e renda premium em câmera lenta.',
-      type: 'Vídeos (MP4)',
-      size: '118.5 MB',
-      link: '#'
-    },
-    {
-      title: 'Catálogo Oficial em PDF para Compartilhar no WhatsApp',
-      description: 'Catálogo luxuoso diagramado com preço sugerido de varejo para enviar direto para suas clientes.',
-      type: 'Documento (PDF)',
-      size: '8.4 MB',
-      link: '#'
-    }
-  ];
 
   const renderLevelBadge = () => {
     switch (accountLevel) {
@@ -711,72 +834,199 @@ export default function MinhaContaPage() {
                 </motion.div>
               )}
 
-              {/* TAB 3: DOWNLOADS DE ATACADO (MARKETING MATERIALS) */}
-              {(activeTab === 'downloads' && isReseller) && (
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  className="space-y-6 text-left"
-                >
-                  <div>
-                    <h2 className="text-2xl font-serif font-bold text-gray-900 mb-1 flex items-center gap-2">
-                      Fotos e Vídeos de Divulgação
-                    </h2>
-                    <p className="text-gray-400 text-xs font-light">
-                      Materiais profissionais de alta conversão sem marca d'água para você alavancar suas vendas no WhatsApp e Instagram!
-                    </p>
-                  </div>
+              {/* TAB 3: DOWNLOADS DE ATACADO (FOTOS REAIS DOS PRODUTOS — LIBERADAS APÓS 1ª COMPRA PAGA) */}
+              {(activeTab === 'downloads' && isReseller) && (() => {
+                // Identifica produtos presentes nos pedidos pagos da cliente
+                const purchasedNames = new Set();
+                const purchasedIds = new Set();
+                paidOrders.forEach((order) => {
+                  let list = order.itens;
+                  if (typeof list === 'string') {
+                    try { list = JSON.parse(list); } catch { list = []; }
+                  }
+                  if (Array.isArray(list)) {
+                    list.forEach((it) => {
+                      if (it.produto_id || it.product_id || it.id) purchasedIds.add(String(it.produto_id || it.product_id || it.id));
+                      const nm = String(it.nome || it.name || '').trim().toLowerCase();
+                      if (nm) purchasedNames.add(nm);
+                    });
+                  }
+                });
 
-                  {!currentUser?.cadastro_completo && (currentUser?.email !== 'admin@avantelingerie.com.br') ? (
-                    <div className="border border-amber-500/20 bg-amber-50/5 p-6 md:p-8 rounded-3xl text-left space-y-4 max-w-xl">
-                      <div className="flex items-center gap-3">
-                        <AlertCircle className="w-6 h-6 text-amber-600 shrink-0" />
-                        <h4 className="font-serif font-bold text-gray-900 text-lg">Downloads Bloqueados</h4>
+                const isPurchasedProduct = (prod) => {
+                  if (purchasedIds.has(String(prod.id))) return true;
+                  const pName = String(prod.name || '').trim().toLowerCase();
+                  return pName && Array.from(purchasedNames).some((n) => n === pName || n.includes(pName) || pName.includes(n));
+                };
+
+                const searchLower = mediaSearch.trim().toLowerCase();
+                const filteredMedia = mediaProducts.filter((prod) => {
+                  if (mediaScope === 'comprados' && !isPurchasedProduct(prod)) return false;
+                  if (!searchLower) return true;
+                  return (
+                    String(prod.name || '').toLowerCase().includes(searchLower) ||
+                    String(prod.reference || '').toLowerCase().includes(searchLower)
+                  );
+                });
+
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    className="space-y-6 text-left"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <h2 className="text-2xl font-serif font-bold text-gray-900 mb-1 flex items-center gap-2">
+                          Fotos dos Produtos para Divulgação
+                        </h2>
+                        <p className="text-gray-400 text-xs font-light">
+                          Baixe as fotos oficiais em alta resolução dos produtos da Avante Lingerie para vender no WhatsApp e Instagram.
+                        </p>
                       </div>
-                      <p className="text-xs text-gray-600 leading-relaxed font-light">
-                        O download de criativos, fotos de estúdio e Reels das modelos é exclusivo para revendedoras com cadastro comercial completo.
-                        Por favor, acesse a aba **"Meus Dados"** abaixo e preencha seu CPF ou CNPJ comercial para enviarmos seus dados para análise.
-                      </p>
-                      <Button
-                        onClick={() => setActiveTab('dados')}
-                        className="bg-[#121212] hover:bg-[#c59b5f] text-white hover:text-black font-bold uppercase tracking-wider text-xs border border-[#c59b5f]/30 rounded-xl px-6 py-4 transition-all duration-300"
-                      >
-                        ENVIAR MEUS DADOS PARA ANÁLISE
-                      </Button>
+                      {canDownloadMedia && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0 self-start">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Mídias Liberadas ({paidOrders.length} {paidOrders.length === 1 ? 'compra confirmada' : 'compras confirmadas'})
+                        </span>
+                      )}
                     </div>
-                  ) : (
-                    <div className="grid grid-cols-1 gap-4">
-                      {marketingAssets.map((asset, idx) => (
-                        <div key={idx} className="border border-[#c59b5f]/15 bg-[#FFFBF8] hover:border-[#c59b5f] rounded-2xl p-5 md:p-6 transition-all duration-500 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
-                          <div className="space-y-2 flex items-start gap-4">
-                            <div className="w-11 h-11 rounded-xl bg-white border border-[#c59b5f]/20 text-[#c59b5f] flex items-center justify-center shrink-0 shadow-sm">
-                              {idx === 0 ? <Image className="w-5.5 h-5.5" /> : idx === 1 ? <Play className="w-5.5 h-5.5" /> : <FileText className="w-5.5 h-5.5" />}
-                            </div>
-                            <div>
-                              <h4 className="font-serif font-bold text-gray-900 text-sm group-hover:text-[#c59b5f] transition-colors">{asset.title}</h4>
-                              <p className="text-gray-400 text-[11px] font-light leading-relaxed max-w-xl">{asset.description}</p>
-                              <div className="flex gap-4 text-[10px] font-bold text-gray-400/80 uppercase pt-1">
-                                <span>Formato: <strong className="text-gray-500 font-extrabold">{asset.type}</strong></span>
-                                <span>Tamanho: <strong className="text-gray-500 font-extrabold">{asset.size}</strong></span>
-                              </div>
-                            </div>
-                          </div>
 
-                          <Button
-                            onClick={() => {
-                              toast.success('Download do lote de fotos iniciado!', { description: 'O arquivo .ZIP com os criativos está sendo baixado.' });
-                            }}
-                            className="bg-[#121212] hover:bg-[#c59b5f] text-white hover:text-black font-bold uppercase tracking-wider text-[10px] border border-[#c59b5f]/30 rounded-xl px-5 py-3.5 self-start md:self-auto cursor-pointer flex items-center gap-1.5 shadow-md active:scale-95 transition-all duration-300"
-                          >
-                            <Download className="w-4.5 h-4.5" /> BAIXAR LOTE
-                          </Button>
+                    {loadingPedidos ? (
+                      <div className="space-y-3">
+                        <Skeleton className="h-24 w-full rounded-2xl" />
+                        <Skeleton className="h-24 w-full rounded-2xl" />
+                      </div>
+                    ) : !canDownloadMedia ? (
+                      <div className="border border-amber-500/25 bg-amber-50/40 p-6 md:p-8 rounded-3xl text-left space-y-4 max-w-xl">
+                        <div className="flex items-center gap-3">
+                          <Lock className="w-6 h-6 text-amber-600 shrink-0" />
+                          <h4 className="font-serif font-bold text-gray-900 text-lg">Mídias Liberadas Após a 1ª Compra</h4>
                         </div>
-                      ))}
-                    </div>
-                  )}
-                </motion.div>
-              )}
+                        <p className="text-xs text-gray-600 leading-relaxed font-light">
+                          O download das fotos profissionais dos produtos é exclusivo para revendedoras atacadistas que já realizaram e tiveram a <strong>primeira compra confirmada</strong> na loja.
+                          Assim que o pagamento do seu primeiro pedido for aprovado, o sistema reconhece automaticamente e libera o download aqui nesta aba!
+                        </p>
+                        <Button
+                          onClick={() => navigate('/')}
+                          className="bg-[#121212] hover:bg-[#c59b5f] text-white hover:text-black font-bold uppercase tracking-wider text-xs border border-[#c59b5f]/30 rounded-xl px-6 py-4 transition-all duration-300"
+                        >
+                          FAZER MINHA PRIMEIRA COMPRA
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="space-y-5">
+                        {/* Barra de Busca e Filtro */}
+                        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-[#FFFBF8] border border-[#c59b5f]/15 rounded-2xl p-3">
+                          <div className="relative flex-1">
+                            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <input
+                              type="text"
+                              value={mediaSearch}
+                              onChange={(e) => setMediaSearch(e.target.value)}
+                              placeholder="Buscar produto por nome ou referência..."
+                              className="w-full h-10 pl-10 pr-4 text-xs bg-white border border-gray-200 rounded-xl focus:border-[#c59b5f] focus:outline-none"
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setMediaScope('todos')}
+                              className={`px-3.5 py-2 rounded-xl text-[11px] font-bold transition-colors ${
+                                mediaScope === 'todos'
+                                  ? 'bg-[#121212] text-[#c59b5f]'
+                                  : 'bg-white border border-gray-200 text-gray-600 hover:border-[#c59b5f]/40'
+                              }`}
+                            >
+                              Todos ({mediaProducts.length})
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setMediaScope('comprados')}
+                              className={`px-3.5 py-2 rounded-xl text-[11px] font-bold transition-colors ${
+                                mediaScope === 'comprados'
+                                  ? 'bg-[#121212] text-[#c59b5f]'
+                                  : 'bg-white border border-gray-200 text-gray-600 hover:border-[#c59b5f]/40'
+                              }`}
+                            >
+                              Que Comprei
+                            </button>
+                          </div>
+                        </div>
+
+                        {loadingMedia ? (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <Skeleton className="h-44 w-full rounded-2xl" />
+                            <Skeleton className="h-44 w-full rounded-2xl" />
+                          </div>
+                        ) : filteredMedia.length === 0 ? (
+                          <div className="text-center py-12 bg-[#FFFBF8] border border-dashed border-[#c59b5f]/30 rounded-2xl px-6">
+                            <Image className="w-10 h-10 text-[#c59b5f]/40 mx-auto mb-3" />
+                            <p className="text-sm font-serif font-bold text-gray-800">Nenhum produto encontrado com esse filtro</p>
+                            <p className="text-xs text-gray-500 mt-1">Tente limpar a busca ou alternar para "Todos".</p>
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {filteredMedia.map((prod) => {
+                              const isDownloading = downloadingMediaId === prod.id;
+                              const photoCount = prod._photoUrls.length;
+                              return (
+                                <div
+                                  key={prod.id}
+                                  className="border border-[#c59b5f]/15 bg-[#FFFBF8] hover:border-[#c59b5f]/60 rounded-2xl p-4 transition-all duration-300 flex gap-4 items-center"
+                                >
+                                  <img
+                                    src={prod._photoUrls[0]}
+                                    alt={prod.name}
+                                    loading="lazy"
+                                    className="w-20 h-24 object-cover rounded-xl border border-[#c59b5f]/20 shrink-0 bg-white"
+                                  />
+                                  <div className="flex-1 min-w-0 space-y-2">
+                                    <div>
+                                      <h4 className="font-serif font-bold text-gray-900 text-sm truncate" title={prod.name}>
+                                        {prod.name}
+                                      </h4>
+                                      <p className="text-[11px] text-gray-500">
+                                        {prod.reference ? `Ref: ${prod.reference} • ` : ''}
+                                        {photoCount} {photoCount === 1 ? 'foto disponível' : 'fotos disponíveis'}
+                                      </p>
+                                    </div>
+                                    <div className="flex flex-wrap gap-2">
+                                      <Button
+                                        type="button"
+                                        size="sm"
+                                        disabled={isDownloading}
+                                        onClick={() => handleDownloadProductPhotos(prod, true)}
+                                        className="bg-[#121212] hover:bg-[#c59b5f] text-white hover:text-black font-bold uppercase tracking-wider text-[10px] rounded-xl h-8 px-3"
+                                      >
+                                        {isDownloading ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" /> : <Download className="w-3.5 h-3.5 mr-1" />}
+                                        Baixar Foto
+                                      </Button>
+                                      {photoCount > 1 && (
+                                        <Button
+                                          type="button"
+                                          size="sm"
+                                          variant="outline"
+                                          disabled={isDownloading}
+                                          onClick={() => handleDownloadProductPhotos(prod, false)}
+                                          className="border-[#c59b5f]/40 text-gray-800 hover:bg-[#c59b5f]/15 font-bold uppercase tracking-wider text-[10px] rounded-xl h-8 px-3"
+                                        >
+                                          Baixar Todas ({photoCount})
+                                        </Button>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })()}
 
               {/* TAB 4: LIA AI ASSISTANT INFO */}
               {(activeTab === 'lia' && isReseller) && (
@@ -896,11 +1146,37 @@ export default function MinhaContaPage() {
                           type="text"
                           required
                           value={formData.cpf}
-                          onChange={(e) => setFormData({ ...formData, cpf: e.target.value })}
-                          placeholder="000.000.000-00"
+                          onChange={(e) => setFormData({ ...formData, cpf: formatDocument(e.target.value) })}
+                          placeholder="000.000.000-00 ou 00.000.000/0000-00"
+                          maxLength={18}
                           className="w-full text-sm h-11 px-4 border border-gray-200 rounded-xl focus:border-[#c59b5f] focus:outline-none transition-colors"
                         />
                       </div>
+
+                      {(onlyDigits(formData.cpf).length > 11 || formData.inscricao_estadual) && (
+                        <div className="form-group text-left">
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                              Inscrição Estadual (IE)
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => setFormData({ ...formData, inscricao_estadual: formData.inscricao_estadual === 'ISENTO' ? '' : 'ISENTO' })}
+                              className="text-[10px] font-bold text-[#c59b5f] hover:underline"
+                            >
+                              {formData.inscricao_estadual === 'ISENTO' ? 'Digitar número' : 'Sou Isenta de IE'}
+                            </button>
+                          </div>
+                          <input
+                            type="text"
+                            value={formData.inscricao_estadual}
+                            onChange={(e) => setFormData({ ...formData, inscricao_estadual: normalizeInscricaoEstadual(e.target.value) })}
+                            placeholder="Somente números ou ISENTO (para NF-e PJ)"
+                            maxLength={14}
+                            className="w-full text-sm h-11 px-4 border border-[#c59b5f]/40 rounded-xl focus:border-[#c59b5f] focus:outline-none transition-colors"
+                          />
+                        </div>
+                      )}
 
                       <div className="form-group text-left opacity-75">
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5 block">E-mail Cadastrado</label>

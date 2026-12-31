@@ -60,7 +60,8 @@ export function useCheckoutLogic() {
         nome: currentUser.name || currentUser.nome_completo || '',
         email: currentUser.email || '',
         whatsapp: currentUser.whatsapp || currentUser.telefone || '',
-        cpf: currentUser.cpf || currentUser.cnpj || savedCpf || ''
+        cpf: currentUser.cpf || currentUser.cnpj || savedCpf || '',
+        inscricao_estadual: currentUser.inscricao_estadual || ''
       });
     } else {
       // 1. Try reading from guest checkout cache

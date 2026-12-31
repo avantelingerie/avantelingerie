@@ -112,6 +112,21 @@ setTimeout(async () => {
         } catch (e) {
             console.log("Erro ao checar/adicionar campo NCM:", e.message);
         }
+
+        // Assegurar que users, solicitacoes_revendedor e pedidos possuem o campo opcional inscricao_estadual (IE para PJ/Bling)
+        for (const colName of ['users', 'solicitacoes_revendedor', 'pedidos']) {
+            try {
+                const col = await pb.collections.getOne(colName);
+                const hasIe = Array.isArray(col.fields) && col.fields.find(f => f.name === 'inscricao_estadual');
+                if (!hasIe && Array.isArray(col.fields)) {
+                    col.fields.push({ name: 'inscricao_estadual', type: 'text', required: false, options: { min: null, max: null, pattern: "" } });
+                    await pb.collections.update(colName, col);
+                    console.log(`Campo inscricao_estadual adicionado a colecao ${colName} com sucesso!`);
+                }
+            } catch (e) {
+                console.log(`Erro ao checar/adicionar campo inscricao_estadual em ${colName}:`, e.message);
+            }
+        }
         
         console.log("SUCESSO: Banco destravado e BLINDADO!");
 

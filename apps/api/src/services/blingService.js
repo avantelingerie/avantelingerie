@@ -2,6 +2,7 @@ import axios from 'axios';
 import pb from '../utils/pocketbaseClient.js';
 import logger from '../utils/logger.js';
 import { getBlingToken } from '../utils/blingTokenManager.js';
+import { resolveBlingIePayload } from '../utils/documentUtils.js';
 
 function isValidCPF(cpf) {
   cpf = (cpf || '').replace(/\D/g, '');
@@ -260,12 +261,14 @@ export const blingService = {
       }
 
       let userCpf = '';
+      let userIe = '';
       if (pedido.cliente_id) {
         try {
           const user = await pb.collection('users').getOne(pedido.cliente_id, { $autoCancel: false });
           userCpf = user.cpf || '';
+          userIe = user.inscricao_estadual || '';
         } catch (errUser) {
-          logger.warn(`[BlingService] Não foi possível carregar o CPF do usuário ${pedido.cliente_id}: ${errUser.message}`);
+          logger.warn(`[BlingService] Não foi possível carregar o CPF/IE do usuário ${pedido.cliente_id}: ${errUser.message}`);
         }
       }
 
@@ -277,6 +280,8 @@ export const blingService = {
       const isCpfCnpjValid = (rawCpfCnpj.length === 11 && isValidCPF(rawCpfCnpj)) ||
                              (rawCpfCnpj.length === 14 && isValidCNPJ(rawCpfCnpj));
       const cpfCnpj = isCpfCnpjValid ? rawCpfCnpj : null;
+      const inscricaoEstadual = pedido.inscricao_estadual || userIe || '';
+      const blingFiscalContact = resolveBlingIePayload({ cpfCnpj, inscricaoEstadual });
 
       if (!isCpfCnpjValid && rawCpfCnpj) {
         logger.warn(`[BlingService] Documento '${rawCpfCnpj}' no pedido ${pedido.numero_pedido} possui erro de digitação/dígitos verificadores. Criando contato no Bling sem documento para não travar a venda.`);
@@ -312,30 +317,59 @@ export const blingService = {
       }
 
       if (!blingClienteId) {
-        const createContact = await executeBlingRequestWithRetry(() =>
-          axios.post('https://api.bling.com.br/Api/v3/contatos', {
-            nome: contatoInfo.nome,
-            tipo: (cpfCnpj && cpfCnpj.length === 14) ? 'J' : 'F',
-            situacao: 'A',
-            contribuinte: 9,
-            numeroDocumento: cpfCnpj || undefined,
-            email: contatoInfo.email || undefined,
-            telefone: contatoInfo.telefone || undefined,
-            endereco: {
-              geral: {
-                endereco: formattedPedido.transporte.enderecoEntrega.endereco,
-                numero: formattedPedido.transporte.enderecoEntrega.numero,
-                bairro: formattedPedido.transporte.enderecoEntrega.bairro,
-                cep: formattedPedido.transporte.enderecoEntrega.cep,
-                municipio: formattedPedido.transporte.enderecoEntrega.municipio,
-                uf: formattedPedido.transporte.enderecoEntrega.uf
-              }
+        const contactCreatePayload = {
+          nome: contatoInfo.nome,
+          tipo: blingFiscalContact.tipo,
+          situacao: 'A',
+          contribuinte: blingFiscalContact.contribuinte,
+          numeroDocumento: cpfCnpj || undefined,
+          email: contatoInfo.email || undefined,
+          telefone: contatoInfo.telefone || undefined,
+          endereco: {
+            geral: {
+              endereco: formattedPedido.transporte.enderecoEntrega.endereco,
+              numero: formattedPedido.transporte.enderecoEntrega.numero,
+              bairro: formattedPedido.transporte.enderecoEntrega.bairro,
+              cep: formattedPedido.transporte.enderecoEntrega.cep,
+              municipio: formattedPedido.transporte.enderecoEntrega.municipio,
+              uf: formattedPedido.transporte.enderecoEntrega.uf
             }
-          }, {
+          }
+        };
+        if (blingFiscalContact.ie) {
+          contactCreatePayload.ie = blingFiscalContact.ie;
+        }
+        const createContact = await executeBlingRequestWithRetry(() =>
+          axios.post('https://api.bling.com.br/Api/v3/contatos', contactCreatePayload, {
             headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
           })
         );
         if (createContact.data?.data) blingClienteId = createContact.data.data.id;
+      } else if (blingFiscalContact.tipo === 'J' && blingFiscalContact.ie) {
+        // Se o contato PJ já existia no Bling sem IE preenchida, atualiza automaticamente para evitar erro na emissão da NF-e
+        try {
+          const detailRes = await executeBlingRequestWithRetry(() =>
+            axios.get(`https://api.bling.com.br/Api/v3/contatos/${blingClienteId}`, {
+              headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Accept': 'application/json' },
+            })
+          );
+          const existingContact = detailRes.data?.data;
+          if (existingContact && !String(existingContact.ie || '').trim()) {
+            await executeBlingRequestWithRetry(() =>
+              axios.put(`https://api.bling.com.br/Api/v3/contatos/${blingClienteId}`, {
+                ...existingContact,
+                tipo: 'J',
+                contribuinte: blingFiscalContact.contribuinte,
+                ie: blingFiscalContact.ie
+              }, {
+                headers: { 'Authorization': `Bearer ${blingApiToken}`, 'Content-Type': 'application/json' },
+              })
+            );
+            logger.info(`[BlingService] Inscrição Estadual (${blingFiscalContact.ie}) atualizada automaticamente no contato Bling #${blingClienteId}.`);
+          }
+        } catch (ieUpdateErr) {
+          logger.warn(`[BlingService] Aviso não-bloqueante ao atualizar IE do contato Bling #${blingClienteId}: ${ieUpdateErr.message}`);
+        }
       }
 
       if (!blingClienteId) throw new Error('Falha ao identificar ou cadastrar cliente no Bling');

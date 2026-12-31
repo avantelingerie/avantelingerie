@@ -14,7 +14,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext.jsx';
 import { descontosService } from '@/services/descontosService.js';
 import { trackResellerUpgrade } from '@/lib/marketingPixels.js';
-import { onlyDigits, isValidDocument, formatDocument } from '@/lib/documentUtils.js';
+import { onlyDigits, isValidDocument, formatDocument, normalizeInscricaoEstadual, isValidInscricaoEstadual } from '@/lib/documentUtils.js';
 
 export default function QueroRevenderPage() {
   const navigate = useNavigate();
@@ -69,7 +69,8 @@ export default function QueroRevenderPage() {
     nome: '',
     whatsapp: '',
     email: '',
-    documento: ''
+    documento: '',
+    inscricao_estadual: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -89,16 +90,24 @@ export default function QueroRevenderPage() {
     );
   };
 
-  // Grava o documento em users.cpf apenas se o usuário ainda não tiver um (nunca sobrescreve)
-  const ensureUserDocument = async (userRecord, docDigits) => {
-    if (!userRecord?.id || !docDigits) return userRecord;
-    if (onlyDigits(userRecord.cpf)) return userRecord;
+  // Grava o documento/IE em users apenas se o usuário ainda não tiver (nunca sobrescreve)
+  const ensureUserDocument = async (userRecord, docDigits, ieValue = '') => {
+    if (!userRecord?.id) return userRecord;
+    const patch = {};
+    if (docDigits && !onlyDigits(userRecord.cpf)) {
+      patch.cpf = docDigits;
+    }
+    const cleanIe = normalizeInscricaoEstadual(ieValue);
+    if (cleanIe && !String(userRecord.inscricao_estadual || '').trim()) {
+      patch.inscricao_estadual = cleanIe;
+    }
+    if (Object.keys(patch).length === 0) return userRecord;
     try {
-      const patched = await pb.collection('users').update(userRecord.id, { cpf: docDigits }, { $autoCancel: false });
+      const patched = await pb.collection('users').update(userRecord.id, patch, { $autoCancel: false });
       updateUser(patched);
       return patched;
     } catch (err) {
-      console.warn('[QueroRevenderPage] Não foi possível gravar CPF em users:', err);
+      console.warn('[QueroRevenderPage] Não foi possível gravar CPF/IE em users:', err);
       return userRecord;
     }
   };
@@ -127,7 +136,8 @@ export default function QueroRevenderPage() {
         nome: prev.nome || currentUser.name || '',
         whatsapp: prev.whatsapp || currentUser.whatsapp || '',
         email: prev.email || currentUser.email || '',
-        documento: prev.documento || (currentUser.cpf ? formatDocument(currentUser.cpf) : '')
+        documento: prev.documento || (currentUser.cpf ? formatDocument(currentUser.cpf) : ''),
+        inscricao_estadual: prev.inscricao_estadual || currentUser.inscricao_estadual || ''
       }));
     }
   }, [isAuthenticated, currentUser]);
@@ -211,17 +221,28 @@ export default function QueroRevenderPage() {
         : 'CNPJ inválido. Confira os números digitados.';
     }
 
+    if (docDigits.length === 14) {
+      const ieNorm = normalizeInscricaoEstadual(data.inscricao_estadual);
+      if (!ieNorm) {
+        errors.inscricao_estadual = 'Para cadastro com CNPJ, informe a Inscrição Estadual (IE) ou clique em "Sou Isenta".';
+      } else if (!isValidInscricaoEstadual(ieNorm)) {
+        errors.inscricao_estadual = 'Inscrição Estadual inválida. Digite apenas números (8 a 14 dígitos) ou selecione "ISENTO".';
+      }
+    }
+
     return errors;
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    const nextValue = name === 'documento' ? formatDocument(value) : value;
+    const nextValue = name === 'documento'
+      ? formatDocument(value)
+      : (name === 'inscricao_estadual' ? normalizeInscricaoEstadual(value) : value);
     setFormErrors(prev => (prev[name] ? { ...prev, [name]: undefined } : prev));
     setFormData(prev => {
       const updated = { ...prev, [name]: nextValue };
-      // LGPD: o documento nunca é persistido no localStorage
-      const { documento, ...draft } = updated;
+      // LGPD: o documento e IE nunca são persistidos no localStorage
+      const { documento, inscricao_estadual, ...draft } = updated;
       localStorage.setItem('avante_reseller_draft', JSON.stringify(draft));
       return updated;
     });
@@ -287,6 +308,7 @@ export default function QueroRevenderPage() {
 
         if (!alreadyReseller) {
           const pendingDoc = pendingResellerUpgrade.documento || '';
+          const pendingIe = normalizeInscricaoEstadual(pendingResellerUpgrade.inscricao_estadual || '');
           const existingDoc = onlyDigits(u.cpf);
           const docToStore = existingDoc || pendingDoc;
 
@@ -298,6 +320,7 @@ export default function QueroRevenderPage() {
             tipo_cliente: 'revendedor'
           };
           if (!existingDoc && pendingDoc) updatePayload.cpf = pendingDoc;
+          if (pendingIe && !String(u.inscricao_estadual || '').trim()) updatePayload.inscricao_estadual = pendingIe;
 
           const updated = await pb.collection('users').update(u.id, updatePayload, { $autoCancel: false });
           updateUser(updated);
@@ -308,6 +331,7 @@ export default function QueroRevenderPage() {
               nome: pendingResellerUpgrade.nome || updated.name,
               whatsapp: pendingResellerUpgrade.whatsapp || updated.whatsapp || '',
               cpf_cnpj: docToStore,
+              inscricao_estadual: pendingIe || u.inscricao_estadual || '',
               cidade_estado: 'Upgrade via /quero-revender',
               ja_revende: 'sim',
               status: 'pendente'
@@ -332,8 +356,8 @@ export default function QueroRevenderPage() {
               console.warn('[QueroRevenderPage] Falha ao completar WhatsApp da conta existente:', patchErr);
             }
           }
-          if (pendingResellerUpgrade.documento) {
-            await ensureUserDocument(u, pendingResellerUpgrade.documento);
+          if (pendingResellerUpgrade.documento || pendingResellerUpgrade.inscricao_estadual) {
+            await ensureUserDocument(u, pendingResellerUpgrade.documento, pendingResellerUpgrade.inscricao_estadual);
           }
           toast.success('Login realizado! Sua conta já está ativa como revendedora.');
         }
@@ -391,12 +415,13 @@ export default function QueroRevenderPage() {
     try {
       const numericWhatsapp = formData.whatsapp.replace(/\D/g, '');
       const numericDoc = onlyDigits(formData.documento);
+      const cleanIe = numericDoc.length === 14 ? normalizeInscricaoEstadual(formData.inscricao_estadual) : '';
       const cleanEmail = formData.email.trim().toLowerCase();
       const cleanName = formData.nome.trim();
 
-      // Caso 1: Cliente já está logada como revendedora -> completa CPF silenciosamente se faltar
+      // Caso 1: Cliente já está logada como revendedora -> completa CPF/IE silenciosamente se faltar
       if (isAuthenticated && currentUser && isReseller) {
-        await ensureUserDocument(currentUser, numericDoc);
+        await ensureUserDocument(currentUser, numericDoc, cleanIe);
         toast.info('Sua conta já possui perfil de revendedora!');
         if (isApproved) {
           navigate('/portal-revenda');
@@ -406,17 +431,18 @@ export default function QueroRevenderPage() {
         return;
       }
 
-      // Caso 2: Cliente já está logada como VAREJO -> NÃO promove automaticamente; registra solicitação com CPF/CNPJ real
+      // Caso 2: Cliente já está logada como VAREJO -> NÃO promove automaticamente; registra solicitação com CPF/CNPJ e IE reais
       if (isAuthenticated && currentUser && !isReseller) {
         const existingDoc = onlyDigits(currentUser.cpf);
         const docToStore = existingDoc || numericDoc;
-        await ensureUserDocument(currentUser, numericDoc);
+        await ensureUserDocument(currentUser, numericDoc, cleanIe);
 
         await pb.collection('solicitacoes_revendedor').create({
           user_id: currentUser.id,
           nome: cleanName,
           whatsapp: numericWhatsapp,
           cpf_cnpj: docToStore,
+          inscricao_estadual: cleanIe,
           cidade_estado: 'Solicitação via /quero-revender',
           ja_revende: 'sim',
           status: 'pendente'
@@ -428,17 +454,20 @@ export default function QueroRevenderPage() {
         return;
       }
 
-      // Caso 3: Visitante não logada -> cria conta nova de revendedora já com CPF
+      // Caso 3: Visitante não logada -> cria conta nova de revendedora já com CPF/CNPJ e IE
       const authData = await signup(cleanEmail, numericWhatsapp, cleanName, 'revendedor');
 
-      const updated = await pb.collection('users').update(authData.record.id, {
+      const userCreatePatch = {
         name: cleanName,
         whatsapp: numericWhatsapp,
         cpf: numericDoc,
         commercial_profile: 'reseller',
         account_level: 'basic',
         tipo_cliente: 'revendedor'
-      }, { $autoCancel: false });
+      };
+      if (cleanIe) userCreatePatch.inscricao_estadual = cleanIe;
+
+      const updated = await pb.collection('users').update(authData.record.id, userCreatePatch, { $autoCancel: false });
 
       updateUser(updated);
 
@@ -449,6 +478,7 @@ export default function QueroRevenderPage() {
           nome: cleanName,
           whatsapp: numericWhatsapp,
           cpf_cnpj: numericDoc,
+          inscricao_estadual: cleanIe,
           cidade_estado: 'Cadastro via /quero-revender',
           ja_revende: 'sim',
           status: 'pendente'
@@ -478,7 +508,8 @@ export default function QueroRevenderPage() {
           nome: formData.nome.trim(),
           whatsapp: numericWhatsapp,
           email: cleanEmail,
-          documento: onlyDigits(formData.documento)
+          documento: onlyDigits(formData.documento),
+          inscricao_estadual: onlyDigits(formData.documento).length === 14 ? normalizeInscricaoEstadual(formData.inscricao_estadual) : ''
         });
         setIsLoginMode(true);
         setShowVarejoModal(true);
@@ -1185,7 +1216,7 @@ export default function QueroRevenderPage() {
                     name="documento"
                     value={formData.documento}
                     onChange={handleInputChange}
-                    placeholder="000.000.000-00"
+                    placeholder="000.000.000-00 ou 00.000.000/0000-00"
                     maxLength={18}
                     autoComplete="off"
                     aria-invalid={!!formErrors.documento}
@@ -1193,6 +1224,44 @@ export default function QueroRevenderPage() {
                   />
                   {formErrors.documento && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.documento}</p>}
                 </div>
+
+                {onlyDigits(formData.documento).length > 11 && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-xs font-bold uppercase tracking-wider text-[#C59B5F]">
+                        Inscrição Estadual (IE) *
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormErrors(prev => ({ ...prev, inscricao_estadual: undefined }));
+                          setFormData(prev => ({
+                            ...prev,
+                            inscricao_estadual: prev.inscricao_estadual === 'ISENTO' ? '' : 'ISENTO'
+                          }));
+                        }}
+                        className="text-[11px] font-semibold text-[#C59B5F] hover:underline"
+                      >
+                        {formData.inscricao_estadual === 'ISENTO' ? 'Digitar número da IE' : 'Sou Isenta de IE'}
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      name="inscricao_estadual"
+                      value={formData.inscricao_estadual}
+                      onChange={handleInputChange}
+                      placeholder="Somente números ou ISENTO (necessário p/ NF-e)"
+                      maxLength={14}
+                      autoComplete="off"
+                      aria-invalid={!!formErrors.inscricao_estadual}
+                      className={`w-full px-4 py-3.5 border ${formErrors.inscricao_estadual ? 'border-red-500' : 'border-[#C59B5F]/40'} focus:border-[#C59B5F] rounded-xl outline-none transition-colors bg-[#262626] text-white`}
+                    />
+                    <p className="text-[11px] text-white/45">
+                      Obrigatória para emissão automática da Nota Fiscal (NF-e) no Bling para empresas (CNPJ).
+                    </p>
+                    {formErrors.inscricao_estadual && <p className="text-xs text-red-400 flex items-start gap-1.5"><AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{formErrors.inscricao_estadual}</p>}
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-white/60">Seu E-mail principal *</label>

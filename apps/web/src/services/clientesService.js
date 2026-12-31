@@ -345,6 +345,7 @@ export const clientesService = {
         : (userId?.id || solicitacao.user_id || solicitacao.expand?.user_id?.id || null);
 
       const solicitacaoDoc = onlyDigits(solicitacao.cpf_cnpj);
+      const solicitacaoIe = String(solicitacao.inscricao_estadual || '').trim();
       const hasValidDoc = isValidDocument(solicitacaoDoc);
       const buildUserPatch = (existingUser) => {
         const patch = {
@@ -355,6 +356,9 @@ export const clientesService = {
         };
         if (hasValidDoc && !onlyDigits(existingUser?.cpf)) {
           patch.cpf = solicitacaoDoc;
+        }
+        if (solicitacaoIe && !String(existingUser?.inscricao_estadual || '').trim()) {
+          patch.inscricao_estadual = solicitacaoIe;
         }
         return patch;
       };

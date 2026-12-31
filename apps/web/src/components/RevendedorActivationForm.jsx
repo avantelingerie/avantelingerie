@@ -4,12 +4,14 @@ import { Label } from '@/components/ui/label.jsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.jsx';
 import { Button } from '@/components/ui/button.jsx';
 import { Loader2 } from 'lucide-react';
+import { normalizeInscricaoEstadual, isValidInscricaoEstadual } from '@/lib/documentUtils.js';
 
 export default function RevendedorActivationForm({ onSubmit, onCancel, isLoading }) {
   const [formData, setFormData] = useState({
     nome: '',
     whatsapp: '',
     cpf_cnpj: '',
+    inscricao_estadual: '',
     cidade_estado: '',
     ja_revende: ''
   });
@@ -51,13 +53,15 @@ export default function RevendedorActivationForm({ onSubmit, onCancel, isLoading
 
   // Validation
   useEffect(() => {
+    const docDigits = formData.cpf_cnpj.replace(/\D/g, '');
     const isNomeValid = formData.nome.trim().length >= 3;
     const isPhoneValid = formData.whatsapp.replace(/\D/g, '').length === 11;
-    const isCpfCnpjValid = formData.cpf_cnpj.replace(/\D/g, '').length === 11 || formData.cpf_cnpj.replace(/\D/g, '').length === 14;
+    const isCpfCnpjValid = docDigits.length === 11 || docDigits.length === 14;
+    const isIeValid = docDigits.length !== 14 || isValidInscricaoEstadual(formData.inscricao_estadual);
     const isCidadeValid = formData.cidade_estado.trim().length >= 3;
     const isRevendeValid = formData.ja_revende !== '';
 
-    setIsValid(isNomeValid && isPhoneValid && isCpfCnpjValid && isCidadeValid && isRevendeValid);
+    setIsValid(isNomeValid && isPhoneValid && isCpfCnpjValid && isIeValid && isCidadeValid && isRevendeValid);
   }, [formData]);
 
   const handleSubmit = (e) => {
@@ -106,13 +110,37 @@ export default function RevendedorActivationForm({ onSubmit, onCancel, isLoading
           <Label htmlFor="cpf_cnpj" className="text-[#3A2E2A] font-semibold">CPF ou CNPJ</Label>
           <Input 
             id="cpf_cnpj" 
-            placeholder="000.000.000-00" 
+            placeholder="000.000.000-00 ou CNPJ" 
             value={formData.cpf_cnpj}
             onChange={handleCpfCnpjChange}
             className={`h-12 bg-white ${getInputClass(formData.cpf_cnpj.replace(/\D/g, ''), 11)}`}
           />
         </div>
       </div>
+
+      {formData.cpf_cnpj.replace(/\D/g, '').length > 11 && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="inscricao_estadual" className="text-[#3A2E2A] font-semibold">
+              Inscrição Estadual (IE) *
+            </Label>
+            <button
+              type="button"
+              onClick={() => setFormData({ ...formData, inscricao_estadual: formData.inscricao_estadual === 'ISENTO' ? '' : 'ISENTO' })}
+              className="text-xs font-semibold text-[#B0874E] hover:underline"
+            >
+              {formData.inscricao_estadual === 'ISENTO' ? 'Informar número da IE' : 'Sou Isenta de IE'}
+            </button>
+          </div>
+          <Input
+            id="inscricao_estadual"
+            placeholder="Somente números ou ISENTO (obrigatório para NF-e PJ)"
+            value={formData.inscricao_estadual}
+            onChange={(e) => setFormData({ ...formData, inscricao_estadual: normalizeInscricaoEstadual(e.target.value) })}
+            className={`h-12 bg-white ${isValidInscricaoEstadual(formData.inscricao_estadual) ? 'border-green-200 focus-visible:ring-green-200/50' : 'border-orange-300 focus-visible:ring-orange-300/50'}`}
+          />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="space-y-2">

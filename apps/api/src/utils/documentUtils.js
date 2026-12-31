@@ -60,6 +60,44 @@ export function formatDocument(value) {
   return String(value ?? '').trim();
 }
 
+export function normalizeInscricaoEstadual(value) {
+  const raw = String(value ?? '').trim().toUpperCase();
+  if (!raw) return '';
+  if (raw === 'ISENTO' || raw === 'ISENTA') return 'ISENTO';
+  return raw.replace(/\D/g, '').slice(0, 14);
+}
+
+export function isValidInscricaoEstadual(value) {
+  const norm = normalizeInscricaoEstadual(value);
+  if (!norm) return false;
+  if (norm === 'ISENTO') return true;
+  return /^\d{8,14}$/.test(norm);
+}
+
+/**
+ * Resolve os campos fiscais de IE para a API v3 de Contatos do Bling:
+ * - PF (CPF 11 dígitos): tipo 'F', contribuinte 9 (Não Contribuinte)
+ * - PJ (CNPJ 14 dígitos) com IE numérica: tipo 'J', contribuinte 1 (Contribuinte ICMS), ie: '<digitos>'
+ * - PJ (CNPJ 14 dígitos) com 'ISENTO': tipo 'J', contribuinte 2 (Contribuinte Isento), ie: 'ISENTO'
+ * - PJ sem IE informada: tipo 'J', contribuinte 9 (preserva compatibilidade com pedidos legados)
+ */
+export function resolveBlingIePayload({ cpfCnpj, inscricaoEstadual } = {}) {
+  const docDigits = onlyDigits(cpfCnpj);
+  const isPj = docDigits.length === 14;
+  if (!isPj) {
+    return { tipo: 'F', contribuinte: 9 };
+  }
+
+  const ieNorm = normalizeInscricaoEstadual(inscricaoEstadual);
+  if (ieNorm === 'ISENTO') {
+    return { tipo: 'J', contribuinte: 2, ie: 'ISENTO' };
+  }
+  if (/^\d{8,14}$/.test(ieNorm)) {
+    return { tipo: 'J', contribuinte: 1, ie: ieNorm };
+  }
+  return { tipo: 'J', contribuinte: 9 };
+}
+
 /**
  * Monta os campos de documento do destinatário (`to`) conforme contrato oficial da API v2 do Melhor Envio:
  * - PF (11 dígitos válidos): envia apenas `document` (CPF)

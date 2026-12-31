@@ -78,7 +78,14 @@ export default function SolicitacoesRevendedorTable({ solicitacoes, isLoading, o
               <TableCell className="text-muted-foreground">
                 {solicitacao.whatsapp || (solicitacao.expand?.user_id?.whatsapp || '-')}
               </TableCell>
-              <TableCell className="font-mono text-xs">{displayDocument(solicitacao.cpf_cnpj)}</TableCell>
+              <TableCell className="font-mono text-xs">
+                <div>{displayDocument(solicitacao.cpf_cnpj)}</div>
+                {solicitacao.inscricao_estadual && (
+                  <div className="text-[10px] text-muted-foreground mt-0.5">
+                    IE: {solicitacao.inscricao_estadual}
+                  </div>
+                )}
+              </TableCell>
               <TableCell>{solicitacao.cidade_estado || '-'}</TableCell>
               <TableCell className="text-center">
                 <Badge variant={solicitacao.ja_revende === 'sim' || solicitacao.ja_revende === 'Sim' ? 'default' : 'secondary'}>

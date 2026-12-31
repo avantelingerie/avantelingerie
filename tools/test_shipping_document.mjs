@@ -6,8 +6,12 @@ import {
   extractMelhorEnvioError,
   formatDocument,
   isValidCnpj,
-  isValidCpf
+  isValidCpf,
+  isValidInscricaoEstadual,
+  normalizeInscricaoEstadual,
+  resolveBlingIePayload
 } from '../apps/api/src/utils/documentUtils.js';
+import { isPaidOrderStatus } from '../apps/web/src/lib/documentUtils.js';
 
 test('CPF válido retorna apenas to.document (sem company_document)', () => {
   const res = buildMelhorEnvioRecipientDocument('010.656.487-07');
@@ -57,4 +61,39 @@ test('extractMelhorEnvioError extrai erros de campo em resposta 422', () => {
     status: 422,
     message: 'O campo to.document deve ter um CPF válido.'
   });
+});
+
+test('Normalização, validação de IE e payload fiscal para Bling API v3', () => {
+  assert.equal(normalizeInscricaoEstadual(' 14.568.603 '), '14568603');
+  assert.equal(normalizeInscricaoEstadual('isenta'), 'ISENTO');
+  assert.equal(isValidInscricaoEstadual('14568603'), true);
+  assert.equal(isValidInscricaoEstadual('ISENTO'), true);
+  assert.equal(isValidInscricaoEstadual('123'), false);
+
+  assert.deepEqual(
+    resolveBlingIePayload({ cpfCnpj: '54615037000153', inscricaoEstadual: '14.568.603' }),
+    { tipo: 'J', contribuinte: 1, ie: '14568603' }
+  );
+  assert.deepEqual(
+    resolveBlingIePayload({ cpfCnpj: '54615037000153', inscricaoEstadual: 'isento' }),
+    { tipo: 'J', contribuinte: 2, ie: 'ISENTO' }
+  );
+  assert.deepEqual(
+    resolveBlingIePayload({ cpfCnpj: '54615037000153', inscricaoEstadual: '' }),
+    { tipo: 'J', contribuinte: 9 }
+  );
+  assert.deepEqual(
+    resolveBlingIePayload({ cpfCnpj: '01065648707', inscricaoEstadual: '14568603' }),
+    { tipo: 'F', contribuinte: 9 }
+  );
+});
+
+test('isPaidOrderStatus reconhece apenas pedidos pagos/confirmados para liberar mídias', () => {
+  assert.equal(isPaidOrderStatus('confirmado'), true);
+  assert.equal(isPaidOrderStatus('pago'), true);
+  assert.equal(isPaidOrderStatus('enviado'), true);
+  assert.equal(isPaidOrderStatus('entregue'), true);
+  assert.equal(isPaidOrderStatus('pendente'), false);
+  assert.equal(isPaidOrderStatus('cancelado'), false);
+  assert.equal(isPaidOrderStatus(''), false);
 });
