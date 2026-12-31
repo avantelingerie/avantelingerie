@@ -95,28 +95,28 @@ export default function MinhaContaPage() {
     setLoadingPedidos(true);
 
     const fetchOrders = async () => {
-      try {
-        const filterParts = [];
-        if (currentUser.id) filterParts.push(`cliente_id = "${currentUser.id}"`);
-        if (currentUser.email) filterParts.push(`cliente_email = "${currentUser.email}"`);
-        const userDocDigits = onlyDigits(currentUser.cpf || currentUser.cnpj || '');
-        if (userDocDigits.length === 11 || userDocDigits.length === 14) {
-          filterParts.push(`cpf ~ "${userDocDigits}"`);
-          filterParts.push(`cliente_cpf ~ "${userDocDigits}"`);
-        }
-        const filterStr = filterParts.join(' || ');
+      const baseParts = [];
+      if (currentUser.id) baseParts.push(`cliente_id = "${currentUser.id}"`);
+      if (currentUser.email) baseParts.push(`cliente_email = "${currentUser.email}"`);
 
+      const filterParts = [...baseParts];
+      const userDocDigits = onlyDigits(currentUser.cpf || currentUser.cnpj || '');
+      if (userDocDigits.length === 11 || userDocDigits.length === 14) {
+        filterParts.push(`cpf ~ "${userDocDigits}"`);
+      }
+
+      try {
         const res = await pb.collection('pedidos').getList(1, 50, {
-          filter: filterStr,
+          filter: filterParts.join(' || '),
           sort: '-created',
           $autoCancel: false
         });
         setPedidos(res.items || []);
       } catch (err1) {
-        console.warn('[MinhaConta] Erro ao buscar pedidos por cliente_id/email:', err1);
+        console.warn('[MinhaConta] Erro ao buscar pedidos por cliente_id/email/cpf, tentando fallback seguro:', err1);
         try {
           const res = await pb.collection('pedidos').getList(1, 50, {
-            filter: `user_id = "${currentUser.id}"`,
+            filter: baseParts.join(' || '),
             sort: '-created',
             $autoCancel: false
           });
